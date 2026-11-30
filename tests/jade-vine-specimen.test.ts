@@ -14,6 +14,7 @@ import { FLOWER_TYPES } from "../lib/flowers/types";
 import { FLOWERS } from "../lib/flowers/catalog";
 import { FLOWER_STRUCTURES } from "../lib/flowers/structures";
 import { createSpecimenMaterial } from "../lib/three/specimenMaterials";
+import { specimenTissueShader } from "../lib/three/specimenTissue";
 import {
   SINGLE_CLUSTER,
   specimenCages,
@@ -452,6 +453,15 @@ test("jade-vine optical material uses shared tissue program with turquoise-jade 
     assert.match(shader.fragmentShader, /fwidth\(jvBannerPhase\)/);
     assert.match(shader.fragmentShader, /fwidth\(jvKeelPhase\)/);
     assert.match(shader.fragmentShader, /fwidth\(jvWingPhase\)/);
+    for (const tissue of [undefined, "guide", "inner"] as const) {
+      const glsl = specimenTissueShader("jade-vine", tissue);
+      const powCalls = glsl.match(/pow\([^;]+/g) ?? [];
+      assert.ok(powCalls.length >= 1, "jade-vine tissue uses pow for veining");
+      assert.ok(
+        powCalls.every((call) => call.startsWith("pow(max(0.,")),
+        `every pow() in jade-vine ${tissue ?? "wing"} guards non-negative base: ${powCalls.join(", ")}`,
+      );
+    }
   } finally {
     banner.dispose();
     wing.dispose();

@@ -39,6 +39,15 @@ export const PETAL_PALETTES: Record<FlowerType, PetalPalette> = {
     0.84,
     0.032,
   ),
+  "kangaroo-paw": palette(
+    "#a61826",
+    "#297a3c",
+    "#529c48",
+    "#1c592b",
+    0.22,
+    0.78,
+    0.045,
+  ),
   gazania: palette(
     "#d9a138",
     "#efb73c",

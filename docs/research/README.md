@@ -41,6 +41,7 @@ The implemented collection is defined by [the catalog](../../lib/flowers/catalog
 | [Lacecap Hydrangea — Hydrangea macrophylla](hydrangea.md)         | [Implementation](../specimens/hydrangea.md)          |
 | [Impatiens — Impatiens walleriana Hook.f.](impatiens.md)          | [Implementation](../specimens/impatiens.md)          |
 | [Ixora — Ixora coccinea](ixora.md)                                | [Implementation](../specimens/ixora.md)              |
+| [Red Kangaroo Paw — Anigozanthos manglesii](kangaroo-paw.md)     | [Implementation](../specimens/kangaroo-paw.md)       |
 | [King Protea — Protea cynaroides](king-protea.md)                 | [Implementation](../specimens/king-protea.md)        |
 | [Lantana — Lantana camara](lantana.md)                            | [Implementation](../specimens/lantana.md)            |
 | [Lily of the Valley — Convallaria majalis](lily-of-the-valley.md) | [Implementation](../specimens/lily-of-the-valley.md) |

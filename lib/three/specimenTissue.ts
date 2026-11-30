@@ -6,6 +6,7 @@ export const TISSUE_RESPONSE: Record<
   { roughness: number; sheen: number; coat: number; scatter: number }
 > = {
   gloriosa: { roughness: 0.56, sheen: 0.21, coat: 0.025, scatter: 0.062 },
+  "kangaroo-paw": { roughness: 0.84, sheen: 0.42, coat: 0, scatter: 0.048 },
   gazania: { roughness: 0.71, sheen: 0.18, coat: 0.005, scatter: 0.055 },
   salvia: { roughness: 0.65, sheen: 0.2, coat: 0.01, scatter: 0.055 },
   nicotiana: { roughness: 0.68, sheen: 0.17, coat: 0.008, scatter: 0.07 },
@@ -111,6 +112,25 @@ export function specimenTissueShader(type: string, tissue?: SpecimenTissue) {
       float gloVisibility=1.-smoothstep(.35,1.5,fwidth(gloPhase));
       float gloRib=pow(.5+.5*cos(gloPhase),18.)*gloVisibility;
       diffuseColor.rgb*=1.-gloRib*.048*sin(vPetalUv.y*3.14159265);`;
+    case "kangaroo-paw": {
+      const kpTrans = tissue === "guide" ? ".46,.66" : ".16,.28";
+      return `float kpExterior=step(0.,vTissueSide);
+      float kpFuzz=(tissue.r-.5)*.042+(1.-abs(vPetalUv.x-.5)*2.)*.028;
+      float kpGreen=smoothstep(${kpTrans},vPetalUv.y+kpFuzz);
+      float kpTip=smoothstep(.70,.97,vPetalUv.y);
+      float kpRibPhase=(vPetalUv.x-.5)*37.699112;
+      float kpRibVis=1.-smoothstep(.35,1.5,fwidth(kpRibPhase));
+      float kpRib=pow(max(0.,.5+.5*cos(kpRibPhase)),14.)*kpRibVis;
+      vec2 kpHairUv=vPetalUv*vec2(84.,110.);
+      float kpHairVis=1.-smoothstep(.35,1.5,max(fwidth(kpHairUv.x),fwidth(kpHairUv.y)));
+      float kpTuft=pow(max(0.,.5+.5*sin(kpHairUv.x+tissue.r*3.1)*cos(kpHairUv.y+tissue.g*2.7)),6.)*kpHairVis;
+      float kpWool=(tissue.b-.5)*.16*kpHairVis;
+      vec3 kpOuter=mix(uPigmentRoot,mix(uPigmentBody,uPigmentTip,kpTip),kpGreen);
+      kpOuter*=1.+(tissue.g-.5)*.06-kpRib*.065+(kpTuft-.25)*.12+kpWool;
+      vec3 kpInner=mix(vec3(.24,.035,.045),vec3(.34,.48,.11),smoothstep(.12,.38,vPetalUv.y));
+      kpInner*=1.-kpRib*.04;
+      diffuseColor.rgb=mix(kpInner,kpOuter,kpExterior);`;
+    }
     case "gazania":
       if (tissue === "disc")
         return `diffuseColor.rgb*=1.-.07*pow(.5+.5*cos(vPetalUv.x*31.416),12.);`;

@@ -1,4 +1,5 @@
 import { GLORIOSA_MODEL } from "../components/flowers/gloriosa/gloriosaGeometry";
+import { KANGAROO_PAW_MODEL } from "../components/flowers/kangaroo-paw/kangarooPawGeometry";
 import { GAZANIA_MODEL } from "../components/flowers/gazania/gazaniaGeometry";
 import { SALVIA_MODEL } from "../components/flowers/salvia/salviaGeometry";
 import { NICOTIANA_MODEL } from "../components/flowers/nicotiana/nicotianaGeometry";
@@ -62,6 +63,7 @@ const environment = {
 };
 for (const [name, model] of Object.entries({
   gloriosa: GLORIOSA_MODEL,
+  "kangaroo-paw": KANGAROO_PAW_MODEL,
   gazania: GAZANIA_MODEL,
   salvia: SALVIA_MODEL,
   nicotiana: NICOTIANA_MODEL,

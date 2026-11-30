@@ -29,6 +29,15 @@ export const FOLIAGE: Record<FlowerType, FoliageProfile> = {
     parallel: true,
     roughness: 0.42,
   },
+  "kangaroo-paw": {
+    length: 1.18,
+    width: 0.064,
+    color: "#4f764a",
+    thickness: 0.014,
+    parallel: true,
+    basal: true,
+    roughness: 0.54,
+  },
   gazania: {
     length: 1.02,
     width: 0.13,

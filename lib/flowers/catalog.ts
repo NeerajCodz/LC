@@ -24,6 +24,17 @@ export const FLOWERS: FlowerInfo[] = [
       "Six free, strongly reflexed undulate tepals crown a nodding pedicel above a three-lobed superior ovary, six spreading versatile anthers, an abruptly angled trifid style, and tendril-tipped leaves.",
   },
   {
+    type: "kangaroo-paw",
+    name: "Red Kangaroo Paw",
+    latin: "Anigozanthos manglesii",
+    family: "Haemodoraceae",
+    color: "#b41f2c",
+    description:
+      "Velvety crimson stalks and emerald claws.\nSix yellow anthers beneath a long green style.",
+    detail:
+      "A velvety crimson scape branches into a one-sided raceme of curved, ventrally split emerald-and-crimson perianths with six reflexed claw-like tepal lobes, six aligned yellow anthers, a long exserted style, developing crimson buds, and a basal equitant fan of sword-like strap leaves.",
+  },
+  {
     type: "gazania",
     name: "Gazania",
     latin: "Gazania rigens",

@@ -4,6 +4,7 @@ export const SPECIMEN_SURFACE_RELIEF: Record<
   readonly [number, number, number]
 > = {
   gloriosa: [0.00014, 0.000018, 6],
+  "kangaroo-paw": [0.00016, 0.000028, 6],
   gazania: [0.00018, 0.000016, 3],
   salvia: [0.00009, 0.000021, 8],
   nicotiana: [0.000075, 0.000014, 5],

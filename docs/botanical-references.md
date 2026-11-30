@@ -52,6 +52,8 @@ The lotus leaf is a curved, sealed, circular blade with radial veins and a separ
 
 ## Rendering and interpretation
 
+The collection also includes [Gloriosa Lily](research/gloriosa.md) (_Gloriosa superba_, Colchicaceae), adding six free reflexed crisped tepals, radiating versatile anthers, an abruptly bent trifid style, a nodding pedicel and tendril-tipped foliage.
+
 The October 2026 additions use dedicated studies of [Gazania](research/gazania.md), [Scarlet Sage](research/salvia.md), [Flowering Tobacco](research/nicotiana.md), [Lantana](research/lantana.md) and [Purple Coneflower](research/echinacea.md). They distinguish true disk florets from showy sterile rays, bilateral and salverform tubes, persistent calyces, woody cluster supports and species foliage. Each dossier separates botanical evidence from authored counts, pigments, opening trajectories and mechanical response.
 
 Macro views keep high pixel density and use finer petal subdivisions. Depth-of-field and glow effects are omitted to preserve visible organ detail. Pigments, subtle papillae, vein relief, and back-light response remain real-time material approximations. Flowering is a reversible artistic animation, not a time-resolved biological simulation.

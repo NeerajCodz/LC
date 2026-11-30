@@ -32,6 +32,7 @@ The implemented collection is defined by [the catalog](../../lib/flowers/catalog
 | [Treasure flower · Gazania rigens](gazania.md)                    | [Implementation](../specimens/gazania.md)            |
 | [Gerbera — Gerbera jamesonii](gerbera.md)                         | [Implementation](../specimens/gerbera.md)            |
 | [Gladiolus — Gladiolus communis](gladiolus.md)                    | [Implementation](../specimens/gladiolus.md)          |
+| [Gloriosa Lily — Gloriosa superba](gloriosa.md)                  | [Implementation](../specimens/gloriosa.md)           |
 | [Hardy Begonia — Begonia grandis](hardy-begonia.md)               | [Implementation](../specimens/hardy-begonia.md)      |
 | [Hellebore — Helleborus orientalis](hellebore.md)                 | [Implementation](../specimens/hellebore.md)          |
 | [Single Hollyhock — Alcea rosea](hollyhock.md)                    | [Implementation](../specimens/hollyhock.md)          |

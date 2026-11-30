@@ -28,10 +28,10 @@
     "variety": 23147
   },
   "familyHeadings": 430,
-  "matchedAuthoredStudies": 77,
-  "catalogStudies": 81,
+  "matchedAuthoredStudies": 78,
+  "catalogStudies": 82,
   "exactBiologicalSimulationVerified": false,
-  "documentSha256": "2c18b1fdd3628fba25ab180988db1e589c6ca033b6c8a28cdeefc622da3eca57",
-  "catalogSha256": "30f24055bfa263d33dee532df09120353e8f209a219b756b2bdeb069a539a950",
+  "documentSha256": "ca1286f674c1db4f2f315f5afa0b7fce4dc7918a2cf936adceceb3446f44dde1",
+  "catalogSha256": "a31eefc6c508b2f4f0db20fec8c9a54e0047b95fbfaf95076add5944ef96d5a9",
   "archiveSha256": "75f1ad1f371978c9e46f3044152c07ed276fe57be9fb9a15b3621b19cf231987"
 }

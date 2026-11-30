@@ -20,6 +20,7 @@ Generated from `lib/flowers/catalog.ts`; genus or ornamental studies never mark 
 
 | Study | Catalog scientific name | Taxonomic mapping |
 | --- | --- | --- |
+| [Gloriosa Lily](http://localhost:1607/flower/gloriosa/) | Gloriosa superba | Exact accepted-name match: `wfo-0000769245` |
 | [Gazania](http://localhost:1607/flower/gazania/) | Gazania rigens | Exact accepted-name match: `wfo-0000087259` |
 | [Scarlet Sage](http://localhost:1607/flower/salvia/) | Salvia splendens | Exact accepted-name match: `wfo-0001277169` |
 | [Flowering Tobacco](http://localhost:1607/flower/nicotiana/) | Nicotiana alata | Exact accepted-name match: `wfo-0001023652` |
@@ -125801,7 +125802,7 @@ This large file contains the complete selected snapshot for local search. Search
 - Gloriosa rigidifolia — `wfo-0000808738`
 - Gloriosa sessiliflora — `wfo-0000769242`
 - Gloriosa simplex — `wfo-0000769243`
-- Gloriosa superba — `wfo-0000769245`
+- Gloriosa superba — `wfo-0000769245` · authored study: `gloriosa`
 - Hexacyrtis dickiana — `wfo-0000658855`
 - Iphigenia boinensis — `wfo-0000672514`
 - Iphigenia indica — `wfo-0000672566`

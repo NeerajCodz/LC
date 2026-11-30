@@ -8,6 +8,8 @@ Run `npm run docs:check` after documentation changes. It checks local Markdown l
 
 ## Specimen verification suites
 
+`gloriosa.spec.ts` exercises Gloriosa Lily (`Gloriosa superba`) through specimen bloom, macro physics, pulse, pause, reduced motion, themes, collection search, canonical redirect and garden selection. `gloriosa-inspection.spec.ts` captures its seven-view specimen and overview anatomy boards on `/dev/inspection/` when `DEV_INSPECTION=1`.
+
 `five-floral-forms.spec.ts` exercises Gazania, Salvia, Nicotiana, Lantana and
 Echinacea through specimen controls, themes, search and garden selection on both
 browser projects. `five-floral-forms-inspection.spec.ts` captures seven anatomical

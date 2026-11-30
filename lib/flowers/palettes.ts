@@ -48,6 +48,15 @@ export const PETAL_PALETTES: Record<FlowerType, PetalPalette> = {
     0.78,
     0.045,
   ),
+  nigella: palette(
+    "#cfe0c4",
+    "#6e9ee2",
+    "#9ec2f2",
+    "#3f6bb8",
+    0.26,
+    0.78,
+    0.075,
+  ),
   gazania: palette(
     "#d9a138",
     "#efb73c",

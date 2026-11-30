@@ -41,11 +41,13 @@ import { LOBELIA_MODEL } from "../components/flowers/lobelia/lobeliaGeometry";
 
 import { GLORIOSA_MODEL } from "../components/flowers/gloriosa/gloriosaGeometry";
 import { KANGAROO_PAW_MODEL } from "../components/flowers/kangaroo-paw/kangarooPawGeometry";
+import { NIGELLA_MODEL } from "../components/flowers/nigella/nigellaGeometry";
 import { TORENIA_MODEL } from "../components/flowers/torenia/toreniaGeometry";
 
 const models: Record<string, SpecimenModel> = {
   gloriosa: GLORIOSA_MODEL,
   "kangaroo-paw": KANGAROO_PAW_MODEL,
+  nigella: NIGELLA_MODEL,
   ...Object.fromEntries(
     FIVE_FLORAL_MODELS.map(({ slug, model }) => [slug, model]),
   ),

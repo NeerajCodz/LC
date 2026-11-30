@@ -38,6 +38,14 @@ export const FOLIAGE: Record<FlowerType, FoliageProfile> = {
     basal: true,
     roughness: 0.54,
   },
+  nigella: {
+    length: 0.56,
+    width: 0.24,
+    color: "#4a7740",
+    leaflets: 16,
+    thickness: 0.006,
+    roughness: 0.68,
+  },
   gazania: {
     length: 1.02,
     width: 0.13,

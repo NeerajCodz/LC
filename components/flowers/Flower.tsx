@@ -1,6 +1,7 @@
 "use client";
 import { Gloriosa } from "./gloriosa/Gloriosa";
 import { KangarooPaw } from "./kangaroo-paw/KangarooPaw";
+import { Nigella } from "./nigella/Nigella";
 import { Gazania } from "./gazania/Gazania";
 import { Salvia } from "./salvia/Salvia";
 import { Nicotiana } from "./nicotiana/Nicotiana";
@@ -86,6 +87,7 @@ import { Torenia } from "./torenia/Torenia";
 const SPECIES = {
   gloriosa: Gloriosa,
   "kangaroo-paw": KangarooPaw,
+  nigella: Nigella,
   gazania: Gazania,
   salvia: Salvia,
   nicotiana: Nicotiana,

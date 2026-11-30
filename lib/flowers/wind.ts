@@ -17,6 +17,7 @@ export const WIND_PROFILES: Record<FlowerType, WindProfile> = {
     damping: 0.92,
     flutter: 0.24,
   },
+  nigella: { compliance: 0.14, stiffness: 45, damping: 0.87, flutter: 0.58 },
   gazania: { compliance: 0.1, stiffness: 53, damping: 0.9, flutter: 0.48 },
   salvia: { compliance: 0.08, stiffness: 61, damping: 0.91, flutter: 0.25 },
   nicotiana: { compliance: 0.13, stiffness: 46, damping: 0.88, flutter: 0.49 },

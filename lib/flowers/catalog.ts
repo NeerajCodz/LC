@@ -850,6 +850,17 @@ FLOWERS.push({
     "Neuter ray flowers and true five-lobed bisexual disk florets sit above two ranks of bracts and opposite, finely divided foliage.",
   color: PETAL_PALETTES.cosmos.body,
 });
+FLOWERS.push({
+  type: "nigella",
+  name: "Love-in-a-Mist",
+  latin: "Nigella damascena",
+  family: "Ranunculaceae",
+  description:
+    "Sky-blue stars floating in green mist.\nA horned pod and twisting styles.",
+  detail:
+    "Five clawed sky-blue petaloid sepals open above a lacy collar of finely dissected involucral bracts, eight two-lipped nectar petals with pseudonectaries, spiraled stamens, and a swollen five-carpellate capsule crowned with twisting styles.",
+  color: PETAL_PALETTES.nigella.body,
+});
 FLOWERS.sort(
   (a, b) => FLOWER_TYPES.indexOf(a.type) - FLOWER_TYPES.indexOf(b.type),
 );

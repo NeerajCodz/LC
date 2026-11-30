@@ -1,5 +1,6 @@
 import { gloriosaStructure } from "../../components/flowers/gloriosa/Gloriosa";
 import { kangarooPawStructure } from "../../components/flowers/kangaroo-paw/KangarooPaw";
+import { nigellaStructure } from "../../components/flowers/nigella/Nigella";
 import { gazaniaStructure } from "../../components/flowers/gazania/Gazania";
 import { salviaStructure } from "../../components/flowers/salvia/Salvia";
 import { nicotianaStructure } from "../../components/flowers/nicotiana/Nicotiana";
@@ -101,6 +102,7 @@ import { toreniaStructure } from "../../components/flowers/torenia/Torenia";
 export const FLOWER_STRUCTURES: Record<FlowerType, FlowerStructure> = {
   gloriosa: gloriosaStructure,
   "kangaroo-paw": kangarooPawStructure,
+  nigella: nigellaStructure,
   gazania: gazaniaStructure,
   salvia: salviaStructure,
   nicotiana: nicotianaStructure,

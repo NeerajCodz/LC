@@ -52,6 +52,7 @@ The implemented collection is defined by [the catalog](../../lib/flowers/catalog
 | [Common morning glory](morning-glory.md)                          | [Implementation](../specimens/morning-glory.md)      |
 | [Nasturtium — Tropaeolum majus](nasturtium.md)                    | [Implementation](../specimens/nasturtium.md)         |
 | [Jasmine tobacco — Nicotiana alata](nicotiana.md)                 | [Implementation](../specimens/nicotiana.md)          |
+| [Love-in-a-Mist — Nigella damascena](nigella.md)                  | [Implementation](../specimens/nigella.md)            |
 | [Pansy — Viola tricolor](pansy.md)                                | [Implementation](../specimens/pansy.md)              |
 | [Blue passionflower](passionflower.md)                            | [Implementation](../specimens/passionflower.md)      |
 | [Pentas — Pentas lanceolata](pentas.md)                           | [Implementation](../specimens/pentas.md)             |

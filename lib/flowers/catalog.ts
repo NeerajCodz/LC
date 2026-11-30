@@ -13,6 +13,17 @@ export interface FlowerInfo {
 
 export const FLOWERS: FlowerInfo[] = [
   {
+    type: "gloriosa",
+    name: "Gloriosa Lily",
+    latin: "Gloriosa superba",
+    family: "Colchicaceae",
+    color: "#d83a22",
+    description:
+      "Crisped flame tepals sweeping back.\nSix radiating anthers and a bent style.",
+    detail:
+      "Six free, strongly reflexed undulate tepals crown a nodding pedicel above a three-lobed superior ovary, six spreading versatile anthers, an abruptly angled trifid style, and tendril-tipped leaves.",
+  },
+  {
     type: "gazania",
     name: "Gazania",
     latin: "Gazania rigens",

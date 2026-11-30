@@ -1,4 +1,6 @@
 export const FLOWER_TYPES = [
+  "gloriosa",
+
   "gazania",
   "salvia",
   "nicotiana",

@@ -21,6 +21,14 @@ export interface FoliageProfile {
 
 /** Cultivar-independent leaf traits; lotus has its own peltate blade generator. */
 export const FOLIAGE: Record<FlowerType, FoliageProfile> = {
+  gloriosa: {
+    length: 0.82,
+    width: 0.145,
+    color: "#3f7438",
+    thickness: 0.011,
+    parallel: true,
+    roughness: 0.42,
+  },
   gazania: {
     length: 1.02,
     width: 0.13,

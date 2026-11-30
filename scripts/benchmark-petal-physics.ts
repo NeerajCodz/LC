@@ -1,3 +1,4 @@
+import { GLORIOSA_MODEL } from "../components/flowers/gloriosa/gloriosaGeometry";
 import { GAZANIA_MODEL } from "../components/flowers/gazania/gazaniaGeometry";
 import { SALVIA_MODEL } from "../components/flowers/salvia/salviaGeometry";
 import { NICOTIANA_MODEL } from "../components/flowers/nicotiana/nicotianaGeometry";
@@ -60,6 +61,7 @@ const environment = {
   availableMemoryMiBAtStart: os.freemem() / 2 ** 20,
 };
 for (const [name, model] of Object.entries({
+  gloriosa: GLORIOSA_MODEL,
   gazania: GAZANIA_MODEL,
   salvia: SALVIA_MODEL,
   nicotiana: NICOTIANA_MODEL,

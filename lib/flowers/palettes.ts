@@ -30,6 +30,15 @@ const palette = (
 });
 
 export const PETAL_PALETTES: Record<FlowerType, PetalPalette> = {
+  gloriosa: palette(
+    "#a6b83e",
+    "#d83a22",
+    "#b51e22",
+    "#941b16",
+    0.26,
+    0.84,
+    0.032,
+  ),
   gazania: palette(
     "#d9a138",
     "#efb73c",

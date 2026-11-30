@@ -5,6 +5,7 @@ export const TISSUE_RESPONSE: Record<
   string,
   { roughness: number; sheen: number; coat: number; scatter: number }
 > = {
+  gloriosa: { roughness: 0.56, sheen: 0.21, coat: 0.025, scatter: 0.062 },
   gazania: { roughness: 0.71, sheen: 0.18, coat: 0.005, scatter: 0.055 },
   salvia: { roughness: 0.65, sheen: 0.2, coat: 0.01, scatter: 0.055 },
   nicotiana: { roughness: 0.68, sheen: 0.17, coat: 0.008, scatter: 0.07 },
@@ -97,6 +98,19 @@ export function specimenTissueColor(type: string, tissue?: SpecimenTissue) {
 export function specimenTissueShader(type: string, tissue?: SpecimenTissue) {
   if (tissue === "leaf") return "";
   switch (type) {
+    case "gloriosa":
+      return `float gloW=abs(vPetalUv.x-.5);
+      float gloClaw=1.-smoothstep(.04,.16,vPetalUv.y);
+      float gloGoldBand=(1.-smoothstep(.24,.50,vPetalUv.y))*smoothstep(.06,.16,vPetalUv.y);
+      float gloEdge=smoothstep(.28,.45,gloW)*smoothstep(.10,.22,vPetalUv.y)*(1.-smoothstep(.84,.98,vPetalUv.y));
+      float gloFlame=smoothstep(.28,.54,vPetalUv.y)*(1.-smoothstep(.34,.47,gloW));
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.20,.09),gloFlame*.35);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95,.73,.09),max(gloGoldBand*.90,gloEdge*.94));
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.56,.72,.16),gloClaw*.88);
+      float gloPhase=(vPetalUv.x-.5)*37.699112;
+      float gloVisibility=1.-smoothstep(.35,1.5,fwidth(gloPhase));
+      float gloRib=pow(.5+.5*cos(gloPhase),18.)*gloVisibility;
+      diffuseColor.rgb*=1.-gloRib*.048*sin(vPetalUv.y*3.14159265);`;
     case "gazania":
       if (tissue === "disc")
         return `diffuseColor.rgb*=1.-.07*pow(.5+.5*cos(vPetalUv.x*31.416),12.);`;

@@ -46,6 +46,15 @@ export const FOLIAGE: Record<FlowerType, FoliageProfile> = {
     thickness: 0.006,
     roughness: 0.68,
   },
+  "bat-flower": {
+    length: 1.06,
+    width: 0.31,
+    color: "#224a2b",
+    veinColor: "#5a8249",
+    thickness: 0.013,
+    basal: true,
+    roughness: 0.36,
+  },
   gazania: {
     length: 1.02,
     width: 0.13,

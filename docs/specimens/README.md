@@ -13,6 +13,7 @@ The implemented collection is defined by [the catalog](../../lib/flowers/catalog
 | [Alstroemeria — Alstroemeria aurea](alstroemeria.md)              | [Research](../research/alstroemeria.md)       |
 | [Amaryllis — Hippeastrum puniceum](amaryllis.md)                  | [Research](../research/amaryllis.md)          |
 | [Anemone — Anemone coronaria](anemone.md)                         | [Research](../research/anemone.md)            |
+| [Black Bat Flower — Tacca chantrieri](bat-flower.md)              | [Research](../research/bat-flower.md)         |
 | [English Bluebell — Hyacinthoides non-scripta](bluebell.md)       | [Research](../research/bluebell.md)           |
 | [Crimson Bottlebrush — Melaleuca citrina](bottlebrush.md)         | [Research](../research/bottlebrush.md)        |
 | [Bougainvillea — Bougainvillea glabra](bougainvillea.md)          | [Research](../research/bougainvillea.md)      |

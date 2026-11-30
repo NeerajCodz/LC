@@ -861,6 +861,17 @@ FLOWERS.push({
     "Five clawed sky-blue petaloid sepals open above a lacy collar of finely dissected involucral bracts, eight two-lipped nectar petals with pseudonectaries, spiraled stamens, and a swollen five-carpellate capsule crowned with twisting styles.",
   color: PETAL_PALETTES.nigella.body,
 });
+FLOWERS.push({
+  type: "bat-flower",
+  name: "Black Bat Flower",
+  latin: "Tacca chantrieri",
+  family: "Dioscoreaceae",
+  description:
+    "Dark winged bracts outspread.\nLong whiskers cascade below nodding bells.",
+  detail:
+    "Two broad purple-black winged inner bracts and two upright outer bracts frame a nodding umbel of six-parted dark flowers on curved pedicels, with cascading filiform bracteoles, six hooded stamens, a tri-lobed stigma and glossy plicate basal leaves.",
+  color: PETAL_PALETTES["bat-flower"].body,
+});
 FLOWERS.sort(
   (a, b) => FLOWER_TYPES.indexOf(a.type) - FLOWER_TYPES.indexOf(b.type),
 );

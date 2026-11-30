@@ -2,6 +2,7 @@
 import { Gloriosa } from "./gloriosa/Gloriosa";
 import { KangarooPaw } from "./kangaroo-paw/KangarooPaw";
 import { Nigella } from "./nigella/Nigella";
+import { BatFlower } from "./bat-flower/BatFlower";
 import { Gazania } from "./gazania/Gazania";
 import { Salvia } from "./salvia/Salvia";
 import { Nicotiana } from "./nicotiana/Nicotiana";
@@ -88,6 +89,7 @@ const SPECIES = {
   gloriosa: Gloriosa,
   "kangaroo-paw": KangarooPaw,
   nigella: Nigella,
+  "bat-flower": BatFlower,
   gazania: Gazania,
   salvia: Salvia,
   nicotiana: Nicotiana,

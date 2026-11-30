@@ -57,6 +57,15 @@ export const PETAL_PALETTES: Record<FlowerType, PetalPalette> = {
     0.78,
     0.075,
   ),
+  "bat-flower": palette(
+    "#472930",
+    "#2e1522",
+    "#1c0c16",
+    "#572c3f",
+    0.24,
+    0.8,
+    0.085,
+  ),
   gazania: palette(
     "#d9a138",
     "#efb73c",

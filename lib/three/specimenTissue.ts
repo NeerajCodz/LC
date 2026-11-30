@@ -8,6 +8,7 @@ export const TISSUE_RESPONSE: Record<
   gloriosa: { roughness: 0.56, sheen: 0.21, coat: 0.025, scatter: 0.062 },
   "kangaroo-paw": { roughness: 0.84, sheen: 0.42, coat: 0, scatter: 0.048 },
   nigella: { roughness: 0.64, sheen: 0.22, coat: 0.012, scatter: 0.068 },
+  "bat-flower": { roughness: 0.52, sheen: 0.34, coat: 0.035, scatter: 0.055 },
   gazania: { roughness: 0.71, sheen: 0.18, coat: 0.005, scatter: 0.055 },
   salvia: { roughness: 0.65, sheen: 0.2, coat: 0.01, scatter: 0.055 },
   nicotiana: { roughness: 0.68, sheen: 0.17, coat: 0.008, scatter: 0.07 },
@@ -162,6 +163,26 @@ export function specimenTissueShader(type: string, tissue?: SpecimenTissue) {
       float nigVein=pow(max(0.,.5+.5*cos(nigPhase)),18.)*nigVisibility;
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.23,.41,.73),nigVein*.24*smoothstep(.16,.44,vPetalUv.y));
       diffuseColor.rgb*=1.-nigVein*.04*sin(vPetalUv.y*3.14159265);`;
+    case "bat-flower":
+      if (tissue === "inner")
+        return `float batOvary=1.-smoothstep(.18,.25,vPetalUv.y);
+      float batRib6Phase=vPetalUv.x*37.699112;
+      float batRib6Vis=1.-smoothstep(.35,1.5,fwidth(batRib6Phase));
+      float batRib6=pow(max(0.,.5+.5*cos(batRib6Phase)),6.)*batRib6Vis;
+      float batInside=step(vTissueSide,0.);
+      float batThroat=smoothstep(.22,.34,vPetalUv.y)*(1.-smoothstep(.46,.62,vPetalUv.y))*batInside;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.048,.054,.021),batOvary*(.45+.35*batRib6));
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.11,.062,.068),batThroat*.38);
+      float batTepalPhase=vPetalUv.x*75.398224;
+      float batTepalVis=1.-smoothstep(.35,1.5,fwidth(batTepalPhase));
+      float batTepalRib=pow(max(0.,.5+.5*cos(batTepalPhase)),14.)*batTepalVis*smoothstep(.35,.58,vPetalUv.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.095,.025,.052),batTepalRib*.45);`;
+      return `float batWingPhase=(vPetalUv.x-.5)*37.699112+sin(vPetalUv.y*3.14159265)*1.4;
+      float batWingVis=1.-smoothstep(.35,1.5,fwidth(batWingPhase));
+      float batWingVein=pow(max(0.,.5+.5*cos(batWingPhase)),18.)*batWingVis*smoothstep(.04,.18,vPetalUv.y)*(1.-smoothstep(.86,1.,vPetalUv.y));
+      float batBaseTint=1.-smoothstep(.02,.16,vPetalUv.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.052,.038,.032),batBaseTint*.45);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.095,.025,.052),batWingVein*.48);`;
     case "gazania":
       if (tissue === "disc")
         return `diffuseColor.rgb*=1.-.07*pow(.5+.5*cos(vPetalUv.x*31.416),12.);`;

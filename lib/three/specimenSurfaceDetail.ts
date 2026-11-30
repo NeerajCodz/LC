@@ -3,6 +3,7 @@ export const SPECIMEN_SURFACE_RELIEF: Record<
   string,
   readonly [number, number, number]
 > = {
+  "jade-vine": [0.00011, 0.000018, 5],
   gloriosa: [0.00014, 0.000018, 6],
   "kangaroo-paw": [0.00016, 0.000028, 6],
   nigella: [0.00011, 0.000016, 7],

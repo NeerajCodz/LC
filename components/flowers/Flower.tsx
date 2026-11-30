@@ -1,4 +1,5 @@
 "use client";
+import { JadeVine } from "./jade-vine/JadeVine";
 import { Gloriosa } from "./gloriosa/Gloriosa";
 import { KangarooPaw } from "./kangaroo-paw/KangarooPaw";
 import { Nigella } from "./nigella/Nigella";
@@ -86,6 +87,7 @@ import { Pentas } from "./pentas/Pentas";
 import { Lobelia } from "./lobelia/Lobelia";
 import { Torenia } from "./torenia/Torenia";
 const SPECIES = {
+  "jade-vine": JadeVine,
   gloriosa: Gloriosa,
   "kangaroo-paw": KangarooPaw,
   nigella: Nigella,

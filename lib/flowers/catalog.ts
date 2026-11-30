@@ -13,6 +13,17 @@ export interface FlowerInfo {
 
 export const FLOWERS: FlowerInfo[] = [
   {
+    type: "jade-vine",
+    name: "Jade Vine",
+    latin: "Strongylodon macrobotrys",
+    family: "Fabaceae",
+    color: "#2dc7a4",
+    description:
+      "Luminous turquoise-jade claws cascade.\nReflexed banners and hooked keels hang on a liana.",
+    detail:
+      "Hanging pseudoracemes carry curved beak-like jade-turquoise papilionoid flowers with reflexed banners, short lateral wings, ten enclosed diadelphous stamens, a curved style, round-toothed campanulate calyces, and compound trifoliate leaves on a woody climbing shoot.",
+  },
+  {
     type: "gloriosa",
     name: "Gloriosa Lily",
     latin: "Gloriosa superba",

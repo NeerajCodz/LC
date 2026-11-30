@@ -42,6 +42,7 @@ The implemented collection is defined by [the catalog](../../lib/flowers/catalog
 | [Lacecap Hydrangea — Hydrangea macrophylla](hydrangea.md)         | [Implementation](../specimens/hydrangea.md)          |
 | [Impatiens — Impatiens walleriana Hook.f.](impatiens.md)          | [Implementation](../specimens/impatiens.md)          |
 | [Ixora — Ixora coccinea](ixora.md)                                | [Implementation](../specimens/ixora.md)              |
+| [Jade Vine — Strongylodon macrobotrys](jade-vine.md)              | [Implementation](../specimens/jade-vine.md)          |
 | [Red Kangaroo Paw — Anigozanthos manglesii](kangaroo-paw.md)     | [Implementation](../specimens/kangaroo-paw.md)       |
 | [King Protea — Protea cynaroides](king-protea.md)                 | [Implementation](../specimens/king-protea.md)        |
 | [Lantana — Lantana camara](lantana.md)                            | [Implementation](../specimens/lantana.md)            |

@@ -39,6 +39,7 @@ import { PENTAS_MODEL } from "../components/flowers/pentas/pentasGeometry";
 
 import { LOBELIA_MODEL } from "../components/flowers/lobelia/lobeliaGeometry";
 
+import { JADE_VINE_MODEL } from "../components/flowers/jade-vine/jadeVineGeometry";
 import { GLORIOSA_MODEL } from "../components/flowers/gloriosa/gloriosaGeometry";
 import { KANGAROO_PAW_MODEL } from "../components/flowers/kangaroo-paw/kangarooPawGeometry";
 import { NIGELLA_MODEL } from "../components/flowers/nigella/nigellaGeometry";
@@ -46,6 +47,7 @@ import { BAT_FLOWER_MODEL } from "../components/flowers/bat-flower/batFlowerGeom
 import { TORENIA_MODEL } from "../components/flowers/torenia/toreniaGeometry";
 
 const models: Record<string, SpecimenModel> = {
+  "jade-vine": JADE_VINE_MODEL,
   gloriosa: GLORIOSA_MODEL,
   "kangaroo-paw": KANGAROO_PAW_MODEL,
   nigella: NIGELLA_MODEL,

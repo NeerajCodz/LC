@@ -1,3 +1,4 @@
+import { JADE_VINE_MODEL } from "../components/flowers/jade-vine/jadeVineGeometry";
 import { GLORIOSA_MODEL } from "../components/flowers/gloriosa/gloriosaGeometry";
 import { KANGAROO_PAW_MODEL } from "../components/flowers/kangaroo-paw/kangarooPawGeometry";
 import { NIGELLA_MODEL } from "../components/flowers/nigella/nigellaGeometry";
@@ -64,6 +65,7 @@ const environment = {
   availableMemoryMiBAtStart: os.freemem() / 2 ** 20,
 };
 for (const [name, model] of Object.entries({
+  "jade-vine": JADE_VINE_MODEL,
   gloriosa: GLORIOSA_MODEL,
   "kangaroo-paw": KANGAROO_PAW_MODEL,
   nigella: NIGELLA_MODEL,

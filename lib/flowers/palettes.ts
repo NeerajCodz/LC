@@ -30,6 +30,15 @@ const palette = (
 });
 
 export const PETAL_PALETTES: Record<FlowerType, PetalPalette> = {
+  "jade-vine": palette(
+    "#a9ebd0",
+    "#2dc7a4",
+    "#72edd0",
+    "#147f70",
+    0.24,
+    0.78,
+    0.045,
+  ),
   gloriosa: palette(
     "#a6b83e",
     "#d83a22",

@@ -11,6 +11,7 @@ export interface WindProfile {
 // These are not measured species-specific elastic constants. See docs/architecture/wind-and-contact.md.
 export const WIND_PROFILES: Record<FlowerType, WindProfile> = {
   "jade-vine": { compliance: 0.08, stiffness: 47, damping: 0.88, flutter: 0.54 },
+  borage: { compliance: 0.1, stiffness: 54, damping: 0.9, flutter: 0.44 },
   gloriosa: { compliance: 0.088, stiffness: 52, damping: 0.9, flutter: 0.56 },
   "kangaroo-paw": {
     compliance: 0.072,

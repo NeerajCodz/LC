@@ -15,6 +15,7 @@ The implemented collection is defined by [the catalog](../../lib/flowers/catalog
 | [Anemone — Anemone coronaria](anemone.md)                         | [Implementation](../specimens/anemone.md)            |
 | [Black Bat Flower — Tacca chantrieri](bat-flower.md)              | [Implementation](../specimens/bat-flower.md)         |
 | [English Bluebell — Hyacinthoides non-scripta](bluebell.md)       | [Implementation](../specimens/bluebell.md)           |
+| [Borage — Borago officinalis](borage.md)                          | [Implementation](../specimens/borage.md)             |
 | [Crimson Bottlebrush — Melaleuca citrina](bottlebrush.md)         | [Implementation](../specimens/bottlebrush.md)        |
 | [Bougainvillea — Bougainvillea glabra](bougainvillea.md)          | [Implementation](../specimens/bougainvillea.md)      |
 | [Camellia — Camellia japonica](camellia.md)                       | [Implementation](../specimens/camellia.md)           |

@@ -1,4 +1,5 @@
 import { jadeVineStructure } from "../../components/flowers/jade-vine/JadeVine";
+import { borageStructure } from "../../components/flowers/borage/Borage";
 import { gloriosaStructure } from "../../components/flowers/gloriosa/Gloriosa";
 import { kangarooPawStructure } from "../../components/flowers/kangaroo-paw/KangarooPaw";
 import { nigellaStructure } from "../../components/flowers/nigella/Nigella";
@@ -103,6 +104,7 @@ import { lobeliaStructure } from "../../components/flowers/lobelia/Lobelia";
 import { toreniaStructure } from "../../components/flowers/torenia/Torenia";
 export const FLOWER_STRUCTURES: Record<FlowerType, FlowerStructure> = {
   "jade-vine": jadeVineStructure,
+  borage: borageStructure,
   gloriosa: gloriosaStructure,
   "kangaroo-paw": kangarooPawStructure,
   nigella: nigellaStructure,

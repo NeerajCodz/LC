@@ -39,6 +39,15 @@ export const PETAL_PALETTES: Record<FlowerType, PetalPalette> = {
     0.78,
     0.045,
   ),
+  borage: palette(
+    "#d8e2f8",
+    "#2564de",
+    "#1a4fc4",
+    "#143d9e",
+    0.18,
+    0.72,
+    0.065,
+  ),
   gloriosa: palette(
     "#a6b83e",
     "#d83a22",

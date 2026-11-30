@@ -24,6 +24,17 @@ export const FLOWERS: FlowerInfo[] = [
       "Hanging pseudoracemes carry curved beak-like jade-turquoise papilionoid flowers with reflexed banners, short lateral wings, ten enclosed diadelphous stamens, a curved style, round-toothed campanulate calyces, and compound trifoliate leaves on a woody climbing shoot.",
   },
   {
+    type: "borage",
+    name: "Borage",
+    latin: "Borago officinalis",
+    family: "Boraginaceae",
+    color: PETAL_PALETTES.borage.body,
+    description:
+      "Cobalt stars, nodding gently.\nWhite crowns around a dark beak.",
+    detail:
+      "An arching, bristly shoot uncoils a nodding scorpioid cyme of vivid blue five-lobed star corollas. Raised notched white faucal scales ring a dark purple-black cone of connivent anthers with erect basal appendages, backed by persistent hairy green calyces and rough ovate leaves.",
+  },
+  {
     type: "gloriosa",
     name: "Gloriosa Lily",
     latin: "Gloriosa superba",

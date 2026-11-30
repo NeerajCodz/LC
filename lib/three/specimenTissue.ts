@@ -6,6 +6,7 @@ export const TISSUE_RESPONSE: Record<
   { roughness: number; sheen: number; coat: number; scatter: number }
 > = {
   "jade-vine": { roughness: 0.46, sheen: 0.22, coat: 0.045, scatter: 0.072 },
+  borage: { roughness: 0.61, sheen: 0.22, coat: 0.012, scatter: 0.064 },
   gloriosa: { roughness: 0.56, sheen: 0.21, coat: 0.025, scatter: 0.062 },
   "kangaroo-paw": { roughness: 0.84, sheen: 0.42, coat: 0, scatter: 0.048 },
   nigella: { roughness: 0.64, sheen: 0.22, coat: 0.012, scatter: 0.068 },
@@ -62,6 +63,7 @@ export const TISSUE_RESPONSE: Record<
   zinnia: { roughness: 0.78, sheen: 0.16, coat: 0, scatter: 0.055 },
 };
 export function specimenTissueColor(type: string, tissue?: SpecimenTissue) {
+  if (type === "borage" && tissue === "inner") return "#f4f2eb";
   if (type === "gazania" && tissue === "disc") return "#c7932e";
   if (type === "echinacea" && tissue === "disc") return "#69452c";
   if (type === "echinacea" && tissue === "inner") return "#45303b";
@@ -127,6 +129,19 @@ export function specimenTissueShader(type: string, tissue?: SpecimenTissue) {
       float jvWingVein=pow(max(0.,.5+.5*cos(jvWingPhase)),18.)*jvWingVis;
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.09,.52,.46),smoothstep(.45,.95,vPetalUv.y)*.20);
       diffuseColor.rgb*=1.-jvWingVein*.045*sin(vPetalUv.y*3.14159265);`;
+    case "borage":
+      if (tissue === "inner")
+        return `float borScaleBase=1.-smoothstep(.08,.36,vPetalUv.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.88,.95),borScaleBase*.18);`;
+      return `float borW=abs(vPetalUv.x-.5);
+      float borEye=1.-smoothstep(.02,.18,vPetalUv.y);
+      float borMid=exp(-borW*14.)*smoothstep(.12,.45,vPetalUv.y)*(1.-smoothstep(.88,1.,vPetalUv.y));
+      float borPhase=(vPetalUv.x-.5)*43.982297+.15*sin(vPetalUv.y*6.283185);
+      float borVisible=1.-smoothstep(.35,1.5,fwidth(borPhase));
+      float borVein=pow(max(0.,.5+.5*cos(borPhase)),20.)*borVisible*sin(vPetalUv.y*3.14159265);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.82,.86,.97),borEye*.42);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.07,.20,.62),borMid*.22);
+      diffuseColor.rgb*=1.-borVein*.055;`;
     case "gloriosa":
       return `float gloW=abs(vPetalUv.x-.5);
       float gloClaw=1.-smoothstep(.04,.16,vPetalUv.y);

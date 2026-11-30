@@ -29,6 +29,15 @@ export const FOLIAGE: Record<FlowerType, FoliageProfile> = {
     thickness: 0.011,
     roughness: 0.34,
   },
+  borage: {
+    length: 0.94,
+    width: 0.295,
+    color: "#4a6f3d",
+    veinColor: "#94aa73",
+    thickness: 0.012,
+    roughness: 0.84,
+    pubescence: 0.65,
+  },
   gloriosa: {
     length: 0.82,
     width: 0.145,

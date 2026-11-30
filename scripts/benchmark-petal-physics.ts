@@ -1,4 +1,5 @@
 import { JADE_VINE_MODEL } from "../components/flowers/jade-vine/jadeVineGeometry";
+import { BORAGE_MODEL } from "../components/flowers/borage/borageGeometry";
 import { GLORIOSA_MODEL } from "../components/flowers/gloriosa/gloriosaGeometry";
 import { KANGAROO_PAW_MODEL } from "../components/flowers/kangaroo-paw/kangarooPawGeometry";
 import { NIGELLA_MODEL } from "../components/flowers/nigella/nigellaGeometry";
@@ -66,6 +67,7 @@ const environment = {
 };
 for (const [name, model] of Object.entries({
   "jade-vine": JADE_VINE_MODEL,
+  borage: BORAGE_MODEL,
   gloriosa: GLORIOSA_MODEL,
   "kangaroo-paw": KANGAROO_PAW_MODEL,
   nigella: NIGELLA_MODEL,

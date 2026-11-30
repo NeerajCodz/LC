@@ -39,9 +39,11 @@ import { PENTAS_MODEL } from "../components/flowers/pentas/pentasGeometry";
 
 import { LOBELIA_MODEL } from "../components/flowers/lobelia/lobeliaGeometry";
 
+import { GLORIOSA_MODEL } from "../components/flowers/gloriosa/gloriosaGeometry";
 import { TORENIA_MODEL } from "../components/flowers/torenia/toreniaGeometry";
 
 const models: Record<string, SpecimenModel> = {
+  gloriosa: GLORIOSA_MODEL,
   ...Object.fromEntries(
     FIVE_FLORAL_MODELS.map(({ slug, model }) => [slug, model]),
   ),

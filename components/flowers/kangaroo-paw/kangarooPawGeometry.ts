@@ -192,7 +192,6 @@ export const KANGAROO_PAW_BRANCHES: SpecimenOrgan[] = [
   {
     name: "primary crimson kangaroo paw raceme branch",
     cluster: 0,
-    overviewSides: 4,
     points: [
       [0, -0.025, 0],
       [0.045, 0.12, -0.018],
@@ -207,7 +206,6 @@ export const KANGAROO_PAW_BRANCHES: SpecimenOrgan[] = [
   {
     name: "secondary crimson kangaroo paw raceme branch",
     cluster: 0,
-    overviewSides: 4,
     points: [
       [0, 0.015, 0],
       [-0.082, 0.125, 0.03],
@@ -222,7 +220,6 @@ export const KANGAROO_PAW_BRANCHES: SpecimenOrgan[] = [
   {
     name: "primary kangaroo paw inflorescence bract",
     cluster: 0,
-    overviewSides: 3,
     flatten: 0.28,
     points: [
       [0, -0.01, 0.012],
@@ -246,7 +243,6 @@ export const KANGAROO_PAW_PEDICELS: SpecimenOrgan[] = FLOWER_PLACEMENTS.map(
     return {
       name: "velvety crimson kangaroo paw pedicel",
       cluster: 0,
-      overviewSides: 3,
       points: [
         placement.node,
         placement.mid,
@@ -273,7 +269,6 @@ export const KANGAROO_PAW_BRACTS: SpecimenOrgan[] = FLOWER_PLACEMENTS.map(
     return {
       name: "crimson floral bract",
       cluster: 0,
-      overviewSides: 3,
       flatten: 0.25,
       points: [
         [placement.node[0], placement.node[1] - 0.008, placement.node[2]],
@@ -343,7 +338,6 @@ for (let index = 0; index < FLOWER_PLACEMENTS.length; index++) {
   KANGAROO_PAW_MODEL.organs.push({
     name: "crimson inferior kangaroo paw ovary",
     cluster,
-    overviewSides: 4,
     points: [
       [0, -0.01, 0],
       [0, 0.055, 0.002],

@@ -18,7 +18,7 @@ Public dispatch lives in [Flower.tsx](../../components/flowers/Flower.tsx), with
 ## Motion and construction constraints
 
 - All seven perianths use `flexible: true` with `pinRows: 1` anchoring the crimson inferior ovary base to its pedicel insertion. Desktop `[12, 6]` cages produce `637` whole-plant nodes and constrained `[6, 5]` cages produce `294`, staying well within the `2,048` / `512` node ceilings.
-- Overview uses `overviewColumns: 12` (aligning directly with the six tepal lobe centers and five inter-tepal sinuses) and `overviewRows: 5` on open flowers (`4` on terminal buds) with `overviewSides: 3` on stamens, styles, bracts and pedicels to keep dedicated overview indexed inputs below `13,500`.
+- Overview uses `overviewColumns: 12` (aligning directly with the six tepal lobe centers and five inter-tepal sinuses) and `overviewRows: 5` on open flowers (`4` on terminal buds) with `overviewSides: 3` on stamens and styles to keep dedicated overview indexed inputs below `13,500`.
 - Preserve sealed double-sided shells, positive wall separation across bud and open poses, matched open/folded normals, initialized morph targets on basal blades, explicit resource disposal and empirical `portraitBounds`.
 
 ## Verification and limits

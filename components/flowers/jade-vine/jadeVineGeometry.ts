@@ -348,7 +348,6 @@ export const JADE_VINE_MODEL: SpecimenModel = {
     {
       name: "pendant jade-vine raceme rachis",
       cluster: 0,
-      overviewSides: 4,
       points: [
         [0, 0, 0],
         [0, 0.11, 0.09],
@@ -373,7 +372,6 @@ export const JADE_VINE_MODEL: SpecimenModel = {
       return {
         name: "raceme flower pedicel",
         cluster: 0,
-        overviewSides: 3,
         points: [spec.rachisAttach, mid, spec.position],
         radius: spec.young ? 0.0085 : 0.011,
         endRadius: spec.young ? 0.005 : 0.0068,

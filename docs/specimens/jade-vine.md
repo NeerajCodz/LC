@@ -20,7 +20,7 @@ Public dispatch lives in [Flower.tsx](../../components/flowers/Flower.tsx), with
 - The lower woody shoot locks to `supportHeight = 0.68` while the upper arch, trifoliate leaves, and pendant raceme flex on the shared clamped bend curve.
 - All twelve raceme flower clusters pivot around their pedicel attachment tips in cluster 0 coordinates so wind and contact never detach a blossom from its pedicel.
 - Keel and wing petals articulate downward around the calyx hinge on touch/pulse without rotating the enclosed stamens and style, echoing the species' bat-pollination keel depression.
-- Preserve sealed double-sided shells, matched open/folded normals, initialized morph targets on trifoliate blades, explicit geometry/material cleanup, `1,179 / 432` contact cage ceilings, and the `12,948` (`<= 13,500`) overview indexed-input footprint.
+- Preserve sealed double-sided shells, matched open/folded normals, initialized morph targets on trifoliate blades, explicit geometry/material cleanup, `1,179 / 432` contact cage ceilings, and the `13,164` (`<= 13,500`) overview indexed-input footprint.
 
 ## Verification and limits
 

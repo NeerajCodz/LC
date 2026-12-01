@@ -196,7 +196,6 @@ export const BORAGE_STALKS: SpecimenOrgan[] = [
   {
     name: "scorpioid borage cyme axis",
     cluster: 0,
-    overviewSides: 4,
     points: Array.from({ length: 9 }, (_, i) => borageCymeAxis(i / 8)),
     radius: 0.024,
     endRadius: 0.008,
@@ -219,7 +218,6 @@ export const BORAGE_STALKS: SpecimenOrgan[] = [
     return {
       name: "nodding borage floral pedicel",
       cluster: 0,
-      overviewSides: 3,
       points: [root, mid, preTip, node.pos],
       radius: 0.012,
       endRadius: 0.0085,
@@ -233,7 +231,6 @@ export const BORAGE_STALKS: SpecimenOrgan[] = [
     return {
       name: "leafy borage cyme bract",
       cluster: 0,
-      overviewSides: 3,
       flatten: 0.26,
       points: [
         root,
@@ -275,8 +272,8 @@ for (let index = 0; index < CYME_NODES.length; index++) {
         flexible: true,
         cage: young ? [2, 3] : [3, 5],
         mobileCage: [2, 3],
-        overviewColumns: 2,
-        overviewRows: 2,
+        overviewColumns: young ? 1 : 2,
+        overviewRows: young ? 1 : 2,
         thickness: 0.0085,
         delay,
         compliance: 0.000042,
@@ -374,7 +371,6 @@ for (let index = 0; index < CYME_NODES.length; index++) {
         name: "connivent dark borage anther",
         cluster,
         bloomMorph: true,
-        overviewSides: 3,
         flatten: 0.62,
         points: antherPts(1),
         foldedPoints: antherPts(0),
@@ -443,7 +439,6 @@ for (let index = 0; index < CYME_NODES.length; index++) {
       name: "four-parted superior borage ovary",
       cluster,
       bloomMorph: false,
-      overviewSides: 3,
       points: [
         [0, 0.006, 0],
         [0, 0.022, 0],

@@ -254,11 +254,13 @@ export function specimenTissueShader(type: string, tissue?: SpecimenTissue) {
       diffuseColor.rgb*=1.-helVein*.045;
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.49,.22,.33),helSpot*.15);`;
     case "primrose":
-      return `float primThroat=1.-smoothstep(.52,.79,vPetalUv.y);
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.82,.60,.10),primThroat*.45);`;
+      return `float primEye=.76+.24*cos(vPetalUv.x*31.4159265359);
+      float primThroat=1.-smoothstep(.58,.72+primEye*.10,vPetalUv.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.58,.065),primThroat*.66);`;
     case "petunia":
-      return `float petVein=pow(.5+.5*cos(vPetalUv.x*31.416),25.)*smoothstep(.45,.85,vPetalUv.y);
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.65,.72,.56),petVein*.16);`;
+      return `float petSpan=smoothstep(.38,.56,vPetalUv.y)*(1.-smoothstep(.84,1.,vPetalUv.y));
+      float petVein=pow(.5+.5*cos(vPetalUv.x*31.4159265359),20.)*petSpan;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.54,.64,.40),petVein*.22);`;
     case "snowdrop":
       return tissue === "inner"
         ? `float snowEdge=smoothstep(.69,.80,vPetalUv.y)*(1.-smoothstep(.93,1.,vPetalUv.y));

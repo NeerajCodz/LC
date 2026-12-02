@@ -58,6 +58,8 @@ The October 2026 additions use dedicated studies of [Gazania](research/gazania.m
 
 Macro views keep high pixel density and use finer petal subdivisions. Depth-of-field and glow effects are omitted to preserve visible organ detail. Pigments, subtle papillae, vein relief, and back-light response remain real-time material approximations. Flowering is a reversible artistic animation, not a time-resolved biological simulation.
 
+Each catalog specimen has an authored petal relief profile for vein spacing, vein height, and fine surface grain. The relief follows the local surface and fades when a vein is narrower than a pixel. Pigment zones, individual organ markings, and leaf materials keep their separate controls. Mobile close-ups frame the visible flower head from its rendered geometry, including the posed flowers in a cluster.
+
 WebGL 2 renders these structures and their physical materials. vgpu supplies procedural tissue data and studio HDR illumination when WebGPU is available; matching GLSL/CPU fallbacks preserve viewing on WebGL-only devices. These generated textures encode surface properties and light, not images of flowers.
 
 The header/favicon flower emblem and the blooming SVG loading ornament are interface graphics. The loader intentionally depicts a stylized flower rather than a particular species; it is separate from the modeled specimens and is not a botanical reference.

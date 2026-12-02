@@ -547,7 +547,7 @@ export const PETAL_PALETTES: Record<FlowerType, PetalPalette> = {
     0.1,
   ),
   dahlia: palette("#641144", "#c1477b", "#f291b0", "#93305e", 0.6, 0.7),
-  peony: palette("#a83764", "#e094b0", "#f5c6d3", "#ba6285", 0.6, 0.65, 0.05),
+  peony: palette("#ac5275", "#df8dac", "#f3c0d0", "#b46082", 0.59, 0.72, 0.05),
   lavender: palette("#35265f", "#7751aa", "#b39ad5", "#50347f", 0.5, 0.77),
   chrysanthemum: palette("#b08123", "#e6c96e", "#f5e8b6", "#bca145", 0.5),
   daisy: palette("#d3c78a", "#f5f4e9", "#fffdf6", "#c5c8b9", 0.25, 0.65, 0.035),

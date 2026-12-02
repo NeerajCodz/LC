@@ -2,11 +2,7 @@ import type { FlowerType } from "../flowers/types";
 import { PETAL_PALETTES } from "../flowers/palettes";
 import { createPetalMaterial } from "./materials";
 import type { SpecimenSurface } from "./specimenModel";
-import { Color, Vector3 } from "three";
-import {
-  SPECIMEN_SURFACE_RELIEF,
-  SPECIMEN_SURFACE_RELIEF_SHADER,
-} from "./specimenSurfaceDetail";
+import { Color } from "three";
 import {
   TISSUE_RESPONSE,
   specimenTissueColor,
@@ -55,6 +51,10 @@ export function createSpecimenMaterial(
       (green || cream || color || tissueColor
         ? undefined
         : PETAL_PALETTES[type]),
+    0,
+    green || tissue === "leaf"
+      ? undefined
+      : { type, reliefScale: tissue ? 0.25 : 1 },
   );
   const response = TISSUE_RESPONSE[type];
   if (response && !green && tissue !== "leaf") {
@@ -211,15 +211,6 @@ export function createSpecimenMaterial(
       s.uniforms.uSpecimenKind = { value: specimenTissueKind(type) };
       s.uniforms.uSpecimenRegion = { value: specimenTissueRegion(tissue) };
       s.uniforms.uSpecimenScatter = { value: response.scatter };
-      const relief = SPECIMEN_SURFACE_RELIEF[type] ?? [0, 0, 0];
-      const reliefScale = tissue ? 0.25 : 1;
-      s.uniforms.uSpecimenRelief = {
-        value: new Vector3(
-          relief[0] * reliefScale,
-          relief[1] * reliefScale,
-          relief[2],
-        ),
-      };
       s.uniforms.uSpecimenInteriorColor = { value: new Color("#f3f1e4") };
       s.uniforms.uSpecimenCustomColor = {
         value:
@@ -243,15 +234,11 @@ export function createSpecimenMaterial(
       s.fragmentShader = s.fragmentShader
         .replace(
           "#include <common>",
-          "#include <common>\nvarying vec2 vSpecimenAngle; varying float vSpecimenVariation;\nuniform int uSpecimenKind, uSpecimenRegion; uniform float uSpecimenScatter, uSpecimenCustomColor; uniform vec3 uSpecimenRelief, uSpecimenInteriorColor;",
+          "#include <common>\nvarying vec2 vSpecimenAngle; varying float vSpecimenVariation;\nuniform int uSpecimenKind, uSpecimenRegion; uniform float uSpecimenScatter, uSpecimenCustomColor; uniform vec3 uSpecimenInteriorColor;",
         )
         .replace(
           "#include <roughnessmap_fragment>",
           `${SHARED_SPECIMEN_TISSUE_SHADER}\n#include <roughnessmap_fragment>`,
-        )
-        .replace(
-          "vec3 dpdx=dFdx(-vViewPosition), dpdy=dFdy(-vViewPosition);",
-          `${SPECIMEN_SURFACE_RELIEF_SHADER}\nvec3 dpdx=dFdx(-vViewPosition), dpdy=dFdy(-vViewPosition);`,
         );
     }
   };

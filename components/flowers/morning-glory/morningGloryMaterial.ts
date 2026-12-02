@@ -1,5 +1,6 @@
-import { Color, MeshPhysicalMaterial } from "three";
+import { Color, MeshPhysicalMaterial, Vector3 } from "three";
 import { tissueUniforms } from "@/lib/gpu/tissue-atlas";
+import { SPECIMEN_SURFACE_RELIEF } from "@/lib/three/specimenSurfaceDetail";
 
 export function createMorningCorollaMaterial(color = "#7650af") {
   const uniforms = {
@@ -19,6 +20,9 @@ export function createMorningCorollaMaterial(color = "#7650af") {
     Object.assign(shader.uniforms, tissueUniforms);
     shader.uniforms.uMorningPigment = { value: new Color(color) };
     shader.uniforms.uMorningThroat = { value: new Color("#eee8dd") };
+    shader.uniforms.uSpecimenRelief = {
+      value: new Vector3(...SPECIMEN_SURFACE_RELIEF["morning-glory"]),
+    };
     shader.uniforms.uMorningRib = {
       value: new Color(color).lerp(new Color("#74395c"), 0.48),
     };
@@ -52,6 +56,7 @@ export function createMorningCorollaMaterial(color = "#7650af") {
       varying vec2 vMorningUv, vMorningDirection;
       uniform sampler2D uTissueAtlas; uniform bool uTissueReady;
       uniform vec3 uMorningPigment, uMorningThroat, uMorningRib;
+      uniform vec3 uSpecimenRelief;
       float morningNoise(vec2 p) {return sin(p.x*13.+sin(p.y*7.))*sin(p.y*19.+sin(p.x*11.))*.5+.5;}
     `,
       )
@@ -80,13 +85,17 @@ export function createMorningCorollaMaterial(color = "#7650af") {
         "#include <normal_fragment_maps>",
         `#include <normal_fragment_maps>
       float visibility=1.-smoothstep(.004,.02,length(fwidth(vMorningUv)));
-      float height=(tissue.b-.5)*.0003*visibility;
+      float ribPhase=angle*uSpecimenRelief.z+.12*sin(angle*2.);
+      float ribVisibility=1.-smoothstep(.35,1.5,fwidth(ribPhase));
+      float height=cos(ribPhase)*uSpecimenRelief.x*throat*ribVisibility+
+        (tissue.b-.5)*uSpecimenRelief.y*visibility;
       vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition),r1=cross(dy,normal),r2=cross(normal,dx);
       float determinant=dot(dx,r1);
-      normal=normalize(abs(determinant)*normal-sign(determinant)*(dFdx(height)*r1+dFdy(height)*r2));
+      vec3 reliefGradient=dFdx(height)*r1+dFdy(height)*r2;
+      normal=normalize(normal-sign(determinant)*reliefGradient/max(abs(determinant),1e-12));
     `,
       );
   };
-  material.customProgramCacheKey = () => "morning-glory-fused-corolla-v1";
+  material.customProgramCacheKey = () => "morning-glory-fused-corolla-v2";
   return { material, uniforms };
 }

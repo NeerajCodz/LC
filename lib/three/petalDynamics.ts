@@ -1,5 +1,10 @@
 import type { Vec3 } from "../flowers/types";
-import { PETAL_WIND_X, PETAL_WIND_Z, petalWindEnvelope } from "../flowers/wind";
+import {
+  PETAL_WIND_X,
+  PETAL_WIND_Z,
+  petalAirResponse,
+  petalWindEnvelope,
+} from "../flowers/wind";
 import { PetalContacts, type ContactCohesion } from "./petalContacts";
 
 /** Authored closed-bud mechanics; the release interval is not measured anthesis. */
@@ -144,6 +149,7 @@ export class PetalDynamics {
   private accumulated = 0;
   private readonly contacts: PetalContacts;
   private readonly openness: Float64Array;
+  private readonly airResponse: Float64Array;
   private readonly cohesion?: ContactCohesion;
   private readonly cohesionMembers: {
     patches: Uint32Array;
@@ -173,6 +179,9 @@ export class PetalDynamics {
     this.thickness = new Float64Array(count);
     this.surface = new Uint16Array(count);
     this.openness = new Float64Array(patches.length);
+    this.airResponse = Float64Array.from(patches, (patch) =>
+      petalAirResponse(patch.thickness),
+    );
     const triangles: number[] = [],
       edges: number[] = [],
       patchOfEdge: number[] = [];
@@ -389,7 +398,9 @@ export class PetalDynamics {
           near = Math.max(0, 1 - distance / 0.55) * proximity;
       }
       const air = wind
-        ? wind * petalWindEnvelope(time, r[k], r[k + 1], r[k + 2])
+        ? wind *
+          this.airResponse[this.surface[i]] *
+          petalWindEnvelope(time, r[k], r[k + 1], r[k + 2])
         : 0;
       const nx = this.restNormals[k],
         ny = this.restNormals[k + 1],

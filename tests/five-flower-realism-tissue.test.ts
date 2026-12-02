@@ -7,6 +7,7 @@ import {
   type SpecimenOrgan,
 } from "../lib/three/specimenModel";
 import { specimenTissueShader } from "../lib/three/specimenTissue";
+import { FLOWER_TYPES } from "../lib/flowers/types";
 
 test("Gazania eye Gaussians use defined GLSL powers on both sides of each marking", () => {
   const source = specimenTissueShader("gazania");
@@ -25,14 +26,9 @@ function compile(material: ReturnType<typeof createSpecimenMaterial>) {
   return shader;
 }
 
-test("the five refined tissues carry bounded micro-relief through the actual normal program", () => {
-  for (const type of [
-    "gazania",
-    "salvia",
-    "nicotiana",
-    "lantana",
-    "echinacea",
-  ] as const) {
+test("every catalog flower carries bounded, individually authored petal relief", () => {
+  const profiles = new Set<string>();
+  for (const type of FLOWER_TYPES) {
     const material = createSpecimenMaterial(type, "petal");
     try {
       const shader = compile(material),
@@ -40,19 +36,15 @@ test("the five refined tissues carry bounded micro-relief through the actual nor
       assert.ok(relief instanceof Vector3, `${type}: missing surface response`);
       assert.ok(relief.x > 0 && relief.x < 0.0005);
       assert.ok(relief.y > 0 && relief.y < relief.x);
-      assert.ok(Number.isInteger(relief.z) && relief.z >= 3);
+      assert.ok(Number.isInteger(relief.z) && relief.z >= 3, type);
+      profiles.add(relief.toArray().join(","));
       assert.match(shader.fragmentShader, /microHeight\s*=.*specimenRelief/s);
       assert.match(shader.fragmentShader, /fwidth\(specimenReliefPhase\)/);
     } finally {
       material.dispose();
     }
   }
-  const legacy = createSpecimenMaterial("torenia", "tube");
-  try {
-    assert.equal(compile(legacy).uniforms.uSpecimenRelief.value.x, 0);
-  } finally {
-    legacy.dispose();
-  }
+  assert.equal(profiles.size, FLOWER_TYPES.length);
 });
 
 test("Nicotiana keeps ivory inner tissue separate from its green exterior root", () => {

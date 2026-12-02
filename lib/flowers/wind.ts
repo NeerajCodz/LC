@@ -241,6 +241,14 @@ export function windLoad(time: number, x: number, z: number, gust = 0) {
 export const PETAL_WIND_X = 0.958;
 export const PETAL_WIND_Z = 0.287;
 
+/** Approximate area-to-mass response from the authored undeformed wall thickness. */
+export function petalAirResponse(thickness: number) {
+  return Math.max(
+    0.72,
+    Math.min(1.28, Math.sqrt(0.018 / Math.max(thickness, 0.001))),
+  );
+}
+
 export function petalWindEnvelope(
   time: number,
   x: number,

@@ -47,6 +47,28 @@ test("wind pressure bends broadside tissue more than edge-on tissue", () => {
   assert.ok(displacement(true) > 1.8 * displacement(false));
 });
 
+test("thin tissue accelerates more than thick tissue under the same wind", () => {
+  const thin = patch();
+  const thick = { ...thin, thickness: 0.036 };
+  const motion = (cage: typeof thin) => {
+    const sim = new PetalDynamics([cage]);
+    const force = {
+      wind: 1,
+      time: 1,
+      pulse: 0,
+      x: 0,
+      y: 0,
+      z: 0,
+      proximity: 0,
+    };
+    for (let i = 0; i < 9; i++) sim.step(1 / 60, force);
+    return Math.max(
+      ...sim.positions.map((value, index) => Math.abs(value - sim.rest[index])),
+    );
+  };
+  assert.ok(motion(thin) > motion(thick) * 1.2);
+});
+
 test("an unrelated cage does not change the phase of wind on a petal", () => {
   const petal = patch();
   const obstacle = createCagePatch({

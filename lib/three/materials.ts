@@ -1,6 +1,17 @@
-import { Color, MeshPhysicalMaterial, DoubleSide, FrontSide } from "three";
+import {
+  Color,
+  MeshPhysicalMaterial,
+  DoubleSide,
+  FrontSide,
+  Vector3,
+} from "three";
 import type { PetalPalette } from "../flowers/palettes";
+import type { FlowerType } from "../flowers/types";
 import { tissueUniforms, prepareTissueFallback } from "../gpu/tissue-atlas";
+import {
+  SPECIMEN_SURFACE_RELIEF,
+  SPECIMEN_SURFACE_RELIEF_SHADER,
+} from "./specimenSurfaceDetail";
 
 /** Veins and papillae are evaluated in petal UV space; no image assets are used. */
 export function createPetalMaterial(
@@ -10,6 +21,7 @@ export function createPetalMaterial(
   spots = 0,
   palette?: PetalPalette,
   layerDepth = 0,
+  surface?: { type: FlowerType; reliefScale?: number },
 ) {
   const body = new Color(palette?.body ?? color);
   const root = palette
@@ -21,6 +33,13 @@ export function createPetalMaterial(
   const vein = palette
     ? new Color(palette.vein)
     : body.clone().multiplyScalar(0.7);
+  const relief = new Vector3();
+  if (surface) {
+    const [veinHeight, grainHeight, repeats] =
+      SPECIMEN_SURFACE_RELIEF[surface.type];
+    const scale = surface.reliefScale ?? 1;
+    relief.set(veinHeight * scale, grainHeight * scale, repeats);
+  }
   const material = new MeshPhysicalMaterial({
     color: "#ffffff",
     roughness,
@@ -50,6 +69,7 @@ export function createPetalMaterial(
     shader.uniforms.uTipStart = { value: palette?.tipStart ?? 0.7 };
     shader.uniforms.uVeinStrength = { value: palette?.veinStrength ?? 0.07 };
     shader.uniforms.uVeinRelief = { value: 0.00019 };
+    shader.uniforms.uSpecimenRelief = { value: relief };
     shader.uniforms.uLayerDepth = { value: layerDepth };
     shader.vertexShader = shader.vertexShader.replace(
       "#include <common>",
@@ -65,6 +85,7 @@ export function createPetalMaterial(
       varying vec2 vPetalUv; uniform float uSpots;
       uniform sampler2D uTissueAtlas; uniform bool uTissueReady;
       uniform vec3 uPigmentRoot, uPigmentBody, uPigmentTip, uPigmentVein;
+      uniform vec3 uSpecimenRelief;
       uniform float uRootFalloff, uTipStart, uVeinStrength, uVeinRelief, uLayerDepth;
       float hash21(vec2 p) {
         uvec2 cell = uvec2(p);
@@ -115,8 +136,9 @@ export function createPetalMaterial(
     shader.fragmentShader = shader.fragmentShader.replace(
       "#include <normal_fragment_maps>",
       `#include <normal_fragment_maps>
-      float microHeight = veinRidge*veinRidge*veinRidge * uVeinRelief * veinSpan * veinVisibility
-        + (tissue.b-.5)*.000021*cellVisibility;
+      float fineVeinHeight=veinRidge*veinRidge*veinRidge * uVeinRelief * veinSpan * veinVisibility;
+      float microHeight=fineVeinHeight+(tissue.b-.5)*.000021*cellVisibility;
+      ${SPECIMEN_SURFACE_RELIEF_SHADER}
       vec3 dpdx=dFdx(-vViewPosition), dpdy=dFdy(-vViewPosition);
       vec3 r1=cross(dpdy,normal), r2=cross(normal,dpdx);
       float determinant=dot(dpdx,r1);
@@ -135,6 +157,6 @@ export function createPetalMaterial(
       #define RE_Direct RE_Direct_Botanical`,
     );
   };
-  material.customProgramCacheKey = () => "botanical-pigment-v6-vgpu";
+  material.customProgramCacheKey = () => "botanical-pigment-v7-vgpu";
   return material;
 }

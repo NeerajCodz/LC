@@ -7,7 +7,7 @@ import {
 } from "react";
 import { useActiveFrame as useFrame } from "@/hooks/useActiveFrame";
 import { Color, DynamicDrawUsage, InstancedMesh, Mesh, Object3D } from "three";
-import type { PetalLayer, Quality } from "@/lib/flowers/types";
+import type { FlowerType, PetalLayer, Quality } from "@/lib/flowers/types";
 import { createPetalGeometry } from "@/lib/three/geometry";
 import { createPetalMaterial } from "@/lib/three/materials";
 import { seededRandom } from "@/lib/three/noise";
@@ -16,11 +16,13 @@ import type { PetalPalette } from "@/lib/flowers/palettes";
 import {
   PETAL_WIND_X,
   PETAL_WIND_Z,
+  petalAirResponse,
   petalWindEnvelope,
   type PlantMotion,
 } from "@/lib/flowers/wind";
 
 interface Props {
+  flowerType: FlowerType;
   layer: PetalLayer;
   color: string;
   palette?: PetalPalette;
@@ -42,6 +44,7 @@ interface Props {
   }>;
 }
 export function PetalWhorl({
+  flowerType,
   layer,
   color,
   palette,
@@ -73,6 +76,7 @@ export function PetalWhorl({
         layer.profile.spots,
         layer.color ? undefined : palette,
         layerDepth,
+        { type: flowerType },
       ),
     [
       layer.color,
@@ -82,6 +86,7 @@ export function PetalWhorl({
       layer.profile.spots,
       palette,
       layerDepth,
+      flowerType,
     ],
   );
   const morph = useMemo(
@@ -122,6 +127,7 @@ export function PetalWhorl({
     },
     [geometry, material],
   );
+  const airResponse = petalAirResponse(layer.profile.thickness);
   useFrame(() => {
     if (!mesh.current) return;
     petals.forEach((p, i) => {
@@ -140,6 +146,7 @@ export function PetalWhorl({
         Math.abs(facing) *
         0.019 *
         wind *
+        airResponse *
         open *
         (1 + motion.current.air);
       const contact =

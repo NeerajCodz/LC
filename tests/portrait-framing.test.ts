@@ -1,6 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { Box3, Matrix4, Object3D, PerspectiveCamera, Vector3 } from "three";
+import {
+  Box3,
+  BoxGeometry,
+  Matrix4,
+  Mesh,
+  MeshBasicMaterial,
+  InstancedMesh,
+  Object3D,
+  PerspectiveCamera,
+  Vector3,
+} from "three";
 import { bottlebrushStructure } from "../components/flowers/bottlebrush/Bottlebrush";
 import { BOTTLEBRUSH_MODEL } from "../components/flowers/bottlebrush/bottlebrushGeometry";
 import {
@@ -13,6 +23,39 @@ import {
 } from "../lib/three/specimenModel";
 import { specimenInstanceGeometry } from "../lib/three/floretInstances";
 import type { FlowerStructure, Vec3 } from "../lib/flowers/types";
+
+test("mobile close-up fits distinct visible blossoms and ignores hidden picking geometry", async () => {
+  const { fitFlowerCloseUp } = await import("../lib/three/inspectionFraming");
+  const geometry = new BoxGeometry(0.7, 1.2, 0.6);
+  const material = new MeshBasicMaterial();
+  const head = new Object3D();
+  const petals = new InstancedMesh(geometry, material, 2);
+  petals.setMatrixAt(0, new Matrix4().makeTranslation(-1.2, -0.1, 0.1));
+  petals.setMatrixAt(1, new Matrix4().makeTranslation(1, 1, 0.5));
+  const proxy = new Mesh(geometry, material);
+  proxy.scale.setScalar(45);
+  proxy.visible = false;
+  head.add(petals, proxy);
+  try {
+    const camera = new PerspectiveCamera(38, 0.72, 0.01, 60);
+    const pose = fitFlowerCloseUp(head, camera.aspect, camera.fov, [0, 0.3, 1]);
+    assert.ok(pose);
+    camera.position.set(...pose.position);
+    camera.lookAt(...pose.target);
+    camera.updateMatrixWorld();
+    assert.ok(camera.position.distanceTo(new Vector3(...pose.target)) < 12);
+    for (const x of [-1.55, 1.35])
+      for (const y of [-0.7, 1.6])
+        for (const z of [-0.2, 0.8]) {
+          const point = new Vector3(x, y, z).project(camera);
+          assert.ok(Math.abs(point.x) < 0.91 && Math.abs(point.y) < 0.91);
+        }
+  } finally {
+    geometry.dispose();
+    material.dispose();
+    petals.dispose();
+  }
+});
 
 test("public bottlebrush portraits contain the real flowers, continuing shoot, upper leaves and root", async () => {
   const framing = await import("../lib/flowers/framing");

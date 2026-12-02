@@ -68,6 +68,7 @@ function DaffodilHeart(props: FlowerOrgansProps) {
   return (
     <>
       <FloralSurfacePart
+        flowerType="daffodil"
         {...props}
         kind="corona"
         color="#e8b42f"

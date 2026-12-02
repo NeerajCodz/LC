@@ -1,10 +1,41 @@
-import { Vector3, type Box3 } from "three";
+import { Box3, InstancedMesh, Mesh, Vector3, type Object3D } from "three";
 import type { Vec3 } from "../flowers/types";
 
 export interface InspectionCameraDirection {
   back?: Vec3;
   up?: Vec3;
   elevation?: number;
+}
+
+/** Fit the visible, posed flower head without including its invisible input mesh. */
+export function fitFlowerCloseUp(
+  head: Object3D,
+  aspect: number,
+  fov: number,
+  back: Vec3,
+) {
+  const bounds = new Box3(),
+    posed = new Box3();
+  head.updateWorldMatrix(true, true);
+  head.traverseVisible((part) => {
+    if (!(part instanceof Mesh)) return;
+    if (part instanceof InstancedMesh) {
+      part.computeBoundingBox();
+      if (part.boundingBox)
+        bounds.union(
+          posed.copy(part.boundingBox).applyMatrix4(part.matrixWorld),
+        );
+    } else {
+      const { geometry } = part;
+      if (!geometry.boundingBox) geometry.computeBoundingBox();
+      if (geometry.boundingBox)
+        bounds.union(
+          posed.copy(geometry.boundingBox).applyMatrix4(part.matrixWorld),
+        );
+    }
+  });
+  if (bounds.isEmpty()) return undefined;
+  return fitInspectionBounds(bounds, aspect, fov, undefined, { back });
 }
 
 /** One-time debug camera fit; all corners retain margin, including tall shoots. */

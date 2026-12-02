@@ -57,6 +57,33 @@ test("mobile close-up fits distinct visible blossoms and ignores hidden picking 
   }
 });
 
+test("a projected close-up keeps a broad face large beside a forward organ", async () => {
+  const { fitFlowerCloseUp } = await import("../lib/three/inspectionFraming");
+  const wide = new BoxGeometry(3, 0.8, 0.1);
+  const narrow = new BoxGeometry(0.2, 0.4, 0.1);
+  const material = new MeshBasicMaterial();
+  const head = new Object3D();
+  const column = new Mesh(narrow, material);
+  column.position.z = 2;
+  head.add(new Mesh(wide, material), column);
+  try {
+    const camera = new PerspectiveCamera(38, 0.85, 0.01, 60);
+    const fit = fitFlowerCloseUp(head, camera.aspect, camera.fov, [0, 0, 1]);
+    assert.ok(fit);
+    camera.position.set(...fit.position);
+    camera.lookAt(...fit.target);
+    camera.updateMatrixWorld();
+    const margin = new Vector3(1.5, 0.4, 0.05).project(camera);
+    const tip = new Vector3(0.1, 0.2, 2.05).project(camera);
+    assert.ok(margin.x >= 0.8 && margin.x < 0.9);
+    assert.ok(Math.abs(tip.x) < 0.9 && Math.abs(tip.y) < 0.9);
+  } finally {
+    wide.dispose();
+    narrow.dispose();
+    material.dispose();
+  }
+});
+
 test("public bottlebrush portraits contain the real flowers, continuing shoot, upper leaves and root", async () => {
   const framing = await import("../lib/flowers/framing");
   const fit = (

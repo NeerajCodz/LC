@@ -18,6 +18,65 @@ const patch = () =>
     sample: (u, v, open) => [(u - 0.5) * 0.5, v, v * v * open * 0.2],
   });
 
+test("wind pressure bends broadside tissue more than edge-on tissue", () => {
+  const displacement = (broadside: boolean) => {
+    const surface = createCagePatch({
+      columns: 4,
+      rows: 5,
+      thickness: 0.012,
+      sample: (u, v) => (broadside ? [0, v, u - 0.5] : [u - 0.5, v, 0]),
+    });
+    const sim = new PetalDynamics([surface]);
+    for (let frame = 0; frame < 12; frame++)
+      sim.step(1 / 60, {
+        wind: 1,
+        time: frame / 60,
+        pulse: 0,
+        x: 0,
+        y: 0,
+        z: 0,
+        proximity: 0,
+      });
+    const tip = surface.open.length - 9;
+    return Math.hypot(
+      sim.positions[tip] - sim.rest[tip],
+      sim.positions[tip + 1] - sim.rest[tip + 1],
+      sim.positions[tip + 2] - sim.rest[tip + 2],
+    );
+  };
+  assert.ok(displacement(true) > 1.8 * displacement(false));
+});
+
+test("an unrelated cage does not change the phase of wind on a petal", () => {
+  const petal = patch();
+  const obstacle = createCagePatch({
+    columns: 2,
+    rows: 3,
+    thickness: 0.012,
+    pinRows: 4,
+    sample: (u, v) => [5 + u, v, 5],
+  });
+  const alone = new PetalDynamics([petal]);
+  const alongside = new PetalDynamics([obstacle, petal]);
+  for (let frame = 0; frame < 12; frame++) {
+    const force = {
+      wind: 1,
+      time: frame / 60,
+      pulse: 0,
+      x: 0,
+      y: 0,
+      z: 0,
+      proximity: 0,
+    };
+    alone.step(1 / 60, force);
+    alongside.step(1 / 60, force);
+  }
+  assert.deepEqual(
+    alone.positions,
+    alongside.positions.subarray(obstacle.open.length),
+  );
+});
+
 test("contact near a pinned edge endpoint cannot fling its free endpoint", () => {
   const positions = Float64Array.from([
     0, 0, 0, 1, 0, 0, 0.001, 0.004, -1, 0.001, 0.004, 1,

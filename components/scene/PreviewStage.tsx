@@ -1,4 +1,5 @@
 "use client";
+import { BOTANICAL_TONE_MAPPING } from "@/lib/three/botanicalColor";
 import {
   createContext,
   memo,
@@ -100,6 +101,7 @@ export function PreviewStage({
               gl={{
                 antialias: true,
                 alpha: true,
+                toneMapping: BOTANICAL_TONE_MAPPING,
                 powerPreference: constrained ? "low-power" : "high-performance",
               }}
               unavailableFallback={null}

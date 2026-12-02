@@ -17,6 +17,27 @@ function compile(material: ReturnType<typeof createSpecimenMaterial>) {
   return shader;
 }
 
+test("species-specific vein relief stays distinct from the shared default", () => {
+  const materials = [
+    createSpecimenMaterial("rose", "petal"),
+    createSpecimenMaterial("king-protea", "bract"),
+    createSpecimenMaterial("hardy-begonia", "petal"),
+    createSpecimenMaterial("cyclamen", "petal"),
+    createSpecimenMaterial("bougainvillea", "bract"),
+    createSpecimenMaterial("bougainvillea", "tube"),
+  ];
+  try {
+    const [base, protea, begonia, cyclamen, bract, tube] = materials.map(
+      (material) => Number(compile(material).uniforms.uVeinRelief?.value),
+    );
+    assert.ok(begonia > 0 && begonia < protea && protea < cyclamen);
+    assert.ok(cyclamen < base && base < bract);
+    assert.equal(tube, base);
+  } finally {
+    materials.forEach((material) => material.dispose());
+  }
+});
+
 test("new specimen tissue programs depend on shader source rather than organ labels", () => {
   const sources = new Map<
     string,

@@ -107,7 +107,8 @@ export function createSpecimenMaterial(
         `diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.19,.10,.075),smoothstep(.54,.88,vPetalUv.y)*.46);
       #include <roughnessmap_fragment>`,
       );
-    if (type === "king-protea" && !green)
+    if (type === "king-protea" && !green) {
+      s.uniforms.uVeinRelief.value = 0.000134;
       s.fragmentShader = s.fragmentShader
         .replace(
           "#include <roughnessmap_fragment>",
@@ -115,8 +116,8 @@ export function createSpecimenMaterial(
       diffuseColor.rgb*=1.-proteaFibers*.07;
       #include <roughnessmap_fragment>`,
         )
-        .replace("scatter*.11", "scatter*.045")
-        .replace("ridge * .000085", "ridge * .00006");
+        .replace("scatter*.11", "scatter*.045");
+    }
     if (type === "hydrangea" && role === "bract")
       s.fragmentShader = s.fragmentShader
         .replace(
@@ -128,10 +129,13 @@ export function createSpecimenMaterial(
       #include <roughnessmap_fragment>`,
         )
         .replace("scatter*.11", "scatter*.055");
-    if (type === "hardy-begonia" && !green)
-      s.fragmentShader = s.fragmentShader
-        .replace("scatter*.11", "scatter*.075")
-        .replace("ridge * .000085", "ridge * .000055");
+    if (type === "hardy-begonia" && !green) {
+      s.uniforms.uVeinRelief.value = 0.000123;
+      s.fragmentShader = s.fragmentShader.replace(
+        "scatter*.11",
+        "scatter*.075",
+      );
+    }
     if (type === "snapdragon" && !green)
       s.fragmentShader = s.fragmentShader.replace(
         "#include <roughnessmap_fragment>",
@@ -141,20 +145,23 @@ export function createSpecimenMaterial(
       diffuseColor.rgb*=1.-.065*pow(.5+.5*sin(vPetalUv.y*90.),16.);
       #include <roughnessmap_fragment>`,
       );
-    if (type === "cyclamen" && !green)
-      s.fragmentShader = s.fragmentShader
-        .replace("scatter*.11", "scatter*.065")
-        .replace("ridge * .000085", "ridge * .00007");
-    if (type === "bougainvillea" && role === "bract")
-      s.fragmentShader = s.fragmentShader
-        .replace(
-          "#include <roughnessmap_fragment>",
-          `float lateral=abs(vPetalUv.x-.5), midrib=exp(-lateral*110.);
+    if (type === "cyclamen" && !green) {
+      s.uniforms.uVeinRelief.value = 0.000156;
+      s.fragmentShader = s.fragmentShader.replace(
+        "scatter*.11",
+        "scatter*.065",
+      );
+    }
+    if (type === "bougainvillea" && role === "bract") {
+      s.uniforms.uVeinRelief.value = 0.000268;
+      s.fragmentShader = s.fragmentShader.replace(
+        "#include <roughnessmap_fragment>",
+        `float lateral=abs(vPetalUv.x-.5), midrib=exp(-lateral*110.);
       float branch=pow(.5+.5*cos((vPetalUv.y-lateral*.72)*73.),30.)*smoothstep(.015,.065,lateral);
       diffuseColor.rgb*=1.-midrib*.18-branch*.12;
       #include <roughnessmap_fragment>`,
-        )
-        .replace("ridge * .000085", "ridge * .00012");
+      );
+    }
     if (type === "sweet-pea" && (role === "wing" || role === "keel"))
       s.fragmentShader = s.fragmentShader.replace(
         "#include <roughnessmap_fragment>",

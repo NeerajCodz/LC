@@ -85,6 +85,33 @@ test("seeded geometry and random sequences are reproducible", () => {
   second.dispose();
   third.dispose();
 });
+test("classical petal shells thin at the free margins in both bloom poses", () => {
+  const geometry = createPetalGeometry(PETAL, 123, "low");
+  const uv = geometry.getAttribute("uv");
+  const half = uv.count / 2;
+  let middle = 0,
+    margin = 0;
+  for (let i = 0; i < half; i++) {
+    if (uv.getY(i) !== 0.5) continue;
+    if (uv.getX(i) === 0.5) middle = i;
+    if (uv.getX(i) === 1) margin = i;
+  }
+  assert.ok(middle > 0 && margin > middle);
+  for (const pose of [
+    geometry.getAttribute("position"),
+    geometry.morphAttributes.position![0],
+  ]) {
+    const thickness = (i: number) =>
+      Math.hypot(
+        pose.getX(i) - pose.getX(i + half),
+        pose.getY(i) - pose.getY(i + half),
+        pose.getZ(i) - pose.getZ(i + half),
+      );
+    assert.ok(thickness(margin) < thickness(middle) * 0.7);
+    assert.ok(thickness(margin) > PETAL.thickness * 0.2);
+  }
+  geometry.dispose();
+});
 test("spring remains stable after a background-tab time jump and reverses smoothly", () => {
   const state = { value: 0, velocity: 0 };
   for (let i = 0; i < 180; i++) stepSpring(state, 1, 1 / 60);

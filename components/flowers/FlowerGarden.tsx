@@ -1,4 +1,5 @@
 "use client";
+import { BOTANICAL_TONE_MAPPING } from "@/lib/three/botanicalColor";
 import { Suspense, useState, useMemo } from "react";
 import { botanicalEvents } from "@/lib/three/events";
 import { PerformanceMonitor } from "@react-three/drei";
@@ -64,6 +65,7 @@ export default function FlowerGarden({
       camera={{ position: [0, 3.6, 11], fov: 39, near: 0.1, far: 50 }}
       gl={{
         antialias: true,
+        toneMapping: BOTANICAL_TONE_MAPPING,
         powerPreference: constrained ? "low-power" : "high-performance",
       }}
       onUnavailable={onReady}

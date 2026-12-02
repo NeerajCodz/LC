@@ -181,7 +181,10 @@ function giveThickness(
     normal = geometry.getAttribute("normal");
   for (let i = 0; i < position.count; i++) {
     const t = uvs[i * 2 + 1],
-      offset = thickness * (0.65 + 0.35 * Math.sin(Math.PI * t)) * 0.5;
+      crossBlade = Math.abs(uvs[i * 2] * 2 - 1),
+      shoulder = 0.65 + 0.35 * Math.sin(Math.PI * t),
+      margin = 1 - 0.56 * crossBlade ** 4,
+      offset = thickness * shoulder * margin * 0.5;
     position.setXYZ(
       i,
       position.getX(i) + normal.getX(i) * offset,

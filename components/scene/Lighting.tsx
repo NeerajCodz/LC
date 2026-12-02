@@ -14,11 +14,11 @@ export function Lighting({
 }) {
   return (
     <>
-      <ambientLight intensity={0.24} color="#e6e8e3" />
+      <ambientLight intensity={0.21} color="#f4f6f3" />
       <directionalLight
         position={[-3.5, 5, 4]}
-        intensity={2.5}
-        color="#fff6ee"
+        intensity={2.8}
+        color="#fffaf5"
         castShadow={shadows}
         shadow-mapSize={[1024, 1024]}
         shadow-intensity={0.55}
@@ -34,8 +34,13 @@ export function Lighting({
       />
       <directionalLight
         position={[3, 1.5, 1]}
-        intensity={0.9}
-        color="#e1e9f0"
+        intensity={0.72}
+        color="#eef5ff"
+      />
+      <directionalLight
+        position={[1, 3.2, -4]}
+        intensity={0.85}
+        color="#fff4e7"
       />
       <CursorLight extent={extent} enabled={followCursor} />
     </>
@@ -65,10 +70,10 @@ function CursorLight({
     <spotLight
       ref={light}
       position={[1, 4, 4]}
-      intensity={14}
+      intensity={11}
       angle={0.65}
       penumbra={1}
-      color="#f4e4d5"
+      color="#fff7ec"
     />
   );
 }

@@ -13,7 +13,9 @@ The implemented collection is defined by [the catalog](../../lib/flowers/catalog
 | [Alstroemeria — Alstroemeria aurea](alstroemeria.md)              | [Implementation](../specimens/alstroemeria.md)       |
 | [Amaryllis — Hippeastrum puniceum](amaryllis.md)                  | [Implementation](../specimens/amaryllis.md)          |
 | [Anemone — Anemone coronaria](anemone.md)                         | [Implementation](../specimens/anemone.md)            |
+| [Black Bat Flower — Tacca chantrieri](bat-flower.md)              | [Implementation](../specimens/bat-flower.md)         |
 | [English Bluebell — Hyacinthoides non-scripta](bluebell.md)       | [Implementation](../specimens/bluebell.md)           |
+| [Borage — Borago officinalis](borage.md)                          | [Implementation](../specimens/borage.md)             |
 | [Crimson Bottlebrush — Melaleuca citrina](bottlebrush.md)         | [Implementation](../specimens/bottlebrush.md)        |
 | [Bougainvillea — Bougainvillea glabra](bougainvillea.md)          | [Implementation](../specimens/bougainvillea.md)      |
 | [Camellia — Camellia japonica](camellia.md)                       | [Implementation](../specimens/camellia.md)           |
@@ -41,6 +43,8 @@ The implemented collection is defined by [the catalog](../../lib/flowers/catalog
 | [Lacecap Hydrangea — Hydrangea macrophylla](hydrangea.md)         | [Implementation](../specimens/hydrangea.md)          |
 | [Impatiens — Impatiens walleriana Hook.f.](impatiens.md)          | [Implementation](../specimens/impatiens.md)          |
 | [Ixora — Ixora coccinea](ixora.md)                                | [Implementation](../specimens/ixora.md)              |
+| [Jade Vine — Strongylodon macrobotrys](jade-vine.md)              | [Implementation](../specimens/jade-vine.md)          |
+| [Red Kangaroo Paw — Anigozanthos manglesii](kangaroo-paw.md)     | [Implementation](../specimens/kangaroo-paw.md)       |
 | [King Protea — Protea cynaroides](king-protea.md)                 | [Implementation](../specimens/king-protea.md)        |
 | [Lantana — Lantana camara](lantana.md)                            | [Implementation](../specimens/lantana.md)            |
 | [Lily of the Valley — Convallaria majalis](lily-of-the-valley.md) | [Implementation](../specimens/lily-of-the-valley.md) |
@@ -51,6 +55,7 @@ The implemented collection is defined by [the catalog](../../lib/flowers/catalog
 | [Common morning glory](morning-glory.md)                          | [Implementation](../specimens/morning-glory.md)      |
 | [Nasturtium — Tropaeolum majus](nasturtium.md)                    | [Implementation](../specimens/nasturtium.md)         |
 | [Jasmine tobacco — Nicotiana alata](nicotiana.md)                 | [Implementation](../specimens/nicotiana.md)          |
+| [Love-in-a-Mist — Nigella damascena](nigella.md)                  | [Implementation](../specimens/nigella.md)            |
 | [Pansy — Viola tricolor](pansy.md)                                | [Implementation](../specimens/pansy.md)              |
 | [Blue passionflower](passionflower.md)                            | [Implementation](../specimens/passionflower.md)      |
 | [Pentas — Pentas lanceolata](pentas.md)                           | [Implementation](../specimens/pentas.md)             |

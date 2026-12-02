@@ -5,7 +5,12 @@ export const TISSUE_RESPONSE: Record<
   string,
   { roughness: number; sheen: number; coat: number; scatter: number }
 > = {
+  "jade-vine": { roughness: 0.46, sheen: 0.22, coat: 0.045, scatter: 0.072 },
+  borage: { roughness: 0.61, sheen: 0.22, coat: 0.012, scatter: 0.064 },
   gloriosa: { roughness: 0.56, sheen: 0.21, coat: 0.025, scatter: 0.062 },
+  "kangaroo-paw": { roughness: 0.84, sheen: 0.42, coat: 0, scatter: 0.048 },
+  nigella: { roughness: 0.64, sheen: 0.22, coat: 0.012, scatter: 0.068 },
+  "bat-flower": { roughness: 0.52, sheen: 0.34, coat: 0.035, scatter: 0.055 },
   gazania: { roughness: 0.71, sheen: 0.18, coat: 0.005, scatter: 0.055 },
   salvia: { roughness: 0.65, sheen: 0.2, coat: 0.01, scatter: 0.055 },
   nicotiana: { roughness: 0.68, sheen: 0.17, coat: 0.008, scatter: 0.07 },
@@ -58,6 +63,7 @@ export const TISSUE_RESPONSE: Record<
   zinnia: { roughness: 0.78, sheen: 0.16, coat: 0, scatter: 0.055 },
 };
 export function specimenTissueColor(type: string, tissue?: SpecimenTissue) {
+  if (type === "borage" && tissue === "inner") return "#f4f2eb";
   if (type === "gazania" && tissue === "disc") return "#c7932e";
   if (type === "echinacea" && tissue === "disc") return "#69452c";
   if (type === "echinacea" && tissue === "inner") return "#45303b";
@@ -90,6 +96,8 @@ export function specimenTissueColor(type: string, tissue?: SpecimenTissue) {
   if (type === "cosmos" && tissue === "disc") return "#e3b95a";
   if (type === "delphinium" && tissue === "inner") return "#dfdcc2";
   if (type === "alstroemeria" && tissue === "inner") return "#e8c971";
+  if (type === "nigella" && tissue === "inner") return "#c8d88a";
+  if (type === "nigella" && tissue === "disc") return "#79a05b";
   if (tissue === "disc") {
     if (type === "gerbera") return "#dac090";
     if (type === "zinnia") return "#eac04d";
@@ -98,6 +106,42 @@ export function specimenTissueColor(type: string, tissue?: SpecimenTissue) {
 export function specimenTissueShader(type: string, tissue?: SpecimenTissue) {
   if (tissue === "leaf") return "";
   switch (type) {
+    case "jade-vine":
+      if (tissue === "guide")
+        return `vec2 jvG=vec2((vPetalUv.x-.5)*5.6,(vPetalUv.y-.22)*6.8);
+      float jvGuide=exp(-dot(jvG,jvG));
+      float jvBannerPhase=(vPetalUv.x-.5)*37.699112+sin(vPetalUv.y*5.)*1.1;
+      float jvBannerVis=1.-smoothstep(.35,1.5,fwidth(jvBannerPhase));
+      float jvBannerVein=pow(max(0.,.5+.5*cos(jvBannerPhase)),18.)*jvBannerVis;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.93,.74),jvGuide*.68);
+      diffuseColor.rgb*=1.-jvBannerVein*.038*sin(vPetalUv.y*3.14159265);`;
+      if (tissue === "inner")
+        return `float jvSeam=1.-smoothstep(.02,.36,vPetalUv.x);
+      float jvBeak=smoothstep(.64,.97,vPetalUv.y);
+      float jvKeelPhase=vPetalUv.x*31.415927+sin(vPetalUv.y*4.)*.9;
+      float jvKeelVis=1.-smoothstep(.35,1.5,fwidth(jvKeelPhase));
+      float jvKeelVein=pow(max(0.,.5+.5*cos(jvKeelPhase)),18.)*jvKeelVis;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.08,.50,.45),jvSeam*.26);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.48,.94,.82),jvBeak*.36);
+      diffuseColor.rgb*=1.-jvKeelVein*.042*sin(vPetalUv.y*3.14159265);`;
+      return `float jvWingPhase=(vPetalUv.x-.5)*31.415927;
+      float jvWingVis=1.-smoothstep(.35,1.5,fwidth(jvWingPhase));
+      float jvWingVein=pow(max(0.,.5+.5*cos(jvWingPhase)),18.)*jvWingVis;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.09,.52,.46),smoothstep(.45,.95,vPetalUv.y)*.20);
+      diffuseColor.rgb*=1.-jvWingVein*.045*sin(vPetalUv.y*3.14159265);`;
+    case "borage":
+      if (tissue === "inner")
+        return `float borScaleBase=1.-smoothstep(.08,.36,vPetalUv.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.88,.95),borScaleBase*.18);`;
+      return `float borW=abs(vPetalUv.x-.5);
+      float borEye=1.-smoothstep(.02,.18,vPetalUv.y);
+      float borMid=exp(-borW*14.)*smoothstep(.12,.45,vPetalUv.y)*(1.-smoothstep(.88,1.,vPetalUv.y));
+      float borPhase=(vPetalUv.x-.5)*43.982297+.15*sin(vPetalUv.y*6.283185);
+      float borVisible=1.-smoothstep(.35,1.5,fwidth(borPhase));
+      float borVein=pow(max(0.,.5+.5*cos(borPhase)),20.)*borVisible*sin(vPetalUv.y*3.14159265);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.82,.86,.97),borEye*.42);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.07,.20,.62),borMid*.22);
+      diffuseColor.rgb*=1.-borVein*.055;`;
     case "gloriosa":
       return `float gloW=abs(vPetalUv.x-.5);
       float gloClaw=1.-smoothstep(.04,.16,vPetalUv.y);
@@ -111,6 +155,73 @@ export function specimenTissueShader(type: string, tissue?: SpecimenTissue) {
       float gloVisibility=1.-smoothstep(.35,1.5,fwidth(gloPhase));
       float gloRib=pow(.5+.5*cos(gloPhase),18.)*gloVisibility;
       diffuseColor.rgb*=1.-gloRib*.048*sin(vPetalUv.y*3.14159265);`;
+    case "kangaroo-paw": {
+      const kpTrans = tissue === "guide" ? ".46,.66" : ".16,.28";
+      return `float kpExterior=step(0.,vTissueSide);
+      float kpFuzz=(tissue.r-.5)*.042+(1.-abs(vPetalUv.x-.5)*2.)*.028;
+      float kpGreen=smoothstep(${kpTrans},vPetalUv.y+kpFuzz);
+      float kpTip=smoothstep(.70,.97,vPetalUv.y);
+      float kpRibPhase=(vPetalUv.x-.5)*37.699112;
+      float kpRibVis=1.-smoothstep(.35,1.5,fwidth(kpRibPhase));
+      float kpRib=pow(max(0.,.5+.5*cos(kpRibPhase)),14.)*kpRibVis;
+      vec2 kpHairUv=vPetalUv*vec2(84.,110.);
+      float kpHairVis=1.-smoothstep(.35,1.5,max(fwidth(kpHairUv.x),fwidth(kpHairUv.y)));
+      float kpTuft=pow(max(0.,.5+.5*sin(kpHairUv.x+tissue.r*3.1)*cos(kpHairUv.y+tissue.g*2.7)),6.)*kpHairVis;
+      float kpWool=(tissue.b-.5)*.16*kpHairVis;
+      vec3 kpOuter=mix(uPigmentRoot,mix(uPigmentBody,uPigmentTip,kpTip),kpGreen);
+      kpOuter*=1.+(tissue.g-.5)*.06-kpRib*.065+(kpTuft-.25)*.12+kpWool;
+      vec3 kpInner=mix(vec3(.24,.035,.045),vec3(.34,.48,.11),smoothstep(.12,.38,vPetalUv.y));
+      kpInner*=1.-kpRib*.04;
+      diffuseColor.rgb=mix(kpInner,kpOuter,kpExterior);`;
+    }
+    case "nigella":
+      if (tissue === "inner")
+        return `float nigNecClaw=1.-smoothstep(.08,.32,vPetalUv.y);
+      float nigNecBand=smoothstep(.48,.62,vPetalUv.y)*(1.-smoothstep(.74,.88,vPetalUv.y));
+      float nigNecTip=smoothstep(.78,.98,vPetalUv.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.84,.88,.62),nigNecClaw*.55);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.13,.11,.38),nigNecBand*.86);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.50,.68,.92),nigNecTip*.75);
+      float nigNecPhase=vPetalUv.x*37.699112;
+      float nigNecVis=1.-smoothstep(.35,1.5,fwidth(nigNecPhase));
+      float nigNecRib=pow(max(0.,.5+.5*cos(nigNecPhase)),14.)*nigNecVis;
+      diffuseColor.rgb*=1.-nigNecRib*.045;`;
+      if (tissue === "disc")
+        return `float nigCapPhase=vPetalUv.x*31.415927+3.14159265;
+      float nigCapVis=1.-smoothstep(.35,1.5,fwidth(nigCapPhase));
+      float nigSuture=pow(max(0.,.5+.5*cos(nigCapPhase)),10.)*nigCapVis;
+      float nigCrown=smoothstep(.66,.98,vPetalUv.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.44,.27),nigSuture*.35);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.44,.49,.56),nigCrown*.48);`;
+      return `float nigClaw=1.-smoothstep(.06,.26,vPetalUv.y);
+      float nigTipWash=smoothstep(.65,.98,vPetalUv.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.82,.90,.80),nigClaw*.58);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.76,.96),nigTipWash*.28);
+      float nigPhase=(vPetalUv.x-.5)*43.982297+.35*sin(vPetalUv.y*5.);
+      float nigVisibility=1.-smoothstep(.35,1.5,fwidth(nigPhase));
+      float nigVein=pow(max(0.,.5+.5*cos(nigPhase)),18.)*nigVisibility;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.23,.41,.73),nigVein*.24*smoothstep(.16,.44,vPetalUv.y));
+      diffuseColor.rgb*=1.-nigVein*.04*sin(vPetalUv.y*3.14159265);`;
+    case "bat-flower":
+      if (tissue === "inner")
+        return `float batOvary=1.-smoothstep(.18,.25,vPetalUv.y);
+      float batRib6Phase=vPetalUv.x*37.699112;
+      float batRib6Vis=1.-smoothstep(.35,1.5,fwidth(batRib6Phase));
+      float batRib6=pow(max(0.,.5+.5*cos(batRib6Phase)),6.)*batRib6Vis;
+      float batInside=step(vTissueSide,0.);
+      float batThroat=smoothstep(.22,.34,vPetalUv.y)*(1.-smoothstep(.46,.62,vPetalUv.y))*batInside;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.048,.054,.021),batOvary*(.45+.35*batRib6));
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.11,.062,.068),batThroat*.38);
+      float batTepalPhase=vPetalUv.x*75.398224;
+      float batTepalVis=1.-smoothstep(.35,1.5,fwidth(batTepalPhase));
+      float batTepalRib=pow(max(0.,.5+.5*cos(batTepalPhase)),14.)*batTepalVis*smoothstep(.35,.58,vPetalUv.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.095,.025,.052),batTepalRib*.45);`;
+      return `float batWingPhase=(vPetalUv.x-.5)*37.699112+sin(vPetalUv.y*3.14159265)*1.4;
+      float batWingVis=1.-smoothstep(.35,1.5,fwidth(batWingPhase));
+      float batWingVein=pow(max(0.,.5+.5*cos(batWingPhase)),18.)*batWingVis*smoothstep(.04,.18,vPetalUv.y)*(1.-smoothstep(.86,1.,vPetalUv.y));
+      float batBaseTint=1.-smoothstep(.02,.16,vPetalUv.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.052,.038,.032),batBaseTint*.45);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.095,.025,.052),batWingVein*.48);`;
     case "gazania":
       if (tissue === "disc")
         return `diffuseColor.rgb*=1.-.07*pow(.5+.5*cos(vPetalUv.x*31.416),12.);`;

@@ -305,6 +305,7 @@ export function FlowerPlant({
                     {structure.layers.map((layer, i) => (
                       <PetalWhorl
                         key={i}
+                        flowerType={type}
                         layer={layer}
                         seed={seed + i * 127 + b * 721}
                         color={color ?? getFlower(type).color}

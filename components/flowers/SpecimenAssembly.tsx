@@ -237,7 +237,7 @@ export function SpecimenAssembly({
       initialized.current = sim;
     } else if (dt > 0) {
       const f = force.current;
-      f.wind = wind;
+      f.wind = wind * (0.55 + Math.min(1.25, motion?.current.air ?? 0.45));
       f.time = time.current;
       f.pulse = pulse?.current ?? 0;
       f.proximity = touch?.proximity ?? 0;

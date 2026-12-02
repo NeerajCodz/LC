@@ -1,19 +1,101 @@
-/** Authored relief heights in model units; these are not measured tissue data. */
-export const SPECIMEN_SURFACE_RELIEF: Record<
-  string,
-  readonly [number, number, number]
-> = {
+import type { FlowerType } from "../flowers/types";
+
+/** Broad vein height, epidermal grain height, and visible vein repeats. */
+export type PetalRelief = readonly [
+  vein: number,
+  grain: number,
+  repeats: number,
+];
+
+/** Authored in model units for each flower's surface scale and character. */
+export const SPECIMEN_SURFACE_RELIEF: Record<FlowerType, PetalRelief> = {
+  "bat-flower": [0.00018, 0.000022, 6],
   "jade-vine": [0.00011, 0.000018, 5],
-  borage: [0.00011, 0.000018, 7],
-  gloriosa: [0.00014, 0.000018, 6],
   "kangaroo-paw": [0.00016, 0.000028, 6],
   nigella: [0.00011, 0.000016, 7],
-  "bat-flower": [0.00018, 0.000022, 6],
+  borage: [0.00011, 0.000018, 7],
+  gloriosa: [0.00014, 0.000018, 6],
   gazania: [0.00018, 0.000016, 3],
   salvia: [0.00009, 0.000021, 8],
   nicotiana: [0.000075, 0.000014, 5],
   lantana: [0.000095, 0.000026, 4],
   echinacea: [0.00021, 0.000025, 3],
+  rose: [0.000155, 0.00002, 7],
+  lotus: [0.000145, 0.000012, 9],
+  marigold: [0.000085, 0.000026, 6],
+  sunflower: [0.00019, 0.000019, 5],
+  tulip: [0.000115, 0.000009, 8],
+  lily: [0.000205, 0.000016, 5],
+  jasmine: [0.000065, 0.000009, 5],
+  orchid: [0.000115, 0.000013, 7],
+  hibiscus: [0.000215, 0.000026, 8],
+  dahlia: [0.000135, 0.000019, 5],
+  peony: [0.00017, 0.000023, 8],
+  lavender: [0.000055, 0.00002, 4],
+  chrysanthemum: [0.0001, 0.000015, 4],
+  daisy: [0.00013, 0.000015, 5],
+  "cherry-blossom": [0.000105, 0.000015, 7],
+  poppy: [0.00024, 0.000026, 9],
+  daffodil: [0.00015, 0.000015, 8],
+  iris: [0.00023, 0.000023, 6],
+  "calla-lily": [0.00013, 0.00001, 9],
+  anthurium: [0.00018, 0.000011, 7],
+  columbine: [0.000125, 0.000017, 6],
+  "bleeding-heart": [0.00009, 0.000013, 5],
+  "bird-of-paradise": [0.00024, 0.000014, 5],
+  passionflower: [0.00012, 0.000011, 8],
+  "morning-glory": [0.000175, 0.000024, 5],
+  fuchsia: [0.000135, 0.000013, 8],
+  carnation: [0.00019, 0.000027, 9],
+  plumeria: [0.000065, 0.000008, 7],
+  foxglove: [0.000105, 0.000029, 8],
+  "sweet-pea": [0.000145, 0.000019, 7],
+  bougainvillea: [0.00023, 0.000028, 7],
+  cyclamen: [0.000135, 0.000012, 9],
+  snapdragon: [0.00011, 0.000021, 7],
+  "hardy-begonia": [0.0001, 0.000016, 6],
+  hydrangea: [0.000185, 0.000018, 6],
+  "king-protea": [0.00024, 0.000034, 7],
+  hellebore: [0.00012, 0.000014, 8],
+  primrose: [0.000105, 0.000021, 6],
+  petunia: [0.00019, 0.000024, 10],
+  "lily-of-the-valley": [0.000058, 0.000008, 6],
+  snowdrop: [0.000078, 0.000009, 6],
+  gladiolus: [0.000175, 0.000017, 7],
+  delphinium: [0.00012, 0.000019, 6],
+  alstroemeria: [0.000155, 0.000017, 8],
+  gerbera: [0.00019, 0.000023, 4],
+  zinnia: [0.000205, 0.000027, 4],
+  ranunculus: [0.000085, 0.000011, 8],
+  anemone: [0.000155, 0.00002, 8],
+  crocus: [0.00016, 0.000013, 6],
+  freesia: [0.000095, 0.000012, 6],
+  lisianthus: [0.000165, 0.000025, 8],
+  camellia: [0.000095, 0.000011, 8],
+  magnolia: [0.00014, 0.00001, 8],
+  gardenia: [0.000072, 0.000009, 7],
+  nasturtium: [0.000145, 0.000018, 6],
+  cosmos: [0.000195, 0.000024, 6],
+  pansy: [0.00013, 0.000022, 7],
+  "african-violet": [0.00007, 0.000031, 5],
+  bluebell: [0.000095, 0.000012, 7],
+  wisteria: [0.000115, 0.000016, 7],
+  bottlebrush: [0.000052, 0.000015, 4],
+  scabiosa: [0.000088, 0.000022, 5],
+  hyacinth: [0.00008, 0.000009, 6],
+  amaryllis: [0.000185, 0.000014, 7],
+  canna: [0.000215, 0.000025, 8],
+  agapanthus: [0.000105, 0.000012, 6],
+  hoya: [0.000058, 0.000027, 5],
+  impatiens: [0.000105, 0.00002, 8],
+  lupine: [0.000088, 0.000018, 5],
+  hollyhock: [0.000185, 0.000025, 9],
+  fritillaria: [0.000115, 0.000011, 7],
+  tuberose: [0.000059, 0.000009, 6],
+  ixora: [0.000064, 0.000011, 5],
+  pentas: [0.000073, 0.000016, 5],
+  lobelia: [0.00009, 0.000018, 5],
+  torenia: [0.000071, 0.000016, 6],
 };
 
 /** Reuses the shared atlas sample; derivatives suppress unresolved fine relief. */
@@ -23,6 +105,6 @@ if(uSpecimenRelief.x>0.) {
   float specimenReliefVisibility=1.-smoothstep(.35,1.5,fwidth(specimenReliefPhase));
   float specimenReliefEnvelope=pow(max(0.,sin(vPetalUv.y*3.14159265)),.7);
   float specimenRelief=cos(specimenReliefPhase)*uSpecimenRelief.x*specimenReliefEnvelope*specimenReliefVisibility;
-  microHeight=specimenRelief+(tissue.b-.5)*uSpecimenRelief.y*cellVisibility;
+  microHeight=specimenRelief+fineVeinHeight*.38+(tissue.b-.5)*uSpecimenRelief.y*cellVisibility;
 }
 `;

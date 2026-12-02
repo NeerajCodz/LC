@@ -247,6 +247,27 @@ export function windLoad(time: number, x: number, z: number, gust = 0) {
   return (velocity * Math.abs(velocity)) / (1 + 0.55 * Math.abs(velocity));
 }
 
+// Approximate the stem load's prevailing 1:0.3 X/Z direction in head space.
+export const PETAL_WIND_X = 0.958;
+export const PETAL_WIND_Z = 0.287;
+
+/** Approximate area-to-mass response from the authored undeformed wall thickness. */
+export function petalAirResponse(thickness: number) {
+  return Math.max(
+    0.72,
+    Math.min(1.28, Math.sqrt(0.018 / Math.max(thickness, 0.001))),
+  );
+}
+
+export function petalWindEnvelope(
+  time: number,
+  x: number,
+  y: number,
+  z: number,
+) {
+  return 0.74 + 0.26 * Math.sin(time * 1.7 - x * 2.3 - y * 0.8 - z * 1.2);
+}
+
 export function gustEnvelope(age: number): number {
   if (age <= 0 || age >= 4.5) return 0;
   return Math.sin((Math.PI * age) / 4.5) ** 2;

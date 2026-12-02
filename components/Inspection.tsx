@@ -1,4 +1,5 @@
 "use client";
+import { BOTANICAL_TONE_MAPPING } from "@/lib/three/botanicalColor";
 import {
   useCallback,
   useEffect,
@@ -374,6 +375,7 @@ export default function Inspection() {
           eventSource={container as React.RefObject<HTMLElement>}
           dpr={1}
           frameloop="never"
+          gl={{ toneMapping: BOTANICAL_TONE_MAPPING }}
         >
           <RenderBudget
             constrained={constrained}

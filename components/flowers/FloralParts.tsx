@@ -1,7 +1,12 @@
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { Group, Mesh, BufferGeometry } from "three";
 import { useActiveFrame } from "@/hooks/useActiveFrame";
-import type { Quality, Vec3, PetalProfile } from "@/lib/flowers/types";
+import type {
+  FlowerType,
+  Quality,
+  Vec3,
+  PetalProfile,
+} from "@/lib/flowers/types";
 import {
   createFloralSurface,
   type FloralSurface,
@@ -10,7 +15,11 @@ import { createPetalGeometry } from "@/lib/three/geometry";
 import { createPetalMaterial } from "@/lib/three/materials";
 import { createOrganicTube } from "@/lib/three/organicTube";
 import { petalOpenness } from "@/lib/three/easing";
-import type { PlantMotion } from "@/lib/flowers/wind";
+import {
+  petalAirResponse,
+  petalWindEnvelope,
+  type PlantMotion,
+} from "@/lib/flowers/wind";
 import type { Ray } from "three";
 export type FlowerOrganRayProbe = (ray: Ray) => void;
 export interface FlowerOrgansProps {
@@ -36,6 +45,7 @@ export interface FlowerOrgansProps {
   }>;
 }
 export function FloralSurfacePart({
+  flowerType,
   kind,
   color,
   quality,
@@ -48,6 +58,7 @@ export function FloralSurfacePart({
   scale = 1,
   roughness = 0.58,
 }: FlowerOrgansProps & {
+  flowerType: FlowerType;
   kind: FloralSurface;
   color: string;
   delay?: number;
@@ -63,11 +74,19 @@ export function FloralSurfacePart({
     [kind, quality],
   );
   const material = useMemo(() => {
-    const material = createPetalMaterial(color, roughness, 0.55);
+    const material = createPetalMaterial(
+      color,
+      roughness,
+      0.55,
+      0,
+      undefined,
+      0,
+      { type: flowerType },
+    );
     material.clearcoat = kind === "anthurium" ? 0.16 : 0.025;
     material.clearcoatRoughness = kind === "anthurium" ? 0.36 : 0.65;
     return material;
-  }, [color, roughness, kind]);
+  }, [color, roughness, kind, flowerType]);
   useEffect(
     () => () => {
       geometry.dispose();
@@ -82,7 +101,7 @@ export function FloralSurfacePart({
     if (pivot.current)
       pivot.current.rotation.z =
         rotation[2] +
-        Math.sin(time.current * 1.4 + delay * 20) * 0.012 * wind * open;
+        petalWindEnvelope(time.current, ...position) * 0.012 * wind * open;
   });
   return (
     <group ref={pivot} position={position} rotation={rotation} scale={scale}>
@@ -166,6 +185,7 @@ export function OrganAssembly({
 
 /** Independently posed tepals for bilateral and sequential inflorescences. */
 export function BladePart({
+  flowerType,
   profile,
   color,
   quality,
@@ -176,6 +196,7 @@ export function BladePart({
   rotation,
   delay = 0,
 }: FlowerOrgansProps & {
+  flowerType: FlowerType;
   profile: PetalProfile;
   color: string;
   position: Vec3;
@@ -187,11 +208,15 @@ export function BladePart({
     [profile, delay, quality],
   );
   const material = useMemo(
-    () => createPetalMaterial(color, 0.55, 0.45),
-    [color],
+    () =>
+      createPetalMaterial(color, 0.55, 0.45, 0, undefined, 0, {
+        type: flowerType,
+      }),
+    [color, flowerType],
   );
   const mesh = useRef<Mesh>(null),
     group = useRef<Group>(null);
+  const airResponse = petalAirResponse(profile.thickness);
   useEffect(
     () => () => {
       geometry.dispose();
@@ -212,7 +237,11 @@ export function BladePart({
       group.current.rotation.z =
         rotation[2] * open +
         (1 - open) * (-Math.PI / 2) +
-        Math.sin(time.current + delay * 8) * 0.01 * wind * open;
+        petalWindEnvelope(time.current, ...position) *
+          0.01 *
+          wind *
+          airResponse *
+          open;
     }
   });
   return (

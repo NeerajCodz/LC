@@ -1,4 +1,6 @@
 "use client";
+
+import { FooterWordmark } from "./ui/FooterWordmark";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -289,7 +291,7 @@ export default function Experience({
           </span>
         </div>
         <footer className="experience-footer">
-          <span className="footer-wordmark">living colors</span>
+          <FooterWordmark />
           <a href="#unfold">
             Take a moment <ChevronDown size={13} />
           </a>

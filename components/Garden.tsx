@@ -1,4 +1,6 @@
 "use client";
+
+import { FooterWordmark } from "./ui/FooterWordmark";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -140,7 +142,7 @@ export default function Garden() {
           : "Drag to rotate / Scroll or pinch to zoom / Tap for macro"}
       </div>
       <footer className="experience-footer">
-        <span className="footer-wordmark">living colors</span>
+        <FooterWordmark />
         <Link href="/">
           Meet every species <ArrowUpRight size={13} />
         </Link>

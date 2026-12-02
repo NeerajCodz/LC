@@ -25,6 +25,7 @@ function CallaLilyOrgans(props: FlowerOrgansProps) {
   return (
     <group scale={0.9}>
       <FloralSurfacePart
+        flowerType="calla-lily"
         {...props}
         kind="calla"
         rotation={[0, Math.PI, 0]}

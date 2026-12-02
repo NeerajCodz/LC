@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   },
   description:
     "Project LC is on a mission to bring every single flower in the world to life in 3D. Explore an ever-growing collection of interactive botanical specimens.",
+  authors: [{ name: "NeerajCodz" }],
 };
 
 export default function RootLayout({

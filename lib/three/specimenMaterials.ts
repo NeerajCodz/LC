@@ -2,11 +2,7 @@ import type { FlowerType } from "../flowers/types";
 import { PETAL_PALETTES } from "../flowers/palettes";
 import { createPetalMaterial } from "./materials";
 import type { SpecimenSurface } from "./specimenModel";
-import { Color, Vector3 } from "three";
-import {
-  SPECIMEN_SURFACE_RELIEF,
-  SPECIMEN_SURFACE_RELIEF_SHADER,
-} from "./specimenSurfaceDetail";
+import { Color } from "three";
 import {
   TISSUE_RESPONSE,
   specimenTissueColor,
@@ -55,6 +51,10 @@ export function createSpecimenMaterial(
       (green || cream || color || tissueColor
         ? undefined
         : PETAL_PALETTES[type]),
+    0,
+    green || tissue === "leaf"
+      ? undefined
+      : { type, reliefScale: tissue ? 0.25 : 1 },
   );
   const response = TISSUE_RESPONSE[type];
   if (response && !green && tissue !== "leaf") {
@@ -107,7 +107,8 @@ export function createSpecimenMaterial(
         `diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.19,.10,.075),smoothstep(.54,.88,vPetalUv.y)*.46);
       #include <roughnessmap_fragment>`,
       );
-    if (type === "king-protea" && !green)
+    if (type === "king-protea" && !green) {
+      s.uniforms.uVeinRelief.value = 0.000134;
       s.fragmentShader = s.fragmentShader
         .replace(
           "#include <roughnessmap_fragment>",
@@ -115,8 +116,8 @@ export function createSpecimenMaterial(
       diffuseColor.rgb*=1.-proteaFibers*.07;
       #include <roughnessmap_fragment>`,
         )
-        .replace("scatter*.11", "scatter*.045")
-        .replace("ridge * .000085", "ridge * .00006");
+        .replace("scatter*.11", "scatter*.045");
+    }
     if (type === "hydrangea" && role === "bract")
       s.fragmentShader = s.fragmentShader
         .replace(
@@ -128,10 +129,13 @@ export function createSpecimenMaterial(
       #include <roughnessmap_fragment>`,
         )
         .replace("scatter*.11", "scatter*.055");
-    if (type === "hardy-begonia" && !green)
-      s.fragmentShader = s.fragmentShader
-        .replace("scatter*.11", "scatter*.075")
-        .replace("ridge * .000085", "ridge * .000055");
+    if (type === "hardy-begonia" && !green) {
+      s.uniforms.uVeinRelief.value = 0.000123;
+      s.fragmentShader = s.fragmentShader.replace(
+        "scatter*.11",
+        "scatter*.075",
+      );
+    }
     if (type === "snapdragon" && !green)
       s.fragmentShader = s.fragmentShader.replace(
         "#include <roughnessmap_fragment>",
@@ -141,20 +145,23 @@ export function createSpecimenMaterial(
       diffuseColor.rgb*=1.-.065*pow(.5+.5*sin(vPetalUv.y*90.),16.);
       #include <roughnessmap_fragment>`,
       );
-    if (type === "cyclamen" && !green)
-      s.fragmentShader = s.fragmentShader
-        .replace("scatter*.11", "scatter*.065")
-        .replace("ridge * .000085", "ridge * .00007");
-    if (type === "bougainvillea" && role === "bract")
-      s.fragmentShader = s.fragmentShader
-        .replace(
-          "#include <roughnessmap_fragment>",
-          `float lateral=abs(vPetalUv.x-.5), midrib=exp(-lateral*110.);
+    if (type === "cyclamen" && !green) {
+      s.uniforms.uVeinRelief.value = 0.000156;
+      s.fragmentShader = s.fragmentShader.replace(
+        "scatter*.11",
+        "scatter*.065",
+      );
+    }
+    if (type === "bougainvillea" && role === "bract") {
+      s.uniforms.uVeinRelief.value = 0.000268;
+      s.fragmentShader = s.fragmentShader.replace(
+        "#include <roughnessmap_fragment>",
+        `float lateral=abs(vPetalUv.x-.5), midrib=exp(-lateral*110.);
       float branch=pow(.5+.5*cos((vPetalUv.y-lateral*.72)*73.),30.)*smoothstep(.015,.065,lateral);
       diffuseColor.rgb*=1.-midrib*.18-branch*.12;
       #include <roughnessmap_fragment>`,
-        )
-        .replace("ridge * .000085", "ridge * .00012");
+      );
+    }
     if (type === "sweet-pea" && (role === "wing" || role === "keel"))
       s.fragmentShader = s.fragmentShader.replace(
         "#include <roughnessmap_fragment>",
@@ -204,15 +211,6 @@ export function createSpecimenMaterial(
       s.uniforms.uSpecimenKind = { value: specimenTissueKind(type) };
       s.uniforms.uSpecimenRegion = { value: specimenTissueRegion(tissue) };
       s.uniforms.uSpecimenScatter = { value: response.scatter };
-      const relief = SPECIMEN_SURFACE_RELIEF[type] ?? [0, 0, 0];
-      const reliefScale = tissue ? 0.25 : 1;
-      s.uniforms.uSpecimenRelief = {
-        value: new Vector3(
-          relief[0] * reliefScale,
-          relief[1] * reliefScale,
-          relief[2],
-        ),
-      };
       s.uniforms.uSpecimenInteriorColor = { value: new Color("#f3f1e4") };
       s.uniforms.uSpecimenCustomColor = {
         value:
@@ -236,15 +234,11 @@ export function createSpecimenMaterial(
       s.fragmentShader = s.fragmentShader
         .replace(
           "#include <common>",
-          "#include <common>\nvarying vec2 vSpecimenAngle; varying float vSpecimenVariation;\nuniform int uSpecimenKind, uSpecimenRegion; uniform float uSpecimenScatter, uSpecimenCustomColor; uniform vec3 uSpecimenRelief, uSpecimenInteriorColor;",
+          "#include <common>\nvarying vec2 vSpecimenAngle; varying float vSpecimenVariation;\nuniform int uSpecimenKind, uSpecimenRegion; uniform float uSpecimenScatter, uSpecimenCustomColor; uniform vec3 uSpecimenInteriorColor;",
         )
         .replace(
           "#include <roughnessmap_fragment>",
           `${SHARED_SPECIMEN_TISSUE_SHADER}\n#include <roughnessmap_fragment>`,
-        )
-        .replace(
-          "vec3 dpdx=dFdx(-vViewPosition), dpdy=dFdy(-vViewPosition);",
-          `${SPECIMEN_SURFACE_RELIEF_SHADER}\nvec3 dpdx=dFdx(-vViewPosition), dpdy=dFdy(-vViewPosition);`,
         );
     }
   };

@@ -25,6 +25,7 @@ function AnthuriumOrgans(props: FlowerOrgansProps) {
   return (
     <>
       <FloralSurfacePart
+        flowerType="anthurium"
         {...props}
         kind="anthurium"
         color={props.color ?? "#b5273b"}

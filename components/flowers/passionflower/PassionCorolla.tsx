@@ -59,15 +59,23 @@ function PerianthPart({
   }, [quality, kind, index, color]);
   const material = useMemo(
     () =>
-      createPetalMaterial("#ffffff", kind === "petal" ? 0.64 : 0.53, 0.5, 0, {
-        root: "#ffffff",
-        body: "#ffffff",
-        tip: "#ffffff",
-        vein: "#c7cab6",
-        rootFalloff: 0.3,
-        tipStart: 0.7,
-        veinStrength: 0.045,
-      }),
+      createPetalMaterial(
+        "#ffffff",
+        kind === "petal" ? 0.64 : 0.53,
+        0.5,
+        0,
+        {
+          root: "#ffffff",
+          body: "#ffffff",
+          tip: "#ffffff",
+          vein: "#c7cab6",
+          rootFalloff: 0.3,
+          tipStart: 0.7,
+          veinStrength: 0.045,
+        },
+        0,
+        { type: "passionflower", reliefScale: kind === "bract" ? 0.55 : 1 },
+      ),
     [kind],
   );
   useEffect(

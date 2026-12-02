@@ -1,4 +1,6 @@
 "use client";
+
+import { FooterWordmark } from "./ui/FooterWordmark";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from "lucide-react";
@@ -158,7 +160,7 @@ export default function Gallery() {
         </nav>
       )}
       <footer className="collection-footer">
-        <span className="footer-wordmark">living colors</span>
+        <FooterWordmark />
         <Link href="/garden">
           Step into the garden <ArrowUpRight size={16} />
         </Link>

@@ -58,6 +58,7 @@ function ColumbineOrgans(props: FlowerOrgansProps) {
         return (
           <group key={i} rotation={[0, a, 0]}>
             <FloralSurfacePart
+              flowerType="columbine"
               {...props}
               kind="spur"
               color={props.color ?? "#b43939"}

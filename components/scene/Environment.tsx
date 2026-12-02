@@ -15,7 +15,7 @@ export function Environment() {
       ({ target, backend }) => {
         if (!mounted) return;
         scene.environment = target.texture;
-        scene.environmentIntensity = 0.35;
+        scene.environmentIntensity = 0.46;
         state.gl.domElement.dataset.lightingBackend = backend;
         state.invalidate();
       },

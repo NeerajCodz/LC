@@ -9,6 +9,7 @@ import {
   flowerCameraElevation,
   flowerCameraPose,
 } from "@/lib/flowers/framing";
+import { fitFlowerCloseUp } from "@/lib/three/inspectionFraming";
 export type ViewAngle = "portrait" | "front" | "side" | "three-quarter";
 export function CameraRig({
   macro = false,
@@ -40,6 +41,7 @@ export function CameraRig({
   const destination = useRef(new Vector3());
   const lookAt = useRef(new Vector3());
   const transitioning = useRef(true);
+  const closeUpFrames = useRef(0);
   const { size, gl } = useThree();
   const resetVisibility = useRef(false);
   const target = focus ?? (macro ? specimenTarget : undefined);
@@ -77,6 +79,8 @@ export function CameraRig({
   }, [visibility]);
   useEffect(() => {
     const mobile = size.width < 700;
+    // Instance poses and replacement macro geometry need a frame to settle.
+    closeUpFrames.current = macro && mobile && !garden && !focus ? 2 : 0;
     const azimuth =
       angle === "side"
         ? Math.PI / 2
@@ -163,6 +167,27 @@ export function CameraRig({
       }
     }
     if (!controls.current) return;
+    if (closeUpFrames.current > 1) closeUpFrames.current--;
+    else if (
+      closeUpFrames.current === 1 &&
+      camera instanceof PerspectiveCamera
+    ) {
+      const head = scene.getObjectByName("flower-head");
+      if (head) {
+        const back: Vec3 = [
+          destination.current.x - lookAt.current.x,
+          destination.current.y - lookAt.current.y,
+          destination.current.z - lookAt.current.z,
+        ];
+        const pose = fitFlowerCloseUp(head, camera.aspect, camera.fov, back);
+        if (pose) {
+          destination.current.set(...pose.position);
+          lookAt.current.set(...pose.target);
+          closeUpFrames.current = 0;
+          transitioning.current = true;
+        }
+      }
+    }
     if (transitioning.current) {
       const alpha = reducedMotion ? 1 : 1 - Math.exp(-4 * Math.min(dt, 0.05));
       camera.position.lerp(destination.current, alpha);
@@ -206,6 +231,7 @@ export function CameraRig({
       minPolarAngle={0.08}
       maxPolarAngle={Math.PI * 0.87}
       onStart={() => {
+        closeUpFrames.current = 0;
         transitioning.current = false;
       }}
       onChange={() => {

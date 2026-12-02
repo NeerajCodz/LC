@@ -52,6 +52,7 @@ function Pendant({ index, ...props }: FlowerOrgansProps & { index: number }) {
       />
       <group position={[0, -0.2, 0]}>
         <FloralSurfacePart
+          flowerType="bleeding-heart"
           {...props}
           kind="pouch"
           color={props.color ?? "#d45380"}

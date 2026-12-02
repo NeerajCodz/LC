@@ -42,6 +42,7 @@ function BirdOrgans(props: FlowerOrgansProps) {
   return (
     <>
       <FloralSurfacePart
+        flowerType="bird-of-paradise"
         {...props}
         kind="boat"
         color="#557047"
@@ -50,6 +51,7 @@ function BirdOrgans(props: FlowerOrgansProps) {
       />
       {[0, 1, 2].map((i) => (
         <BladePart
+          flowerType="bird-of-paradise"
           {...props}
           key={i}
           profile={SEPAL}
@@ -61,6 +63,7 @@ function BirdOrgans(props: FlowerOrgansProps) {
       ))}
       {[-1, 1].map((side) => (
         <BladePart
+          flowerType="bird-of-paradise"
           {...props}
           key={side}
           profile={BLUE}

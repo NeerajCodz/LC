@@ -1,4 +1,10 @@
-import { useMemo, useEffect, useRef, type RefObject } from "react";
+import {
+  useMemo,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  type RefObject,
+} from "react";
 import { useActiveFrame as useFrame } from "@/hooks/useActiveFrame";
 import { Color, Group, InstancedMesh, Object3D } from "three";
 import { GOLDEN_ANGLE, seededRandom } from "@/lib/three/noise";
@@ -96,7 +102,7 @@ function StandardFlowerCore({
       return { matrix: dummy.matrix.clone(), x, y, z, shade: random() };
     });
   }, [count, r, h, stamens, center, stamenLength]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dummy = new Object3D(),
       tint = new Color();
     data.forEach((d, i) => {
@@ -121,13 +127,11 @@ function StandardFlowerCore({
       mesh.current.instanceMatrix.needsUpdate = true;
       if (mesh.current.instanceColor)
         mesh.current.instanceColor.needsUpdate = true;
+      mesh.current.computeBoundingSphere();
     }
     if (filaments.current) filaments.current.instanceMatrix.needsUpdate = true;
   }, [data, center, antherColor, stamenLength]);
-  // Keep instance bounds valid after initialization without allocating per frame.
   useFrame(() => {
-    if (mesh.current && !mesh.current.boundingSphere)
-      mesh.current.computeBoundingSphere();
     if (group.current)
       group.current.scale.set(
         0.13 + 0.87 * bloom.current,

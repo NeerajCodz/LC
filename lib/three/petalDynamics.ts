@@ -1,4 +1,10 @@
 import type { Vec3 } from "../flowers/types";
+import {
+  PETAL_WIND_X,
+  PETAL_WIND_Z,
+  petalAirResponse,
+  petalWindEnvelope,
+} from "../flowers/wind";
 import { PetalContacts, type ContactCohesion } from "./petalContacts";
 
 /** Authored closed-bud mechanics; the release interval is not measured anthesis. */
@@ -143,6 +149,7 @@ export class PetalDynamics {
   private accumulated = 0;
   private readonly contacts: PetalContacts;
   private readonly openness: Float64Array;
+  private readonly airResponse: Float64Array;
   private readonly cohesion?: ContactCohesion;
   private readonly cohesionMembers: {
     patches: Uint32Array;
@@ -172,6 +179,9 @@ export class PetalDynamics {
     this.thickness = new Float64Array(count);
     this.surface = new Uint16Array(count);
     this.openness = new Float64Array(patches.length);
+    this.airResponse = Float64Array.from(patches, (patch) =>
+      petalAirResponse(patch.thickness),
+    );
     const triangles: number[] = [],
       edges: number[] = [],
       patchOfEdge: number[] = [];
@@ -325,6 +335,7 @@ export class PetalDynamics {
 
   reset() {
     this.updateCohesion();
+    this.computeNormals(this.rest, this.restNormals);
     this.positions.set(this.rest);
     this.previous.set(this.rest);
     this.velocity.fill(0);
@@ -349,7 +360,6 @@ export class PetalDynamics {
     }
     if (this.accumulated >= this.stepSize) this.accumulated %= this.stepSize;
     this.computeNormals(this.positions, this.normals);
-    this.computeNormals(this.rest, this.restNormals);
   }
 
   private integrate(h: number, force: SurfaceForces) {
@@ -368,6 +378,7 @@ export class PetalDynamics {
     const proximity = Number.isFinite(force.proximity)
       ? Math.max(0, Math.min(1, force.proximity))
       : 0;
+    const time = Number.isFinite(force.time) ? force.time : 0;
     for (let i = 0; i < this.inverseMass.length; i++) {
       const k = i * 3;
       if (!this.inverseMass[i]) {
@@ -376,24 +387,36 @@ export class PetalDynamics {
         p[k + 2] = r[k + 2];
         continue;
       }
-      const distance = Math.hypot(
-        r[k] - force.x,
-        r[k + 1] - force.y,
-        r[k + 2] - force.z,
-      );
-      const near =
-        (Number.isFinite(distance) ? Math.max(0, 1 - distance / 0.55) : 0) *
-        proximity;
-      const air =
-        wind *
-        (Math.sin(
-          (Number.isFinite(force.time) ? force.time : 0) * 1.7 + i * 0.41,
-        ) *
-          0.2 +
-          0.3);
-      v[k] = v[k] * drag + h * (air + near * 2);
-      v[k + 1] = v[k + 1] * drag + h * (pulse * 0.35 - near * 0.9);
-      v[k + 2] = v[k + 2] * drag + h * (air * 0.6 + near * 0.7);
+      let near = 0;
+      if (proximity > 0) {
+        const distance = Math.hypot(
+          r[k] - force.x,
+          r[k + 1] - force.y,
+          r[k + 2] - force.z,
+        );
+        if (Number.isFinite(distance))
+          near = Math.max(0, 1 - distance / 0.55) * proximity;
+      }
+      const air = wind
+        ? wind *
+          this.airResponse[this.surface[i]] *
+          petalWindEnvelope(time, r[k], r[k + 1], r[k + 2])
+        : 0;
+      const nx = this.restNormals[k],
+        ny = this.restNormals[k + 1],
+        nz = this.restNormals[k + 2];
+      const incidence = nx * PETAL_WIND_X + nz * PETAL_WIND_Z;
+      // Pressure acts along the normal on either side. A smaller drag term
+      // keeps tissue moving when it turns edge-on to the breeze.
+      const pressure = air * 0.66 * incidence * Math.abs(incidence);
+      const friction = air * 0.27;
+      v[k] =
+        v[k] * drag + h * (nx * pressure + PETAL_WIND_X * friction + near * 2);
+      v[k + 1] =
+        v[k + 1] * drag + h * (ny * pressure + pulse * 0.35 - near * 0.9);
+      v[k + 2] =
+        v[k + 2] * drag +
+        h * (nz * pressure + PETAL_WIND_Z * friction + near * 0.7);
       p[k] += v[k] * h;
       p[k + 1] += v[k + 1] * h;
       p[k + 2] += v[k + 2] * h;

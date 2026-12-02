@@ -7,15 +7,22 @@ import {
 } from "react";
 import { useActiveFrame as useFrame } from "@/hooks/useActiveFrame";
 import { Color, DynamicDrawUsage, InstancedMesh, Mesh, Object3D } from "three";
-import type { PetalLayer, Quality } from "@/lib/flowers/types";
+import type { FlowerType, PetalLayer, Quality } from "@/lib/flowers/types";
 import { createPetalGeometry } from "@/lib/three/geometry";
 import { createPetalMaterial } from "@/lib/three/materials";
 import { seededRandom } from "@/lib/three/noise";
 import { petalOpenness } from "@/lib/three/easing";
 import type { PetalPalette } from "@/lib/flowers/palettes";
-import type { PlantMotion } from "@/lib/flowers/wind";
+import {
+  PETAL_WIND_X,
+  PETAL_WIND_Z,
+  petalAirResponse,
+  petalWindEnvelope,
+  type PlantMotion,
+} from "@/lib/flowers/wind";
 
 interface Props {
+  flowerType: FlowerType;
   layer: PetalLayer;
   color: string;
   palette?: PetalPalette;
@@ -37,6 +44,7 @@ interface Props {
   }>;
 }
 export function PetalWhorl({
+  flowerType,
   layer,
   color,
   palette,
@@ -68,6 +76,7 @@ export function PetalWhorl({
         layer.profile.spots,
         layer.color ? undefined : palette,
         layerDepth,
+        { type: flowerType },
       ),
     [
       layer.color,
@@ -77,6 +86,7 @@ export function PetalWhorl({
       layer.profile.spots,
       palette,
       layerDepth,
+      flowerType,
     ],
   );
   const morph = useMemo(
@@ -117,14 +127,26 @@ export function PetalWhorl({
     },
     [geometry, material],
   );
+  const airResponse = petalAirResponse(layer.profile.thickness);
   useFrame(() => {
     if (!mesh.current) return;
     petals.forEach((p, i) => {
       const open = petalOpenness(bloom.current, layer.delay ?? 0, p.phase);
+      const radialX = Math.sin(p.theta),
+        radialZ = Math.cos(p.theta);
+      const facing = PETAL_WIND_X * radialX + PETAL_WIND_Z * radialZ;
       const flutter =
-        Math.sin(time.current * 1.6 + p.phase) *
-        0.012 *
+        petalWindEnvelope(
+          time.current,
+          layer.radius * radialX,
+          layer.height,
+          layer.radius * radialZ,
+        ) *
+        facing *
+        Math.abs(facing) *
+        0.019 *
         wind *
+        airResponse *
         open *
         (1 + motion.current.air);
       const contact =
@@ -137,9 +159,9 @@ export function PetalWhorl({
         interaction.current.proximity *
         open;
       dummy.position.set(
-        Math.sin(p.theta) * layer.radius * (0.3 + 0.7 * open),
+        radialX * layer.radius * (0.3 + 0.7 * open),
         layer.height * (0.55 + 0.45 * open),
-        Math.cos(p.theta) * layer.radius * (0.3 + 0.7 * open),
+        radialZ * layer.radius * (0.3 + 0.7 * open),
       );
       dummy.rotation.set(0, p.theta, 0);
       dummy.rotateX(

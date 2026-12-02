@@ -2,7 +2,7 @@
 import { Suspense, useMemo, useState } from "react";
 import { botanicalEvents } from "@/lib/three/events";
 import { ContactShadows } from "@react-three/drei";
-import { ACESFilmicToneMapping } from "three";
+import { BOTANICAL_TONE_MAPPING } from "@/lib/three/botanicalColor";
 import { botanicalShadowOptions } from "@/lib/three/shadows";
 import type { FlowerType, Vec3 } from "@/lib/flowers/types";
 import { FLOWER_STRUCTURES } from "@/lib/flowers/structures";
@@ -70,16 +70,14 @@ export default function FlowerScene({
       camera={{ position: [0, 1.5, 7.5], fov: 38, near: 0.1, far: 45 }}
       gl={{
         antialias: true,
-        alpha: false,
+        alpha: true,
         powerPreference: constrained ? "low-power" : "high-performance",
-        toneMapping: ACESFilmicToneMapping,
-        toneMappingExposure: 1.05,
+        toneMapping: BOTANICAL_TONE_MAPPING,
       }}
       onUnavailable={onReady}
     >
       <RenderBudget active={active} constrained={constrained} macro={macro} />
       <SurfaceDetail />
-      <color attach="background" args={[THEME_BACKGROUNDS[theme]]} />
       <fog attach="fog" args={[THEME_BACKGROUNDS[theme], 11, 25]} />
       <Suspense fallback={null}>
         <SceneReady onReady={onReady} />

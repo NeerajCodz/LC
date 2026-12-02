@@ -9,6 +9,11 @@ export type PetalRelief = readonly [
 
 /** Authored in model units for each flower's surface scale and character. */
 export const SPECIMEN_SURFACE_RELIEF: Record<FlowerType, PetalRelief> = {
+  "bat-flower": [0.00018, 0.000022, 6],
+  "jade-vine": [0.00011, 0.000018, 5],
+  "kangaroo-paw": [0.00016, 0.000028, 6],
+  nigella: [0.00011, 0.000016, 7],
+  borage: [0.00011, 0.000018, 7],
   gloriosa: [0.00014, 0.000018, 6],
   gazania: [0.00018, 0.000016, 3],
   salvia: [0.00009, 0.000021, 8],

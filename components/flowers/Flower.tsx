@@ -1,5 +1,10 @@
 "use client";
+import { JadeVine } from "./jade-vine/JadeVine";
+import { Borage } from "./borage/Borage";
 import { Gloriosa } from "./gloriosa/Gloriosa";
+import { KangarooPaw } from "./kangaroo-paw/KangarooPaw";
+import { Nigella } from "./nigella/Nigella";
+import { BatFlower } from "./bat-flower/BatFlower";
 import { Gazania } from "./gazania/Gazania";
 import { Salvia } from "./salvia/Salvia";
 import { Nicotiana } from "./nicotiana/Nicotiana";
@@ -83,7 +88,12 @@ import { Pentas } from "./pentas/Pentas";
 import { Lobelia } from "./lobelia/Lobelia";
 import { Torenia } from "./torenia/Torenia";
 const SPECIES = {
+  "jade-vine": JadeVine,
+  borage: Borage,
   gloriosa: Gloriosa,
+  "kangaroo-paw": KangarooPaw,
+  nigella: Nigella,
+  "bat-flower": BatFlower,
   gazania: Gazania,
   salvia: Salvia,
   nicotiana: Nicotiana,

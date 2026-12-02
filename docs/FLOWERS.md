@@ -20,6 +20,11 @@ Generated from `lib/flowers/catalog.ts`; genus or ornamental studies never mark 
 
 | Study | Catalog scientific name | Taxonomic mapping |
 | --- | --- | --- |
+| [Black Bat Flower](http://localhost:1607/flower/bat-flower/) | Tacca chantrieri | Exact accepted-name match: `wfo-0000567593` |
+| [Jade Vine](http://localhost:1607/flower/jade-vine/) | Strongylodon macrobotrys | Exact accepted-name match: `wfo-0000184741` |
+| [Red Kangaroo Paw](http://localhost:1607/flower/kangaroo-paw/) | Anigozanthos manglesii | Exact accepted-name match: `wfo-0000340100` |
+| [Love-in-a-Mist](http://localhost:1607/flower/nigella/) | Nigella damascena | Exact accepted-name match: `wfo-0000380636` |
+| [Borage](http://localhost:1607/flower/borage/) | Borago officinalis | Exact accepted-name match: `wfo-0000568964` |
 | [Gloriosa Lily](http://localhost:1607/flower/gloriosa/) | Gloriosa superba | Exact accepted-name match: `wfo-0000769245` |
 | [Gazania](http://localhost:1607/flower/gazania/) | Gazania rigens | Exact accepted-name match: `wfo-0000087259` |
 | [Scarlet Sage](http://localhost:1607/flower/salvia/) | Salvia splendens | Exact accepted-name match: `wfo-0001277169` |
@@ -94592,7 +94597,7 @@ This large file contains the complete selected snapshot for local search. Search
 - Asperugo procumbens — `wfo-0000552204`
 - Borago longifolia — `wfo-0000568961`
 - Borago morisiana — `wfo-0000568963`
-- Borago officinalis — `wfo-0000568964`
+- Borago officinalis — `wfo-0000568964` · authored study: `borage`
 - Borago pygmaea — `wfo-0000568966`
 - Borago trabutii — `wfo-0000568968`
 - Bothriospermum chinense — `wfo-0000569733`
@@ -143967,7 +143972,7 @@ This large file contains the complete selected snapshot for local search. Search
 - Tacca bibracteata — `wfo-0000567540`
 - Tacca borneensis — `wfo-0000567548`
 - Tacca celebica — `wfo-0000567582`
-- Tacca chantrieri — `wfo-0000567593`
+- Tacca chantrieri — `wfo-0000567593` · authored study: `bat-flower`
 - Tacca cristata — `wfo-0000567615`
 - Tacca ebeltajae — `wfo-0000567637`
 - Tacca havilandii — `wfo-1000034767`
@@ -188403,7 +188408,7 @@ This large file contains the complete selected snapshot for local search. Search
 - Strongylodon juangonzalezii — `wfo-0001346776`
 - Strongylodon loheri — `wfo-0000207247`
 - Strongylodon lucidus — `wfo-0000185980`
-- Strongylodon macrobotrys — `wfo-0000184741`
+- Strongylodon macrobotrys — `wfo-0000184741` · authored study: `jade-vine`
 - Strongylodon madagascariensis — `wfo-0000196542`
 - Strongylodon pulcher — `wfo-0000207251`
 - Strongylodon ruber — `wfo-0000187890`
@@ -201491,7 +201496,7 @@ This large file contains the complete selected snapshot for local search. Search
 - Anigozanthos humilis — `wfo-0000340097`
 - Anigozanthos humilis subsp. humilis — `wfo-0000340098` · subspecies
 - Anigozanthos kalbarriensis — `wfo-0000340099`
-- Anigozanthos manglesii — `wfo-0000340100`
+- Anigozanthos manglesii — `wfo-0000340100` · authored study: `kangaroo-paw`
 - Anigozanthos manglesii subsp. manglesii — `wfo-0000340102` · subspecies
 - Anigozanthos onycis — `wfo-0000340105`
 - Anigozanthos preissii — `wfo-0000340106`
@@ -340019,7 +340024,7 @@ This large file contains the complete selected snapshot for local search. Search
 - Nigella bucharica — `wfo-0000380645`
 - Nigella carpatha — `wfo-0000380623`
 - Nigella ciliaris — `wfo-0000380621`
-- Nigella damascena — `wfo-0000380636`
+- Nigella damascena — `wfo-0000380636` · authored study: `nigella`
 - Nigella degenii — `wfo-0000380626`
 - Nigella deserti — `wfo-0000380633`
 - Nigella doerfleri — `wfo-0000380630`

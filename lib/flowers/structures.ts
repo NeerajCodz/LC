@@ -1,4 +1,9 @@
+import { jadeVineStructure } from "../../components/flowers/jade-vine/JadeVine";
+import { borageStructure } from "../../components/flowers/borage/Borage";
 import { gloriosaStructure } from "../../components/flowers/gloriosa/Gloriosa";
+import { kangarooPawStructure } from "../../components/flowers/kangaroo-paw/KangarooPaw";
+import { nigellaStructure } from "../../components/flowers/nigella/Nigella";
+import { batFlowerStructure } from "../../components/flowers/bat-flower/BatFlower";
 import { gazaniaStructure } from "../../components/flowers/gazania/Gazania";
 import { salviaStructure } from "../../components/flowers/salvia/Salvia";
 import { nicotianaStructure } from "../../components/flowers/nicotiana/Nicotiana";
@@ -98,7 +103,11 @@ import { pentasStructure } from "../../components/flowers/pentas/Pentas";
 import { lobeliaStructure } from "../../components/flowers/lobelia/Lobelia";
 import { toreniaStructure } from "../../components/flowers/torenia/Torenia";
 export const FLOWER_STRUCTURES: Record<FlowerType, FlowerStructure> = {
+  "jade-vine": jadeVineStructure,
+  borage: borageStructure,
   gloriosa: gloriosaStructure,
+  "kangaroo-paw": kangarooPawStructure,
+  nigella: nigellaStructure,
   gazania: gazaniaStructure,
   salvia: salviaStructure,
   nicotiana: nicotianaStructure,
@@ -106,6 +115,7 @@ export const FLOWER_STRUCTURES: Record<FlowerType, FlowerStructure> = {
   echinacea: echinaceaStructure,
   torenia: toreniaStructure,
   lobelia: lobeliaStructure,
+  "bat-flower": batFlowerStructure,
   pentas: pentasStructure,
   ixora: ixoraStructure,
   tuberose: tuberoseStructure,

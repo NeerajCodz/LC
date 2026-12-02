@@ -1,4 +1,9 @@
 export const FLOWER_TYPES = [
+  "bat-flower",
+  "jade-vine",
+  "kangaroo-paw",
+  "nigella",
+  "borage",
   "gloriosa",
 
   "gazania",

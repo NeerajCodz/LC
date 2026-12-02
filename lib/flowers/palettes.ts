@@ -30,6 +30,24 @@ const palette = (
 });
 
 export const PETAL_PALETTES: Record<FlowerType, PetalPalette> = {
+  "jade-vine": palette(
+    "#a9ebd0",
+    "#2dc7a4",
+    "#72edd0",
+    "#147f70",
+    0.24,
+    0.78,
+    0.045,
+  ),
+  borage: palette(
+    "#d8e2f8",
+    "#2564de",
+    "#1a4fc4",
+    "#143d9e",
+    0.18,
+    0.72,
+    0.065,
+  ),
   gloriosa: palette(
     "#a6b83e",
     "#d83a22",
@@ -38,6 +56,33 @@ export const PETAL_PALETTES: Record<FlowerType, PetalPalette> = {
     0.26,
     0.84,
     0.032,
+  ),
+  "kangaroo-paw": palette(
+    "#a61826",
+    "#297a3c",
+    "#529c48",
+    "#1c592b",
+    0.22,
+    0.78,
+    0.045,
+  ),
+  nigella: palette(
+    "#cfe0c4",
+    "#6e9ee2",
+    "#9ec2f2",
+    "#3f6bb8",
+    0.26,
+    0.78,
+    0.075,
+  ),
+  "bat-flower": palette(
+    "#472930",
+    "#2e1522",
+    "#1c0c16",
+    "#572c3f",
+    0.24,
+    0.8,
+    0.085,
   ),
   gazania: palette(
     "#d9a138",

@@ -13,6 +13,28 @@ export interface FlowerInfo {
 
 export const FLOWERS: FlowerInfo[] = [
   {
+    type: "jade-vine",
+    name: "Jade Vine",
+    latin: "Strongylodon macrobotrys",
+    family: "Fabaceae",
+    color: "#2dc7a4",
+    description:
+      "Luminous turquoise-jade claws cascade.\nReflexed banners and hooked keels hang on a liana.",
+    detail:
+      "Hanging pseudoracemes carry curved beak-like jade-turquoise papilionoid flowers with reflexed banners, short lateral wings, ten enclosed diadelphous stamens, a curved style, round-toothed campanulate calyces, and compound trifoliate leaves on a woody climbing shoot.",
+  },
+  {
+    type: "borage",
+    name: "Borage",
+    latin: "Borago officinalis",
+    family: "Boraginaceae",
+    color: PETAL_PALETTES.borage.body,
+    description:
+      "Cobalt stars, nodding gently.\nWhite crowns around a dark beak.",
+    detail:
+      "An arching, bristly shoot uncoils a nodding scorpioid cyme of vivid blue five-lobed star corollas. Raised notched white faucal scales ring a dark purple-black cone of connivent anthers with erect basal appendages, backed by persistent hairy green calyces and rough ovate leaves.",
+  },
+  {
     type: "gloriosa",
     name: "Gloriosa Lily",
     latin: "Gloriosa superba",
@@ -22,6 +44,17 @@ export const FLOWERS: FlowerInfo[] = [
       "Crisped flame tepals sweeping back.\nSix radiating anthers and a bent style.",
     detail:
       "Six free, strongly reflexed undulate tepals crown a nodding pedicel above a three-lobed superior ovary, six spreading versatile anthers, an abruptly angled trifid style, and tendril-tipped leaves.",
+  },
+  {
+    type: "kangaroo-paw",
+    name: "Red Kangaroo Paw",
+    latin: "Anigozanthos manglesii",
+    family: "Haemodoraceae",
+    color: "#b41f2c",
+    description:
+      "Velvety crimson stalks and emerald claws.\nSix yellow anthers beneath a long green style.",
+    detail:
+      "A velvety crimson scape branches into a one-sided raceme of curved, ventrally split emerald-and-crimson perianths with six reflexed claw-like tepal lobes, six aligned yellow anthers, a long exserted style, developing crimson buds, and a basal equitant fan of sword-like strap leaves.",
   },
   {
     type: "gazania",
@@ -838,6 +871,28 @@ FLOWERS.push({
   detail:
     "Neuter ray flowers and true five-lobed bisexual disk florets sit above two ranks of bracts and opposite, finely divided foliage.",
   color: PETAL_PALETTES.cosmos.body,
+});
+FLOWERS.push({
+  type: "nigella",
+  name: "Love-in-a-Mist",
+  latin: "Nigella damascena",
+  family: "Ranunculaceae",
+  description:
+    "Sky-blue stars floating in green mist.\nA horned pod and twisting styles.",
+  detail:
+    "Five clawed sky-blue petaloid sepals open above a lacy collar of finely dissected involucral bracts, eight two-lipped nectar petals with pseudonectaries, spiraled stamens, and a swollen five-carpellate capsule crowned with twisting styles.",
+  color: PETAL_PALETTES.nigella.body,
+});
+FLOWERS.push({
+  type: "bat-flower",
+  name: "Black Bat Flower",
+  latin: "Tacca chantrieri",
+  family: "Dioscoreaceae",
+  description:
+    "Dark winged bracts outspread.\nLong whiskers cascade below nodding bells.",
+  detail:
+    "Two broad purple-black winged inner bracts and two upright outer bracts frame a nodding umbel of six-parted dark flowers on curved pedicels, with cascading filiform bracteoles, six hooded stamens, a tri-lobed stigma and glossy plicate basal leaves.",
+  color: PETAL_PALETTES["bat-flower"].body,
 });
 FLOWERS.sort(
   (a, b) => FLOWER_TYPES.indexOf(a.type) - FLOWER_TYPES.indexOf(b.type),

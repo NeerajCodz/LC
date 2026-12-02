@@ -21,6 +21,23 @@ export interface FoliageProfile {
 
 /** Cultivar-independent leaf traits; lotus has its own peltate blade generator. */
 export const FOLIAGE: Record<FlowerType, FoliageProfile> = {
+  "jade-vine": {
+    length: 0.54,
+    width: 0.145,
+    color: "#2c6138",
+    leaflets: 3,
+    thickness: 0.011,
+    roughness: 0.34,
+  },
+  borage: {
+    length: 0.94,
+    width: 0.295,
+    color: "#4a6f3d",
+    veinColor: "#94aa73",
+    thickness: 0.012,
+    roughness: 0.84,
+    pubescence: 0.65,
+  },
   gloriosa: {
     length: 0.82,
     width: 0.145,
@@ -28,6 +45,32 @@ export const FOLIAGE: Record<FlowerType, FoliageProfile> = {
     thickness: 0.011,
     parallel: true,
     roughness: 0.42,
+  },
+  "kangaroo-paw": {
+    length: 1.18,
+    width: 0.064,
+    color: "#4f764a",
+    thickness: 0.014,
+    parallel: true,
+    basal: true,
+    roughness: 0.54,
+  },
+  nigella: {
+    length: 0.56,
+    width: 0.24,
+    color: "#4a7740",
+    leaflets: 16,
+    thickness: 0.006,
+    roughness: 0.68,
+  },
+  "bat-flower": {
+    length: 1.06,
+    width: 0.31,
+    color: "#224a2b",
+    veinColor: "#5a8249",
+    thickness: 0.013,
+    basal: true,
+    roughness: 0.36,
   },
   gazania: {
     length: 1.02,

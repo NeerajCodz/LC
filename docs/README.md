@@ -39,5 +39,6 @@ Raw measurement and browser verification artifacts live in `validation/data/`; e
 - [Five-flower realism and documentation refinement](validation/five-flower-realism-validation.md)
 - [Cymes and spikes](validation/cymes-and-spikes-validation.md)
 - [Torenia repair](validation/torenia-repair-validation.md)
+- [Catalog realism review](validation/catalog-realism-validation.md)
 
 Validation records describe the checks, environment and limitations recorded for that change. They do not certify later revisions, every device, measured biological mechanics or scientific identification accuracy. Use [development and verification](development.md) to select and rerun checks for new changes; keep unavailable checks and unmeasured claims explicit.

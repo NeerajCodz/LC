@@ -8,6 +8,8 @@ Run `npm run docs:check` after documentation changes. It checks local Markdown l
 
 ## Specimen verification suites
 
+`bat-flower.spec.ts`, `jade-vine.spec.ts`, `kangaroo-paw.spec.ts`, `nigella.spec.ts` and `borage.spec.ts` exercise Black Bat Flower (`Tacca chantrieri`), Jade Vine (`Strongylodon macrobotrys`), Red Kangaroo Paw (`Anigozanthos manglesii`), Love-in-a-Mist (`Nigella damascena`) and Borage (`Borago officinalis`) through specimen bloom, macro physics, pulse, pause, reduced motion, themes, collection search, canonical redirects and garden selection with WebGPU disabled. `five-new-inspection.spec.ts` captures seven-view specimen and overview anatomy boards for all five species on `/dev/inspection/` when `DEV_INSPECTION=1` (optionally filtered with `SPECIMENS_TO_INSPECT`), alongside their dedicated `*-specimen.test.ts` geometry, portrait, tissue, overview and wind suites.
+
 `gloriosa.spec.ts` exercises Gloriosa Lily (`Gloriosa superba`) through specimen bloom, macro physics, pulse, pause, reduced motion, themes, collection search, canonical redirect and garden selection. `gloriosa-inspection.spec.ts` captures its seven-view specimen and overview anatomy boards on `/dev/inspection/` when `DEV_INSPECTION=1`.
 
 `five-floral-forms.spec.ts` exercises Gazania, Salvia, Nicotiana, Lantana and

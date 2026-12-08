@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1248" height="1248" viewBox="0 0 1248 1248" role="img" aria-labelledby="lc-title lc-description">
+  <title id="lc-title">LC — Living Colors handwriting animation</title>
+  <desc id="lc-description">Olive green uppercase cursive L and C appear in handwriting order, followed by a growing leaf. The finished vector remains visible. Reduced-motion users see the finished logo.</desc>
+  <style>
+    .motion {opacity:0;animation:hide-motion 5.10s steps(1,end) both;}
+    .final {opacity:1;animation:show-final 5.10s steps(1,end) both;}
+    .stroke {fill:none;stroke:#3C5906;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;}
+    @keyframes draw { from {stroke-dashoffset:1;} to {stroke-dashoffset:0;} }
+    @keyframes show-final {from{opacity:0;}to{opacity:1;}}
+    @keyframes hide-motion {from{opacity:1;}to{opacity:0;}}
+    .leaf-grow {transform:scale(0);transform-origin:0 0;animation:grow .78s 4.32s both;}
+    @keyframes grow {0%{transform:scale(0,0);} 35%{transform:scale(.5,.30);} 75%{transform:scale(.91,.85);} 100%{transform:scale(1,1);}}
+    @media(prefers-reduced-motion:reduce){.motion,.final,.stroke,.leaf-grow{animation:none!important;}.motion{opacity:0;}.final{opacity:1;}}
+    .L1 {animation:draw 0.88s 0.12s cubic-bezier(.28,.08,.54,.99) both;}
+    .L2 {animation:draw 0.86s 1.0s cubic-bezier(.28,.08,.54,.99) both;}
+    .L3 {animation:draw 0.75s 1.86s cubic-bezier(.28,.08,.54,.99) both;}
+    .C1 {animation:draw 0.46s 2.61s cubic-bezier(.28,.08,.54,.99) both;}
+    .C2 {animation:draw 0.71s 3.07s cubic-bezier(.28,.08,.54,.99) both;}
+    .C3 {animation:draw 0.54s 3.78s cubic-bezier(.28,.08,.54,.99) both;}
+</style>
+  <defs>
+    <clipPath id="master"><path d="M 463 432 C 350 453 317 520 375 578 C 401 604 436 611 463 606 C 510 473 598 341 678 341 C 778 341 733 476 628 551 C 590 579 548 601 504 615 C 486 658 465 696 442 730 C 516 769 592 816 632 808 C 575 751 595 675 651 601 C 714 516 789 475 852 475 C 923 475 948 548 889 586 C 875 595 860 600 845 602 C 891 579 907 524 874 500 C 832 466 755 529 707 592 C 643 675 637 741 679 794 C 728 854 824 846 906 783 C 932 762 938 717 969 702 C 1001 683 1039 686 1067 669 C 1054 724 1029 762 974 771 C 946 776 931 780 912 795 C 827 865 723 882 654 822 C 611 849 528 795 429 750 C 378 819 315 865 248 864 C 177 863 152 809 195 755 C 242 697 337 688 408 716 C 429 680 446 648 459 620 C 386 624 330 586 327 538 C 323 483 382 439 463 432 Z M 512 599 C 597 568 699 468 707 396 C 714 350 686 343 659 360 C 604 391 552 498 512 599 Z M 396 736 C 333 711 253 717 210 761 C 174 799 191 845 235 849 C 289 857 348 801 396 736 Z M 937 770 C 961 742 990 724 1019 710 C 986 720 956 737 937 770 Z" clip-rule="evenodd"/></clipPath>
+    <clipPath id="letter-l"><path d="M 463 432 C 350 453 317 520 375 578 C 401 604 436 611 463 606 C 510 473 598 341 678 341 C 778 341 733 476 628 551 C 590 579 548 601 504 615 C 486 658 465 696 442 730 C 516 769 592 816 632 808 L 650 804 L 664 816 L 654 822 C 611 849 528 795 429 750 C 378 819 315 865 248 864 C 177 863 152 809 195 755 C 242 697 337 688 408 716 C 429 680 446 648 459 620 C 386 624 330 586 327 538 C 323 483 382 439 463 432 Z M 512 599 C 597 568 699 468 707 396 C 714 350 686 343 659 360 C 604 391 552 498 512 599 Z M 396 736 C 333 711 253 717 210 761 C 174 799 191 845 235 849 C 289 857 348 801 396 736 Z" clip-rule="evenodd"/></clipPath>
+    <clipPath id="stage-L1"><path d="M 463 432 C 350 453 317 520 375 578 C 401 604 436 611 463 606 L 512 599 C 597 568 699 468 707 396 C 714 350 686 343 659 360 L 678 341 C 778 341 733 476 628 551 C 590 579 548 601 504 615 L 459 620 C 386 624 330 586 327 538 C 323 483 382 439 463 432 Z"/></clipPath>
+    <clipPath id="stage-L2"><path d="M 678 341 C 598 341 510 473 463 606 L 459 620 C 446 648 429 680 408 716 L 396 736 C 348 801 289 857 235 849 L 235 864 L 248 864 C 315 865 378 819 429 750 L 442 730 C 465 696 486 658 504 615 L 512 599 C 552 498 604 391 659 360 L 678 341 Z"/></clipPath>
+    <clipPath id="letter-c"><path d="M 632 808 C 575 751 595 675 651 601 C 714 516 789 475 852 475 C 923 475 948 548 889 586 C 875 595 860 600 845 602 C 891 579 907 524 874 500 C 832 466 755 529 707 592 C 643 675 637 741 679 794 C 728 854 824 846 906 783 L 915 776 L 922 787 L 912 795 C 827 865 723 882 654 822 L 632 808 Z" clip-rule="evenodd"/></clipPath>
+  </defs>
+  <rect width="1248" height="1248" fill="#FEF9F3"/>
+  <g class="motion">
+    <g clip-path="url(#master)">
+      <g clip-path="url(#letter-l)">
+      <path class="stroke L1" clip-path="url(#stage-L1)" pathLength="1" stroke-width="36" d="M 463 432 C 395 441 329 486 337 539 C 342 588 397 618 465 613 C 543 608 628 550 677 489 C 710 446 729 394 716 367 C 708 351 694 346 679 346"/>
+      <path class="stroke L2" clip-path="url(#stage-L2)" pathLength="1" stroke-width="76" d="M 679 346 C 630 345 565 411 521 499 C 487 568 473 631 436 698 C 404 758 354 811 298 843 C 275 855 254 858 236 856"/>
+      <path class="stroke L3"  pathLength="1" stroke-width="46" d="M 236 856 C 199 854 178 833 184 795 C 194 758 242 720 296 713 C 345 705 386 718 426 737 C 499 772 588 831 632 818 C 641 816 649 812 654 810"/>
+      </g>
+      <g clip-path="url(#letter-c)">
+      <path class="stroke C1"  pathLength="1" stroke-width="38" d="M 845 602 C 889 586 913 552 907 529 C 905 500 878 483 852 483"/>
+      <path class="stroke C2"  pathLength="1" stroke-width="80" d="M 852 483 C 782 480 711 536 667 590 C 622 645 602 705 628 764 C 639 790 653 804 670 817"/>
+      <path class="stroke C3"  pathLength="1" stroke-width="42" d="M 670 817 C 695 836 729 847 754 846 C 813 849 869 820 913 790"/>
+      </g>
+    </g>
+    <g transform="translate(909 789) rotate(-37)">
+      <g class="leaf-grow">
+        <path transform="rotate(37) translate(-909 -789)" d="M 906 783 C 932 762 938 717 969 702 C 1001 683 1039 686 1067 669 C 1054 724 1029 762 974 771 C 946 776 931 780 912 795 L 902 801 L 898 791 Z M 937 770 C 961 742 990 724 1019 710 C 986 720 956 737 937 770 Z" fill="#3C5906" fill-rule="evenodd"/>
+      </g>
+    </g>
+  </g>
+  <path class="final" d="M 463 432 C 350 453 317 520 375 578 C 401 604 436 611 463 606 C 510 473 598 341 678 341 C 778 341 733 476 628 551 C 590 579 548 601 504 615 C 486 658 465 696 442 730 C 516 769 592 816 632 808 C 575 751 595 675 651 601 C 714 516 789 475 852 475 C 923 475 948 548 889 586 C 875 595 860 600 845 602 C 891 579 907 524 874 500 C 832 466 755 529 707 592 C 643 675 637 741 679 794 C 728 854 824 846 906 783 C 932 762 938 717 969 702 C 1001 683 1039 686 1067 669 C 1054 724 1029 762 974 771 C 946 776 931 780 912 795 C 827 865 723 882 654 822 C 611 849 528 795 429 750 C 378 819 315 865 248 864 C 177 863 152 809 195 755 C 242 697 337 688 408 716 C 429 680 446 648 459 620 C 386 624 330 586 327 538 C 323 483 382 439 463 432 Z M 512 599 C 597 568 699 468 707 396 C 714 350 686 343 659 360 C 604 391 552 498 512 599 Z M 396 736 C 333 711 253 717 210 761 C 174 799 191 845 235 849 C 289 857 348 801 396 736 Z M 937 770 C 961 742 990 724 1019 710 C 986 720 956 737 937 770 Z" fill="#3C5906" fill-rule="evenodd"/>
+</svg>

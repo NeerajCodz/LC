@@ -1,0 +1,427 @@
+{
+  "baseline": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "files": [
+    {
+      "class": "app-source-and-font-imports",
+      "git_blob": "8d56db94e9fbb72016bde3f3408da1f3ed3fa5c5",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "app/layout.tsx",
+      "release": "unresolved",
+      "sha256": "f30e1d7e01251b8867e6f20d6e6eddb901007ceba794d9f3175bb74183c709f6"
+    },
+    {
+      "class": "lucide-derived-emblem",
+      "git_blob": "8d4a7bee08d8c05854713b76fb5185c2f5168503",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "app/icon.svg",
+      "release": "unresolved",
+      "sha256": "dd68f1e8584437fa52853a8152936abca842de757dc2bad6633d51643aa372b2"
+    },
+    {
+      "class": "procedural-engine-code",
+      "git_blob": "3c5f5e025d025f3849ba6fd7b576021d531ec509",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "lib/three/geometry.ts",
+      "release": "unresolved",
+      "sha256": "7a2f746e46b76fc9e53fcb8d8d89b965255452370018cfa611dd48b0ecb191e6"
+    },
+    {
+      "class": "material-code",
+      "git_blob": "d623bc41f83ed4a591610951e61781825e768dbe",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "lib/three/materials.ts",
+      "release": "unresolved",
+      "sha256": "c4dd0311c73064304fd7a9fe3d908bab70d8b0a08ed5aea15e7afb64034321c9"
+    },
+    {
+      "class": "shader-code",
+      "git_blob": "ddf2d2fdf9e8399531edfb61a5f82817c4b9efcb",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "lib/gpu/shaders/petal-tissue.wgsl",
+      "release": "unresolved",
+      "sha256": "95abbbccfa86c59564eb37dd4aa15c5a7583ba9fa5d31bd2f4e11d702160b30c"
+    },
+    {
+      "class": "shader-code",
+      "git_blob": "713b626653e38b3145d1f88f62cf00fdf9d21171",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "lib/gpu/shaders/studio-lighting.wgsl",
+      "release": "unresolved",
+      "sha256": "e5d8d1cb4eedac4dfda5d3b970c846f646713011846df34a2cb3ecf9f9f2d3ff"
+    },
+    {
+      "class": "species-definition",
+      "git_blob": "977595e6321291e96325026c29d1fb0517c9c980",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "components/flowers/rose/Rose.tsx",
+      "release": "unresolved",
+      "sha256": "e6c371530f023b02d9e8a42793a806522e20b11c4e264dcd7bead7cc1cb89054"
+    },
+    {
+      "class": "species-definition",
+      "git_blob": "0e03098fbae0c5e665c89893b5696974992063c2",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "components/flowers/rose/roseStructure.ts",
+      "release": "unresolved",
+      "sha256": "b0bebc188406f563933379420922d70a239135805c186786751221a273164e02"
+    },
+    {
+      "class": "species-definition",
+      "git_blob": "917db1b6e105a6da2a2f810d98ca5a820371f799",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "components/flowers/borage/Borage.tsx",
+      "release": "unresolved",
+      "sha256": "cebba2bf1aeaa35f666c19ad7082ea994269d8cf28c53063e733614c7b068e4a"
+    },
+    {
+      "class": "species-definition",
+      "git_blob": "f902d7e5d68eb26951b857bc380a074e09bcc508",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "components/flowers/borage/borageGeometry.ts",
+      "release": "unresolved",
+      "sha256": "7a2b4f1568d275622f459989323d2e20cf9efde510fa60df15d47eded8e86842"
+    },
+    {
+      "class": "reference-citations-not-permissions",
+      "git_blob": "d81cbd149c96f801758806bdd8e0b0090b1b5625",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "docs/botanical-references.md",
+      "release": "unresolved",
+      "sha256": "7046dd4cab2021b0d8b7e7ab2a8fab8fd526ab9171b558804147929da6243c60"
+    },
+    {
+      "class": "documentation",
+      "git_blob": "5aa7eee9f2deb253e355189e93e767bc9d42cd54",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "docs/development.md",
+      "release": "unresolved",
+      "sha256": "5ea642cc2d946fe0c9823e4e19f37d4dfb7ac98f395a90be45f791b1ee9a818b"
+    },
+    {
+      "class": "taxonomy-transform-code",
+      "git_blob": "ab01bd6dbe2bdc60d5f5917b357d10219604e561",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "scripts/flower_inventory.py",
+      "release": "unresolved",
+      "sha256": "c428ac3ff965b626d55f2b5cc32bf0c2aabd3c8d4da2fb33e88eeafe7d485e4c"
+    },
+    {
+      "class": "taxonomy-derived-manifest",
+      "git_blob": "63f22290513e5460330f4f7474e0d5056abb8a79",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "data/taxonomy/inventory.json",
+      "release": "unresolved",
+      "sha256": "a2570f4f73560e6eb400a759815091af13235a9cc141c349917fd3b987991e9c"
+    },
+    {
+      "class": "taxonomy-derived-document",
+      "git_blob": "f85105b5bf315332d8689d78aae21305a5243109",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "docs/FLOWERS.md",
+      "release": "unresolved",
+      "sha256": "bc6de815e0f3e4c30e78dbccd400ece0b6259528b04a10c69997ee82b94ec9be"
+    },
+    {
+      "class": "third-party-code-patch",
+      "git_blob": "63dc8cf0a8a63a2de0e7589a59a3355dc4c585f8",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "scripts/patch-fiber.mjs",
+      "release": "unresolved",
+      "sha256": "4e68d12b36ef14ad50fe488d7471de296f278ffb24296d2ccab18f43c74aea97"
+    },
+    {
+      "class": "dependency-declarations",
+      "git_blob": "d1db251d7dca9f7e736918a2867255f6553d2d0a",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "package.json",
+      "release": "unresolved",
+      "sha256": "c0fef69393db63a9e8beb0ceb306ea91ad7d010e666f455c5fb67a6406ca0be0"
+    },
+    {
+      "class": "locked-dependency-input",
+      "git_blob": "fc2490fd519d38fee7f31f2c5701d72ac0a6d61b",
+      "ownership": "unverified; tracked history is not an inbound grant",
+      "path": "pnpm-lock.yaml",
+      "release": "unresolved",
+      "sha256": "27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b"
+    }
+  ],
+  "font_edges": [
+    {
+      "css": "400.css",
+      "files": [
+        {
+          "path": "files/manrope-cyrillic-400-normal.woff",
+          "sha256": "377eaffaf00d2fe381870f08f098e3ad266618253c9d4197647b89816784e49c"
+        },
+        {
+          "path": "files/manrope-cyrillic-400-normal.woff2",
+          "sha256": "5a987d1484070f1ea54de7c10ebfa4057a18e379361dbe5fd5c4fa4c2d95ef39"
+        },
+        {
+          "path": "files/manrope-cyrillic-ext-400-normal.woff",
+          "sha256": "2ba8c74e257f85e4462880a1bf39ca3db270b11923d14a674080ef8f6289a7da"
+        },
+        {
+          "path": "files/manrope-cyrillic-ext-400-normal.woff2",
+          "sha256": "2888616ddce6d7a011b083bc27527df3313f1df71dc54fd752a83f347f4e8e29"
+        },
+        {
+          "path": "files/manrope-greek-400-normal.woff",
+          "sha256": "b1ef144fe025cbadcfb7880bc611535586d7f45461e7add7305ea2ea9ccad6ed"
+        },
+        {
+          "path": "files/manrope-greek-400-normal.woff2",
+          "sha256": "47f1b5621859a25df69ec1f1c7ed0ca3aadc3eccd1770c6e89cd5af06f1a0bf8"
+        },
+        {
+          "path": "files/manrope-latin-400-normal.woff",
+          "sha256": "1bf66c29a29f1b71d507cb97fc138cd130b856ed05b55decd3a2944b413cb636"
+        },
+        {
+          "path": "files/manrope-latin-400-normal.woff2",
+          "sha256": "849290ef12a2eeb9af5c11924120d11aa4ae8b435ed3347d7fc8bc240c293ca3"
+        },
+        {
+          "path": "files/manrope-latin-ext-400-normal.woff",
+          "sha256": "143798f65cc631e6af5a77f0d34a2597bbef1ff1b24b73f6e6b12c2a79ebeb14"
+        },
+        {
+          "path": "files/manrope-latin-ext-400-normal.woff2",
+          "sha256": "72c5354a6f814f3bd38dc3d8caee774f7557b301e69d8428e677b7b73d58d9ee"
+        },
+        {
+          "path": "files/manrope-vietnamese-400-normal.woff",
+          "sha256": "1d4631ba5036c35a61c5e342f06d4ffffab85ac0e800fda9e0ceff8ef19aebea"
+        },
+        {
+          "path": "files/manrope-vietnamese-400-normal.woff2",
+          "sha256": "dcb0ae6367203b04f930051188cbe02e8096c42db99d5ab6b77f16287fb4fa1b"
+        }
+      ],
+      "meaning": "CSS references only, not a production bundle manifest",
+      "package": "@fontsource/manrope",
+      "sha256": "e85f44db1301d56d40b6ff18bb8ac96273ab06fae6a5cb587ede78ea04a44339"
+    },
+    {
+      "css": "500.css",
+      "files": [
+        {
+          "path": "files/manrope-cyrillic-500-normal.woff",
+          "sha256": "5e86bae45417edeebd782a31adccfaa811e938fe93099cbe4b7991e7d74e0847"
+        },
+        {
+          "path": "files/manrope-cyrillic-500-normal.woff2",
+          "sha256": "ab67a6d3a3fc134b74e966f10de67b1ae07c1c29fd7ebb6cb0705488f1128e22"
+        },
+        {
+          "path": "files/manrope-cyrillic-ext-500-normal.woff",
+          "sha256": "9a428f1c2013cc26132f6b6de109721626683c0fe67178961de1877b5bb439cc"
+        },
+        {
+          "path": "files/manrope-cyrillic-ext-500-normal.woff2",
+          "sha256": "982fbeabb101d46163cb1db8898559cca01871076f9518601ffc86d06a896801"
+        },
+        {
+          "path": "files/manrope-greek-500-normal.woff",
+          "sha256": "5bb4928d86ca19d24b2b2fd9f2cb5e8080acad32ef5d6b2f9bf1abc1d65afa38"
+        },
+        {
+          "path": "files/manrope-greek-500-normal.woff2",
+          "sha256": "68c1619731941dd395b6b2c1ac05d2588815758eabcd5785cf579b10e9a94d27"
+        },
+        {
+          "path": "files/manrope-latin-500-normal.woff",
+          "sha256": "c805ac8fd73fb95ddba74e624500c7d7d9a8ec6434d723bb6a9b76173c9e41b4"
+        },
+        {
+          "path": "files/manrope-latin-500-normal.woff2",
+          "sha256": "19874318747181a650eda439c37955220b849d9c4797c9e0718ee67d4bf929bc"
+        },
+        {
+          "path": "files/manrope-latin-ext-500-normal.woff",
+          "sha256": "f350e57f7de487eafb00f3dfc0ba0389670f929fe3c23d7ced337d94179291ac"
+        },
+        {
+          "path": "files/manrope-latin-ext-500-normal.woff2",
+          "sha256": "40787d0c2ff6301cb60b504b6c7a2518c5e0104e6f0f5329c14536d6ed1b884d"
+        },
+        {
+          "path": "files/manrope-vietnamese-500-normal.woff",
+          "sha256": "969fa71a32335bd8c326fa00391d909d01498bfa2c67d0b182e859e5c079e737"
+        },
+        {
+          "path": "files/manrope-vietnamese-500-normal.woff2",
+          "sha256": "33f057ea61fa597818617de3b9f66a5a3955fc1b0047e17b0f4887a975c6c732"
+        }
+      ],
+      "meaning": "CSS references only, not a production bundle manifest",
+      "package": "@fontsource/manrope",
+      "sha256": "9bf23a9b65eb564838e5f9344ed7e342957ec8820f12dad29315ec5bfc4ef36d"
+    },
+    {
+      "css": "300.css",
+      "files": [
+        {
+          "path": "files/cormorant-garamond-cyrillic-300-normal.woff",
+          "sha256": "3c26d7447c04f0da3e27fcf34ae90ecd5091f7d1a40c68d0e15374d9cca181c2"
+        },
+        {
+          "path": "files/cormorant-garamond-cyrillic-300-normal.woff2",
+          "sha256": "f892c7e0f8d9953af1119b6db5542b01860d467b3377b3859a4c477ad0e90353"
+        },
+        {
+          "path": "files/cormorant-garamond-cyrillic-ext-300-normal.woff",
+          "sha256": "cd0be1e75089fff915f49f5885f2269ac112c1c1bfa6266650c9867ea8367a0a"
+        },
+        {
+          "path": "files/cormorant-garamond-cyrillic-ext-300-normal.woff2",
+          "sha256": "b53d6bd5290a7ea963caff6102f36f88ab069e29399abc998f295609eb0ab38d"
+        },
+        {
+          "path": "files/cormorant-garamond-latin-300-normal.woff",
+          "sha256": "7e0ceef064d516c531f4634b93ccd035bfefec833f7c03c500c284f12c777d77"
+        },
+        {
+          "path": "files/cormorant-garamond-latin-300-normal.woff2",
+          "sha256": "8973d65ce70fb03cee5788acbcc36bc9e74bda2227bbef99f26c826514cc79f7"
+        },
+        {
+          "path": "files/cormorant-garamond-latin-ext-300-normal.woff",
+          "sha256": "239ac4df9a06b302e6dd4fd7512b3e067d3ca002b27d136b66c95d5d5be5d2ba"
+        },
+        {
+          "path": "files/cormorant-garamond-latin-ext-300-normal.woff2",
+          "sha256": "7e86fb56e35ccb1ecc5d71110d9097ef9132bce69b6a296528f05f25aa1657d2"
+        },
+        {
+          "path": "files/cormorant-garamond-vietnamese-300-normal.woff",
+          "sha256": "96549681fc96c92449c400cc509b74b3a6aa1fbb4f7881587d3fbc236ffb9453"
+        },
+        {
+          "path": "files/cormorant-garamond-vietnamese-300-normal.woff2",
+          "sha256": "69385da0768a18063115f170ca9dc2eb088894131ed3d22f641301b48b1c2319"
+        }
+      ],
+      "meaning": "CSS references only, not a production bundle manifest",
+      "package": "@fontsource/cormorant-garamond",
+      "sha256": "06ee45983527ad49568720042ab70d794f37ee8684d694075277c4c09a3de8e0"
+    },
+    {
+      "css": "400-italic.css",
+      "files": [
+        {
+          "path": "files/cormorant-garamond-cyrillic-400-italic.woff",
+          "sha256": "0fbe68f0ae86850291607fed0654535ca0e4e59774f2083be8e6a2b0838330fe"
+        },
+        {
+          "path": "files/cormorant-garamond-cyrillic-400-italic.woff2",
+          "sha256": "109ce34012f204b9794f2fa2e8e6fdff52b156636cd5da86d86ae7142b48aa03"
+        },
+        {
+          "path": "files/cormorant-garamond-cyrillic-ext-400-italic.woff",
+          "sha256": "c144b6b4715551b519a4fa74e9010c212b3891d07778e5ccc462dcea780b2bb9"
+        },
+        {
+          "path": "files/cormorant-garamond-cyrillic-ext-400-italic.woff2",
+          "sha256": "91b622f3d9d90c295a5667852858e85493586e5950a3b6c052dc275e6ea49f77"
+        },
+        {
+          "path": "files/cormorant-garamond-latin-400-italic.woff",
+          "sha256": "337d07118277acbf5a0eb19c602aaf917b2485585360f2c7139ce42d9d4e6cc1"
+        },
+        {
+          "path": "files/cormorant-garamond-latin-400-italic.woff2",
+          "sha256": "e48e58027030df56869b795ca6f19b7012158275f7ad7cde1900b4a0b68d02e2"
+        },
+        {
+          "path": "files/cormorant-garamond-latin-ext-400-italic.woff",
+          "sha256": "2697e1ecd11cd30adf57e52f7571bf821c92719fd7c471cea1d7a178cf39d3a1"
+        },
+        {
+          "path": "files/cormorant-garamond-latin-ext-400-italic.woff2",
+          "sha256": "96ec6109d044a8f2b279937499923fc0435db3e6bd91ce4cb1fd806d566378b9"
+        },
+        {
+          "path": "files/cormorant-garamond-vietnamese-400-italic.woff",
+          "sha256": "b6c8a02deaec45a9e558be98b4666732041665cccf4779e791d075a8a1992412"
+        },
+        {
+          "path": "files/cormorant-garamond-vietnamese-400-italic.woff2",
+          "sha256": "4a82e13d26b06c46839898021bb511623f9b73779b4ded1ef60e11df2b136426"
+        }
+      ],
+      "meaning": "CSS references only, not a production bundle manifest",
+      "package": "@fontsource/cormorant-garamond",
+      "sha256": "e60281a0609eb8905e0c359fca97e63187e9f45bc4497b8afa064895018c1da4"
+    }
+  ],
+  "limits": [
+    "No permissions, authorship or output licensing inferred from tracking, metadata or citations.",
+    "No generated asset or capture included; no release bundle inspected.",
+    "Missing package notice remains unresolved; metadata is not a replacement."
+  ],
+  "packages": [
+    {
+      "declared_license": "MIT",
+      "manifest_sha256": "56403e5c6be3aafeb71240ea2b9def8a9a1862c0bcc3e8a3f431680ebecb619e",
+      "name": "three",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        }
+      ],
+      "release": "unresolved: notice/inclusion check required per distributable",
+      "version": "0.185.0"
+    },
+    {
+      "declared_license": "ISC",
+      "manifest_sha256": "e5b531dd3375ab4fb6d5d0da97e6d3aede160a05f65d4d9fbd9d76f6b5d73814",
+      "name": "lucide-react",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+        }
+      ],
+      "release": "unresolved: notice/inclusion check required per distributable",
+      "version": "1.43.0"
+    },
+    {
+      "declared_license": "MIT",
+      "manifest_sha256": "55c4839a93229f0592357355c66db8dcfa50247a0d1c2201c4b316fa4515d62a",
+      "name": "@react-three/fiber",
+      "notice_files": [],
+      "release": "unresolved: notice/inclusion check required per distributable",
+      "version": "9.7.0"
+    },
+    {
+      "declared_license": "OFL-1.1",
+      "manifest_sha256": "04c7292203728e08e809598cad87b716a3f9dcb2882e5ad3fe75c0d7bffce749",
+      "name": "@fontsource/manrope",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "d826ab6583b12c26807d8716a545bdbbb672df04f48608a364ba9efdbe501c30"
+        }
+      ],
+      "release": "unresolved: notice/inclusion check required per distributable",
+      "version": "5.3.0"
+    },
+    {
+      "declared_license": "OFL-1.1",
+      "manifest_sha256": "40c8ed840753ab213b7f07c3cc835d1075b6ad345ace39f729759abd18b385f7",
+      "name": "@fontsource/cormorant-garamond",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73"
+        }
+      ],
+      "release": "unresolved: notice/inclusion check required per distributable",
+      "version": "5.3.0"
+    }
+  ],
+  "scope": "18 selected source files, five exact installed packages and four imported CSS files; partial, not full inventory"
+}

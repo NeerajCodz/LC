@@ -1,0 +1,96 @@
+name: BAS-005 frozen CPU evidence
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths: ['.github/workflows/bas005-frozen-cpu.yml']
+permissions:
+  contents: read
+jobs:
+  frozen-cpu:
+    if: github.repository == 'NeerajCodz/LC' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/bas005-frozen-cpu'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: 6c3604f3b660f96d1cb708fa9261b44c0e8a78d5
+          path: frozen
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: 85eab4db7cf42b8b112a6c710e5119e2d7d82291
+          path: receipts
+          persist-credentials: false
+          sparse-checkout: tests/evidence/tickets
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.22.3'
+      - name: Check frozen inputs and install with lifecycle scripts
+        working-directory: frozen
+        run: |
+          test "$(git rev-parse HEAD)" = 6c3604f3b660f96d1cb708fa9261b44c0e8a78d5
+          test "$(git rev-parse HEAD^{tree})" = 45c9666a11dc78126da860bbe083c381940292fa
+          (cd ../receipts/tests/evidence/tickets/BAS-001 && sha256sum -c SHA256SUMS)
+          jq -r '.sourceSHA256 | to_entries[] | "\(.value)  \(.key)"' ../receipts/tests/evidence/tickets/BAS-005/run-manifest.json | sha256sum -c -
+          npm install -g pnpm@10.28.2 --no-audit --no-fund
+          test "$(node -v)" = v24.22.3
+          test "$(pnpm -v)" = 10.28.2
+          pnpm install --frozen-lockfile --ignore-scripts=false
+          node -e 'const a=require("node:assert/strict");a.equal(require("typescript/package.json").version,"6.0.2");a.equal(require("typescript").version,"6.0.3");a.equal(require("tsx/package.json").version,"4.23.13")'
+          node -e 'const fs=require("fs"),p=require("path");for(const n of ["esm","cjs.dev","cjs.prod"])if(!fs.readFileSync(p.join(p.dirname(require.resolve("@react-three/fiber/package.json")),"dist/react-three-fiber."+n+".js"),"utf8").includes("run().catch(setError);"))process.exit(1)'
+          git diff --exit-code
+      - name: Capture both prescribed commands independently
+        working-directory: frozen
+        shell: bash
+        run: |
+          mkdir ../result
+          capture() {
+            local id=$1; shift
+            local rc=0
+            date -u +%FT%T.%NZ > "../result/$id.start"
+            "$@" > "../result/$id.stdout" 2> "../result/$id.stderr" || rc=$?
+            date -u +%FT%T.%NZ > "../result/$id.end"
+            echo "$rc" > "../result/$id.exit"
+          }
+          capture benchmark pnpm exec tsx scripts/benchmark-petal-physics.ts gazania,salvia,nicotiana,lantana,echinacea
+          capture behavior pnpm exec tsx --test tests/five-floral-forms-catalog.test.ts tests/five-floral-forms-dynamics.test.ts tests/petal-dynamics.test.ts
+          echo "benchmark: $(cat ../result/benchmark.exit); behavior: $(cat ../result/behavior.exit)"
+          test "$(cat ../result/benchmark.exit)" = 0 && test "$(cat ../result/behavior.exit)" = 0
+      - name: Independently replay trajectory; validate timing matrix
+        working-directory: frozen
+        run: |
+          d=tests/evidence/tickets/BAS-005
+          mkdir -p "$d/equivalence"
+          cp "../receipts/$d/"{checkpoints.ts,verify.mjs} "$d/"
+          cp ../result/benchmark.stdout "$d/cpu-baseline.json"
+          node --import tsx "$d/checkpoints.ts"
+          node "$d/verify.mjs"
+          cp -r "$d/equivalence" ../result/replay
+          node --import tsx "$d/checkpoints.ts"
+          diff -qr ../result/replay "$d/equivalence"
+          # Cross-host exact float digests are descriptive, not a tolerance.
+          for f in "$d"/equivalence/*.json; do
+            fields='{revision,sha256,slug,budget,nodes,stepSeconds,steps,time,forces,rest,stateEncoding}'
+            diff <(jq -S "$fields" "$f") <(jq -S "$fields" "../receipts/$f")
+          done
+          git diff --exit-code
+      - name: Upload narrow CPU receipts even on command failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: bas005-frozen-cpu
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            result/benchmark.stdout
+            result/benchmark.stderr
+            result/benchmark.exit
+            result/benchmark.start
+            result/benchmark.end
+            result/behavior.stdout
+            result/behavior.stderr
+            result/behavior.exit
+            result/behavior.start
+            result/behavior.end
+            result/replay/*.json

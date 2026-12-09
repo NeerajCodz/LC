@@ -1,0 +1,772 @@
+
+$ git rev-parse HEAD
+6c3604f3b660f96d1cb708fa9261b44c0e8a78d5
+
+$ git rev-parse 6c3604f3b660f96d1cb708fa9261b44c0e8a78d5\^\{tree\}
+45c9666a11dc78126da860bbe083c381940292fa
+
+$ git diff --exit-code 6c3604f3b660f96d1cb708fa9261b44c0e8a78d5 -- . :\(exclude\)tests/evidence/tickets/BAS-001
+
+$ git ls-files --others --exclude-standard -- . :\(exclude\)tests/evidence/tickets/BAS-001
+
+$ git --version
+git version 2.56.1
+
+$ bash --version
+GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)
+Copyright (C) 2022 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+
+This is free software; you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+$ uname -srm
+Linux 6.18.64 x86_64
+
+$ cat /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+$ sha256sum --version
+sha256sum (GNU coreutils) 9.7
+Packaged by Debian (9.7-3)
+Copyright (C) 2025 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+Written by Ulrich Drepper, Scott Miller, and David Madore.
+
+$ node --version
+v24.22.3
+
+$ node -p JSON.stringify\(\{platform:process.platform\,arch:process.arch\,versions:process.versions\}\)
+{"platform":"linux","arch":"x64","versions":{"node":"24.22.3","acorn":"8.18.0","ada":"4.0.0","amaro":"1.1.11","ares":"1.34.9","brotli":"1.2.1","cldr":"48.0","icu":"78.3","llhttp":"9.4.4","merve":"1.2.2","modules":"137","napi":"10","nbytes":"0.1.4","ncrypto":"0.0.1","nghttp2":"1.70.0","nghttp3":"","ngtcp2":"","openssl":"3.5.9","simdjson":"4.6.11","simdutf":"6.4.0","sqlite":"3.54.1","tz":"2026e","undici":"7.30.2","unicode":"17.0","uv":"1.52.1","uvwasi":"0.0.23","v8":"13.6.233.17-node.63","zlib":"1.3.2.1-motley-285e94b","zstd":"1.5.7"}}
+
+$ pnpm --version
+10.28.2
+
+$ npm --version
+11.21.3
+
+$ grep -A3 \^\ \ .@typescript/typescript6@6.0.2 pnpm-lock.yaml
+  '@typescript/typescript6@6.0.2':
+    resolution: {integrity: sha512-mbCddXd+jm7hfx7w2YU64/Av4/NqqeG3GoRZgxPcgoTxYjhrcfJRw9ULch71SS4G+Q3bOXFhRvPqjguN0Hyp5w==}
+    hasBin: true
+
+--
+  '@typescript/typescript6@6.0.2':
+    dependencies:
+      '@typescript/old': typescript@6.0.3
+
+
+$ node -p JSON.stringify\(\{specifier:require\(\"./package.json\"\).devDependencies.typescript\,installed:require\(\"typescript/package.json\"\).version\,parser:require\(\"typescript\"\).version\}\)
+{"specifier":"npm:@typescript/typescript6@^6.0.2","installed":"6.0.2","parser":"6.0.3"}
+
+$ sha256sum package.json pnpm-lock.yaml lib/flowers/types.ts lib/flowers/catalog.ts README.md docs/development.md playwright.config.ts
+c0fef69393db63a9e8beb0ceb306ea91ad7d010e666f455c5fb67a6406ca0be0  package.json
+27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b  pnpm-lock.yaml
+88130e94d311e6dc77c1491966ec635df6c975014b1c81bbd78d2a6754689c81  lib/flowers/types.ts
+fa218dc7d9dc892948f4f0538102d2ac4009c1048b61f71abfb7a956c4ecacc2  lib/flowers/catalog.ts
+5ef726fe5ce4089b3d1cdeaaa62cca6920525a7d2285096787ff2ebcaec5da3a  README.md
+5ea642cc2d946fe0c9823e4e19f37d4dfb7ac98f395a90be45f791b1ee9a818b  docs/development.md
+f0c7f143aa2597a38d4a5a8bdbd6cc86ed4b45dfccf8588a463e2bd2abb5393c  playwright.config.ts
+
+$ node -p JSON.stringify\(require\(\"./package.json\"\)\,null\,2\)
+{
+  "name": "living-colors",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "postinstall": "node scripts/patch-fiber.mjs",
+    "dev": "next dev --port 1607",
+    "build": "next build",
+    "start": "next start --port 1607",
+    "lint": "eslint .",
+    "docs:check": "node scripts/check-documentation.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:browser": "playwright test",
+    "test:browser:isolated": "tsx scripts/test-browser-isolated.ts",
+    "test:gpu": "tsx --test tests/gpu/*.test.mts",
+    "flowers:inventory": "tsx scripts/export-flower-catalog.ts && python scripts/flower_inventory.py",
+    "flowers:check": "tsx scripts/export-flower-catalog.ts && python scripts/flower_inventory.py --check",
+    "test:taxonomy": "python -m unittest discover -s tests/taxonomy -p test_*.py",
+    "check:shaders": "vgpu check lib/gpu/shaders/petal-tissue.wgsl --require-validation && vgpu check lib/gpu/shaders/studio-lighting.wgsl --require-validation"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/manrope": "^5.3.0",
+    "@react-three/drei": "10.7.8",
+    "@react-three/fiber": "9.7.0",
+    "@react-three/postprocessing": "3.1.1",
+    "lucide-react": "1.43.0",
+    "next": "16.3.4",
+    "postprocessing": "6.39.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "three": "0.185.0",
+    "vgpu": "0.4.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0-alpha-2026-10-08",
+    "@types/node": "26.5.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@types/three": "0.185.4",
+    "@typescript/native": "npm:typescript@7.0.2",
+    "@vgpu/wgsl": "0.4.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.3.4",
+    "prettier": "^3.9.6",
+    "tsx": "4.23.13",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}
+
+$ sed -n 1\,/\^packages:\$/p pnpm-lock.yaml
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@fontsource/cormorant-garamond':
+        specifier: ^5.3.0
+        version: 5.3.0
+      '@fontsource/manrope':
+        specifier: ^5.3.0
+        version: 5.3.0
+      '@react-three/drei':
+        specifier: 10.7.8
+        version: 10.7.8(@react-three/fiber@9.7.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(three@0.185.0))(@types/react@19.2.18)(@types/three@0.185.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(three@0.185.0)
+      '@react-three/fiber':
+        specifier: 9.7.0
+        version: 9.7.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(three@0.185.0)
+      '@react-three/postprocessing':
+        specifier: 3.1.1
+        version: 3.1.1(@react-three/fiber@9.7.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(three@0.185.0))(@types/three@0.185.4)(postprocessing@6.39.4(three@0.185.0))(react@19.2.8)(three@0.185.0)
+      lucide-react:
+        specifier: 1.43.0
+        version: 1.43.0(react@19.2.8)
+      next:
+        specifier: 16.3.4
+        version: 16.3.4(@babel/core@7.29.7)(@playwright/test@1.65.0-alpha-2026-10-08)(@types/node@26.5.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      postprocessing:
+        specifier: 6.39.4
+        version: 6.39.4(three@0.185.0)
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+      react-dom:
+        specifier: 19.2.8
+        version: 19.2.8(react@19.2.8)
+      three:
+        specifier: 0.185.0
+        version: 0.185.0
+      vgpu:
+        specifier: 0.4.1
+        version: 0.4.1(three@0.185.0)
+    devDependencies:
+      '@playwright/test':
+        specifier: 1.65.0-alpha-2026-10-08
+        version: 1.65.0-alpha-2026-10-08
+      '@types/node':
+        specifier: 26.5.0
+        version: 26.5.0
+      '@types/react':
+        specifier: 19.2.18
+        version: 19.2.18
+      '@types/react-dom':
+        specifier: 19.2.7
+        version: 19.2.7(@types/react@19.2.18)
+      '@types/three':
+        specifier: 0.185.4
+        version: 0.185.4
+      '@typescript/native':
+        specifier: npm:typescript@7.0.2
+        version: typescript@7.0.2
+      '@vgpu/wgsl':
+        specifier: 0.4.1
+        version: 0.4.1(@vgpu/adapter-node@0.4.1)
+      eslint:
+        specifier: ^9.39.5
+        version: 9.39.5
+      eslint-config-next:
+        specifier: 16.3.4
+        version: 16.3.4(@typescript-eslint/parser@8.70.0(@typescript/typescript6@6.0.2)(eslint@9.39.5))(@typescript/typescript6@6.0.2)(eslint@9.39.5)
+      prettier:
+        specifier: ^3.9.6
+        version: 3.9.6
+      tsx:
+        specifier: 4.23.13
+        version: 4.23.13
+      typescript:
+        specifier: npm:@typescript/typescript6@^6.0.2
+        version: '@typescript/typescript6@6.0.2'
+
+packages:
+
+$ pnpm list --depth 0
+Legend: production dependency, optional only, dev only
+
+living-colors@1.0.0 <checkout> (PRIVATE)
+
+dependencies:
+@fontsource/cormorant-garamond 5.3.0
+@fontsource/manrope 5.3.0
+@react-three/drei 10.7.8
+@react-three/fiber 9.7.0
+@react-three/postprocessing 3.1.1
+lucide-react 1.43.0
+next 16.3.4
+postprocessing 6.39.4
+react 19.2.8
+react-dom 19.2.8
+three 0.185.0
+vgpu 0.4.1
+
+devDependencies:
+@playwright/test 1.65.0-alpha-2026-10-08
+@types/node 26.5.0
+@types/react 19.2.18
+@types/react-dom 19.2.7
+@types/three 0.185.4
+@typescript/native npm:typescript@7.0.2
+@vgpu/wgsl 0.4.1
+eslint 9.39.5
+eslint-config-next 16.3.4
+prettier 3.9.6
+tsx 4.23.13
+typescript npm:@typescript/typescript6@6.0.2
+
+$ grep -nE 1607\|webServer\|command: playwright.config.ts
+7:  use: { baseURL: "http://localhost:1607", trace: "retain-on-failure" },
+18:  webServer: {
+19:    command: "npm run dev",
+20:    url: "http://localhost:1607",
+
+$ grep -nE -- --port\|Next.js\ 22\|Use\ Node.js\|port\ 1607\|\\\*\\\*1607\\\*\\\* package.json docs/development.md
+package.json:8:    "dev": "next dev --port 1607",
+package.json:10:    "start": "next start --port 1607",
+docs/development.md:22:species-filtered production benchmark on port 1607.
+docs/development.md:82:costs. Use the same isolated browser runner and port 1607 described below.
+docs/development.md:114:Use Node.js 22.12 or newer. The checked-in lockfile uses pnpm 10.28.2:
+docs/development.md:129:Open [http://localhost:1607/](http://localhost:1607/). Development, production, and Playwright all use **1607**. If it is occupied, inspect/reuse the app already running there, or stop that app before switching development/production modes. Do not fall back to another port. Keep the pnpm lockfile as the repository's canonical dependency lockfile.
+docs/development.md:180:On a memory-constrained host, serialize GPU checks with `--workers=1` and run each browser file separately for each project. This gives each file a fresh browser while preserving every case and assertion. Collect a JSON report and exit status for every file; account for all tests rather than treating a passing rerun as a completed sweep. Include all development inspection suites and the separate readiness coverage with `DEV_INSPECTION=1` against the development server, with no species filter; use the discovered inspection matrix described below. Production and development checks both use port 1607.
+
+$ node tests/evidence/tickets/BAS-001/contracts.mjs
+{
+  "expected": {
+    "dev": "next dev --port 1607",
+    "start": "next start --port 1607",
+    "use.baseURL": "http://localhost:1607",
+    "webServer.url": "http://localhost:1607",
+    "webServer.command": "npm run dev"
+  },
+  "actual": {
+    "dev": "next dev --port 1607",
+    "start": "next start --port 1607",
+    "use.baseURL": "http://localhost:1607",
+    "webServer.command": "npm run dev",
+    "webServer.url": "http://localhost:1607"
+  },
+  "portOrCommandDrift": [],
+  "missingTrackedMapAnchors": []
+}
+
+$ node --test tests/evidence/tickets/BAS-001/inventory.test.mjs
+✔ parses literal and pushed rows and source order (5.785536ms)
+✔ reports all four classes of discrepancy (4.746611ms)
+✔ rejects FLOWERS.pop(); (1.892797ms)
+✔ rejects const a=FLOWERS; (0.936949ms)
+✔ rejects if (true) FLOWERS.push({type:"a"}); (1.513684ms)
+✔ rejects FLOWERS.sort(()=>0); (1.231206ms)
+✔ rejects FLOWERS.push({...x,type:"b"}); (0.827634ms)
+✔ rejects FLOWERS.push({type:x}); (0.833232ms)
+✔ rejects FLOWERS.push({type:"b",["type"]:x}); (0.973104ms)
+✔ rejects FLOWERS.push({type:"b",type:"a"}); (0.740682ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 388.087783
+
+$ node tests/evidence/tickets/BAS-001/inventory.mjs > inventory.json
+
+$ cat /tmp/tmp.X5Ld39GeAy/inventory.json
+{
+  "parser": "6.0.3",
+  "ok": true,
+  "counts": {
+    "types": 87,
+    "literal": 55,
+    "push": 32,
+    "catalog": 87
+  },
+  "sortObserved": true,
+  "comparison": {
+    "duplicateTypes": [],
+    "duplicateCatalog": [],
+    "missing": [],
+    "extra": []
+  },
+  "declared": [
+    "bat-flower",
+    "jade-vine",
+    "kangaroo-paw",
+    "nigella",
+    "borage",
+    "gloriosa",
+    "gazania",
+    "salvia",
+    "nicotiana",
+    "lantana",
+    "echinacea",
+    "rose",
+    "lotus",
+    "marigold",
+    "sunflower",
+    "tulip",
+    "lily",
+    "jasmine",
+    "orchid",
+    "hibiscus",
+    "dahlia",
+    "peony",
+    "lavender",
+    "chrysanthemum",
+    "daisy",
+    "cherry-blossom",
+    "poppy",
+    "daffodil",
+    "iris",
+    "calla-lily",
+    "anthurium",
+    "columbine",
+    "bleeding-heart",
+    "bird-of-paradise",
+    "passionflower",
+    "morning-glory",
+    "fuchsia",
+    "carnation",
+    "plumeria",
+    "foxglove",
+    "sweet-pea",
+    "bougainvillea",
+    "cyclamen",
+    "snapdragon",
+    "hardy-begonia",
+    "hydrangea",
+    "king-protea",
+    "hellebore",
+    "primrose",
+    "petunia",
+    "lily-of-the-valley",
+    "snowdrop",
+    "gladiolus",
+    "delphinium",
+    "alstroemeria",
+    "gerbera",
+    "zinnia",
+    "ranunculus",
+    "anemone",
+    "crocus",
+    "freesia",
+    "lisianthus",
+    "camellia",
+    "magnolia",
+    "gardenia",
+    "nasturtium",
+    "cosmos",
+    "pansy",
+    "african-violet",
+    "bluebell",
+    "wisteria",
+    "bottlebrush",
+    "scabiosa",
+    "hyacinth",
+    "amaryllis",
+    "canna",
+    "agapanthus",
+    "hoya",
+    "impatiens",
+    "lupine",
+    "hollyhock",
+    "fritillaria",
+    "tuberose",
+    "ixora",
+    "pentas",
+    "lobelia",
+    "torenia"
+  ],
+  "catalog": [
+    {
+      "slug": "jade-vine",
+      "source": "literal"
+    },
+    {
+      "slug": "borage",
+      "source": "literal"
+    },
+    {
+      "slug": "gloriosa",
+      "source": "literal"
+    },
+    {
+      "slug": "kangaroo-paw",
+      "source": "literal"
+    },
+    {
+      "slug": "gazania",
+      "source": "literal"
+    },
+    {
+      "slug": "salvia",
+      "source": "literal"
+    },
+    {
+      "slug": "nicotiana",
+      "source": "literal"
+    },
+    {
+      "slug": "lantana",
+      "source": "literal"
+    },
+    {
+      "slug": "echinacea",
+      "source": "literal"
+    },
+    {
+      "slug": "torenia",
+      "source": "literal"
+    },
+    {
+      "slug": "lobelia",
+      "source": "literal"
+    },
+    {
+      "slug": "pentas",
+      "source": "literal"
+    },
+    {
+      "slug": "ixora",
+      "source": "literal"
+    },
+    {
+      "slug": "tuberose",
+      "source": "literal"
+    },
+    {
+      "slug": "fritillaria",
+      "source": "literal"
+    },
+    {
+      "slug": "hollyhock",
+      "source": "literal"
+    },
+    {
+      "slug": "lupine",
+      "source": "literal"
+    },
+    {
+      "slug": "impatiens",
+      "source": "literal"
+    },
+    {
+      "slug": "hoya",
+      "source": "literal"
+    },
+    {
+      "slug": "agapanthus",
+      "source": "literal"
+    },
+    {
+      "slug": "canna",
+      "source": "literal"
+    },
+    {
+      "slug": "amaryllis",
+      "source": "literal"
+    },
+    {
+      "slug": "hyacinth",
+      "source": "literal"
+    },
+    {
+      "slug": "scabiosa",
+      "source": "literal"
+    },
+    {
+      "slug": "bottlebrush",
+      "source": "literal"
+    },
+    {
+      "slug": "wisteria",
+      "source": "literal"
+    },
+    {
+      "slug": "bluebell",
+      "source": "literal"
+    },
+    {
+      "slug": "african-violet",
+      "source": "literal"
+    },
+    {
+      "slug": "pansy",
+      "source": "literal"
+    },
+    {
+      "slug": "fuchsia",
+      "source": "literal"
+    },
+    {
+      "slug": "morning-glory",
+      "source": "literal"
+    },
+    {
+      "slug": "passionflower",
+      "source": "literal"
+    },
+    {
+      "slug": "bird-of-paradise",
+      "source": "literal"
+    },
+    {
+      "slug": "bleeding-heart",
+      "source": "literal"
+    },
+    {
+      "slug": "columbine",
+      "source": "literal"
+    },
+    {
+      "slug": "anthurium",
+      "source": "literal"
+    },
+    {
+      "slug": "calla-lily",
+      "source": "literal"
+    },
+    {
+      "slug": "iris",
+      "source": "literal"
+    },
+    {
+      "slug": "daffodil",
+      "source": "literal"
+    },
+    {
+      "slug": "poppy",
+      "source": "literal"
+    },
+    {
+      "slug": "rose",
+      "source": "literal"
+    },
+    {
+      "slug": "lotus",
+      "source": "literal"
+    },
+    {
+      "slug": "marigold",
+      "source": "literal"
+    },
+    {
+      "slug": "sunflower",
+      "source": "literal"
+    },
+    {
+      "slug": "tulip",
+      "source": "literal"
+    },
+    {
+      "slug": "lily",
+      "source": "literal"
+    },
+    {
+      "slug": "jasmine",
+      "source": "literal"
+    },
+    {
+      "slug": "orchid",
+      "source": "literal"
+    },
+    {
+      "slug": "hibiscus",
+      "source": "literal"
+    },
+    {
+      "slug": "dahlia",
+      "source": "literal"
+    },
+    {
+      "slug": "peony",
+      "source": "literal"
+    },
+    {
+      "slug": "lavender",
+      "source": "literal"
+    },
+    {
+      "slug": "chrysanthemum",
+      "source": "literal"
+    },
+    {
+      "slug": "daisy",
+      "source": "literal"
+    },
+    {
+      "slug": "cherry-blossom",
+      "source": "literal"
+    },
+    {
+      "slug": "carnation",
+      "source": "push"
+    },
+    {
+      "slug": "plumeria",
+      "source": "push"
+    },
+    {
+      "slug": "foxglove",
+      "source": "push"
+    },
+    {
+      "slug": "sweet-pea",
+      "source": "push"
+    },
+    {
+      "slug": "bougainvillea",
+      "source": "push"
+    },
+    {
+      "slug": "cyclamen",
+      "source": "push"
+    },
+    {
+      "slug": "snapdragon",
+      "source": "push"
+    },
+    {
+      "slug": "hardy-begonia",
+      "source": "push"
+    },
+    {
+      "slug": "hydrangea",
+      "source": "push"
+    },
+    {
+      "slug": "king-protea",
+      "source": "push"
+    },
+    {
+      "slug": "hellebore",
+      "source": "push"
+    },
+    {
+      "slug": "primrose",
+      "source": "push"
+    },
+    {
+      "slug": "petunia",
+      "source": "push"
+    },
+    {
+      "slug": "lily-of-the-valley",
+      "source": "push"
+    },
+    {
+      "slug": "snowdrop",
+      "source": "push"
+    },
+    {
+      "slug": "gladiolus",
+      "source": "push"
+    },
+    {
+      "slug": "delphinium",
+      "source": "push"
+    },
+    {
+      "slug": "alstroemeria",
+      "source": "push"
+    },
+    {
+      "slug": "gerbera",
+      "source": "push"
+    },
+    {
+      "slug": "zinnia",
+      "source": "push"
+    },
+    {
+      "slug": "ranunculus",
+      "source": "push"
+    },
+    {
+      "slug": "anemone",
+      "source": "push"
+    },
+    {
+      "slug": "crocus",
+      "source": "push"
+    },
+    {
+      "slug": "freesia",
+      "source": "push"
+    },
+    {
+      "slug": "lisianthus",
+      "source": "push"
+    },
+    {
+      "slug": "camellia",
+      "source": "push"
+    },
+    {
+      "slug": "magnolia",
+      "source": "push"
+    },
+    {
+      "slug": "gardenia",
+      "source": "push"
+    },
+    {
+      "slug": "nasturtium",
+      "source": "push"
+    },
+    {
+      "slug": "cosmos",
+      "source": "push"
+    },
+    {
+      "slug": "nigella",
+      "source": "push"
+    },
+    {
+      "slug": "bat-flower",
+      "source": "push"
+    }
+  ]
+}
+
+$ sha256sum inventory.json
+14efff0eff7a985c003b4ad38eb1ec22ce81c9d0d59fea43eb7edda998477cd3  inventory.json

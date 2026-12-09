@@ -1,0 +1,456 @@
+{
+  "parser": "6.0.3",
+  "ok": true,
+  "counts": {
+    "types": 87,
+    "literal": 55,
+    "push": 32,
+    "catalog": 87
+  },
+  "sortObserved": true,
+  "comparison": {
+    "duplicateTypes": [],
+    "duplicateCatalog": [],
+    "missing": [],
+    "extra": []
+  },
+  "declared": [
+    "bat-flower",
+    "jade-vine",
+    "kangaroo-paw",
+    "nigella",
+    "borage",
+    "gloriosa",
+    "gazania",
+    "salvia",
+    "nicotiana",
+    "lantana",
+    "echinacea",
+    "rose",
+    "lotus",
+    "marigold",
+    "sunflower",
+    "tulip",
+    "lily",
+    "jasmine",
+    "orchid",
+    "hibiscus",
+    "dahlia",
+    "peony",
+    "lavender",
+    "chrysanthemum",
+    "daisy",
+    "cherry-blossom",
+    "poppy",
+    "daffodil",
+    "iris",
+    "calla-lily",
+    "anthurium",
+    "columbine",
+    "bleeding-heart",
+    "bird-of-paradise",
+    "passionflower",
+    "morning-glory",
+    "fuchsia",
+    "carnation",
+    "plumeria",
+    "foxglove",
+    "sweet-pea",
+    "bougainvillea",
+    "cyclamen",
+    "snapdragon",
+    "hardy-begonia",
+    "hydrangea",
+    "king-protea",
+    "hellebore",
+    "primrose",
+    "petunia",
+    "lily-of-the-valley",
+    "snowdrop",
+    "gladiolus",
+    "delphinium",
+    "alstroemeria",
+    "gerbera",
+    "zinnia",
+    "ranunculus",
+    "anemone",
+    "crocus",
+    "freesia",
+    "lisianthus",
+    "camellia",
+    "magnolia",
+    "gardenia",
+    "nasturtium",
+    "cosmos",
+    "pansy",
+    "african-violet",
+    "bluebell",
+    "wisteria",
+    "bottlebrush",
+    "scabiosa",
+    "hyacinth",
+    "amaryllis",
+    "canna",
+    "agapanthus",
+    "hoya",
+    "impatiens",
+    "lupine",
+    "hollyhock",
+    "fritillaria",
+    "tuberose",
+    "ixora",
+    "pentas",
+    "lobelia",
+    "torenia"
+  ],
+  "catalog": [
+    {
+      "slug": "jade-vine",
+      "source": "literal"
+    },
+    {
+      "slug": "borage",
+      "source": "literal"
+    },
+    {
+      "slug": "gloriosa",
+      "source": "literal"
+    },
+    {
+      "slug": "kangaroo-paw",
+      "source": "literal"
+    },
+    {
+      "slug": "gazania",
+      "source": "literal"
+    },
+    {
+      "slug": "salvia",
+      "source": "literal"
+    },
+    {
+      "slug": "nicotiana",
+      "source": "literal"
+    },
+    {
+      "slug": "lantana",
+      "source": "literal"
+    },
+    {
+      "slug": "echinacea",
+      "source": "literal"
+    },
+    {
+      "slug": "torenia",
+      "source": "literal"
+    },
+    {
+      "slug": "lobelia",
+      "source": "literal"
+    },
+    {
+      "slug": "pentas",
+      "source": "literal"
+    },
+    {
+      "slug": "ixora",
+      "source": "literal"
+    },
+    {
+      "slug": "tuberose",
+      "source": "literal"
+    },
+    {
+      "slug": "fritillaria",
+      "source": "literal"
+    },
+    {
+      "slug": "hollyhock",
+      "source": "literal"
+    },
+    {
+      "slug": "lupine",
+      "source": "literal"
+    },
+    {
+      "slug": "impatiens",
+      "source": "literal"
+    },
+    {
+      "slug": "hoya",
+      "source": "literal"
+    },
+    {
+      "slug": "agapanthus",
+      "source": "literal"
+    },
+    {
+      "slug": "canna",
+      "source": "literal"
+    },
+    {
+      "slug": "amaryllis",
+      "source": "literal"
+    },
+    {
+      "slug": "hyacinth",
+      "source": "literal"
+    },
+    {
+      "slug": "scabiosa",
+      "source": "literal"
+    },
+    {
+      "slug": "bottlebrush",
+      "source": "literal"
+    },
+    {
+      "slug": "wisteria",
+      "source": "literal"
+    },
+    {
+      "slug": "bluebell",
+      "source": "literal"
+    },
+    {
+      "slug": "african-violet",
+      "source": "literal"
+    },
+    {
+      "slug": "pansy",
+      "source": "literal"
+    },
+    {
+      "slug": "fuchsia",
+      "source": "literal"
+    },
+    {
+      "slug": "morning-glory",
+      "source": "literal"
+    },
+    {
+      "slug": "passionflower",
+      "source": "literal"
+    },
+    {
+      "slug": "bird-of-paradise",
+      "source": "literal"
+    },
+    {
+      "slug": "bleeding-heart",
+      "source": "literal"
+    },
+    {
+      "slug": "columbine",
+      "source": "literal"
+    },
+    {
+      "slug": "anthurium",
+      "source": "literal"
+    },
+    {
+      "slug": "calla-lily",
+      "source": "literal"
+    },
+    {
+      "slug": "iris",
+      "source": "literal"
+    },
+    {
+      "slug": "daffodil",
+      "source": "literal"
+    },
+    {
+      "slug": "poppy",
+      "source": "literal"
+    },
+    {
+      "slug": "rose",
+      "source": "literal"
+    },
+    {
+      "slug": "lotus",
+      "source": "literal"
+    },
+    {
+      "slug": "marigold",
+      "source": "literal"
+    },
+    {
+      "slug": "sunflower",
+      "source": "literal"
+    },
+    {
+      "slug": "tulip",
+      "source": "literal"
+    },
+    {
+      "slug": "lily",
+      "source": "literal"
+    },
+    {
+      "slug": "jasmine",
+      "source": "literal"
+    },
+    {
+      "slug": "orchid",
+      "source": "literal"
+    },
+    {
+      "slug": "hibiscus",
+      "source": "literal"
+    },
+    {
+      "slug": "dahlia",
+      "source": "literal"
+    },
+    {
+      "slug": "peony",
+      "source": "literal"
+    },
+    {
+      "slug": "lavender",
+      "source": "literal"
+    },
+    {
+      "slug": "chrysanthemum",
+      "source": "literal"
+    },
+    {
+      "slug": "daisy",
+      "source": "literal"
+    },
+    {
+      "slug": "cherry-blossom",
+      "source": "literal"
+    },
+    {
+      "slug": "carnation",
+      "source": "push"
+    },
+    {
+      "slug": "plumeria",
+      "source": "push"
+    },
+    {
+      "slug": "foxglove",
+      "source": "push"
+    },
+    {
+      "slug": "sweet-pea",
+      "source": "push"
+    },
+    {
+      "slug": "bougainvillea",
+      "source": "push"
+    },
+    {
+      "slug": "cyclamen",
+      "source": "push"
+    },
+    {
+      "slug": "snapdragon",
+      "source": "push"
+    },
+    {
+      "slug": "hardy-begonia",
+      "source": "push"
+    },
+    {
+      "slug": "hydrangea",
+      "source": "push"
+    },
+    {
+      "slug": "king-protea",
+      "source": "push"
+    },
+    {
+      "slug": "hellebore",
+      "source": "push"
+    },
+    {
+      "slug": "primrose",
+      "source": "push"
+    },
+    {
+      "slug": "petunia",
+      "source": "push"
+    },
+    {
+      "slug": "lily-of-the-valley",
+      "source": "push"
+    },
+    {
+      "slug": "snowdrop",
+      "source": "push"
+    },
+    {
+      "slug": "gladiolus",
+      "source": "push"
+    },
+    {
+      "slug": "delphinium",
+      "source": "push"
+    },
+    {
+      "slug": "alstroemeria",
+      "source": "push"
+    },
+    {
+      "slug": "gerbera",
+      "source": "push"
+    },
+    {
+      "slug": "zinnia",
+      "source": "push"
+    },
+    {
+      "slug": "ranunculus",
+      "source": "push"
+    },
+    {
+      "slug": "anemone",
+      "source": "push"
+    },
+    {
+      "slug": "crocus",
+      "source": "push"
+    },
+    {
+      "slug": "freesia",
+      "source": "push"
+    },
+    {
+      "slug": "lisianthus",
+      "source": "push"
+    },
+    {
+      "slug": "camellia",
+      "source": "push"
+    },
+    {
+      "slug": "magnolia",
+      "source": "push"
+    },
+    {
+      "slug": "gardenia",
+      "source": "push"
+    },
+    {
+      "slug": "nasturtium",
+      "source": "push"
+    },
+    {
+      "slug": "cosmos",
+      "source": "push"
+    },
+    {
+      "slug": "nigella",
+      "source": "push"
+    },
+    {
+      "slug": "bat-flower",
+      "source": "push"
+    }
+  ]
+}

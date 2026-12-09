@@ -1,0 +1,102 @@
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +423
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 423, reused 0, downloaded 0, added 0
+Progress: resolved 423, reused 0, downloaded 1, added 0
+ WARN  Request took 11692ms: https://registry.npmjs.org/pnpm
+
+   ╭──────────────────────────────────────────╮
+   │                                          │
+   │   Update available! 10.28.2 → 12.28.0.   │
+   │   Changelog: https://pnpm.io/v/12.28.0   │
+   │     To update, run: pnpm self-update     │
+   │                                          │
+   ╰──────────────────────────────────────────╯
+
+Progress: resolved 423, reused 0, downloaded 24, added 23
+Progress: resolved 423, reused 0, downloaded 24, added 24
+Progress: resolved 423, reused 0, downloaded 25, added 24
+Progress: resolved 423, reused 0, downloaded 46, added 46
+Progress: resolved 423, reused 0, downloaded 48, added 48
+Progress: resolved 423, reused 0, downloaded 49, added 48
+Progress: resolved 423, reused 0, downloaded 70, added 70
+Progress: resolved 423, reused 0, downloaded 71, added 70
+Progress: resolved 423, reused 0, downloaded 71, added 71
+Progress: resolved 423, reused 0, downloaded 72, added 71
+Progress: resolved 423, reused 0, downloaded 72, added 72
+Progress: resolved 423, reused 0, downloaded 73, added 72
+Progress: resolved 423, reused 0, downloaded 96, added 96
+Progress: resolved 423, reused 0, downloaded 97, added 96
+Progress: resolved 423, reused 0, downloaded 119, added 119
+Progress: resolved 423, reused 0, downloaded 120, added 119
+Progress: resolved 423, reused 0, downloaded 120, added 120
+Progress: resolved 423, reused 0, downloaded 121, added 120
+Progress: resolved 423, reused 0, downloaded 142, added 142
+Progress: resolved 423, reused 0, downloaded 144, added 144
+Progress: resolved 423, reused 0, downloaded 145, added 144
+Progress: resolved 423, reused 0, downloaded 168, added 168
+Progress: resolved 423, reused 0, downloaded 169, added 168
+Progress: resolved 423, reused 0, downloaded 192, added 192
+Progress: resolved 423, reused 0, downloaded 193, added 192
+Progress: resolved 423, reused 0, downloaded 216, added 216
+Progress: resolved 423, reused 0, downloaded 217, added 216
+Progress: resolved 423, reused 0, downloaded 240, added 240
+Progress: resolved 423, reused 0, downloaded 241, added 240
+Progress: resolved 423, reused 0, downloaded 264, added 264
+Progress: resolved 423, reused 0, downloaded 265, added 264
+Progress: resolved 423, reused 0, downloaded 288, added 288
+Progress: resolved 423, reused 0, downloaded 289, added 288
+Progress: resolved 423, reused 0, downloaded 312, added 312
+Progress: resolved 423, reused 0, downloaded 313, added 312
+Progress: resolved 423, reused 0, downloaded 336, added 336
+Progress: resolved 423, reused 0, downloaded 337, added 336
+Progress: resolved 423, reused 0, downloaded 360, added 360
+Progress: resolved 423, reused 0, downloaded 361, added 360
+Progress: resolved 423, reused 0, downloaded 384, added 384
+Progress: resolved 423, reused 0, downloaded 385, added 384
+Progress: resolved 423, reused 0, downloaded 408, added 408
+Progress: resolved 423, reused 0, downloaded 409, added 408
+Progress: resolved 423, reused 0, downloaded 423, added 423, done
+
+dependencies:
++ @fontsource/cormorant-garamond 5.3.0
++ @fontsource/manrope 5.3.0
++ @react-three/drei 10.7.8
++ @react-three/fiber 9.7.0
++ @react-three/postprocessing 3.1.1
++ lucide-react 1.43.0
++ next 16.3.4
++ postprocessing 6.39.4
++ react 19.2.8
++ react-dom 19.2.8
++ three 0.185.0
++ vgpu 0.4.1
+
+devDependencies:
++ @playwright/test 1.65.0-alpha-2026-10-08
++ @types/node 26.5.0
++ @types/react 19.2.18
++ @types/react-dom 19.2.7
++ @types/three 0.185.4
++ @typescript/native <- typescript 7.0.2
++ @vgpu/wgsl 0.4.1
++ eslint 9.39.5
++ eslint-config-next 16.3.4
++ prettier 3.9.6
++ tsx 4.23.13
++ typescript <- @typescript/typescript6 6.0.2
+
+
+> living-colors@1.0.0 postinstall <checkout>
+> node scripts/patch-fiber.mjs
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: @vgpu/adapter-node@0.4.1, esbuild@0.28.2,           │
+│   unrs-resolver@1.12.2, webgpu@0.4.0.                                        │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 2m 26.1s using pnpm v10.28.2

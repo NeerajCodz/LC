@@ -1,0 +1,1184 @@
+{
+  "catalog": {
+    "african-violet": {
+      "record": "/specimens/1",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/floral-forms/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/1/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": null,
+        "timedSolver": "/specimens/1/motion",
+        "visual": null
+      }
+    },
+    "agapanthus": {
+      "record": "/specimens/6",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/floral-forms/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/6/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": null,
+        "timedSolver": "/specimens/6/motion",
+        "visual": null
+      }
+    },
+    "alstroemeria": {
+      "record": "/specimens/alstroemeria",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/ten-specimen/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/alstroemeria/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/alstroemeria/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "amaryllis": {
+      "record": "/specimens/4",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/floral-forms/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/4/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": null,
+        "timedSolver": "/specimens/4/motion",
+        "visual": null
+      }
+    },
+    "anemone": {
+      "record": "/specimens/anemone",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-ten/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/anemone/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/anemone/hashes",
+        "timedSolver": "/specimens/anemone/dynamics",
+        "visual": null
+      }
+    },
+    "anthurium": {
+      "record": "/surfaces/anthurium",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-spathes-and-boat/receipt.json",
+      "witnesses": {
+        "localGeometry": "/surfaces/anthurium/geometry",
+        "organMorphology": "/spadix/attributes",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/surfaces/anthurium/foldedWeights",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "bat-flower": {
+      "record": "/specimens/0",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/rare-five/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/0/frames",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/0/frames",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "bird-of-paradise": {
+      "record": "/surfaces/boat",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-spathes-and-boat/receipt.json",
+      "witnesses": {
+        "localGeometry": "/surfaces/boat/geometry",
+        "organMorphology": "/blades",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/surfaces/boat/foldedWeights",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "bleeding-heart": {
+      "record": "/qualities/high/bleeding",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-pendants/receipt.json",
+      "witnesses": {
+        "localGeometry": "/qualities/high/bleeding",
+        "organMorphology": "/qualities/high/bleeding/whiteTip",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/placements/bleedingHeart",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "bluebell": {
+      "record": "/specimens/2",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/floral-forms/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/2/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": null,
+        "timedSolver": "/specimens/2/motion",
+        "visual": null
+      }
+    },
+    "borage": {
+      "record": "/borage",
+      "source": "tests/evidence/tickets/BAS-003/receipt.json",
+      "witnesses": {
+        "localGeometry": "/borage/surfaces",
+        "organMorphology": "/borage/organs",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/borage/surfaces",
+        "timedSolver": "/borage/motion",
+        "visual": null
+      }
+    },
+    "bottlebrush": {
+      "record": "/specimens/8",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/floral-forms/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/8/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": null,
+        "timedSolver": "/specimens/8/motion",
+        "visual": null
+      }
+    },
+    "bougainvillea": {
+      "record": "/specimens/bougainvillea",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/specimen-geometry/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/bougainvillea/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/bougainvillea/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "calla-lily": {
+      "record": "/callaLily",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-corona-spathe/receipt.json",
+      "witnesses": {
+        "localGeometry": "/callaLily/spathe/attributes",
+        "organMorphology": "/callaLily/spadix/attributes",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/callaLily/spathe/morph",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "camellia": {
+      "record": "/specimens/camellia",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-ten/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/camellia/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/camellia/hashes",
+        "timedSolver": "/specimens/camellia/dynamics",
+        "visual": null
+      }
+    },
+    "canna": {
+      "record": "/specimens/5",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/floral-forms/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/5/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": null,
+        "timedSolver": "/specimens/5/motion",
+        "visual": null
+      }
+    },
+    "carnation": {
+      "record": "/specimens/carnation",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/specimen-geometry/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/carnation/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/carnation/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "cherry-blossom": {
+      "record": "/records/1",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-multi-head/receipt.json",
+      "witnesses": {
+        "localGeometry": null,
+        "organMorphology": null,
+        "perHeadMeshHashes": "/records/1/heads/0/whorls/0/meshHash",
+        "poseOrMorph": null,
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "chrysanthemum": {
+      "record": "/specimens/chrysanthemum",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-ray-and-double/receipt.json",
+      "witnesses": {
+        "localGeometry": "/specimens/chrysanthemum/0/attributes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/chrysanthemum/0/stages",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "columbine": {
+      "record": "/whorls/columbine",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-iris-poppy-columbine/receipt.json",
+      "witnesses": {
+        "localGeometry": "/whorls/columbine/0/prototype/attributes",
+        "organMorphology": "/organs/columbineSpur",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/whorls/columbine/0/prototype/tip",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "cosmos": {
+      "record": "/specimens/cosmos",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-ten/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/cosmos/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/cosmos/hashes",
+        "timedSolver": "/specimens/cosmos/dynamics",
+        "visual": null
+      }
+    },
+    "crocus": {
+      "record": "/specimens/crocus",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-ten/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/crocus/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/crocus/hashes",
+        "timedSolver": "/specimens/crocus/dynamics",
+        "visual": null
+      }
+    },
+    "cyclamen": {
+      "record": "/specimens/cyclamen",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-specimen/capture.json",
+      "witnesses": {
+        "localGeometry": "/specimens/cyclamen/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/cyclamen/geometry",
+        "timedSolver": "/specimens/cyclamen/motion",
+        "visual": null
+      }
+    },
+    "daffodil": {
+      "record": "/daffodil",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-corona-spathe/receipt.json",
+      "witnesses": {
+        "localGeometry": "/daffodil/whorls",
+        "organMorphology": "/daffodil/corona/attributes",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/daffodil/corona/morph",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "dahlia": {
+      "record": "/specimens/dahlia",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-ray-and-double/receipt.json",
+      "witnesses": {
+        "localGeometry": "/specimens/dahlia/0/attributes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/dahlia/0/stages",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "daisy": {
+      "record": "/specimens/daisy",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-ray-and-double/receipt.json",
+      "witnesses": {
+        "localGeometry": "/specimens/daisy/0/attributes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/daisy/0/stages",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "delphinium": {
+      "record": "/specimens/delphinium",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/ten-specimen/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/delphinium/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/delphinium/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "echinacea": {
+      "record": "",
+      "source": "tests/evidence/tickets/BAS-003/five-floral-forms/echinacea.json",
+      "witnesses": {
+        "localGeometry": "/surfaces",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/surfaces/0/stages",
+        "timedSolver": "/motion",
+        "visual": null
+      }
+    },
+    "foxglove": {
+      "record": "/specimens/foxglove",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/specimen-geometry/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/foxglove/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/foxglove/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "freesia": {
+      "record": "/specimens/freesia",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-ten/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/freesia/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/freesia/hashes",
+        "timedSolver": "/specimens/freesia/dynamics",
+        "visual": null
+      }
+    },
+    "fritillaria": {
+      "record": "/records/2",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/cymes-and-spikes/baseline.json",
+      "witnesses": {
+        "localGeometry": "/records/2/stageSamples",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/records/2/stageSamples",
+        "timedSolver": "/records/2/motion",
+        "visual": null
+      }
+    },
+    "fuchsia": {
+      "record": "/qualities/high/fuchsia",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-pendants/receipt.json",
+      "witnesses": {
+        "localGeometry": "/qualities/high/fuchsia",
+        "organMorphology": "/qualities/high/fuchsia/stamens",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/placements/fuchsia",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "gardenia": {
+      "record": "/specimens/gardenia",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-ten/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/gardenia/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/gardenia/hashes",
+        "timedSolver": "/specimens/gardenia/dynamics",
+        "visual": null
+      }
+    },
+    "gazania": {
+      "record": "",
+      "source": "tests/evidence/tickets/BAS-003/five-floral-forms/gazania.json",
+      "witnesses": {
+        "localGeometry": "/surfaces",
+        "organMorphology": "/organs",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/surfaces/0/stages",
+        "timedSolver": "/motion",
+        "visual": null
+      }
+    },
+    "gerbera": {
+      "record": "/specimens/gerbera",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/ten-specimen/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/gerbera/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/gerbera/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "gladiolus": {
+      "record": "/specimens/gladiolus",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/ten-specimen/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/gladiolus/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/gladiolus/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "gloriosa": {
+      "record": "/specimens/4",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/rare-five/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/4/frames",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/4/frames",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "hardy-begonia": {
+      "record": "/specimens/hardy-begonia",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-specimen/capture.json",
+      "witnesses": {
+        "localGeometry": "/specimens/hardy-begonia/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/hardy-begonia/geometry",
+        "timedSolver": "/specimens/hardy-begonia/motion",
+        "visual": null
+      }
+    },
+    "hellebore": {
+      "record": "/specimens/hellebore",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/ten-specimen/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/hellebore/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/hellebore/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "hibiscus": {
+      "record": "/specimens/hibiscus",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-bilateral-and-radial/receipt.json",
+      "witnesses": {
+        "localGeometry": "/specimens/hibiscus/0/attributes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/hibiscus/0/stages",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "hollyhock": {
+      "record": "/records/1",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/cymes-and-spikes/baseline.json",
+      "witnesses": {
+        "localGeometry": "/records/1/stageSamples",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/records/1/stageSamples",
+        "timedSolver": "/records/1/motion",
+        "visual": null
+      }
+    },
+    "hoya": {
+      "record": "/records/8",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/cymes-and-spikes/baseline.json",
+      "witnesses": {
+        "localGeometry": "/records/8/stageSamples",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/records/8/stageSamples",
+        "timedSolver": "/records/8/motion",
+        "visual": null
+      }
+    },
+    "hyacinth": {
+      "record": "/specimens/3",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/floral-forms/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/3/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": null,
+        "timedSolver": "/specimens/3/motion",
+        "visual": null
+      }
+    },
+    "hydrangea": {
+      "record": "/specimens/hydrangea",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-specimen/capture.json",
+      "witnesses": {
+        "localGeometry": "/specimens/hydrangea/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/hydrangea/geometry",
+        "timedSolver": "/specimens/hydrangea/motion",
+        "visual": null
+      }
+    },
+    "impatiens": {
+      "record": "/records/9",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/cymes-and-spikes/baseline.json",
+      "witnesses": {
+        "localGeometry": "/records/9/stageSamples",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/records/9/stageSamples",
+        "timedSolver": "/records/9/motion",
+        "visual": null
+      }
+    },
+    "iris": {
+      "record": "/whorls/iris",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-iris-poppy-columbine/receipt.json",
+      "witnesses": {
+        "localGeometry": "/whorls/iris/0/prototype/attributes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/whorls/iris/0/prototype/tip",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "ixora": {
+      "record": "/records/4",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/cymes-and-spikes/baseline.json",
+      "witnesses": {
+        "localGeometry": "/records/4/stageSamples",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/records/4/stageSamples",
+        "timedSolver": "/records/4/motion",
+        "visual": null
+      }
+    },
+    "jade-vine": {
+      "record": "/specimens/1",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/rare-five/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/1/frames",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/1/frames",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "jasmine": {
+      "record": "/records/0",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-multi-head/receipt.json",
+      "witnesses": {
+        "localGeometry": null,
+        "organMorphology": null,
+        "perHeadMeshHashes": "/records/0/heads/0/whorls/0/meshHash",
+        "poseOrMorph": null,
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "kangaroo-paw": {
+      "record": "/specimens/2",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/rare-five/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/2/frames",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/2/frames",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "king-protea": {
+      "record": "/specimens/king-protea",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-specimen/capture.json",
+      "witnesses": {
+        "localGeometry": "/specimens/king-protea/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/king-protea/geometry",
+        "timedSolver": "/specimens/king-protea/motion",
+        "visual": null
+      }
+    },
+    "lantana": {
+      "record": "",
+      "source": "tests/evidence/tickets/BAS-003/five-floral-forms/lantana.json",
+      "witnesses": {
+        "localGeometry": "/surfaces",
+        "organMorphology": "/organs",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/surfaces/0/stages",
+        "timedSolver": "/motion",
+        "visual": null
+      }
+    },
+    "lavender": {
+      "record": "/records/2",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-multi-head/receipt.json",
+      "witnesses": {
+        "localGeometry": null,
+        "organMorphology": null,
+        "perHeadMeshHashes": "/records/2/heads/0/whorls/0/meshHash",
+        "poseOrMorph": null,
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "lily": {
+      "record": "/specimens/lily",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-bilateral-and-radial/receipt.json",
+      "witnesses": {
+        "localGeometry": "/specimens/lily/0/attributes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/lily/0/stages",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "lily-of-the-valley": {
+      "record": "/specimens/lily-of-the-valley",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/ten-specimen/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/lily-of-the-valley/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/lily-of-the-valley/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "lisianthus": {
+      "record": "/specimens/lisianthus",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-ten/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/lisianthus/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/lisianthus/hashes",
+        "timedSolver": "/specimens/lisianthus/dynamics",
+        "visual": null
+      }
+    },
+    "lobelia": {
+      "record": "/records/7",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/cymes-and-spikes/baseline.json",
+      "witnesses": {
+        "localGeometry": "/records/7/stageSamples",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/records/7/stageSamples",
+        "timedSolver": "/records/7/motion",
+        "visual": null
+      }
+    },
+    "lotus": {
+      "record": "/lotus",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-lotus-tulip/receipt.json",
+      "witnesses": {
+        "localGeometry": "/lotus/0/attributes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/lotus/0/samples",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "lupine": {
+      "record": "/records/0",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/cymes-and-spikes/baseline.json",
+      "witnesses": {
+        "localGeometry": "/records/0/stageSamples",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/records/0/stageSamples",
+        "timedSolver": "/records/0/motion",
+        "visual": null
+      }
+    },
+    "magnolia": {
+      "record": "/specimens/magnolia",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-ten/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/magnolia/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/magnolia/hashes",
+        "timedSolver": "/specimens/magnolia/dynamics",
+        "visual": null
+      }
+    },
+    "marigold": {
+      "record": "/specimens/marigold",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-ray-and-double/receipt.json",
+      "witnesses": {
+        "localGeometry": "/specimens/marigold/0/attributes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/marigold/0/stages",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "morning-glory": {
+      "record": "",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-morning-glory/capture.json",
+      "witnesses": {
+        "localGeometry": "/corolla/position",
+        "organMorphology": "/reproductiveOrgans/position",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/corolla/phases",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "nasturtium": {
+      "record": "/specimens/nasturtium",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-ten/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/nasturtium/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/nasturtium/hashes",
+        "timedSolver": "/specimens/nasturtium/dynamics",
+        "visual": null
+      }
+    },
+    "nicotiana": {
+      "record": "",
+      "source": "tests/evidence/tickets/BAS-003/five-floral-forms/nicotiana.json",
+      "witnesses": {
+        "localGeometry": "/surfaces",
+        "organMorphology": "/organs",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/surfaces/0/stages",
+        "timedSolver": "/motion",
+        "visual": null
+      }
+    },
+    "nigella": {
+      "record": "/specimens/3",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/rare-five/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/3/frames",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/3/frames",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "orchid": {
+      "record": "/specimens/orchid",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-bilateral-and-radial/receipt.json",
+      "witnesses": {
+        "localGeometry": "/specimens/orchid/0/attributes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/orchid/0/stages",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "pansy": {
+      "record": "/specimens/0",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/floral-forms/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/0/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": null,
+        "timedSolver": "/specimens/0/motion",
+        "visual": null
+      }
+    },
+    "passionflower": {
+      "record": "",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-passionflower/baseline.json",
+      "witnesses": {
+        "localGeometry": "/corona/0/attrs",
+        "organMorphology": "/organs",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/corona/0/positionStages",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "pentas": {
+      "record": "/records/5",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/cymes-and-spikes/baseline.json",
+      "witnesses": {
+        "localGeometry": "/records/5/stageSamples",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/records/5/stageSamples",
+        "timedSolver": "/records/5/motion",
+        "visual": null
+      }
+    },
+    "peony": {
+      "record": "/specimens/peony",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-bilateral-and-radial/receipt.json",
+      "witnesses": {
+        "localGeometry": "/specimens/peony/0/attributes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/peony/0/stages",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "petunia": {
+      "record": "/specimens/petunia",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/ten-specimen/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/petunia/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/petunia/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "plumeria": {
+      "record": "/specimens/plumeria",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/specimen-geometry/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/plumeria/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/plumeria/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "poppy": {
+      "record": "/whorls/poppy",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-iris-poppy-columbine/receipt.json",
+      "witnesses": {
+        "localGeometry": "/whorls/poppy/0/prototype/attributes",
+        "organMorphology": "/organs/poppyHeart",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/whorls/poppy/0/prototype/tip",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "primrose": {
+      "record": "/specimens/primrose",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/ten-specimen/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/primrose/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/primrose/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "ranunculus": {
+      "record": "/specimens/ranunculus",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-ten/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/ranunculus/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/ranunculus/hashes",
+        "timedSolver": "/specimens/ranunculus/dynamics",
+        "visual": null
+      }
+    },
+    "rose": {
+      "record": "/rose",
+      "source": "tests/evidence/tickets/BAS-003/receipt.json",
+      "witnesses": {
+        "localGeometry": "/rose/0/positions",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": null,
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "salvia": {
+      "record": "",
+      "source": "tests/evidence/tickets/BAS-003/five-floral-forms/salvia.json",
+      "witnesses": {
+        "localGeometry": "/surfaces",
+        "organMorphology": "/organs",
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/surfaces/0/stages",
+        "timedSolver": "/motion",
+        "visual": null
+      }
+    },
+    "scabiosa": {
+      "record": "/specimens/9",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/floral-forms/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/9/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": null,
+        "timedSolver": "/specimens/9/motion",
+        "visual": null
+      }
+    },
+    "snapdragon": {
+      "record": "/specimens/snapdragon",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/next-specimen/capture.json",
+      "witnesses": {
+        "localGeometry": "/specimens/snapdragon/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/snapdragon/geometry",
+        "timedSolver": "/specimens/snapdragon/motion",
+        "visual": null
+      }
+    },
+    "snowdrop": {
+      "record": "/specimens/snowdrop",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/ten-specimen/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/snowdrop/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/snowdrop/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "sunflower": {
+      "record": "/specimens/sunflower",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-ray-and-double/receipt.json",
+      "witnesses": {
+        "localGeometry": "/specimens/sunflower/0/attributes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/sunflower/0/stages",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "sweet-pea": {
+      "record": "/specimens/sweet-pea",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/specimen-geometry/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/sweet-pea/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/sweet-pea/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "torenia": {
+      "record": "/records/6",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/cymes-and-spikes/baseline.json",
+      "witnesses": {
+        "localGeometry": "/records/6/stageSamples",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/records/6/stageSamples",
+        "timedSolver": "/records/6/motion",
+        "visual": null
+      }
+    },
+    "tuberose": {
+      "record": "/records/3",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/cymes-and-spikes/baseline.json",
+      "witnesses": {
+        "localGeometry": "/records/3/stageSamples",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/records/3/stageSamples",
+        "timedSolver": "/records/3/motion",
+        "visual": null
+      }
+    },
+    "tulip": {
+      "record": "/tulip",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/legacy-lotus-tulip/receipt.json",
+      "witnesses": {
+        "localGeometry": "/tulip/0/attributes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/tulip/0/samples",
+        "timedSolver": null,
+        "visual": null
+      }
+    },
+    "wisteria": {
+      "record": "/specimens/7",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/floral-forms/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/7/geometry",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": null,
+        "timedSolver": "/specimens/7/motion",
+        "visual": null
+      }
+    },
+    "zinnia": {
+      "record": "/specimens/zinnia",
+      "source": "tests/evidence/tickets/BAS-003/cohorts/ten-specimen/measurements.json",
+      "witnesses": {
+        "localGeometry": "/specimens/zinnia/hashes",
+        "organMorphology": null,
+        "perHeadMeshHashes": null,
+        "poseOrMorph": "/specimens/zinnia/hashes",
+        "timedSolver": null,
+        "visual": null
+      }
+    }
+  },
+  "count": {
+    "localGeometry": 84,
+    "organMorphology": 15,
+    "perHeadMeshHashes": 3,
+    "poseOrMorph": 73,
+    "timedSolver": 41,
+    "visual": 0
+  },
+  "evidenceCommit": "2532dc019bcfc2a2c27f4167097fec793bdbdfe9",
+  "sources": {
+    "tests/evidence/tickets/BAS-001/inventory.json": {
+      "blob": "c500d2d7a0bf3c85b86c9c2920fd77295d9b33d9",
+      "sha256": "14efff0eff7a985c003b4ad38eb1ec22ce81c9d0d59fea43eb7edda998477cd3"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/cymes-and-spikes/baseline.json": {
+      "adapter": "cymes-and-spikes",
+      "blob": "b0338ef54a866a7ddbb67eb67e694e31f8535a69",
+      "sha256": "0634b1527f311c2f0d60c3f71dd7266cd6af09b3d23f3d87bba29adc1d9d661f"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/floral-forms/measurements.json": {
+      "adapter": "floral-forms",
+      "blob": "304df9c9571ba6249ce110bf1ca60117f8b6234c",
+      "sha256": "d89e2e96ddd0a43a2200047e2c733a1525e5653327db941515dd2df5ead0da2e"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/legacy-bilateral-and-radial/receipt.json": {
+      "adapter": "legacy-bilateral-and-radial",
+      "blob": "6a58f02adcd2a761286d194565f98e986f5f1509",
+      "sha256": "748afd11c9a3cd4f493cf5cb98f07c09d45311592a998981c182d4d775ac8b3a"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/legacy-corona-spathe/receipt.json": {
+      "adapter": "legacy-corona-spathe",
+      "blob": "0ffaeb8f956ce2cf6670d8bfcd1642a0a9cbaceb",
+      "sha256": "d524173659948b4cbfadf3795e02e0e61cfa318df1e4c0bc55441c9860ef5c7d"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/legacy-iris-poppy-columbine/receipt.json": {
+      "adapter": "legacy-iris-poppy-columbine",
+      "blob": "0717294ddb0a1942bcfb81dcb624e627eb26eea0",
+      "sha256": "94c27321ef6ddc6fff89368a6af9ebb639a0f725070d1855e713914f651c986f"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/legacy-lotus-tulip/receipt.json": {
+      "adapter": "legacy-lotus-tulip",
+      "blob": "405ff168ef65fc76ae15f68cd120a9626c2eac7a",
+      "sha256": "599381407d29cedcbab820bee522a0c9fea98e07f85052a00e986c7baea974e0"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/legacy-morning-glory/capture.cjs": {
+      "blob": "cd5cecf0020c27b3e7c1b76492b2cfd46c534c74",
+      "sha256": "a2c72305f5f2ae8e9d02d3ac4ececcd94995364e98ed0291fe41277a08451282"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/legacy-morning-glory/capture.json": {
+      "adapter": "legacy-morning-glory",
+      "blob": "96f3751578d0baf1e368538e12de49d632e81802",
+      "identityAnchor": "tests/evidence/tickets/BAS-003/cohorts/legacy-morning-glory/capture.cjs",
+      "sha256": "416958e29a4e43281abab43b186eb1f1eba3d70806dfb9338db7a131dd3acb91"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/legacy-multi-head/receipt.json": {
+      "adapter": "legacy-multi-head",
+      "blob": "e215401c794164c7821e600fef15709560b625f0",
+      "sha256": "310077b4cbe21fa71254ff6738b8a0a6514354434b56e701b74b4bc899adbf24"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/legacy-passionflower/baseline.json": {
+      "adapter": "legacy-passionflower",
+      "blob": "7cdaa83a02de750985d0d5b555326e29246ffe97",
+      "sha256": "58ccb057cddf8623bb02b6c4082e75aa701b1a41114ea1ac65a478147ac18523"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/legacy-pendants/receipt.json": {
+      "adapter": "legacy-pendants",
+      "blob": "64fcc2d808f69dfbf08189298316005cb6fc1b42",
+      "sha256": "3d0c52cc29d9226b8fc71f9afd09083e9a8b5e1e15720e8856b0ba05fab85e10"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/legacy-ray-and-double/receipt.json": {
+      "adapter": "legacy-ray-and-double",
+      "blob": "40412f1591f46b59943dca9aecadaff597cac38a",
+      "sha256": "958ef71de916f0f27018f57301ce499a00e2bac58da90771e5a53d35ff0bab3f"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/legacy-spathes-and-boat/receipt.json": {
+      "adapter": "legacy-spathes-and-boat",
+      "blob": "52e25b8b078d42ad44effaf710afed580a2eff37",
+      "sha256": "b7c2e0f22af85240cabbe622b698dbff6637c100752d95a796f94f3538fa3477"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/next-specimen/capture.json": {
+      "adapter": "next-specimen",
+      "blob": "2dbbf542cc83ccc8baf1cdedf991014259ae5b7b",
+      "sha256": "331b117a5637213dd30ac696ed4c74883836db6768aff73c0d801c17b5b2e00c"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/next-ten/measurements.json": {
+      "adapter": "next-ten",
+      "blob": "37b3d37aa4e4618695c8383878bf7e3aee227ee5",
+      "sha256": "e3249b0d36c47530584aac91598c697f62a4a6a78602ab00b93d36450f38fcec"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/rare-five/measurements.json": {
+      "adapter": "rare-five",
+      "blob": "dbeaa63502af429373130c0f23ad4bfb8c99068f",
+      "sha256": "9f0cc76b9018bdeca5911248c11a447e44b807d5167a3facaa0f06e79a8c3f9c"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/specimen-geometry/measurements.json": {
+      "adapter": "specimen-geometry",
+      "blob": "0e76d01311832e7f7d352126ed532322582bcf18",
+      "sha256": "3aeb75daf679ef6564c213dec6bd1502b084e98b196d0d3bb2afb8eab43fc16b"
+    },
+    "tests/evidence/tickets/BAS-003/cohorts/ten-specimen/measurements.json": {
+      "adapter": "ten-specimen",
+      "blob": "763bccaac4b356eaa0407161d913213a8ec64e41",
+      "sha256": "31a31b554ece03c31bba90e7b1fc001f36060e8b3ef0264ace147cdd722425cc"
+    },
+    "tests/evidence/tickets/BAS-003/five-floral-forms/echinacea.json": {
+      "adapter": "five-floral-forms",
+      "blob": "640ef628fb1ff7d0dba67a3a9c294688c89c459e",
+      "sha256": "2e95454516adae5fdce068cd934083ee815bafa6ea2770f0c80d6481ed4b6377"
+    },
+    "tests/evidence/tickets/BAS-003/five-floral-forms/gazania.json": {
+      "adapter": "five-floral-forms",
+      "blob": "c95d9dc668b0df51da46fbda62eeaef96c82b75f",
+      "sha256": "64fa31161fb51a0f3dc956294b93ccf4cf0f9c03680907d5f6ee4d16ee0ba31c"
+    },
+    "tests/evidence/tickets/BAS-003/five-floral-forms/lantana.json": {
+      "adapter": "five-floral-forms",
+      "blob": "f7bc73cf2776d98d0194363c654085f2a22c72fa",
+      "sha256": "d863021f62af5e0d35b722f70a9db1c6bb4be6a02b4cec615885bc8980c42e2f"
+    },
+    "tests/evidence/tickets/BAS-003/five-floral-forms/nicotiana.json": {
+      "adapter": "five-floral-forms",
+      "blob": "a4316e88c236e72788234281bb3ea4328a78a2ef",
+      "sha256": "ce9b50f6d19aa9a772f83fe7ebf80f680ab51ed489db1386dd0a6372aee70c09"
+    },
+    "tests/evidence/tickets/BAS-003/five-floral-forms/salvia.json": {
+      "adapter": "five-floral-forms",
+      "blob": "a3f4df2972541cf9a84a479f2881dd97b9f4095a",
+      "sha256": "80adf46406e6582c21d20263526a40cd0ab396ee7c8f01d85c98364073fee243"
+    },
+    "tests/evidence/tickets/BAS-003/receipt.json": {
+      "adapter": "BAS-003",
+      "blob": "34a48184fdfb51ddf05e4c34dfca0b1276b95737",
+      "sha256": "80f4c1f60cca63f7e071b0273f2c3c457d9297754380fe6ea947f6641330f7bb"
+    }
+  },
+  "v1Source": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
+}

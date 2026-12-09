@@ -1,0 +1,317 @@
+{
+  "status": "proposed-not-enforced",
+  "interpretation": "Each chain is a synthetic dependency path or ordered input list, not a claim about current source imports. Prefixes type:, global:, local:, app:, snapshot:, and sidecar: denote fixture kinds, not real module specifiers.",
+  "cases": [
+    {
+      "id": "app-render",
+      "owner": "web",
+      "chain": [
+        "@lc/react",
+        "@lc/three",
+        "@lc/engine",
+        "@lc/core"
+      ],
+      "expect": "allow",
+      "reason": "Only public exports; browser lifecycle remains at adapter."
+    },
+    {
+      "id": "compile",
+      "owner": "compiler",
+      "chain": [
+        "@lc/engine",
+        "@lc/core"
+      ],
+      "expect": "allow",
+      "reason": "Compile an installed neutral specimen offline."
+    },
+    {
+      "id": "export-contract",
+      "owner": "compiler",
+      "chain": [
+        "@lc/exporters/contracts"
+      ],
+      "expect": "allow",
+      "reason": "Versioned exporter interface, not renderer objects."
+    },
+    {
+      "id": "master",
+      "owner": "blender",
+      "chain": [
+        "snapshot:versioned",
+        "sidecar:authorized"
+      ],
+      "expect": "allow",
+      "reason": "Read serialized data with verified rights, not executable modules."
+    },
+    {
+      "id": "identity",
+      "owner": "taxonomy",
+      "chain": [
+        "@lc/core/ids"
+      ],
+      "expect": "allow",
+      "reason": "Metadata and provenance only."
+    },
+    {
+      "id": "view-host",
+      "owner": "three",
+      "chain": [
+        "three"
+      ],
+      "expect": "allow",
+      "reason": "Peer runtime belongs to renderer adapter."
+    },
+    {
+      "id": "react-direct",
+      "owner": "core",
+      "chain": [
+        "react"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "react-transitive",
+      "owner": "core",
+      "chain": [
+        "local:bridge",
+        "react"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "react-type-only",
+      "owner": "core",
+      "chain": [
+        "type:react"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "next-direct",
+      "owner": "core",
+      "chain": [
+        "next/server"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "next-transitive",
+      "owner": "core",
+      "chain": [
+        "local:bridge",
+        "next/server"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "next-type-only",
+      "owner": "core",
+      "chain": [
+        "type:next/server"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "three-direct",
+      "owner": "core",
+      "chain": [
+        "three"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "three-transitive",
+      "owner": "core",
+      "chain": [
+        "local:bridge",
+        "three"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "three-type-only",
+      "owner": "core",
+      "chain": [
+        "type:three"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "dom-direct",
+      "owner": "core",
+      "chain": [
+        "global:HTMLElement"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "dom-transitive",
+      "owner": "core",
+      "chain": [
+        "local:bridge",
+        "global:HTMLElement"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "dom-type-only",
+      "owner": "core",
+      "chain": [
+        "type:global:HTMLElement"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "canvas-direct",
+      "owner": "core",
+      "chain": [
+        "global:CanvasRenderingContext2D"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "canvas-transitive",
+      "owner": "core",
+      "chain": [
+        "local:bridge",
+        "global:CanvasRenderingContext2D"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "canvas-type-only",
+      "owner": "core",
+      "chain": [
+        "type:global:CanvasRenderingContext2D"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "webgpu-direct",
+      "owner": "core",
+      "chain": [
+        "global:GPUDevice"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "webgpu-transitive",
+      "owner": "core",
+      "chain": [
+        "local:bridge",
+        "global:GPUDevice"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "webgpu-type-only",
+      "owner": "core",
+      "chain": [
+        "type:global:GPUDevice"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "bpy-direct",
+      "owner": "core",
+      "chain": [
+        "bpy"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "bpy-transitive",
+      "owner": "core",
+      "chain": [
+        "local:bridge",
+        "bpy"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "bpy-type-only",
+      "owner": "core",
+      "chain": [
+        "type:bpy"
+      ],
+      "expect": "deny",
+      "reason": "Neutral core must remain host-independent even in its public types."
+    },
+    {
+      "id": "alias",
+      "owner": "geometry",
+      "chain": [
+        "@/components/flowers/Flower"
+      ],
+      "expect": "deny",
+      "reason": "Root alias is not a package public interface."
+    },
+    {
+      "id": "relative",
+      "owner": "engine",
+      "chain": [
+        "../../apps/web/app/page"
+      ],
+      "expect": "deny",
+      "reason": "Resolve relative escapes before checking boundaries."
+    },
+    {
+      "id": "app-cycle",
+      "owner": "web",
+      "chain": [
+        "@lc/react",
+        "app:web"
+      ],
+      "expect": "deny",
+      "reason": "A package must not depend back on an application."
+    },
+    {
+      "id": "taxonomy-render",
+      "owner": "taxonomy",
+      "chain": [
+        "three"
+      ],
+      "expect": "deny",
+      "reason": "Taxonomy must be usable without a renderer."
+    },
+    {
+      "id": "master-jsx",
+      "owner": "blender",
+      "chain": [
+        "app:web/Flower.tsx"
+      ],
+      "expect": "deny",
+      "reason": "A Blender master cannot consume browser JSX."
+    },
+    {
+      "id": "master-rights",
+      "owner": "blender",
+      "chain": [
+        "snapshot:versioned",
+        "sidecar:unauthorized"
+      ],
+      "expect": "deny",
+      "reason": "Snapshot authorization does not imply sidecar redistribution rights."
+    }
+  ]
+}

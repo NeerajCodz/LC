@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PACKAGE = re.compile(r'(?<![A-Za-z0-9])M\d+\.\d+(?![\d.])')
+PACKAGE = re.compile(r'(?<![A-Za-z0-9.])M\d+\.\d+(?=$|[^\w.]|\.(?:\s|$))')
 TICKET = re.compile(r'\[([A-Z]+-(?:[A-Z0-9]+-)*[A-Z0-9]+)\]\(https://github.com/NeerajCodz/LC/issues\?')
 
 def sha(text):

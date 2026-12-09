@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 from pathlib import Path
-from crosswalk import build, dump, inventory
+from crosswalk import build, dump, inventory, PACKAGE
 
 ROOT = Path(__file__).resolve().parent
 
@@ -33,6 +33,8 @@ class CrosswalkTests(unittest.TestCase):
         dep = {(r['source'], r['target']) for r in out['declared_dependency_edges']}
         self.assertNotIn(('ROADMAP-001', 'CORE-EPIC'), dep)
         self.assertIn(('CORE-001', 'DEC-001'), dep)
+        for key in ('CAP-001', 'CAP-EPIC'):
+            self.assertIn(key, [r['ticket'] for r in out['package_references']['M3.1']['normal']])
 
     def test_closure_not_acceptance(self):
         altered = copy.deepcopy(self.source)
@@ -68,6 +70,14 @@ class CrosswalkTests(unittest.TestCase):
             with self.subTest(ordinal=ordinal):
                 self.mutate(lambda x: x['pages'][1].update(page=ordinal))
         self.mutate(lambda x: x['pages'].reverse())
+
+    def test_package_reference_punctuation(self):
+        for text in ('M3.1.', '`M3.1`.', 'M3.1. Next sentence', 'M3.1, M3.2.'):
+            with self.subTest(text=text):
+                self.assertIn('M3.1', PACKAGE.findall(text))
+        for text in ('M3.1.2', 'M3.1..', 'M3.1.a', 'M3.1a'):
+            with self.subTest(text=text):
+                self.assertEqual([], PACKAGE.findall(text))
 
     def test_raw_sanitization(self):
         body = ('## Metadata\n- ID: ROADMAP-001\n- Lane: normal\n- Milestone: M0\n'

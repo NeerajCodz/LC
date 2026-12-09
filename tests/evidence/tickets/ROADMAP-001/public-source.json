@@ -688,7 +688,15 @@
         "Milestone": "M3"
       },
       "number": 28,
-      "package_references": [],
+      "package_references": [
+        {
+          "line": 59,
+          "line_sha256": "e4a5fef3d95658d5d288f4894630081122ecf7639461905bcb91e616a416176c",
+          "values": [
+            "M3.1"
+          ]
+        }
+      ],
       "state_observed": "open",
       "updated_at": "2026-12-08T21:20:18Z",
       "url": "https://github.com/NeerajCodz/LC/issues/28"
@@ -736,7 +744,15 @@
         "Milestone": "M3"
       },
       "number": 30,
-      "package_references": [],
+      "package_references": [
+        {
+          "line": 66,
+          "line_sha256": "e4a5fef3d95658d5d288f4894630081122ecf7639461905bcb91e616a416176c",
+          "values": [
+            "M3.1"
+          ]
+        }
+      ],
       "state_observed": "open",
       "updated_at": "2026-12-08T21:20:23Z",
       "url": "https://github.com/NeerajCodz/LC/issues/30"
@@ -752,7 +768,15 @@
         "Milestone": "M3"
       },
       "number": 31,
-      "package_references": [],
+      "package_references": [
+        {
+          "line": 55,
+          "line_sha256": "e4a5fef3d95658d5d288f4894630081122ecf7639461905bcb91e616a416176c",
+          "values": [
+            "M3.1"
+          ]
+        }
+      ],
       "state_observed": "open",
       "updated_at": "2026-12-08T21:20:25Z",
       "url": "https://github.com/NeerajCodz/LC/issues/31"
@@ -3430,7 +3454,15 @@
         "Milestone": "GPU-2"
       },
       "number": 92,
-      "package_references": [],
+      "package_references": [
+        {
+          "line": 53,
+          "line_sha256": "58f64143e59a493dd3eea1f262629bbe1d1d4a9c4f1291b680a6096d54f95bc4",
+          "values": [
+            "M7.3"
+          ]
+        }
+      ],
       "state_observed": "open",
       "updated_at": "2026-12-08T21:22:46Z",
       "url": "https://github.com/NeerajCodz/LC/issues/92"
@@ -3523,7 +3555,15 @@
         "Milestone": "GPU-3"
       },
       "number": 95,
-      "package_references": [],
+      "package_references": [
+        {
+          "line": 58,
+          "line_sha256": "58f64143e59a493dd3eea1f262629bbe1d1d4a9c4f1291b680a6096d54f95bc4",
+          "values": [
+            "M7.3"
+          ]
+        }
+      ],
       "state_observed": "open",
       "updated_at": "2026-12-08T21:22:54Z",
       "url": "https://github.com/NeerajCodz/LC/issues/95"
@@ -5653,7 +5693,8 @@
           "line": 70,
           "line_sha256": "e36e6d1728dfe5b70e1c55c34d0299b965cfac033321801ba77646c9b9b6829a",
           "values": [
-            "M6.1"
+            "M6.1",
+            "M6.4"
           ]
         }
       ],
@@ -5699,7 +5740,8 @@
           "line": 73,
           "line_sha256": "069e3daf6cdc63c3543381181e68e1f208dbc05c9286197586fb1d70f473648d",
           "values": [
-            "M7.1"
+            "M7.1",
+            "M7.4"
           ]
         }
       ],

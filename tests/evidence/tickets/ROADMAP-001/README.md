@@ -29,7 +29,7 @@ reproducible offline regeneration. No original private plan was read.
 - All 42 package IDs declared in #174 R3 have at least one explicit parsed
   reference in another record or container. This is **reference presence**, not
   proof of matching deliverable/exit intent, complete leaf allocation, or AC3.
-- 169 tickets have parsed direct §24.2 references; 366 do not. These gaps remain
+- 174 tickets have parsed direct §24.2 references; 361 do not. These gaps remain
   explicit, including specimen tickets. No parent inheritance, title matching or
   prefix inference fills them in. The parser accepts package IDs on a References
   line mentioning `24.2`; multi-line/other syntax is intentionally not inferred.
@@ -50,7 +50,7 @@ python -B crosswalk.py --check
 python -B -m unittest -v test_crosswalk.py
 ```
 
-Eight methods cover the frozen snapshot, direct references, hierarchy/prerequisite
+Nine methods cover the frozen snapshot, direct references, hierarchy/prerequisite
 separation, closure non-evidence, missing coverage, duplicate IDs/packages/pages,
 unrecognized package/lane, incomplete pagination, strict consecutive integer page ordinals, and raw-body sanitization.
 The checked-in result regenerates byte-identically offline. Tests pin counts only
@@ -72,4 +72,8 @@ and acceptance remain untested. Keep #174 open and this PR in draft.
 Review correction: both raw ingestion and offline regeneration reject skipped, repeated,
 non-integer, boolean, string or reordered page ordinals. Seven added malformed
 ordinal controls first reproduced acceptance, then passed after the shared validator.
-The captured public-source and generated coverage bytes remain unchanged.
+The ordinal correction leaves captured inputs and coverage unchanged. A subsequent
+punctuation correction re-extracts the same hashed bodies: seven ticket reference rows now gain correctly parsed tokens; five previously
+unmapped tickets become directly mapped, reducing unmapped tickets from 366 to 361. Sentence-final
+periods are accepted; dotted suffixes, repeated dots and attached word suffixes are
+rejected. No indirect mappings were introduced.

@@ -5680,6 +5680,30 @@
       "normal": [
         {
           "completion_policy": "required",
+          "number": 28,
+          "reference_lines": [
+            59
+          ],
+          "ticket": "CAP-001"
+        },
+        {
+          "completion_policy": "required",
+          "number": 30,
+          "reference_lines": [
+            66
+          ],
+          "ticket": "CAP-003"
+        },
+        {
+          "completion_policy": "container",
+          "number": 31,
+          "reference_lines": [
+            55
+          ],
+          "ticket": "CAP-EPIC"
+        },
+        {
+          "completion_policy": "required",
           "number": 153,
           "reference_lines": [
             69
@@ -6157,6 +6181,14 @@
             81
           ],
           "ticket": "CMP-EPIC"
+        },
+        {
+          "completion_policy": "required",
+          "number": 156,
+          "reference_lines": [
+            70
+          ],
+          "ticket": "QA-M6"
         }
       ],
       "playwright": []
@@ -6280,6 +6312,22 @@
           "ticket": "GPU-008"
         },
         {
+          "completion_policy": "required",
+          "number": 92,
+          "reference_lines": [
+            53
+          ],
+          "ticket": "GPU-009"
+        },
+        {
+          "completion_policy": "conditional",
+          "number": 95,
+          "reference_lines": [
+            58
+          ],
+          "ticket": "GPU-012"
+        },
+        {
           "completion_policy": "container",
           "number": 99,
           "reference_lines": [
@@ -6319,6 +6367,14 @@
     "M7.4": {
       "gpu": [],
       "normal": [
+        {
+          "completion_policy": "required",
+          "number": 157,
+          "reference_lines": [
+            73
+          ],
+          "ticket": "QA-M7"
+        },
         {
           "completion_policy": "required",
           "number": 182,
@@ -6958,24 +7014,12 @@
   },
   "packages_without_explicit_reference": [],
   "schema": 1,
-  "source_sha256": "f43b262957d74fe863bbca64d0c38051cb8d918d86b930241d1b3481a33049a2",
+  "source_sha256": "9865092d8888febab733311e54ec6778881f72ec94b79abcafa835a63a1361d2",
   "status": "draft-reference-crosswalk-not-acceptance",
   "unresolved": [
     {
       "reason": "no parsed explicit 24.2 reference",
-      "ticket": "CAP-001"
-    },
-    {
-      "reason": "no parsed explicit 24.2 reference",
       "ticket": "CAP-002"
-    },
-    {
-      "reason": "no parsed explicit 24.2 reference",
-      "ticket": "CAP-003"
-    },
-    {
-      "reason": "no parsed explicit 24.2 reference",
-      "ticket": "CAP-EPIC"
     },
     {
       "reason": "no parsed explicit 24.2 reference",
@@ -7031,19 +7075,11 @@
     },
     {
       "reason": "no parsed explicit 24.2 reference",
-      "ticket": "GPU-009"
-    },
-    {
-      "reason": "no parsed explicit 24.2 reference",
       "ticket": "GPU-010"
     },
     {
       "reason": "no parsed explicit 24.2 reference",
       "ticket": "GPU-011"
-    },
-    {
-      "reason": "no parsed explicit 24.2 reference",
-      "ticket": "GPU-012"
     },
     {
       "reason": "no parsed explicit 24.2 reference",

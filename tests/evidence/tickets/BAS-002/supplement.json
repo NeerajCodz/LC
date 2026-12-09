@@ -1,0 +1,30 @@
+[
+  {
+    "command": "node --import tsx --test tests/*.test.ts",
+    "startedUTC": "2026-12-09T20:54:06+00:00",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "environment": "environment.json",
+    "before": "",
+    "log": "logs/supplement-unit.txt",
+    "exit": 0,
+    "status": "pass",
+    "endedUTC": "2026-12-09T20:57:03+00:00",
+    "after": "",
+    "durationSeconds": 177.315,
+    "logSHA256": "524f137a669c556ec22fc04aa50b8aaf04eef7dfebea42cb641046b360296753"
+  },
+  {
+    "command": "node --import tsx scripts/export-flower-catalog.ts && python scripts/flower_inventory.py --check",
+    "startedUTC": "2026-12-09T20:57:03+00:00",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "environment": "environment.json",
+    "before": "",
+    "log": "logs/supplement-taxonomy.txt",
+    "exit": 0,
+    "status": "pass",
+    "endedUTC": "2026-12-09T20:57:27+00:00",
+    "after": "",
+    "durationSeconds": 23.434,
+    "logSHA256": "b688204dcb5c2f6a6ec8c9e979c208f9734d5bc8cfd59831abb9d10b070d6551"
+  }
+]

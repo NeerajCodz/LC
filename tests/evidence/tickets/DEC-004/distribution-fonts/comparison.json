@@ -1,0 +1,25 @@
+{
+  "both_build_exit": 0,
+  "equal_fields": [
+    "fonts",
+    "css_font_references",
+    "notices",
+    "notice_named_candidates",
+    "unique_font_hashes"
+  ],
+  "first_only_paths": [
+    "AWki3ML8CaIqMPwoS6HX2/_buildManifest.js",
+    "AWki3ML8CaIqMPwoS6HX2/_clientMiddlewareManifest.js",
+    "AWki3ML8CaIqMPwoS6HX2/_ssgManifest.js"
+  ],
+  "meaning": "Next build-ID manifest directory differs; shared static files and entire font relation subset match, not whole build reproducibility.",
+  "second_only_paths": [
+    "oj4S9mYdVoni7qb4vFUlz/_buildManifest.js",
+    "oj4S9mYdVoni7qb4vFUlz/_clientMiddlewareManifest.js",
+    "oj4S9mYdVoni7qb4vFUlz/_ssgManifest.js"
+  ],
+  "static_file_count_each": [
+    79,
+    79
+  ]
+}

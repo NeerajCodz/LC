@@ -50,9 +50,9 @@ python -B crosswalk.py --check
 python -B -m unittest -v test_crosswalk.py
 ```
 
-Seven methods cover the frozen snapshot, direct references, hierarchy/prerequisite
+Eight methods cover the frozen snapshot, direct references, hierarchy/prerequisite
 separation, closure non-evidence, missing coverage, duplicate IDs/packages/pages,
-unrecognized package/lane, incomplete pagination and raw-body sanitization.
+unrecognized package/lane, incomplete pagination, strict consecutive integer page ordinals, and raw-body sanitization.
 The checked-in result regenerates byte-identically offline. Tests pin counts only
 for this snapshot, not the project or a future collection.
 
@@ -68,3 +68,8 @@ snapshot; review its body hashes against source where still retrievable. The
 collector performs public GETs only. Local build/browser/GPU/Playwright tests
 are not applicable to these isolated Python metadata files. Product behavior
 and acceptance remain untested. Keep #174 open and this PR in draft.
+
+Review correction: both raw ingestion and offline regeneration reject skipped, repeated,
+non-integer, boolean, string or reordered page ordinals. Seven added malformed
+ordinal controls first reproduced acceptance, then passed after the shared validator.
+The captured public-source and generated coverage bytes remain unchanged.

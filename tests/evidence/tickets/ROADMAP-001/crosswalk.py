@@ -20,12 +20,16 @@ def anchor(line_no, line, values):
     # Retain only controlled tokens, not free-form prose or external links.
     return {'line': line_no, 'line_sha256': sha(line), 'values': sorted(set(values))}
 
+def validate_ordinals(pages):
+    if not pages or any(type(p.get('page')) is not int or p['page'] != i
+                        for i, p in enumerate(pages, 1)):
+        raise ValueError('page ordinals must be consecutive integers starting at one')
+
 def inventory(raw, pages):
     """Sanitize a complete REST collection, including its PR exclusion accounting."""
     if not pages or pages[-1]['next_link'] or any(not p['next_link'] for p in pages[:-1]):
         raise ValueError('incomplete pagination')
-    if [p['page'] for p in pages] != list(range(1, len(pages) + 1)):
-        raise ValueError('nonconsecutive pages')
+    validate_ordinals(pages)
     nums = [n for p in pages for n in p['numbers']]
     if len(nums) != len(set(nums)) or nums != [r['number'] for r in raw]:
         raise ValueError('duplicate or mismatched page inventory')
@@ -94,6 +98,7 @@ def inventory(raw, pages):
 def build(source):
     if source['schema'] != 1 or source['repository'] != 'NeerajCodz/LC':
         raise ValueError('wrong source schema/repository')
+    validate_ordinals(source['pages'])
     rows = source['issues']
     by_id = {}
     numbers = set()

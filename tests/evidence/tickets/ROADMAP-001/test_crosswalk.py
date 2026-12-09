@@ -63,6 +63,12 @@ class CrosswalkTests(unittest.TestCase):
         self.mutate(lambda x: x['excluded_pr_numbers'].append(x['issues'][0]['number']))
         self.mutate(lambda x: x['issues'][0]['metadata'].update(Lane='normal+gpu'))
 
+    def test_offline_page_ordinals(self):
+        for ordinal in (99, 1, 0, -1, 2.0, True, '2'):
+            with self.subTest(ordinal=ordinal):
+                self.mutate(lambda x: x['pages'][1].update(page=ordinal))
+        self.mutate(lambda x: x['pages'].reverse())
+
     def test_raw_sanitization(self):
         body = ('## Metadata\n- ID: ROADMAP-001\n- Lane: normal\n- Milestone: M0\n'
                 '- Completion policy: container\n## Outputs and requirements\n'

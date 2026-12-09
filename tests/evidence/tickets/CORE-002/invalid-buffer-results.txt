@@ -2,171 +2,435 @@ TAP version 13
 # Subtest: independent readers decode identical IDs, counts, coordinates and content
 ok 1 - independent readers decode identical IDs, counts, coordinates and content
   ---
-  duration_ms: 41.238448
+  duration_ms: 93.821078
   type: 'test'
   ...
 # Subtest: both reject schema
 ok 2 - both reject schema
   ---
-  duration_ms: 34.755357
+  duration_ms: 53.345389
   type: 'test'
   ...
 # Subtest: both reject legacy field
 ok 3 - both reject legacy field
   ---
-  duration_ms: 31.605649
+  duration_ms: 27.519303
   type: 'test'
   ...
 # Subtest: both reject ambiguous axes
 ok 4 - both reject ambiguous axes
   ---
-  duration_ms: 33.230503
+  duration_ms: 51.505831
   type: 'test'
   ...
 # Subtest: both reject unknown scale
 ok 5 - both reject unknown scale
   ---
-  duration_ms: 31.445949
+  duration_ms: 47.444461
   type: 'test'
   ...
 # Subtest: both reject matrix storage
 ok 6 - both reject matrix storage
   ---
-  duration_ms: 41.708054
+  duration_ms: 40.149926
   type: 'test'
   ...
 # Subtest: both reject unimplemented transform
 ok 7 - both reject unimplemented transform
   ---
-  duration_ms: 39.204079
+  duration_ms: 46.752119
   type: 'test'
   ...
 # Subtest: both reject unsafe count
 ok 8 - both reject unsafe count
   ---
-  duration_ms: 51.870961
+  duration_ms: 41.858677
   type: 'test'
   ...
 # Subtest: both reject count mismatch
 ok 9 - both reject count mismatch
   ---
-  duration_ms: 31.701042
+  duration_ms: 47.002621
   type: 'test'
   ...
 # Subtest: both reject short stride
 ok 10 - both reject short stride
   ---
-  duration_ms: 31.405608
+  duration_ms: 46.850677
   type: 'test'
   ...
 # Subtest: both reject negative offset
 ok 11 - both reject negative offset
   ---
-  duration_ms: 33.598537
+  duration_ms: 42.019603
   type: 'test'
   ...
 # Subtest: both reject unaligned offset
 ok 12 - both reject unaligned offset
   ---
-  duration_ms: 29.428945
+  duration_ms: 65.103384
   type: 'test'
   ...
 # Subtest: both reject overlapping attribute
 ok 13 - both reject overlapping attribute
   ---
-  duration_ms: 29.415505
+  duration_ms: 52.884129
   type: 'test'
   ...
 # Subtest: both reject unsupported type
 ok 14 - both reject unsupported type
   ---
-  duration_ms: 30.126093
+  duration_ms: 52.342289
   type: 'test'
   ...
 # Subtest: both reject truncation
 ok 15 - both reject truncation
   ---
-  duration_ms: 27.932865
+  duration_ms: 44.69227
   type: 'test'
   ...
 # Subtest: both reject hash mismatch
 ok 16 - both reject hash mismatch
   ---
-  duration_ms: 33.466799
+  duration_ms: 37.124664
   type: 'test'
   ...
 # Subtest: both reject nonfinite position
 ok 17 - both reject nonfinite position
   ---
-  duration_ms: 28.165555
+  duration_ms: 79.435697
   type: 'test'
   ...
 # Subtest: both reject nonfinite uv
 ok 18 - both reject nonfinite uv
   ---
-  duration_ms: 34.748446
+  duration_ms: 44.738039
   type: 'test'
   ...
 # Subtest: both reject invalid normal
 ok 19 - both reject invalid normal
   ---
-  duration_ms: 29.066239
+  duration_ms: 64.294932
   type: 'test'
   ...
 # Subtest: both reject out of range index
 ok 20 - both reject out of range index
   ---
-  duration_ms: 28.092215
+  duration_ms: 58.410183
   type: 'test'
   ...
 # Subtest: both reject undeclared degeneracy
 ok 21 - both reject undeclared degeneracy
   ---
-  duration_ms: 27.744872
+  duration_ms: 71.071402
   type: 'test'
   ...
 # Subtest: both reject geometric degeneracy
 ok 22 - both reject geometric degeneracy
   ---
-  duration_ms: 33.245696
+  duration_ms: 52.438895
   type: 'test'
   ...
 # Subtest: both reject winding mismatch
 ok 23 - both reject winding mismatch
   ---
-  duration_ms: 30.287627
+  duration_ms: 57.485047
   type: 'test'
   ...
 # Subtest: both reject bounds mismatch
 ok 24 - both reject bounds mismatch
   ---
-  duration_ms: 37.572724
+  duration_ms: 65.243444
   type: 'test'
   ...
 # Subtest: both reject mislabeled lifecycle
 ok 25 - both reject mislabeled lifecycle
   ---
-  duration_ms: 70.784204
+  duration_ms: 32.871425
   type: 'test'
   ...
 # Subtest: both reject unknown nested field
 ok 26 - both reject unknown nested field
   ---
-  duration_ms: 36.167191
+  duration_ms: 42.776902
   type: 'test'
   ...
 # Subtest: declared degenerate allowance is explicit and survives both readers
 ok 27 - declared degenerate allowance is explicit and survives both readers
   ---
-  duration_ms: 35.94056
+  duration_ms: 44.57895
   type: 'test'
   ...
-1..27
-# tests 27
+# Subtest: raw JSON vertexCount=3.0 accepted consistently
+ok 28 - raw JSON vertexCount=3.0 accepted consistently
+  ---
+  duration_ms: 38.182691
+  type: 'test'
+  ...
+# Subtest: raw JSON vertexCount=3e0 accepted consistently
+ok 29 - raw JSON vertexCount=3e0 accepted consistently
+  ---
+  duration_ms: 42.046815
+  type: 'test'
+  ...
+# Subtest: raw JSON vertexCount=3.0000000000000001 accepted consistently
+ok 30 - raw JSON vertexCount=3.0000000000000001 accepted consistently
+  ---
+  duration_ms: 44.315343
+  type: 'test'
+  ...
+# Subtest: raw JSON count=3.0 accepted consistently
+ok 31 - raw JSON count=3.0 accepted consistently
+  ---
+  duration_ms: 59.479277
+  type: 'test'
+  ...
+# Subtest: raw JSON count=3e0 accepted consistently
+ok 32 - raw JSON count=3e0 accepted consistently
+  ---
+  duration_ms: 33.438619
+  type: 'test'
+  ...
+# Subtest: raw JSON components=3.0 accepted consistently
+ok 33 - raw JSON components=3.0 accepted consistently
+  ---
+  duration_ms: 29.824221
+  type: 'test'
+  ...
+# Subtest: raw JSON components=3e0 accepted consistently
+ok 34 - raw JSON components=3e0 accepted consistently
+  ---
+  duration_ms: 32.311673
+  type: 'test'
+  ...
+# Subtest: raw JSON components=2.0 accepted consistently
+ok 35 - raw JSON components=2.0 accepted consistently
+  ---
+  duration_ms: 36.518603
+  type: 'test'
+  ...
+# Subtest: raw JSON components=2e0 accepted consistently
+ok 36 - raw JSON components=2e0 accepted consistently
+  ---
+  duration_ms: 33.514221
+  type: 'test'
+  ...
+# Subtest: raw JSON components=1.0 accepted consistently
+ok 37 - raw JSON components=1.0 accepted consistently
+  ---
+  duration_ms: 37.391977
+  type: 'test'
+  ...
+# Subtest: raw JSON components=1e0 accepted consistently
+ok 38 - raw JSON components=1e0 accepted consistently
+  ---
+  duration_ms: 35.182983
+  type: 'test'
+  ...
+# Subtest: raw JSON pr=581.0 accepted consistently
+ok 39 - raw JSON pr=581.0 accepted consistently
+  ---
+  duration_ms: 35.959021
+  type: 'test'
+  ...
+# Subtest: raw JSON pr=5.81e2 accepted consistently
+ok 40 - raw JSON pr=5.81e2 accepted consistently
+  ---
+  duration_ms: 34.555539
+  type: 'test'
+  ...
+# Subtest: raw JSON version=1.0 accepted consistently
+ok 41 - raw JSON version=1.0 accepted consistently
+  ---
+  duration_ms: 33.579881
+  type: 'test'
+  ...
+# Subtest: raw JSON version=1e0 accepted consistently
+ok 42 - raw JSON version=1e0 accepted consistently
+  ---
+  duration_ms: 37.763616
+  type: 'test'
+  ...
+# Subtest: raw JSON byteLength=102.0 accepted consistently
+ok 43 - raw JSON byteLength=102.0 accepted consistently
+  ---
+  duration_ms: 32.498744
+  type: 'test'
+  ...
+# Subtest: raw JSON byteLength=1.02e2 accepted consistently
+ok 44 - raw JSON byteLength=1.02e2 accepted consistently
+  ---
+  duration_ms: 33.141151
+  type: 'test'
+  ...
+# Subtest: raw JSON byteOffset=0.0 accepted consistently
+ok 45 - raw JSON byteOffset=0.0 accepted consistently
+  ---
+  duration_ms: 35.224736
+  type: 'test'
+  ...
+# Subtest: raw JSON byteOffset=-0.0 accepted consistently
+ok 46 - raw JSON byteOffset=-0.0 accepted consistently
+  ---
+  duration_ms: 36.768778
+  type: 'test'
+  ...
+# Subtest: raw JSON byteOffset=0e0 accepted consistently
+ok 47 - raw JSON byteOffset=0e0 accepted consistently
+  ---
+  duration_ms: 37.849074
+  type: 'test'
+  ...
+# Subtest: raw JSON byteStride=32.0 accepted consistently
+ok 48 - raw JSON byteStride=32.0 accepted consistently
+  ---
+  duration_ms: 38.004639
+  type: 'test'
+  ...
+# Subtest: raw JSON byteStride=3.2e1 accepted consistently
+ok 49 - raw JSON byteStride=3.2e1 accepted consistently
+  ---
+  duration_ms: 44.844514
+  type: 'test'
+  ...
+# Subtest: raw JSON vertexCount=3.5 rejected consistently
+ok 50 - raw JSON vertexCount=3.5 rejected consistently
+  ---
+  duration_ms: 31.969358
+  type: 'test'
+  ...
+# Subtest: raw JSON vertexCount=true rejected consistently
+ok 51 - raw JSON vertexCount=true rejected consistently
+  ---
+  duration_ms: 46.916611
+  type: 'test'
+  ...
+# Subtest: raw JSON vertexCount="3" rejected consistently
+ok 52 - raw JSON vertexCount="3" rejected consistently
+  ---
+  duration_ms: 41.019063
+  type: 'test'
+  ...
+# Subtest: raw JSON vertexCount=null rejected consistently
+ok 53 - raw JSON vertexCount=null rejected consistently
+  ---
+  duration_ms: 31.625
+  type: 'test'
+  ...
+# Subtest: raw JSON vertexCount=1e309 rejected consistently
+ok 54 - raw JSON vertexCount=1e309 rejected consistently
+  ---
+  duration_ms: 41.571609
+  type: 'test'
+  ...
+# Subtest: raw JSON vertexCount=9007199254740990 rejected consistently
+ok 55 - raw JSON vertexCount=9007199254740990 rejected consistently
+  ---
+  duration_ms: 38.603714
+  type: 'test'
+  ...
+# Subtest: raw JSON vertexCount=9007199254740991 rejected consistently
+ok 56 - raw JSON vertexCount=9007199254740991 rejected consistently
+  ---
+  duration_ms: 38.412657
+  type: 'test'
+  ...
+# Subtest: raw JSON vertexCount=9007199254740991.0 rejected consistently
+ok 57 - raw JSON vertexCount=9007199254740991.0 rejected consistently
+  ---
+  duration_ms: 35.402543
+  type: 'test'
+  ...
+# Subtest: raw JSON vertexCount=9007199254740992 rejected consistently
+ok 58 - raw JSON vertexCount=9007199254740992 rejected consistently
+  ---
+  duration_ms: 34.140655
+  type: 'test'
+  ...
+# Subtest: raw JSON vertexCount=9007199254740992.0 rejected consistently
+ok 59 - raw JSON vertexCount=9007199254740992.0 rejected consistently
+  ---
+  duration_ms: 38.898808
+  type: 'test'
+  ...
+# Subtest: raw JSON vertexCount=9007199254740993 rejected consistently
+ok 60 - raw JSON vertexCount=9007199254740993 rejected consistently
+  ---
+  duration_ms: 34.887849
+  type: 'test'
+  ...
+# Subtest: raw JSON vertexCount=9.007199254740993e15 rejected consistently
+ok 61 - raw JSON vertexCount=9.007199254740993e15 rejected consistently
+  ---
+  duration_ms: 32.919293
+  type: 'test'
+  ...
+# Subtest: raw JSON count=3.5 rejected consistently
+ok 62 - raw JSON count=3.5 rejected consistently
+  ---
+  duration_ms: 33.327646
+  type: 'test'
+  ...
+# Subtest: raw JSON count=true rejected consistently
+ok 63 - raw JSON count=true rejected consistently
+  ---
+  duration_ms: 47.209392
+  type: 'test'
+  ...
+# Subtest: raw JSON count=9007199254740991 rejected consistently
+ok 64 - raw JSON count=9007199254740991 rejected consistently
+  ---
+  duration_ms: 47.005405
+  type: 'test'
+  ...
+# Subtest: raw JSON count=9007199254740992 rejected consistently
+ok 65 - raw JSON count=9007199254740992 rejected consistently
+  ---
+  duration_ms: 34.558353
+  type: 'test'
+  ...
+# Subtest: raw JSON count=9007199254740993 rejected consistently
+ok 66 - raw JSON count=9007199254740993 rejected consistently
+  ---
+  duration_ms: 36.595648
+  type: 'test'
+  ...
+# Subtest: raw JSON components=3.5 rejected consistently
+ok 67 - raw JSON components=3.5 rejected consistently
+  ---
+  duration_ms: 93.178302
+  type: 'test'
+  ...
+# Subtest: raw JSON components=true rejected consistently
+ok 68 - raw JSON components=true rejected consistently
+  ---
+  duration_ms: 130.398015
+  type: 'test'
+  ...
+# Subtest: raw JSON components=9007199254740991 rejected consistently
+ok 69 - raw JSON components=9007199254740991 rejected consistently
+  ---
+  duration_ms: 541.765122
+  type: 'test'
+  ...
+# Subtest: raw JSON components=9007199254740992 rejected consistently
+ok 70 - raw JSON components=9007199254740992 rejected consistently
+  ---
+  duration_ms: 171.838331
+  type: 'test'
+  ...
+# Subtest: raw JSON components=9007199254740993 rejected consistently
+ok 71 - raw JSON components=9007199254740993 rejected consistently
+  ---
+  duration_ms: 58.460294
+  type: 'test'
+  ...
+1..71
+# tests 71
 # suites 0
-# pass 27
+# pass 71
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1127.498614
+# duration_ms 4195.85756

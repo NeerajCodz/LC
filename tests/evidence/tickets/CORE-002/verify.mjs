@@ -19,7 +19,7 @@ const run = spawnSync(
   { encoding: "utf8" },
 );
 assert.equal(run.status, 0, run.stdout + run.stderr);
-assert.match(run.stdout, /# tests 27/);
+assert.match(run.stdout, /# tests 71/);
 assert.match(run.stdout, /# fail 0/);
 const python = spawnSync(
   "python",
@@ -50,8 +50,8 @@ const receipt = {
     ].map((p) => [p, hash(bytes(p))]),
   ),
   matchingSnapshot: node,
-  tests: 27,
-  passed: 27,
+  tests: 71,
+  passed: 71,
   failed: 0,
   closure: false,
   migrations: "not implemented",
@@ -63,5 +63,5 @@ writeFileSync(
 );
 writeFileSync(new URL("invalid-buffer-results.txt", root), run.stdout);
 console.log(
-  "27 checks passed; draft Node/Python snapshots match; receipt hashes written.",
+  "71 checks passed; draft Node/Python snapshots match; receipt hashes written.",
 );

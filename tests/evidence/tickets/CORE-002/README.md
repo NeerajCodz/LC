@@ -65,9 +65,33 @@ prerequisites are satisfied. `Refs #52`, never `Closes #52`.
 
 ## Verification in this checkout
 
-Node 24.22.3 / Python 3.12.16: 27 fixture checks passed, including both
+Node 24.22.3 / Python 3.12.16: 71 fixture checks passed, including both
 readers. Scoped JavaScript ESLint and root TypeScript checking passed. The exact
 root `npm test` command was attempted but failed before executing tests: the tsx
 CLI cannot create its IPC pipe (`listen EPERM`) in this environment. This is not
 a passing root test run. A separate `node --import tsx --test tests/*.test.ts`
 CPU run is reported separately; no GPU or Playwright commands were run.
+
+## JSON numeric semantics (review correction)
+
+Validation concerns the parsed numeric value, not whether a JSON token contains a
+decimal point or exponent. In integer fields, finite integral numeric values with
+absolute value at most 9007199254740991 are accepted subject to the field's much
+smaller range or exact-value constraints. Booleans and strings are not numbers.
+Python validates both `int` and `float`, then converts validated layout values to
+integers for indexing. Node uses `Number.isSafeInteger` for layout/count values.
+Numeric spellings such as `3`, `3.0` and `3e0` therefore mean the same thing.
+
+This fixture uses standard JSON parsers and binary64 numeric interpretation for
+decimal/exponent tokens, not decimal lexical precision. For example, the valid
+JSON token `3.0000000000000001` rounds to `3` in both readers and is accepted;
+`3.5` is fractional and rejected. Large integral tokens, including values at and
+around the JavaScript safe-integer boundary, remain rejected by the declared
+count/component limits; unsafe numeric values cannot become usable offsets.
+There is no change to binary float32 geometry, payload bytes or schema version.
+
+The raw-text controls deliver **identical, unnormalized JSON text** to both parser
+paths. They cover counts, components, metadata integers, offsets, strides,
+decimal/exponent equivalents, rounding, booleans, strings, null, overflow and
+safe-integer boundaries. The old harness's object-to-JSON normalization could not
+catch this bug. Before the correction, 22 of 71 tests failed; after it, 71 passed.

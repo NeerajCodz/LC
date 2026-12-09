@@ -16,7 +16,10 @@ def fields(value, expected, label):
 
 
 def integer(value):
-    return type(value) is int and abs(value) <= 9007199254740991
+    # JSON has numbers, not separate integer/float token types. Match Node's
+    # parsed-number semantics; check the bound before conversion or iteration.
+    return (type(value) in (int, float) and abs(value) <= 9007199254740991
+            and math.isfinite(value) and value == math.trunc(value))
 
 
 def read_snapshot(d, payload):
@@ -27,7 +30,7 @@ def read_snapshot(d, payload):
         value = d[name]
         require(isinstance(value, str) and bool(value) and all(c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-' for c in value), name)
     fields(d['sourceContract'], 'pr sha', 'sourceContract')
-    require(type(d['sourceContract']['pr']) is int and d['sourceContract']['pr'] == 581 and d['sourceContract']['sha'] == 'e65e89348d022281d7c821a9030f7ca08f14e9ef', 'sourceContract pin')
+    require(integer(d['sourceContract']['pr']) and d['sourceContract']['pr'] == 581 and d['sourceContract']['sha'] == 'e65e89348d022281d7c821a9030f7ca08f14e9ef', 'sourceContract pin')
     c = d['coordinates']
     fields(c, 'handedness up front units unitBasis matrixStorage sourceToLocal', 'coordinates')
     expected = dict(handedness='right', up='+Y', front='+Z', units='m', unitBasis='synthetic-test-input-not-measured', matrixStorage='column-major')
@@ -37,11 +40,11 @@ def read_snapshot(d, payload):
     require(isinstance(matrix, list) and all(type(x) in (int, float) for x in matrix) and matrix == [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1], 'source transform (only identity supported in fixture)')
     a = d['algorithm']
     fields(a, 'id version dependencies', 'algorithm')
-    require(a['id'] == 'synthetic-triangle' and type(a['version']) is int and a['version'] == 1 and a['dependencies'] == [], 'algorithm provenance')
+    require(a['id'] == 'synthetic-triangle' and integer(a['version']) and a['version'] == 1 and a['dependencies'] == [], 'algorithm provenance')
     b = d['buffer']
     fields(b, 'byteLength byteOrder sha256', 'buffer')
     require(isinstance(payload, bytes) and 0 < len(payload) <= 1048576, 'buffer size')
-    require(type(b['byteLength']) is int and b['byteLength'] == len(payload) and b['byteOrder'] == 'little', 'buffer length/byteOrder')
+    require(integer(b['byteLength']) and b['byteLength'] == len(payload) and b['byteOrder'] == 'little', 'buffer length/byteOrder')
     digest = hashlib.sha256(payload).hexdigest()
     require(b['sha256'] == digest, 'buffer checksum')
     count = d['vertexCount']
@@ -57,14 +60,16 @@ def read_snapshot(d, payload):
 
     def decode(view, kind, components, expected_count, label):
         fields(view, 'type components byteOffset byteStride count', label + ' fields')
-        require(view['type'] == kind and type(view['components']) is int and view['components'] == components, label + ' type/components')
+        require(view['type'] == kind and integer(view['components']) and view['components'] == components, label + ' type/components')
         n = view['count']
         require(integer(n) and 0 < n <= 30000 and (expected_count is None or n == expected_count), label + ' count')
+        n = int(n)
         size, code = (4, 'f') if kind == 'float32' else (2, 'H')
         offset, stride = view['byteOffset'], view['byteStride']
         require(integer(offset) and offset >= 0 and offset % size == 0, label + '.byteOffset')
         require(integer(stride) and stride >= 0 and stride % size == 0, label + '.byteStride')
         require(stride >= components*size and offset + (n-1)*stride + components*size <= len(payload), label + ' layout')
+        offset, stride = int(offset), int(stride)
         rows = []
         for i in range(n):
             start = offset + i*stride

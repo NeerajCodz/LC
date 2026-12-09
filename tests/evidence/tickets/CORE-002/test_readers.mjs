@@ -211,3 +211,89 @@ test("declared degenerate allowance is explicit and survives both readers", () =
   assert.deepEqual(n, p.snapshot);
   assert.equal(n.degenerateTriangles, 1);
 });
+
+// Keep these exact JSON tokens intact between both parsers. Passing objects via
+// JSON.stringify would erase the decimal/exponent spelling under review.
+const rawNumberCases = [
+  ["vertexCount", "3", ["3.0", "3e0", "3.0000000000000001"], true],
+  ["count", "3", ["3.0", "3e0"], true],
+  ["components", "3", ["3.0", "3e0"], true],
+  ["components", "2", ["2.0", "2e0"], true],
+  ["components", "1", ["1.0", "1e0"], true],
+  ["pr", "581", ["581.0", "5.81e2"], true],
+  ["version", "1", ["1.0", "1e0"], true],
+  ["byteLength", "102", ["102.0", "1.02e2"], true],
+  ["byteOffset", "0", ["0.0", "-0.0", "0e0"], true],
+  ["byteStride", "32", ["32.0", "3.2e1"], true],
+  [
+    "vertexCount",
+    "3",
+    [
+      "3.5",
+      "true",
+      '"3"',
+      "null",
+      "1e309",
+      "9007199254740990",
+      "9007199254740991",
+      "9007199254740991.0",
+      "9007199254740992",
+      "9007199254740992.0",
+      "9007199254740993",
+      "9.007199254740993e15",
+    ],
+    false,
+  ],
+  [
+    "count",
+    "3",
+    ["3.5", "true", "9007199254740991", "9007199254740992", "9007199254740993"],
+    false,
+  ],
+  [
+    "components",
+    "3",
+    ["3.5", "true", "9007199254740991", "9007199254740992", "9007199254740993"],
+    false,
+  ],
+];
+for (const [key, original, tokens, accepted] of rawNumberCases) {
+  for (const token of tokens)
+    test(`raw JSON ${key}=${token} ${accepted ? "accepted" : "rejected"} consistently`, () => {
+      const originalText = JSON.stringify({
+        descriptor: fixture,
+        payload: payload.toString("hex"),
+      });
+      const needle = `"${key}":${original}`;
+      assert.ok(originalText.includes(needle));
+      const raw = originalText.replace(needle, `"${key}":${token}`);
+      assert.notEqual(raw, originalText);
+      const decoded = JSON.parse(raw);
+      const p = spawnSync(
+        "python",
+        [fileURLToPath(new URL("./reader.py", import.meta.url))],
+        { input: raw, encoding: "utf8" },
+      );
+      assert.equal(p.error, undefined);
+      const py = JSON.parse(p.stdout);
+      if (accepted) {
+        const node = readSnapshot(
+          decoded.descriptor,
+          Buffer.from(decoded.payload, "hex"),
+        );
+        assert.equal(p.status, 0, py.error);
+        assert.deepEqual(node, py.snapshot);
+      } else {
+        assert.throws(
+          () =>
+            readSnapshot(
+              decoded.descriptor,
+              Buffer.from(decoded.payload, "hex"),
+            ),
+          /invalid /,
+        );
+        assert.equal(p.status, 1);
+        assert.match(py.error, /invalid /);
+      }
+    });
+}

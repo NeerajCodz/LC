@@ -1,0 +1,16 @@
+{
+  "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "node": "v24.22.3",
+  "pnpm": "10.28.2",
+  "python": "Python 3.12.16",
+  "typescriptWrapper": "6.0.2",
+  "typescriptParser": "6.0.3",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "lockSHA256": "27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b",
+  "manifestSHA256": "c0fef69393db63a9e8beb0ceb306ea91ad7d010e666f455c5fb67a6406ca0be0",
+  "sourceManifestSHA256": "52109d9d5fce352652fce1a12ab2ce7cd7dd35fd7844511285c1c14722a56776",
+  "before": "",
+  "NEXT_TELEMETRY_DISABLED": "1",
+  "sourceDirectory": "<checkout>"
+}

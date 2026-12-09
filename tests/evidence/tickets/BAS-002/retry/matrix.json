@@ -1,0 +1,38 @@
+[
+  {
+    "command": [
+      "pnpm",
+      "test"
+    ],
+    "script": "tsx --test tests/*.test.ts",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "environment": "environment.json",
+    "before": "",
+    "startedUTC": "2026-12-09T20:53:45+00:00",
+    "status": "blocked",
+    "exit": 1,
+    "log": "logs/test.txt",
+    "logSHA256": "91845f22f96793b204cc0994cf15ae204cfd54516ab2483c10be882e37481a96",
+    "durationSeconds": 0.536,
+    "endedUTC": "2026-12-09T20:53:45+00:00",
+    "after": ""
+  },
+  {
+    "command": [
+      "pnpm",
+      "flowers:check"
+    ],
+    "script": "tsx scripts/export-flower-catalog.ts && python scripts/flower_inventory.py --check",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "environment": "environment.json",
+    "before": "",
+    "startedUTC": "2026-12-09T20:53:45+00:00",
+    "status": "blocked",
+    "exit": 1,
+    "log": "logs/flowers-check.txt",
+    "logSHA256": "5abaf6e34a94a69b620bb686d2247e023d3458612f0a4993d9cdf4f2d69ff96b",
+    "durationSeconds": 0.517,
+    "endedUTC": "2026-12-09T20:53:46+00:00",
+    "after": ""
+  }
+]

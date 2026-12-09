@@ -1,0 +1,5 @@
+
+> living-colors@1.0.0 docs:check <checkout>
+> node scripts/check-documentation.mjs
+
+Documentation verified: 1172 local links and paired research/specimen guides.

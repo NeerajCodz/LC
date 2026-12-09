@@ -1,0 +1,1964 @@
+{
+  "source": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "uv": [
+    [
+      0.25,
+      0
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0.75,
+      1
+    ]
+  ],
+  "records": [
+    {
+      "slug": "lupine",
+      "attachment": "model",
+      "firstFlowerCluster": 1,
+      "clusterCount": 25,
+      "surfaceCount": 168,
+      "organCount": 625,
+      "stalkCount": 25,
+      "firstStalk": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.008,
+          0.72,
+          0
+        ],
+        [
+          0,
+          1.5,
+          0
+        ]
+      ],
+      "instances": [],
+      "anatomySha256": "31dff9761bbcfe6a93d08c4abef6aabded1a5fda0d869a1e8f391384fe6bcf8f",
+      "stageSamples": [
+        {
+          "open": 0,
+          "sha256": "58f7bab0c3b7f2d9afd8ef97d512814959548c0804b052430ea06ca5be7952d2",
+          "first": {
+            "name": "grooved reflexed banner",
+            "cluster": 1,
+            "role": "banner",
+            "xyz": [
+              [
+                -0.00975723,
+                0.018,
+                0.02280993
+              ],
+              [
+                0,
+                0.098,
+                0.0535
+              ],
+              [
+                0.00975723,
+                0.178,
+                0.16780993
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.25,
+          "sha256": "7aaa2694c0121dbf57b42568c079e1a8fb98fc37255a6546882390059d0a7e01",
+          "first": {
+            "name": "grooved reflexed banner",
+            "cluster": 1,
+            "role": "banner",
+            "xyz": [
+              [
+                -0.00781793,
+                0.018,
+                0.01991995
+              ],
+              [
+                0,
+                0.113,
+                0.02882031
+              ],
+              [
+                0.01059628,
+                0.208,
+                0.13491995
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.5,
+          "sha256": "07ea53e8457df08fbac66b095cb1f060ebdbeb37d4bdf3176ee7581c22274ba2",
+          "first": {
+            "name": "grooved reflexed banner",
+            "cluster": 1,
+            "role": "banner",
+            "xyz": [
+              [
+                -0.00587862,
+                0.018,
+                0.01702997
+              ],
+              [
+                0,
+                0.128,
+                0.00414062
+              ],
+              [
+                0.01143532,
+                0.238,
+                0.10202997
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.75,
+          "sha256": "561f124197728df3329492aff62770bba5ce621f9941a319beaa0f616e5ed6f6",
+          "first": {
+            "name": "grooved reflexed banner",
+            "cluster": 1,
+            "role": "banner",
+            "xyz": [
+              [
+                -0.00393931,
+                0.018,
+                0.01413998
+              ],
+              [
+                0,
+                0.143,
+                -0.02053906
+              ],
+              [
+                0.01227437,
+                0.268,
+                0.06913998
+              ]
+            ]
+          }
+        },
+        {
+          "open": 1,
+          "sha256": "dac3acd351f5779b329554833ed0ae1a8dd4b346bf09618d6e13fea6682cd287",
+          "first": {
+            "name": "grooved reflexed banner",
+            "cluster": 1,
+            "role": "banner",
+            "xyz": [
+              [
+                -0.002,
+                0.018,
+                0.01125
+              ],
+              [
+                0,
+                0.158,
+                -0.04521875
+              ],
+              [
+                0.01311341,
+                0.298,
+                0.03625
+              ]
+            ]
+          }
+        }
+      ],
+      "cageNodes": 420,
+      "firstFreeNode": 2,
+      "motion": [
+        {
+          "frame": 0,
+          "sha256": "3bc12c5bf6690e6b0b765eee67d281eb37c3e1abef5282f3aa5bea9115e3ad80",
+          "freeNode": [
+            -0.02622682,
+            0.39496238,
+            0.15486083
+          ],
+          "maxOffset": 0
+        },
+        {
+          "frame": 1,
+          "sha256": "dc2520825fc6cf9a3d0b747b2d594c9167c6ec29a0e8ed7e8949773a4134e293",
+          "freeNode": [
+            -0.02622259,
+            0.39496226,
+            0.15486298
+          ],
+          "maxOffset": 0.00500298
+        },
+        {
+          "frame": 12,
+          "sha256": "825dc1970af51f7aa36ad6445a4830bbe0336496dd5da8ac5ff24194be760214",
+          "freeNode": [
+            -0.02622192,
+            0.39496224,
+            0.15486332
+          ],
+          "maxOffset": 0.00517793
+        }
+      ]
+    },
+    {
+      "slug": "hollyhock",
+      "attachment": "model",
+      "firstFlowerCluster": 1,
+      "clusterCount": 8,
+      "surfaceCount": 49,
+      "organCount": 582,
+      "stalkCount": 8,
+      "firstStalk": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.009,
+          1.1,
+          0
+        ],
+        [
+          0,
+          2.45,
+          0
+        ]
+      ],
+      "instances": [],
+      "anatomySha256": "1e3d29f2cf7abc7856e1aa353a37f6d2a9aba98207fb01b0f1d8abe1ec606121",
+      "stageSamples": [
+        {
+          "open": 0,
+          "sha256": "9e4496f8768fa4f99e4ec13f78a62dbef0963b921e9c9bc14c495c30a0ea5bc1",
+          "first": {
+            "name": "notched single hollyhock petal",
+            "cluster": 1,
+            "role": "petal",
+            "xyz": [
+              [
+                -0.0048,
+                0.055,
+                0.068
+              ],
+              [
+                0,
+                0.4,
+                0.0875
+              ],
+              [
+                0.01089349,
+                0.745,
+                0.009
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.25,
+          "sha256": "be8c2253a302af18e93c1ceb2702c329c0924d6498d1958445998b35236c85ca",
+          "first": {
+            "name": "notched single hollyhock petal",
+            "cluster": 1,
+            "role": "petal",
+            "xyz": [
+              [
+                -0.0076,
+                0.055,
+                0.064
+              ],
+              [
+                0,
+                0.345,
+                0.20613045
+              ],
+              [
+                0.01724803,
+                0.635,
+                0.18837542
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.5,
+          "sha256": "73c391ce97f87d2dcfdbae5b3fabea13b1733cba906930b8f125053526d75986",
+          "first": {
+            "name": "notched single hollyhock petal",
+            "cluster": 1,
+            "role": "petal",
+            "xyz": [
+              [
+                -0.0104,
+                0.055,
+                0.06
+              ],
+              [
+                0,
+                0.29,
+                0.32476091
+              ],
+              [
+                0.02360257,
+                0.525,
+                0.36775083
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.75,
+          "sha256": "c36c68319594efedf4926d495b69a0b2adda87596bb08b147fef00abbdd71ace",
+          "first": {
+            "name": "notched single hollyhock petal",
+            "cluster": 1,
+            "role": "petal",
+            "xyz": [
+              [
+                -0.0132,
+                0.055,
+                0.056
+              ],
+              [
+                0,
+                0.235,
+                0.44339136
+              ],
+              [
+                0.0299571,
+                0.415,
+                0.54712625
+              ]
+            ]
+          }
+        },
+        {
+          "open": 1,
+          "sha256": "b9d812408cf2f88d9a45f7d46e4391f4042dbb60842461abaedc8900aad9fda9",
+          "first": {
+            "name": "notched single hollyhock petal",
+            "cluster": 1,
+            "role": "petal",
+            "xyz": [
+              [
+                -0.016,
+                0.055,
+                0.052
+              ],
+              [
+                0,
+                0.18,
+                0.56202182
+              ],
+              [
+                0.03631164,
+                0.305,
+                0.72650167
+              ]
+            ]
+          }
+        }
+      ],
+      "cageNodes": 300,
+      "firstFreeNode": 3,
+      "motion": [
+        {
+          "frame": 0,
+          "sha256": "adf10eeee9c7722f3e87ba9cefc9527fdd305815226ee40e98b8164c983fced4",
+          "freeNode": [
+            -0.17372012,
+            -0.09775935,
+            0.27006383
+          ],
+          "maxOffset": 0
+        },
+        {
+          "frame": 1,
+          "sha256": "7fccbac1fc98287574edb7d26067443b9b724c193341c2a406d9d7288db5e032",
+          "freeNode": [
+            -0.17370662,
+            -0.09775871,
+            0.27007882
+          ],
+          "maxOffset": 0.01262291
+        },
+        {
+          "frame": 12,
+          "sha256": "6d0161be8813fe704305f81ecc41492ae06cfe85e32d848ddc8e0dd3f6917d8c",
+          "freeNode": [
+            -0.17370342,
+            -0.09775868,
+            0.27008263
+          ],
+          "maxOffset": 0.01304577
+        }
+      ]
+    },
+    {
+      "slug": "fritillaria",
+      "attachment": "model",
+      "firstFlowerCluster": 1,
+      "clusterCount": 6,
+      "surfaceCount": 42,
+      "organCount": 151,
+      "stalkCount": 6,
+      "firstStalk": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0.43,
+          0
+        ],
+        [
+          0,
+          0.74,
+          0
+        ]
+      ],
+      "instances": [],
+      "anatomySha256": "b883a918c91073995bb7d9a8f1ca40ccb048ca54b21a88a378e3278478d5b15f",
+      "stageSamples": [
+        {
+          "open": 0,
+          "sha256": "9a1b494e275f11a1a353ee16e55f0389216f76ceb8dac8f4c7cd18aa1d936601",
+          "first": {
+            "name": "narrow upright crown bract",
+            "cluster": 0,
+            "role": "bract",
+            "xyz": [
+              [
+                -0.002,
+                0.68,
+                0.036
+              ],
+              [
+                0,
+                0.9,
+                0.171
+              ],
+              [
+                0.002,
+                1.04,
+                0.306
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.25,
+          "sha256": "11b58004d1638e381f96e3aaa709e85d86da892a504695c11d1cd5f446bd3c30",
+          "first": {
+            "name": "narrow upright crown bract",
+            "cluster": 0,
+            "role": "bract",
+            "xyz": [
+              [
+                -0.002,
+                0.68,
+                0.036
+              ],
+              [
+                0,
+                0.9,
+                0.171
+              ],
+              [
+                0.002,
+                1.04,
+                0.306
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.5,
+          "sha256": "107ddc5ff504e462e742d3a528d9b218bd786639954c9225b3cb6ef35001e613",
+          "first": {
+            "name": "narrow upright crown bract",
+            "cluster": 0,
+            "role": "bract",
+            "xyz": [
+              [
+                -0.002,
+                0.68,
+                0.036
+              ],
+              [
+                0,
+                0.9,
+                0.171
+              ],
+              [
+                0.002,
+                1.04,
+                0.306
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.75,
+          "sha256": "ea6b1740311ab1c8b02eb59433e0d989647b0e49bf17ae1467ddcd868db90cd7",
+          "first": {
+            "name": "narrow upright crown bract",
+            "cluster": 0,
+            "role": "bract",
+            "xyz": [
+              [
+                -0.002,
+                0.68,
+                0.036
+              ],
+              [
+                0,
+                0.9,
+                0.171
+              ],
+              [
+                0.002,
+                1.04,
+                0.306
+              ]
+            ]
+          }
+        },
+        {
+          "open": 1,
+          "sha256": "6a515605dde4f30f2ecdcc6088649980502c1930c569399ed2742aea7b3b3e82",
+          "first": {
+            "name": "narrow upright crown bract",
+            "cluster": 0,
+            "role": "bract",
+            "xyz": [
+              [
+                -0.002,
+                0.68,
+                0.036
+              ],
+              [
+                0,
+                0.9,
+                0.171
+              ],
+              [
+                0.002,
+                1.04,
+                0.306
+              ]
+            ]
+          }
+        }
+      ],
+      "cageNodes": 432,
+      "firstFreeNode": 2,
+      "motion": [
+        {
+          "frame": 0,
+          "sha256": "a6ecb1d6e626da494a9a795530a7ebb60c881ee6f5965ef046ecceb00beaa8a2",
+          "freeNode": [
+            -0.045,
+            0.9,
+            0.171
+          ],
+          "maxOffset": 0
+        },
+        {
+          "frame": 1,
+          "sha256": "6d1d617b5e30fb4f3e2448c12af5436ce516313614aa9115e36cf465f0252b16",
+          "freeNode": [
+            -0.03988638,
+            0.89994953,
+            0.17241374
+          ],
+          "maxOffset": 0.01352752
+        },
+        {
+          "frame": 12,
+          "sha256": "22b87146b4f8d95367b9973563e3fc67af5ab3663b2205dd37251a57b3edbe87",
+          "freeNode": [
+            -0.03229954,
+            0.89042259,
+            0.18767467
+          ],
+          "maxOffset": 0.03413247
+        }
+      ]
+    },
+    {
+      "slug": "tuberose",
+      "attachment": "model",
+      "firstFlowerCluster": 1,
+      "clusterCount": 15,
+      "surfaceCount": 21,
+      "organCount": 337,
+      "stalkCount": 15,
+      "firstStalk": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.01,
+          0.76,
+          0
+        ],
+        [
+          0,
+          1.68,
+          0
+        ]
+      ],
+      "instances": [],
+      "anatomySha256": "93e4f52f2dca19ba2d23f4201af98fdb1379a49f7faf509d91856a7b2b71fd6a",
+      "stageSamples": [
+        {
+          "open": 0,
+          "sha256": "3b534f64ca642dcb4bab9a5ec35e9d8ad0bfd493761f7c36e8682a5b8fe3995d",
+          "first": {
+            "name": "shared two-flowered tuberose bract",
+            "cluster": 0,
+            "role": "bract",
+            "xyz": [
+              [
+                -0.0015,
+                0.085,
+                0.022
+              ],
+              [
+                0,
+                0.1525,
+                0.0445
+              ],
+              [
+                0.0015,
+                0.22,
+                0.067
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.25,
+          "sha256": "08af862a136a2c1f4753942d07cbc4309072738c130424fe0d5a6244b37a0c05",
+          "first": {
+            "name": "shared two-flowered tuberose bract",
+            "cluster": 0,
+            "role": "bract",
+            "xyz": [
+              [
+                -0.0015,
+                0.085,
+                0.022
+              ],
+              [
+                0,
+                0.1525,
+                0.0445
+              ],
+              [
+                0.0015,
+                0.22,
+                0.067
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.5,
+          "sha256": "a283d5611a20782ea076752acc473ba9be36627f1b95fe4455347519a9af8f64",
+          "first": {
+            "name": "shared two-flowered tuberose bract",
+            "cluster": 0,
+            "role": "bract",
+            "xyz": [
+              [
+                -0.0015,
+                0.085,
+                0.022
+              ],
+              [
+                0,
+                0.1525,
+                0.0445
+              ],
+              [
+                0.0015,
+                0.22,
+                0.067
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.75,
+          "sha256": "2ee81c33a4b7065aa3cfb9de075993895b06b7a71f528e4acb36c9568aad0216",
+          "first": {
+            "name": "shared two-flowered tuberose bract",
+            "cluster": 0,
+            "role": "bract",
+            "xyz": [
+              [
+                -0.0015,
+                0.085,
+                0.022
+              ],
+              [
+                0,
+                0.1525,
+                0.0445
+              ],
+              [
+                0.0015,
+                0.22,
+                0.067
+              ]
+            ]
+          }
+        },
+        {
+          "open": 1,
+          "sha256": "ac29fd994590829b29e3b7693c3f94fe7a2fe47d72782229e586a25c860d9c9e",
+          "first": {
+            "name": "shared two-flowered tuberose bract",
+            "cluster": 0,
+            "role": "bract",
+            "xyz": [
+              [
+                -0.0015,
+                0.085,
+                0.022
+              ],
+              [
+                0,
+                0.1525,
+                0.0445
+              ],
+              [
+                0.0015,
+                0.22,
+                0.067
+              ]
+            ]
+          }
+        }
+      ],
+      "cageNodes": 336,
+      "firstFreeNode": 12,
+      "motion": [
+        {
+          "frame": 0,
+          "sha256": "5e1f1ce1bef987ee719d0ef9567cf2a6d314a5ed5ea4f0543935008fcf92d91f",
+          "freeNode": [
+            0.09938807,
+            0.15523764,
+            0.46740363
+          ],
+          "maxOffset": 0
+        },
+        {
+          "frame": 1,
+          "sha256": "4e2e334e9f773f9e450a89d40dd26a51c046dc38379d8fc76fdf5de9db37eccb",
+          "freeNode": [
+            0.10939833,
+            0.16471168,
+            0.46353712
+          ],
+          "maxOffset": 0.01800441
+        },
+        {
+          "frame": 12,
+          "sha256": "35fa60439e427255cc7be63b69f28b73344e06cf4d69385bee9396d45004988f",
+          "freeNode": [
+            0.10937283,
+            0.16521981,
+            0.46345797
+          ],
+          "maxOffset": 0.01845829
+        }
+      ]
+    },
+    {
+      "slug": "ixora",
+      "attachment": "bridge",
+      "firstFlowerCluster": 0,
+      "clusterCount": 22,
+      "surfaceCount": 132,
+      "organCount": 352,
+      "stalkCount": 23,
+      "firstStalk": [
+        [
+          0,
+          -0.36,
+          0
+        ],
+        [
+          0,
+          -0.1,
+          0
+        ],
+        [
+          0,
+          0.08,
+          0
+        ]
+      ],
+      "instances": [],
+      "anatomySha256": "794c24b06d51c87e7629e4829dcfb1e99d2e20cbecbc9cb79f5b3bf659aea0d1",
+      "stageSamples": [
+        {
+          "open": 0,
+          "sha256": "2f1f10749e8e785c0fee7b92d5c350b673f0e5f94dc2de75bca0ef06acf87623",
+          "first": {
+            "name": "four-lobed slender ixora corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0.019,
+                0,
+                0
+              ],
+              [
+                0,
+                0.78767123,
+                -0.041
+              ],
+              [
+                -0.02572285,
+                1.2,
+                0.0133916
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.25,
+          "sha256": "c0faaec35a193c116dde1c6c586f6a2ac6ff54556978bc454c9b7f6b2d1ea214",
+          "first": {
+            "name": "four-lobed slender ixora corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0.0195,
+                0,
+                0
+              ],
+              [
+                0,
+                0.78767123,
+                -0.03675
+              ],
+              [
+                -0.09148391,
+                1.19425,
+                0.03443481
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.5,
+          "sha256": "8021925dc12464cf2bcb64ea7d1eb5c18f34006fefc10534c7d960e6187e3d54",
+          "first": {
+            "name": "four-lobed slender ixora corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0.02,
+                0,
+                0
+              ],
+              [
+                0,
+                0.78767123,
+                -0.0325
+              ],
+              [
+                -0.16172777,
+                1.1885,
+                0.03957749
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.75,
+          "sha256": "bcb138eab1b4908f4874acc0897eebc1595b668755bc8ca47abea68ee796b585",
+          "first": {
+            "name": "four-lobed slender ixora corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0.0205,
+                0,
+                0
+              ],
+              [
+                0,
+                0.78767123,
+                -0.02825
+              ],
+              [
+                -0.23355823,
+                1.18275,
+                0.0281623
+              ]
+            ]
+          }
+        },
+        {
+          "open": 1,
+          "sha256": "b51d940ed0c8e6976ae65ebec6d2b9f83f42c6232cb556c6f946b8ef0efac28e",
+          "first": {
+            "name": "four-lobed slender ixora corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0.021,
+                0,
+                0
+              ],
+              [
+                0,
+                0.78767123,
+                -0.024
+              ],
+              [
+                -0.304,
+                1.177,
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "cageNodes": 352,
+      "firstFreeNode": 4,
+      "motion": [
+        {
+          "frame": 0,
+          "sha256": "679cf56f86b0a85c54446c786016555778b96ea59ab4d4432d5655d123a1ef5f",
+          "freeNode": [
+            0,
+            0.60830055,
+            0.21819778
+          ],
+          "maxOffset": 0
+        },
+        {
+          "frame": 1,
+          "sha256": "97088576f59d33c5196a214fd4dfc0a9859a8c7c1f5f5b94ed226b7cedfc53da",
+          "freeNode": [
+            0.00001533,
+            0.60829996,
+            0.21820148
+          ],
+          "maxOffset": 0.00517878
+        },
+        {
+          "frame": 12,
+          "sha256": "6b15f90223c240292160f1f16da2b480958e05b883e07dd557910a1709d08e67",
+          "freeNode": [
+            0.00001864,
+            0.60829985,
+            0.2182022
+          ],
+          "maxOffset": 0.0051849
+        }
+      ]
+    },
+    {
+      "slug": "pentas",
+      "attachment": "bridge",
+      "firstFlowerCluster": 0,
+      "clusterCount": 22,
+      "surfaceCount": 154,
+      "organCount": 748,
+      "stalkCount": 23,
+      "firstStalk": [
+        [
+          0,
+          -0.3,
+          0
+        ],
+        [
+          0,
+          -0.13,
+          0
+        ],
+        [
+          0,
+          0.07,
+          0
+        ]
+      ],
+      "instances": [],
+      "anatomySha256": "98b64927945a455cc94266fe235dab8a4f63f63e37573b6914315cee5aecfc43",
+      "stageSamples": [
+        {
+          "open": 0,
+          "sha256": "a122952cc9d5a63b53785aaa18a5b6ff1799e5c2811817edfd1fb0eae083bc7c",
+          "first": {
+            "name": "five-pointed pentas corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0.026,
+                0,
+                0
+              ],
+              [
+                0,
+                0.52142857,
+                -0.054
+              ],
+              [
+                -0.026,
+                0.777,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.25,
+          "sha256": "696491cb9ec78cd1e7782269b2e489971142b949cd87009c04135ae355680b2f",
+          "first": {
+            "name": "five-pointed pentas corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0.025,
+                0,
+                0
+              ],
+              [
+                0,
+                0.52142857,
+                -0.04723426
+              ],
+              [
+                -0.03494003,
+                0.77675,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.5,
+          "sha256": "a325da221e0571247920cd801eb3686e8b160c892fdefe0a8c878c082c1e780b",
+          "first": {
+            "name": "five-pointed pentas corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0.024,
+                0,
+                0
+              ],
+              [
+                0,
+                0.52142857,
+                -0.04046853
+              ],
+              [
+                -0.04388005,
+                0.7765,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.75,
+          "sha256": "cd16f7d885092f18c969e97ad1ea273aea32596e153b219cd84b1e960ab0a04d",
+          "first": {
+            "name": "five-pointed pentas corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0.023,
+                0,
+                0
+              ],
+              [
+                0,
+                0.52142857,
+                -0.03370279
+              ],
+              [
+                -0.05282008,
+                0.77625,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "open": 1,
+          "sha256": "ac3e109b213f4ddf315afbab5157cd4da0051716bf6950db773b206394baad4e",
+          "first": {
+            "name": "five-pointed pentas corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0.022,
+                0,
+                0
+              ],
+              [
+                0,
+                0.52142857,
+                -0.02693706
+              ],
+              [
+                -0.0617601,
+                0.776,
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "cageNodes": 440,
+      "firstFreeNode": 5,
+      "motion": [
+        {
+          "frame": 0,
+          "sha256": "4260ac1c1524e5354e7b98f57229a5b0067fd72d4f3d86399176c1c3774d60a4",
+          "freeNode": [
+            0,
+            0.46967415,
+            0.21402655
+          ],
+          "maxOffset": 0
+        },
+        {
+          "frame": 1,
+          "sha256": "1b9108b56d1e4a4c644a902c844c64e56a02f69a849ac2f78a3969f60df523e2",
+          "freeNode": [
+            0.00001877,
+            0.4696727,
+            0.21403148
+          ],
+          "maxOffset": 0.00789587
+        },
+        {
+          "frame": 12,
+          "sha256": "5592dbb6a34abe334363ff1f0941b9ff1e4571d54a2b4e39e65d7268b44b2bed",
+          "freeNode": [
+            0.00002222,
+            0.46966529,
+            0.21396413
+          ],
+          "maxOffset": 0.00826288
+        }
+      ]
+    },
+    {
+      "slug": "torenia",
+      "attachment": "bridge",
+      "firstFlowerCluster": 0,
+      "clusterCount": 5,
+      "surfaceCount": 10,
+      "organCount": 70,
+      "stalkCount": 6,
+      "firstStalk": [
+        [
+          0,
+          -0.65,
+          0
+        ],
+        [
+          0.015,
+          -0.12,
+          0
+        ],
+        [
+          0.01,
+          0.89,
+          0
+        ]
+      ],
+      "instances": [],
+      "anatomySha256": "59e6713f29e2c55452e59d8206d228b7b911c9549f4d8d336172984498b34c37",
+      "stageSamples": [
+        {
+          "open": 0,
+          "sha256": "5218814865a65237306b74229d60f35d1736dc055f86e01a2914f88aefe4e655",
+          "first": {
+            "name": "bilateral torenia trumpet",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0,
+                0.02268,
+                0.08
+              ],
+              [
+                -0.08634375,
+                0,
+                0.335
+              ],
+              [
+                0,
+                -0.00504,
+                0.59
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.25,
+          "sha256": "b1391c07b22215a30477ecad68cd011dc5ab3dd228679affb9c64be3bee36036",
+          "first": {
+            "name": "bilateral torenia trumpet",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0,
+                0.02184,
+                0.08
+              ],
+              [
+                -0.09278298,
+                0,
+                0.34875
+              ],
+              [
+                0,
+                -0.06863748,
+                0.62375
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.5,
+          "sha256": "621594179a2b91d412720b5cb45eba1221d0ee630d928234f967cc07e346ef7c",
+          "first": {
+            "name": "bilateral torenia trumpet",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0,
+                0.021,
+                0.08
+              ],
+              [
+                -0.0992222,
+                0,
+                0.3625
+              ],
+              [
+                0,
+                -0.13372996,
+                0.6575
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.75,
+          "sha256": "c75d6c927fadeabbc36ee05289b7437bdae70afd2c978d47e301b43d29a0123b",
+          "first": {
+            "name": "bilateral torenia trumpet",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0,
+                0.02016,
+                0.08
+              ],
+              [
+                -0.10566143,
+                0,
+                0.37625
+              ],
+              [
+                0,
+                -0.20031744,
+                0.69125
+              ]
+            ]
+          }
+        },
+        {
+          "open": 1,
+          "sha256": "c95a0a9a5c846f88f6a6f177aceed7031dc2922856414bcb8d929b8eedee8083",
+          "first": {
+            "name": "bilateral torenia trumpet",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0,
+                0.01932,
+                0.08
+              ],
+              [
+                -0.11210065,
+                0,
+                0.39
+              ],
+              [
+                0,
+                -0.26839991,
+                0.725
+              ]
+            ]
+          }
+        }
+      ],
+      "cageNodes": 240,
+      "firstFreeNode": 8,
+      "motion": [
+        {
+          "frame": 0,
+          "sha256": "8e7befa61d54c014e58f2ca34982d7c64e8f099989f816cdea26db35f41db63b",
+          "freeNode": [
+            -0.37121111,
+            -0.22716165,
+            0.24871569
+          ],
+          "maxOffset": 0
+        },
+        {
+          "frame": 1,
+          "sha256": "840a34b8657223cca08820321e390714fdea7f86ce9a15a9d2aa9440275aa46a",
+          "freeNode": [
+            -0.37115689,
+            -0.227158,
+            0.24871648
+          ],
+          "maxOffset": 0.00104909
+        },
+        {
+          "frame": 12,
+          "sha256": "f06f0aa68d590ada883ad63d0fbf238c3b4669cff0aacd0233998378d2177b4c",
+          "freeNode": [
+            -0.37114828,
+            -0.22715758,
+            0.24871646
+          ],
+          "maxOffset": 0.00104493
+        }
+      ]
+    },
+    {
+      "slug": "lobelia",
+      "attachment": "bridge",
+      "firstFlowerCluster": 0,
+      "clusterCount": 9,
+      "surfaceCount": 99,
+      "organCount": 180,
+      "stalkCount": 10,
+      "firstStalk": [
+        [
+          0,
+          -0.75,
+          0
+        ],
+        [
+          0.018,
+          -0.13,
+          0
+        ],
+        [
+          0.045,
+          0.94,
+          0
+        ]
+      ],
+      "instances": [],
+      "anatomySha256": "9b2afe19267df13128cd65cc0c34a87efdbc3dd77b2f5fd53a7f6465da390c13",
+      "stageSamples": [
+        {
+          "open": 0,
+          "sha256": "d5c94c894d434bc540dd247000cb2a348257b7fb71e9898739a50954d2cf4795",
+          "first": {
+            "name": "dorsally split lobelia corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                -0.02287333,
+                -0.00151866,
+                0.035
+              ],
+              [
+                0,
+                -0.0378,
+                0.195
+              ],
+              [
+                0.02287333,
+                -0.00151866,
+                0.355
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.25,
+          "sha256": "a793d2c0abf8c99b74706ec41247a75ed88bcb56bb360eca81c8f15b1c3d93e6",
+          "first": {
+            "name": "dorsally split lobelia corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                -0.02436507,
+                -0.00164125,
+                0.035
+              ],
+              [
+                0,
+                -0.03973156,
+                0.21125
+              ],
+              [
+                0.04423391,
+                -0.00312476,
+                0.38983279
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.5,
+          "sha256": "1bbdb91d716d321dc2c0e0bae5907a2c5ab7d2f11b80a2b4e351c3043d809b31",
+          "first": {
+            "name": "dorsally split lobelia corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                -0.02585681,
+                -0.00176672,
+                0.035
+              ],
+              [
+                0,
+                -0.04085375,
+                0.2275
+              ],
+              [
+                0.06588627,
+                -0.00494744,
+                0.42487673
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.75,
+          "sha256": "c721bf8d3b0e6b51154644b9110afc4d7fb714e45a7c273930aa6c8e7e941570",
+          "first": {
+            "name": "dorsally split lobelia corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                -0.02734855,
+                -0.00189508,
+                0.035
+              ],
+              [
+                0,
+                -0.04116656,
+                0.24375
+              ],
+              [
+                0.08784132,
+                -0.00700571,
+                0.46013165
+              ]
+            ]
+          }
+        },
+        {
+          "open": 1,
+          "sha256": "d7849550dbca37fdcef59e5a919ca5471a06148197aed7bde83548bee79d161b",
+          "first": {
+            "name": "dorsally split lobelia corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                -0.02884028,
+                -0.00202632,
+                0.035
+              ],
+              [
+                0,
+                -0.04067,
+                0.26
+              ],
+              [
+                0.11011017,
+                -0.00932037,
+                0.49559735
+              ]
+            ]
+          }
+        }
+      ],
+      "cageNodes": 315,
+      "firstFreeNode": 7,
+      "motion": [
+        {
+          "frame": 0,
+          "sha256": "9b368ea187c95be01d3202d261239b7043c3b89b07d582cc1c0eff03287bea22",
+          "freeNode": [
+            -0.06361113,
+            -0.41910501,
+            0.20715033
+          ],
+          "maxOffset": 0
+        },
+        {
+          "frame": 1,
+          "sha256": "4046d687ed2ce25b8936e17934338f6affc6d2f02c8af57559e24850ef6264e3",
+          "freeNode": [
+            -0.06357477,
+            -0.41911153,
+            0.20716811
+          ],
+          "maxOffset": 0.00006837
+        },
+        {
+          "frame": 12,
+          "sha256": "431d37263e5b0cc8456c39ac88f4b304fe330c3cf957ca90322313aa49f6c9f7",
+          "freeNode": [
+            -0.06356442,
+            -0.41911314,
+            0.20717335
+          ],
+          "maxOffset": 0.00008577
+        }
+      ]
+    },
+    {
+      "slug": "hoya",
+      "attachment": "bridge",
+      "firstFlowerCluster": 0,
+      "clusterCount": 22,
+      "surfaceCount": 352,
+      "organCount": 352,
+      "stalkCount": 23,
+      "firstStalk": [
+        [
+          0,
+          -0.65,
+          0
+        ],
+        [
+          0.025,
+          -0.38,
+          0
+        ],
+        [
+          0,
+          -0.18,
+          0
+        ]
+      ],
+      "instances": [],
+      "anatomySha256": "d09986feb36ba59c6c17eaf8c704a5a7a33de3bb6870bcddbbdcf742e229d5da",
+      "stageSamples": [
+        {
+          "open": 0,
+          "sha256": "8533cae6ee1394e88bff16b2a50d70b4a43aa782ed4a77cff3ad467c8e342edd",
+          "first": {
+            "name": "papillose five-lobed corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0,
+                -0.015,
+                0.035
+              ],
+              [
+                -0.046,
+                0.005,
+                0
+              ],
+              [
+                0,
+                0.025,
+                -0.057
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.25,
+          "sha256": "25cd5ec2951534f5df0400799b129747192bc78089b404792af5912a366e6235",
+          "first": {
+            "name": "papillose five-lobed corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0,
+                -0.015,
+                0.035
+              ],
+              [
+                -0.046,
+                0.005,
+                0
+              ],
+              [
+                0,
+                0.025,
+                -0.057
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.5,
+          "sha256": "c08c5826cefff0dae9fee3aeb2d5ea49da2f6f9213c5bc0876e62f2743063950",
+          "first": {
+            "name": "papillose five-lobed corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0,
+                -0.015,
+                0.035
+              ],
+              [
+                -0.046,
+                0.005,
+                0
+              ],
+              [
+                0,
+                0.025,
+                -0.057
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.75,
+          "sha256": "fafc20a2c28b0617ccb667ea47b136d84f3e0bc84b620bc7f0fffcfe9120d75c",
+          "first": {
+            "name": "papillose five-lobed corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0,
+                -0.015,
+                0.035
+              ],
+              [
+                -0.046,
+                0.005,
+                0
+              ],
+              [
+                0,
+                0.025,
+                -0.057
+              ]
+            ]
+          }
+        },
+        {
+          "open": 1,
+          "sha256": "ade3fdc380878a25f63545209ab695f30c90f33c103d0c60a8a0aac5aa6ba1e9",
+          "first": {
+            "name": "papillose five-lobed corolla",
+            "cluster": 0,
+            "role": "tube",
+            "xyz": [
+              [
+                0,
+                -0.015,
+                0.035
+              ],
+              [
+                -0.046,
+                0.005,
+                0
+              ],
+              [
+                0,
+                0.025,
+                -0.057
+              ]
+            ]
+          }
+        }
+      ],
+      "cageNodes": 440,
+      "firstFreeNode": 2,
+      "motion": [
+        {
+          "frame": 0,
+          "sha256": "b62a81024b71bb2d11dcf4f6389c817f23a1b80996e15e682e0028a0a222ba97",
+          "freeNode": [
+            0.2223,
+            0.1565,
+            -0.00455
+          ],
+          "maxOffset": 0
+        },
+        {
+          "frame": 1,
+          "sha256": "e0c7baec8153f9d36bb7d97ee52f87bd02661359a64a90cb0268537636a9c620",
+          "freeNode": [
+            0.22291318,
+            0.17024017,
+            -0.00460138
+          ],
+          "maxOffset": 0.01699873
+        },
+        {
+          "frame": 12,
+          "sha256": "584fc6db30dfda18f2c1f5b7c8abd1accc243b2ad2b943ec987a6002e634d814",
+          "freeNode": [
+            0.22289298,
+            0.17016313,
+            -0.00457209
+          ],
+          "maxOffset": 0.01735778
+        }
+      ]
+    },
+    {
+      "slug": "impatiens",
+      "attachment": "bridge",
+      "firstFlowerCluster": 0,
+      "clusterCount": 5,
+      "surfaceCount": 30,
+      "organCount": 35,
+      "stalkCount": 6,
+      "firstStalk": [
+        [
+          0,
+          -0.21,
+          0
+        ],
+        [
+          0.018,
+          0.34,
+          0
+        ],
+        [
+          0,
+          0.83,
+          -0.08
+        ],
+        [
+          0.012,
+          1.09,
+          -0.06
+        ]
+      ],
+      "instances": [],
+      "anatomySha256": "a2ece754f75c53ec744cd5df12d46711d08ac95d45919f07fedef0d1aa647255",
+      "stageSamples": [
+        {
+          "open": 0,
+          "sha256": "5d5208af065b8ea8409514300184130028fd0ba6f0bc5598e5dab31f7829bf99",
+          "first": {
+            "name": "dorsal crested petal",
+            "cluster": 0,
+            "role": "petal",
+            "xyz": [
+              [
+                -0.0009,
+                0.18125,
+                0.035
+              ],
+              [
+                0,
+                0.377,
+                -0.00841391
+              ],
+              [
+                0.0009,
+                0.57125,
+                -0.05209823
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.25,
+          "sha256": "4c1af4ffb98c2b4d9548e1b6f3e910b8905006c5f39ef26f40a3f3e60aad9228",
+          "first": {
+            "name": "dorsal crested petal",
+            "cluster": 0,
+            "role": "petal",
+            "xyz": [
+              [
+                -0.0018,
+                0.18125,
+                0.035
+              ],
+              [
+                0,
+                0.32825,
+                -0.08104871
+              ],
+              [
+                0.0018,
+                0.47375,
+                -0.19782026
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.5,
+          "sha256": "f28222384b2af6e635b0dbc2ea04980a5c8c9a1727b7fd67ddb7d223e72c15f4",
+          "first": {
+            "name": "dorsal crested petal",
+            "cluster": 0,
+            "role": "petal",
+            "xyz": [
+              [
+                -0.0027,
+                0.18125,
+                0.035
+              ],
+              [
+                0,
+                0.2795,
+                -0.15368352
+              ],
+              [
+                0.0027,
+                0.37625,
+                -0.3435423
+              ]
+            ]
+          }
+        },
+        {
+          "open": 0.75,
+          "sha256": "74e50c88312b23cece3474cf7906cb8e1c9d4fe1bf606feabc28ecf906d7a58e",
+          "first": {
+            "name": "dorsal crested petal",
+            "cluster": 0,
+            "role": "petal",
+            "xyz": [
+              [
+                -0.0036,
+                0.18125,
+                0.035
+              ],
+              [
+                0,
+                0.23075,
+                -0.22631832
+              ],
+              [
+                0.0036,
+                0.27875,
+                -0.48926433
+              ]
+            ]
+          }
+        },
+        {
+          "open": 1,
+          "sha256": "997f98fc6612af03c95ee197d2ddfdbaa953d0e55752a65be6758a2a8d157666",
+          "first": {
+            "name": "dorsal crested petal",
+            "cluster": 0,
+            "role": "petal",
+            "xyz": [
+              [
+                -0.0045,
+                0.18125,
+                0.035
+              ],
+              [
+                0,
+                0.182,
+                -0.29895313
+              ],
+              [
+                0.0045,
+                0.18125,
+                -0.63498637
+              ]
+            ]
+          }
+        }
+      ],
+      "cageNodes": 350,
+      "firstFreeNode": 4,
+      "motion": [
+        {
+          "frame": 0,
+          "sha256": "0431487c72158302b07e2a227ee5c1a186880ae98138ac21883033579a01ca96",
+          "freeNode": [
+            -0.59085913,
+            0.38250469,
+            0.21016232
+          ],
+          "maxOffset": 0
+        },
+        {
+          "frame": 1,
+          "sha256": "e2276062293e0c837e7718aba62a084de1ed46c70a5c74e9c966593d3f37bf62",
+          "freeNode": [
+            -0.59066612,
+            0.38262548,
+            0.21042094
+          ],
+          "maxOffset": 0.00898139
+        },
+        {
+          "frame": 12,
+          "sha256": "752a2402d99495a657e2b238aa4599e0d6d05045b988e1e6a30520c3ca010dea",
+          "freeNode": [
+            -0.58937217,
+            0.38357179,
+            0.21169715
+          ],
+          "maxOffset": 0.02906041
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "status": "draft-preview-not-acceptance",
+  "base": "f25e73cdada35d0ab07df4b7457a590feceb7b10",
+  "implementationRevision": "396e101620ed565078d1e6cefe084d1739bde329",
+  "reviewedOracleRevision": "1a0eb4d75e31cfe26774cef90f5c807ec8dcce96",
+  "checkedAt": "2026-12-09T22:55:28.187758+00:00",
+  "node": "v24.22.3",
+  "typescript": "7.0.2",
+  "prettier": "3.9.6",
+  "scoped": {
+    "command": "node --test packages/math/test/*.test.mjs",
+    "tests": 29,
+    "passed": 29,
+    "failed": 0,
+    "typecheck": "tsc -p packages/math/tsconfig.json: pass (cached repository compiler)",
+    "lint": "eslint --config <cached-repository>/eslint.config.mjs packages/math: exit 0; React-version-detection warning (React absent)",
+    "format": "prettier --check packages/math: pass",
+    "syntax": "node --check packages/math/src/index.mts: pass",
+    "tdd": "27 original behavior controls failed against identity-return stub before implementation"
+  },
+  "rootAttempts": {
+    "npm test": "blocked: tsx not found",
+    "npm run lint": "blocked: eslint not found",
+    "npm run typecheck": "blocked: tsc not found"
+  },
+  "notRun": [
+    "full repository suite",
+    "production core/SDK import",
+    "app integration",
+    "browser/GPU",
+    "production build",
+    "visual/specimen validation"
+  ],
+  "limitations": [
+    "Private synthetic source preview only; no stable ABI, publication, namespace reservation or root-workspace edits",
+    "General basis/unit adapters, binary schemas, RNG and hierarchy are not implemented",
+    "M0 and #52/#53 remain pending; #54 acceptance not assessed"
+  ],
+  "sha256": {
+    "packages/math/README.md": "074946f001a9def48516aebb50eb4f4faf3e3ffa2f2479cfcd01f067f35bb851",
+    "packages/math/package.json": "4aa438a413562b82fdd4bac8726d26734b287c56caed541b7a73fda5306094f2",
+    "packages/math/src/index.mts": "bda5393f5ff9854dec9e60fa308bd59d60503c67c5a3da7abc6df865e5c8b487",
+    "packages/math/test/consumer.test.mjs": "a033c4236846ca4ae48c4d4f1d31d3ffb4e85e2e819a1b98d7610c4e3c663437",
+    "packages/math/test/coordinates.test.mjs": "1f4884d76e4782a18960f9976656292565d4a5648dab7b94968f3a7f0c127db7",
+    "packages/math/tsconfig.json": "c7d03acac844c120df26f0649d35b8b4edd3d39b7782458964d2ae3631423568"
+  }
+}

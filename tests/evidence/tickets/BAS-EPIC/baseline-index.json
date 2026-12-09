@@ -1,0 +1,171 @@
+{
+  "snapshotMainCommit": "30f28927d382f2757eaba24c751f7f496eea6c5f",
+  "children": [
+    {
+      "issue": 14,
+      "root": "tests/evidence/tickets/BAS-001/",
+      "evidence": "merged-receipt",
+      "evidenceMainCommit": "2e9902e9922f950361f1884aaa8792e79fd68377",
+      "artifactsSHA256": {
+        "README.md": "8b384ed572c10cd888667a8254f2d7494b3619da64ddae2f717fe8f2fdd4518a",
+        "SHA256SUMS": "df90fce307c4ad8acfde6a1d8834e742ab10ac6c8d7ff67dfa8ab7fcf3989c15",
+        "capture.sh": "f9693863e8132712481701eaf795de385c800782e47e99f133d7931453012c71",
+        "capture.txt": "31835b37b0670d46b8e1f552759c506737bb19ec9f6352070937b7afcd2ac7df",
+        "contracts.mjs": "e36204894fbecffcc6c4b9e0bd3bb71e92405a874e5f813b6a44f2e37ba88028",
+        "install.txt": "b274c2efd1f762b44cb34662ecc59a192f49807915d15d2726fa8050cfc223f5",
+        "inventory.json": "14efff0eff7a985c003b4ad38eb1ec22ce81c9d0d59fea43eb7edda998477cd3",
+        "inventory.mjs": "3d3be0e3c6594899355cec5adb94539a2440a67eadd590b9545b0a93605f13f6",
+        "inventory.test.mjs": "aa73dad7778ba0c819eaec20baf8f45264bc93ce196483e37f6f8be4c5bb1bb6",
+        "source-map.md": "ad6eedeafe2c8bef0c574e57d1458d2f270c7cdf82eec278f91a2445e025f6ce"
+      },
+      "catalogCounts": {
+        "types": 87,
+        "literal": 55,
+        "push": 32,
+        "catalog": 87
+      },
+      "captureSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
+    },
+    {
+      "issue": 15,
+      "root": "tests/evidence/tickets/BAS-002/",
+      "evidence": "merged-receipt",
+      "evidenceMainCommit": "30f28927d382f2757eaba24c751f7f496eea6c5f",
+      "artifactsSHA256": {
+        "README.md": "5486161b83380a921fe5534ba9eac3edd32a069e5ad911507a4e7a6bf61e62c7",
+        "SHA256SUMS": "20f69786eabb460b562ab283fd8387c211bdbc97d7d51f0f1a6ab79bfc93a10a",
+        "environment.json": "e0573cff954526ef76eeb0557f4320f19974b362700f64bb6739af610d59aeaa",
+        "inputs.json": "3d6c97836f4683a50cbdd8f6341a2af96f8abc96df514aeb3eba7e8dd985312a",
+        "logs/build.txt": "e18c893485c6d4c41c3c438117846a66ab8a1d44c3612470eadb7de6aaf31dc8",
+        "logs/docs-check.txt": "bea6423d33fb8dd7ed05b77d10b14da89e9fd8507cfb36fdda6f056cb39ceed8",
+        "logs/flowers-check.txt": "e24e1232818e52ff16010670deac32570d963b65ef957492b99a26d37b4c72ec",
+        "logs/install.txt": "bef9f61f86eb743aa701c4edb9658e3d51b3cee6ed56a90dea46d243eca08357",
+        "logs/lint.txt": "fe7c8c0b46f737429fb4abe6a937d32a7e5fbfd1f41cee4d7745af100e76930e",
+        "logs/supplement-taxonomy.txt": "b688204dcb5c2f6a6ec8c9e979c208f9734d5bc8cfd59831abb9d10b070d6551",
+        "logs/supplement-unit.txt": "524f137a669c556ec22fc04aa50b8aaf04eef7dfebea42cb641046b360296753",
+        "logs/test-taxonomy.txt": "04e70d82b9656b13ace3ed5cba1c4834966b780356fccf2f89f614c85f8c0b62",
+        "logs/test.txt": "54584948e17eaa891b07c0267a037bb50567caf56ec84393d17d92d41bfe0eab",
+        "logs/typecheck.txt": "0905d16411852c3ec4b9b36b3b727c191e9065e981092ef766ac6facfe11a479",
+        "matrix.json": "61fe27b346cc13bf72b0078cd7bf66ad03ecddc26e53248d2b480d448df8385b",
+        "retry/environment.json": "e0573cff954526ef76eeb0557f4320f19974b362700f64bb6739af610d59aeaa",
+        "retry/logs/flowers-check.txt": "5abaf6e34a94a69b620bb686d2247e023d3458612f0a4993d9cdf4f2d69ff96b",
+        "retry/logs/test.txt": "91845f22f96793b204cc0994cf15ae204cfd54516ab2483c10be882e37481a96",
+        "retry/matrix.json": "a818fa5b07456593e5dece32efead5b240cca25d9e6060870b6d255dd8c3d86f",
+        "run.py": "6df6e282cd565ee7010d875a7f1564efb1b6b48c8869f1aaee525e2b5e9e8aa2",
+        "supplement.json": "e2de5e20fec95b8bf209ebe45fe4b5092c70b3780b3cd4aab9987c4ad8e19c21",
+        "supplement.py": "699aafba5c3ccb5b1598bbd803974d001919b39d35a95f93beead00353b2a356",
+        "surfaces.json": "72e4bdec6658e514a114c6cd00d23e96409b66a4f467e263c2d8f2e2edbeb34d"
+      },
+      "recordedRuns": {
+        "matrix.json": [
+          {
+            "command": [
+              "pnpm",
+              "typecheck"
+            ],
+            "status": "pass",
+            "log": "logs/typecheck.txt"
+          },
+          {
+            "command": [
+              "pnpm",
+              "lint"
+            ],
+            "status": "pass",
+            "log": "logs/lint.txt"
+          },
+          {
+            "command": [
+              "pnpm",
+              "test"
+            ],
+            "status": "fail",
+            "log": "logs/test.txt"
+          },
+          {
+            "command": [
+              "pnpm",
+              "docs:check"
+            ],
+            "status": "pass",
+            "log": "logs/docs-check.txt"
+          },
+          {
+            "command": [
+              "pnpm",
+              "flowers:check"
+            ],
+            "status": "blocked",
+            "log": "logs/flowers-check.txt"
+          },
+          {
+            "command": [
+              "pnpm",
+              "test:taxonomy"
+            ],
+            "status": "pass",
+            "log": "logs/test-taxonomy.txt"
+          },
+          {
+            "command": [
+              "pnpm",
+              "build"
+            ],
+            "status": "pass",
+            "log": "logs/build.txt"
+          }
+        ],
+        "retry/matrix.json": [
+          {
+            "command": [
+              "pnpm",
+              "test"
+            ],
+            "status": "blocked",
+            "log": "retry/logs/test.txt"
+          },
+          {
+            "command": [
+              "pnpm",
+              "flowers:check"
+            ],
+            "status": "blocked",
+            "log": "retry/logs/flowers-check.txt"
+          }
+        ],
+        "supplement.json": [
+          {
+            "command": "node --import tsx --test tests/*.test.ts",
+            "status": "pass",
+            "log": "logs/supplement-unit.txt"
+          },
+          {
+            "command": "node --import tsx scripts/export-flower-catalog.ts && python scripts/flower_inventory.py --check",
+            "status": "pass",
+            "log": "logs/supplement-taxonomy.txt"
+          }
+        ]
+      },
+      "captureSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
+    },
+    {
+      "issue": 16,
+      "root": "tests/evidence/tickets/BAS-003/",
+      "evidence": "missing-at-snapshot"
+    },
+    {
+      "issue": 17,
+      "root": "tests/evidence/tickets/BAS-004/",
+      "evidence": "missing-at-snapshot"
+    },
+    {
+      "issue": 18,
+      "root": "tests/evidence/tickets/BAS-005/",
+      "evidence": "missing-at-snapshot"
+    }
+  ],
+  "specialistLanes": {
+    "GPU": "not-run",
+    "Playwright": "not-run"
+  }
+}

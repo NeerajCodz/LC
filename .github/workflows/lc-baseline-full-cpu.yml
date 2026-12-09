@@ -1,0 +1,128 @@
+name: BAS-003 frozen full CPU evidence
+
+# One bounded receipt of the exact frozen package script, not the PR's code.
+# A passing run supplements #16; geometry, motion and visual acceptance are separate.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths: ['.github/workflows/lc-baseline-full-cpu.yml']
+permissions:
+  contents: read
+jobs:
+  full-cpu:
+    if: github.repository == 'NeerajCodz/LC' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/bas003-full-cpu'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: frozen
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: 6c3604f3b660f96d1cb708fa9261b44c0e8a78d5
+          path: frozen
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.22.3'
+      - name: Verify immutable source and record exact test selection
+        run: |
+          mkdir ../result
+          test "$(git rev-parse HEAD)" = 6c3604f3b660f96d1cb708fa9261b44c0e8a78d5
+          test "$(git rev-parse HEAD^{tree})" = 45c9666a11dc78126da860bbe083c381940292fa
+          test "$(node -v)" = v24.22.3
+          echo '27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b  pnpm-lock.yaml' | sha256sum -c -
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const os = require('node:os');
+          const pkg = require('./package.json');
+          assert.equal(pkg.packageManager, 'pnpm@10.28.2');
+          assert.equal(pkg.scripts.test, 'tsx --test tests/*.test.ts');
+          assert.equal(pkg.scripts.pretest, undefined);
+          assert.equal(pkg.scripts.posttest, undefined);
+          const testFiles = fs.readdirSync('tests').filter(name => name.endsWith('.test.ts')).sort().map(name => `tests/${name}`);
+          assert.equal(testFiles.length, 134);
+          fs.writeFileSync('../result/run.json', JSON.stringify({
+            sourceCommit: '6c3604f3b660f96d1cb708fa9261b44c0e8a78d5',
+            sourceTree: '45c9666a11dc78126da860bbe083c381940292fa',
+            command: 'pnpm test', packageScript: pkg.scripts.test, testFiles,
+            node: process.version, packageManager: pkg.packageManager,
+            platform: process.platform, arch: process.arch, kernel: os.release(),
+            cpu: os.cpus()[0]?.model, logicalCpus: os.cpus().length,
+            runnerOS: process.env.RUNNER_OS, workflowHead: process.env.PR_HEAD_SHA,
+            runURL: `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`,
+            runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+            scope: 'Frozen root CPU unit/geometry suite only. No browser, GPU, visual, migration or ticket-acceptance claim.'
+          }, null, 2) + '\n');
+          NODE
+          sha256sum package.json pnpm-lock.yaml scripts/patch-fiber.mjs tests/*.test.ts > ../result/source.SHA256SUMS
+      - name: Install pinned pnpm
+        run: |
+          rc=0
+          npm install -g pnpm@10.28.2 --no-audit --no-fund > ../result/bootstrap.log 2>&1 || rc=$?
+          echo "$rc" > ../result/bootstrap.exit
+          cat ../result/bootstrap.log
+          test "$rc" = 0
+          test "$(pnpm -v)" = 10.28.2
+      - name: Install frozen dependencies with the existing lifecycle patch
+        run: |
+          rc=0
+          pnpm install --frozen-lockfile --ignore-scripts=false > ../result/install.log 2>&1 || rc=$?
+          echo "$rc" > ../result/install.exit
+          cat ../result/install.log
+          test "$rc" = 0
+          node -e 'const a=require("node:assert/strict");a.equal(require("typescript/package.json").version,"6.0.2");a.equal(require("typescript").version,"6.0.3");a.equal(require("tsx/package.json").version,"4.23.13")'
+          node -e 'const fs=require("node:fs"),p=require("node:path");for(const n of ["esm","cjs.dev","cjs.prod"])if(!fs.readFileSync(p.join(p.dirname(require.resolve("@react-three/fiber/package.json")),"dist/react-three-fiber."+n+".js"),"utf8").includes("run().catch(setError);"))process.exit(1)'
+          git diff --exit-code
+      - name: Capture exact full CPU command without a loader substitution
+        run: |
+          rc=0
+          date -u +%FT%T.%NZ > ../result/test.start
+          pnpm test > ../result/test.stdout 2> ../result/test.stderr || rc=$?
+          date -u +%FT%T.%NZ > ../result/test.end
+          echo "$rc" > ../result/test.exit
+          cat ../result/test.stdout
+          cat ../result/test.stderr >&2
+          echo "Exact pnpm test exit: $rc"
+          exit "$rc"
+      - name: Check source integrity and hash available receipts
+        if: always()
+        run: |
+          test -d ../result || exit 1
+          rc=0
+          { sha256sum -c ../result/source.SHA256SUMS && git diff --exit-code; } > ../result/source-integrity.log 2>&1 || rc=$?
+          cat ../result/source-integrity.log
+          (
+            cd ../result
+            for f in run.json source.SHA256SUMS bootstrap.log bootstrap.exit install.log install.exit test.stdout test.stderr test.start test.end test.exit source-integrity.log; do
+              if test -f "$f"; then sha256sum "$f"; fi
+            done
+          ) > ../result/SHA256SUMS
+          exit "$rc"
+      - name: Upload only the exact-command receipts, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: bas003-frozen-full-cpu
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            result/run.json
+            result/source.SHA256SUMS
+            result/bootstrap.log
+            result/bootstrap.exit
+            result/install.log
+            result/install.exit
+            result/test.stdout
+            result/test.stderr
+            result/test.start
+            result/test.end
+            result/test.exit
+            result/source-integrity.log
+            result/SHA256SUMS

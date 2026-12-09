@@ -1,0 +1,5327 @@
+{
+  "source": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "quality": "low",
+  "stages": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "specimens": {
+    "ranunculus": {
+      "dynamics": [
+        {
+          "constrained": true,
+          "patchCount": 53,
+          "nodes": 414,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 126,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "0eddb662223c72f6a136fb1c8423cc8059b00de84927a1010e225d517a979a2f"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 126,
+                  "maxDistance": 0.013395,
+                  "rmsDistance": 0.004914,
+                  "stateSha256": "0a2f7da31b375e365559321a7bede0b5413ca91d33a137c9d673ab1e8c0efe2d"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 126,
+                  "maxDistance": 0.013341,
+                  "rmsDistance": 0.004911,
+                  "stateSha256": "5243c73665a6362a20b52c4c7097840afc0cee2b8f4bc2267aa135d6efc3b9e8"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 126,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "bdccec318a6ed812205ad13c64885e417398a136367ca42b2b11dd3a19e3e20e"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 126,
+                  "maxDistance": 0.012035,
+                  "rmsDistance": 0.005608,
+                  "stateSha256": "7e20f3cd2b997bd40f9e7ea03d296e58aef0b77cf63541aa2a7a8d60ee3dc513"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 126,
+                  "maxDistance": 0.011944,
+                  "rmsDistance": 0.005606,
+                  "stateSha256": "3e806ab2a8241e833d9a6743c1a2f4dd2e1b0c037327a8f0387a81e352fbf782"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 126,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "05ef9d59d991b937bb20fef4b1d72382f41a104b7aaacac128b9408a46ca06f7"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 126,
+                  "maxDistance": 0.009572,
+                  "rmsDistance": 0.002885,
+                  "stateSha256": "8c36567395357d0c93df8d5332176c0280096437e6d09766188ae920c57d462b"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 126,
+                  "maxDistance": 0.009571,
+                  "rmsDistance": 0.002895,
+                  "stateSha256": "f35287f10639238c7ed4362f03f95c894e647a294f8f3a4f1f0840b114ea8b58"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 126,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "0eddb662223c72f6a136fb1c8423cc8059b00de84927a1010e225d517a979a2f"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 126,
+                  "maxDistance": 0.013395,
+                  "rmsDistance": 0.004914,
+                  "stateSha256": "0a2f7da31b375e365559321a7bede0b5413ca91d33a137c9d673ab1e8c0efe2d"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 126,
+                  "maxDistance": 0.013341,
+                  "rmsDistance": 0.004911,
+                  "stateSha256": "5243c73665a6362a20b52c4c7097840afc0cee2b8f4bc2267aa135d6efc3b9e8"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        },
+        {
+          "constrained": false,
+          "patchCount": 53,
+          "nodes": 1212,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 252,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "9e3ce1acc270083fef2d5952e836158d7eebe1a708b50da29e4cf4c9f3493711"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 252,
+                  "maxDistance": 0.018594,
+                  "rmsDistance": 0.00468,
+                  "stateSha256": "51d207ab3bbc89798c5ac2f3e7f51297f07af120faf8c94a19a7f2180265b5d0"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 252,
+                  "maxDistance": 0.018647,
+                  "rmsDistance": 0.004691,
+                  "stateSha256": "e25dc0de3086da5e81183d69f2ccda115bad3184fbc6cf531a3c57d188ca4d06"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 252,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "ce14bc97ae33a13a2ef81af755b085450cc1dc594e531f37e0998ae540a6d6aa"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 252,
+                  "maxDistance": 0.017167,
+                  "rmsDistance": 0.004797,
+                  "stateSha256": "04f3efb8b5e81baf31748467db182f1ea5ee6ec458821983a14d25e1a73226b3"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 252,
+                  "maxDistance": 0.017126,
+                  "rmsDistance": 0.004811,
+                  "stateSha256": "80431437953620d8e0e9676f5f9f3180e7f01df6ca387391ce3d8b0e11c30d31"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 252,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "325c2e9c0f2018ebe53ed6ac8a813f99d34b843e6faa7fbd10c50120888ba7dd"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 252,
+                  "maxDistance": 0.012749,
+                  "rmsDistance": 0.003331,
+                  "stateSha256": "74a61693949ff5cc31278f2883a7c2598eae39d3947325c55b6dbc27806ba40f"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 252,
+                  "maxDistance": 0.01278,
+                  "rmsDistance": 0.003344,
+                  "stateSha256": "afa331f768beda4b160dff04576effebe6e96720ec7815ac81b18079e55ad256"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 252,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "9e3ce1acc270083fef2d5952e836158d7eebe1a708b50da29e4cf4c9f3493711"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 252,
+                  "maxDistance": 0.018594,
+                  "rmsDistance": 0.00468,
+                  "stateSha256": "51d207ab3bbc89798c5ac2f3e7f51297f07af120faf8c94a19a7f2180265b5d0"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 252,
+                  "maxDistance": 0.018647,
+                  "rmsDistance": 0.004691,
+                  "stateSha256": "e25dc0de3086da5e81183d69f2ccda115bad3184fbc6cf531a3c57d188ca4d06"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        }
+      ],
+      "surfaceCount": 54,
+      "surfaceLandmarksPerStage": 162,
+      "hashes": [
+        "7f268b77bfbf9a478c794048ad509d07788e8648a18632f1ac1549dbccfb82bd",
+        "5be8848d2d9cdd2477c9680cd3eb1cbde299038aebbee9e0464d66efa1a1f0c7",
+        "f86e9d9f046cbc5827de42049d671173cda85aae432b1a4a066551f4f72e90fa",
+        "95a6be7347695eed6760b9a2153c42c8f869803fd731fb39964a73ee387d2138",
+        "485239084ba8338b218d94a4f916026cc37250ddc6e6ea95f1e6ea01295407fd"
+      ],
+      "firstSurfacePerRole": [
+        {
+          "index": 0,
+          "name": "cupped petal",
+          "role": "petal",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                -0.112083,
+                0.104078
+              ],
+              [
+                0.04378,
+                -0.049587,
+                0.429585
+              ],
+              [
+                0,
+                0.353969,
+                0.421038
+              ]
+            ],
+            [
+              [
+                0,
+                -0.112068,
+                0.103988
+              ],
+              [
+                0.036939,
+                -0.091966,
+                0.442304
+              ],
+              [
+                0,
+                0.242193,
+                0.488757
+              ]
+            ],
+            [
+              [
+                0,
+                -0.112036,
+                0.103788
+              ],
+              [
+                0.02189,
+                -0.1852,
+                0.470286
+              ],
+              [
+                0,
+                -0.003713,
+                0.637739
+              ]
+            ],
+            [
+              [
+                0,
+                -0.112004,
+                0.103589
+              ],
+              [
+                0.006841,
+                -0.278434,
+                0.498267
+              ],
+              [
+                0,
+                -0.249619,
+                0.786721
+              ]
+            ],
+            [
+              [
+                0,
+                -0.111989,
+                0.103498
+              ],
+              [
+                0,
+                -0.320813,
+                0.510986
+              ],
+              [
+                0,
+                -0.361394,
+                0.854441
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 48,
+          "name": "protective sepal",
+          "role": "calyx",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                -0.13911,
+                0.029908
+              ],
+              [
+                0,
+                -0.109877,
+                0.435048
+              ],
+              [
+                0,
+                0.340179,
+                0.428473
+              ]
+            ],
+            [
+              [
+                0,
+                -0.137349,
+                0.028253
+              ],
+              [
+                0,
+                -0.130895,
+                0.398315
+              ],
+              [
+                0,
+                0.251588,
+                0.400487
+              ]
+            ],
+            [
+              [
+                0,
+                -0.131626,
+                0.022871
+              ],
+              [
+                0,
+                -0.199244,
+                0.278861
+              ],
+              [
+                0,
+                -0.036504,
+                0.309478
+              ]
+            ],
+            [
+              [
+                0,
+                -0.125458,
+                0.017072
+              ],
+              [
+                0,
+                -0.272892,
+                0.150148
+              ],
+              [
+                0,
+                -0.346926,
+                0.211414
+              ]
+            ],
+            [
+              [
+                0,
+                -0.122574,
+                0.01436
+              ],
+              [
+                0,
+                -0.307331,
+                0.089958
+              ],
+              [
+                0,
+                -0.492088,
+                0.165557
+              ]
+            ]
+          ]
+        }
+      ],
+      "anatomy": {
+        "clusters": 1,
+        "surfaces": {
+          "cupped petal": 48,
+          "floral receptacle": 1,
+          "protective sepal": 5
+        },
+        "organs": {
+          "enclosed carpel": 12
+        },
+        "instanceGroups": []
+      }
+    },
+    "anemone": {
+      "dynamics": [
+        {
+          "constrained": true,
+          "patchCount": 8,
+          "nodes": 120,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 24,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "ea3c8a243dee245b2aea96fbc29ec328a8a73fd73c541bd0b1fb452f0c89d81b"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 24,
+                  "maxDistance": 0.013651,
+                  "rmsDistance": 0.005803,
+                  "stateSha256": "b891724f8101d20a7e89beaf98c6b1010708f789c939d7b0a8f922fc901e67cc"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 24,
+                  "maxDistance": 0.013656,
+                  "rmsDistance": 0.0058,
+                  "stateSha256": "210d8afa6d3a6b648983755622688de416e95346096970c8c79ced1c425517c6"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 24,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "c92cf9e394c0c2ce43f0408e498112500db45fd2588986061d5e34cdf305dfbd"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 24,
+                  "maxDistance": 0.013451,
+                  "rmsDistance": 0.005624,
+                  "stateSha256": "96333118c87e0721c3e70ada2b15023306cfd5c87c820a7e5a9226ac92492490"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 24,
+                  "maxDistance": 0.013539,
+                  "rmsDistance": 0.005619,
+                  "stateSha256": "4d88281faf69da6ad4b7da52756865f089f2c97e233be32b7a29f969fde360b1"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 24,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "127d59ca56f5999c072d62e99973d92b2c28ca670b6b55aa0b4bf6bd1497cc74"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 24,
+                  "maxDistance": 0.010518,
+                  "rmsDistance": 0.004059,
+                  "stateSha256": "070459bdf2bbc0ef2657211801119a62cbbb9da9602cd2d7a5ebb204720e1d83"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 24,
+                  "maxDistance": 0.010542,
+                  "rmsDistance": 0.004037,
+                  "stateSha256": "1d6b4e2fbc9bd150af2a74c963d69e39dca5024f03cf969cefa863d6d8bef9b0"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 24,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "ea3c8a243dee245b2aea96fbc29ec328a8a73fd73c541bd0b1fb452f0c89d81b"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 24,
+                  "maxDistance": 0.013651,
+                  "rmsDistance": 0.005803,
+                  "stateSha256": "b891724f8101d20a7e89beaf98c6b1010708f789c939d7b0a8f922fc901e67cc"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 24,
+                  "maxDistance": 0.013656,
+                  "rmsDistance": 0.0058,
+                  "stateSha256": "210d8afa6d3a6b648983755622688de416e95346096970c8c79ced1c425517c6"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        },
+        {
+          "constrained": false,
+          "patchCount": 8,
+          "nodes": 280,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 40,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "5f45552693c4e6de909a717c3641b4be294c276a8a5c0736f5f92d77ab26b9b5"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 40,
+                  "maxDistance": 0.020115,
+                  "rmsDistance": 0.004867,
+                  "stateSha256": "96ff06e63d6700638d17cd8fca6a27b15068c00acd5825e66e0135893d00a32c"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 40,
+                  "maxDistance": 0.020103,
+                  "rmsDistance": 0.004953,
+                  "stateSha256": "c8b6db5bd357a87fdaa3a9164bd56e3660974f6028b2341e0a0a7ed17be3971a"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 40,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "3a0f4ed261653840c7e49f737b3953816ca0897e51f3820a1ebb0258b598fe4b"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 40,
+                  "maxDistance": 0.015564,
+                  "rmsDistance": 0.005512,
+                  "stateSha256": "27b850dd6c08c0379517ec8bd83623dd80f6e0bbd38080e1214ebd746c2617ad"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 40,
+                  "maxDistance": 0.01557,
+                  "rmsDistance": 0.00551,
+                  "stateSha256": "49823ec4cceead3aad06970052e8f0c0c80811eb19db3f3aad9a12f2b1b3c258"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 40,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "d46c1858c994e1fb2f77b37a770c461b654c0f62cb0775a2b2338ac223978a95"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 40,
+                  "maxDistance": 0.01023,
+                  "rmsDistance": 0.004791,
+                  "stateSha256": "3013830d1f5b414596961d50c74944893c68c50b36f4cdbcfffb36533b550644"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 40,
+                  "maxDistance": 0.012692,
+                  "rmsDistance": 0.004797,
+                  "stateSha256": "8f10d6cb6d0d194e33ca6f998cb0eeb6333451a4ec7af66b06977ccf75e8141b"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 40,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "5f45552693c4e6de909a717c3641b4be294c276a8a5c0736f5f92d77ab26b9b5"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 40,
+                  "maxDistance": 0.020115,
+                  "rmsDistance": 0.004867,
+                  "stateSha256": "96ff06e63d6700638d17cd8fca6a27b15068c00acd5825e66e0135893d00a32c"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 40,
+                  "maxDistance": 0.020103,
+                  "rmsDistance": 0.004953,
+                  "stateSha256": "c8b6db5bd357a87fdaa3a9164bd56e3660974f6028b2341e0a0a7ed17be3971a"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        }
+      ],
+      "surfaceCount": 13,
+      "surfaceLandmarksPerStage": 39,
+      "hashes": [
+        "ff85d9156298d60919de2f78aafbfd40de5547982dfcef516161b4c8f5c452c0",
+        "4cca0409c68a0fdb7dcc934751f46faed0c65986edde1be449d221011dd49ec8",
+        "5edbd65dae85a5488ebeb8909ce44b934f5003acb48c8ea1c669b5b92201b3c6",
+        "33cf5641fd6c8af14d15b87dc84cec2b6003e13622bfaa3fc7dcb635ffe026e4",
+        "1c9b5d31b5e320aaae2fc99635a7ee471e9209eb77fa745b649b8b2660ac18d4"
+      ],
+      "firstSurfacePerRole": [
+        {
+          "index": 0,
+          "name": "petaloid sepal",
+          "role": "petal",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                -0.152206,
+                0.175794
+              ],
+              [
+                0,
+                -0.089233,
+                0.528814
+              ],
+              [
+                0,
+                0.277394,
+                0.649011
+              ]
+            ],
+            [
+              [
+                0,
+                -0.152103,
+                0.175436
+              ],
+              [
+                0,
+                -0.14964,
+                0.5246
+              ],
+              [
+                0,
+                0.130542,
+                0.657822
+              ]
+            ],
+            [
+              [
+                0,
+                -0.151876,
+                0.174646
+              ],
+              [
+                0,
+                -0.282535,
+                0.51533
+              ],
+              [
+                0,
+                -0.192532,
+                0.677207
+              ]
+            ],
+            [
+              [
+                0,
+                -0.15165,
+                0.173857
+              ],
+              [
+                0,
+                -0.41543,
+                0.50606
+              ],
+              [
+                0,
+                -0.515606,
+                0.696591
+              ]
+            ],
+            [
+              [
+                0,
+                -0.151547,
+                0.173499
+              ],
+              [
+                0,
+                -0.475836,
+                0.501846
+              ],
+              [
+                0,
+                -0.662458,
+                0.705403
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 8,
+          "name": "involucral leaf",
+          "role": "calyx",
+          "cluster": 1,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                -0.224413,
+                0.022118
+              ],
+              [
+                0,
+                -0.255792,
+                0.262739
+              ],
+              [
+                0,
+                -0.254591,
+                0.503254
+              ]
+            ],
+            [
+              [
+                0,
+                -0.224413,
+                0.022118
+              ],
+              [
+                0,
+                -0.255792,
+                0.262739
+              ],
+              [
+                0,
+                -0.254591,
+                0.503254
+              ]
+            ],
+            [
+              [
+                0,
+                -0.224413,
+                0.022118
+              ],
+              [
+                0,
+                -0.255792,
+                0.262739
+              ],
+              [
+                0,
+                -0.254591,
+                0.503254
+              ]
+            ],
+            [
+              [
+                0,
+                -0.224413,
+                0.022118
+              ],
+              [
+                0,
+                -0.255792,
+                0.262739
+              ],
+              [
+                0,
+                -0.254591,
+                0.503254
+              ]
+            ],
+            [
+              [
+                0,
+                -0.224413,
+                0.022118
+              ],
+              [
+                0,
+                -0.255792,
+                0.262739
+              ],
+              [
+                0,
+                -0.254591,
+                0.503254
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 12,
+          "name": "carpel receptacle",
+          "role": "bract",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                -0.02909,
+                0.122217
+              ],
+              [
+                0,
+                0.156946,
+                0.095729
+              ],
+              [
+                0,
+                0.080773,
+                0.267237
+              ]
+            ],
+            [
+              [
+                0,
+                -0.02909,
+                0.122217
+              ],
+              [
+                0,
+                0.156946,
+                0.095729
+              ],
+              [
+                0,
+                0.080773,
+                0.267237
+              ]
+            ],
+            [
+              [
+                0,
+                -0.02909,
+                0.122217
+              ],
+              [
+                0,
+                0.156946,
+                0.095729
+              ],
+              [
+                0,
+                0.080773,
+                0.267237
+              ]
+            ],
+            [
+              [
+                0,
+                -0.02909,
+                0.122217
+              ],
+              [
+                0,
+                0.156946,
+                0.095729
+              ],
+              [
+                0,
+                0.080773,
+                0.267237
+              ]
+            ],
+            [
+              [
+                0,
+                -0.02909,
+                0.122217
+              ],
+              [
+                0,
+                0.156946,
+                0.095729
+              ],
+              [
+                0,
+                0.080773,
+                0.267237
+              ]
+            ]
+          ]
+        }
+      ],
+      "anatomy": {
+        "clusters": 2,
+        "surfaces": {
+          "carpel receptacle": 1,
+          "involucral leaf": 3,
+          "petaloid sepal": 8,
+          "receptacular neck": 1
+        },
+        "organs": {
+          "stamen anther chamber": 112,
+          "stamen filament": 56
+        },
+        "instanceGroups": [
+          {
+            "name": "individual carpels",
+            "poses": 48,
+            "prototypeSurfaces": {},
+            "prototypeOrgans": {
+              "carpel ovary": 1,
+              "carpel style": 1
+            }
+          }
+        ]
+      }
+    },
+    "crocus": {
+      "dynamics": [
+        {
+          "constrained": true,
+          "patchCount": 28,
+          "nodes": 336,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 120,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "30abaf2ed3f86f4f01d8431b8f8f63989364a764fd886999e2549f02b4df5d46"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 120,
+                  "maxDistance": 0.017941,
+                  "rmsDistance": 0.006878,
+                  "stateSha256": "8756a08ea06e48e2b21b5256a0157d2c22079094cebfaaea1388051989daf65e"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 120,
+                  "maxDistance": 0.017957,
+                  "rmsDistance": 0.006884,
+                  "stateSha256": "7cbe29b8695359a4a713907a07bd7c7b5d2a6932d83e3e8ebfd2ac5979418f99"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 120,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "1d49b4b669ab30e32e37af8327d3e8e4e464dc1fd1ff510da913e0d544e18721"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 120,
+                  "maxDistance": 0.017894,
+                  "rmsDistance": 0.005546,
+                  "stateSha256": "71f0a8670019399d328564fc344aed5e51a5e1e1156a0b9fad8243b291908196"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 120,
+                  "maxDistance": 0.01791,
+                  "rmsDistance": 0.005549,
+                  "stateSha256": "5f40530dfd23f24135489fad66f139e89450e07c66b4c9cc92fc393a0435e11c"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 120,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "0ba29b42d8033a38df3cf56f99c969aa412827ba23965a1e746a047a8a134ace"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 120,
+                  "maxDistance": 0.017898,
+                  "rmsDistance": 0.007078,
+                  "stateSha256": "ec510ee7862029c527e6a9665210792797ca07dde8dcbe9f538f1be9ff4fa6bb"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 120,
+                  "maxDistance": 0.017914,
+                  "rmsDistance": 0.007081,
+                  "stateSha256": "493058022c154347a1633f894d5d9d7d44567defd81fd2dbe90d0ea2cda10fc1"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 120,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "30abaf2ed3f86f4f01d8431b8f8f63989364a764fd886999e2549f02b4df5d46"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 120,
+                  "maxDistance": 0.017941,
+                  "rmsDistance": 0.006878,
+                  "stateSha256": "8756a08ea06e48e2b21b5256a0157d2c22079094cebfaaea1388051989daf65e"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 120,
+                  "maxDistance": 0.017957,
+                  "rmsDistance": 0.006884,
+                  "stateSha256": "7cbe29b8695359a4a713907a07bd7c7b5d2a6932d83e3e8ebfd2ac5979418f99"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        },
+        {
+          "constrained": false,
+          "patchCount": 28,
+          "nodes": 672,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 192,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "ae8a31aacce25af0b9c94f8c9fd2250b42d273871470888e5e90af975e6852ed"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 192,
+                  "maxDistance": 0.025347,
+                  "rmsDistance": 0.007913,
+                  "stateSha256": "e061345d503ab3e9d74af87776d4d9f5795a35202d76db2470af35ea9f1a1960"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 192,
+                  "maxDistance": 0.025355,
+                  "rmsDistance": 0.007924,
+                  "stateSha256": "7713b919fc28a6715513c4daef666180f57757be01d7545e45173c2f17beb01f"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 192,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "280e2e8325305508bb37aa11957d768cbedcab76205ab3e597adc87f88af9c1e"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 192,
+                  "maxDistance": 0.024388,
+                  "rmsDistance": 0.007123,
+                  "stateSha256": "7f0219e8759ecb2b707e6fb59a942c81ac7693c24d1416e7b0d6e6a139dd61b2"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 192,
+                  "maxDistance": 0.024823,
+                  "rmsDistance": 0.007165,
+                  "stateSha256": "a11c9d7d3d5afd2c0ecf69c843c589385a796213233e1d55469872984dad558c"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 192,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "c52762b76adb7d4b9421681e82c72793b2d1956ead91f0a58bee1bbb32fcfe27"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 192,
+                  "maxDistance": 0.027433,
+                  "rmsDistance": 0.00782,
+                  "stateSha256": "74ff62c9b0000ae1255730686d5f0809fe59ffed14599334a33f64a82a80b64e"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 192,
+                  "maxDistance": 0.02676,
+                  "rmsDistance": 0.007828,
+                  "stateSha256": "2e8d4c02d5c0f0db35438075220fe9e3b0ef7774c9c8b4c791bb69098d86ec36"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 192,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "ae8a31aacce25af0b9c94f8c9fd2250b42d273871470888e5e90af975e6852ed"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 192,
+                  "maxDistance": 0.025347,
+                  "rmsDistance": 0.007913,
+                  "stateSha256": "e061345d503ab3e9d74af87776d4d9f5795a35202d76db2470af35ea9f1a1960"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 192,
+                  "maxDistance": 0.025355,
+                  "rmsDistance": 0.007924,
+                  "stateSha256": "7713b919fc28a6715513c4daef666180f57757be01d7545e45173c2f17beb01f"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        }
+      ],
+      "surfaceCount": 28,
+      "surfaceLandmarksPerStage": 84,
+      "hashes": [
+        "3e5a2e6ffac19f35a9b1daf5636b6e3d108ded6ba3971d37a124173f372b717b",
+        "516ce49f8e0b94d1152109d87091d40acb0ee990045cf8a2de4476f34d8768eb",
+        "179ac69987fd812f52c46da374e6f60770637bf20438b7056dd4321aeb459497",
+        "f9f53bc2320ae5d837785016fd254548e47a43176be35839e3639ad06e15a31d",
+        "bae6860ffdbb45a24d051c562fb20c48128b6104ad201a5883a85a64feb9bc43"
+      ],
+      "firstSurfacePerRole": [
+        {
+          "index": 0,
+          "name": "basal perianth tube",
+          "role": "tube",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                0.002078,
+                0.252765
+              ],
+              [
+                0,
+                0.107965,
+                0.261229
+              ],
+              [
+                0,
+                0.215018,
+                0.260544
+              ]
+            ],
+            [
+              [
+                0,
+                0.002078,
+                0.252765
+              ],
+              [
+                0,
+                0.107965,
+                0.261229
+              ],
+              [
+                0,
+                0.215018,
+                0.260544
+              ]
+            ],
+            [
+              [
+                0,
+                0.002078,
+                0.252765
+              ],
+              [
+                0,
+                0.107965,
+                0.261229
+              ],
+              [
+                0,
+                0.215018,
+                0.260544
+              ]
+            ],
+            [
+              [
+                0,
+                0.002078,
+                0.252765
+              ],
+              [
+                0,
+                0.107965,
+                0.261229
+              ],
+              [
+                0,
+                0.215018,
+                0.260544
+              ]
+            ],
+            [
+              [
+                0,
+                0.002078,
+                0.252765
+              ],
+              [
+                0,
+                0.107965,
+                0.261229
+              ],
+              [
+                0,
+                0.215018,
+                0.260544
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 1,
+          "name": "perianth tepal",
+          "role": "petal",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                0.194312,
+                0.325659
+              ],
+              [
+                0,
+                0.368009,
+                0.400922
+              ],
+              [
+                0,
+                0.556652,
+                0.347235
+              ]
+            ],
+            [
+              [
+                0,
+                0.19413,
+                0.325482
+              ],
+              [
+                0,
+                0.354723,
+                0.407368
+              ],
+              [
+                0,
+                0.528728,
+                0.374789
+              ]
+            ],
+            [
+              [
+                0,
+                0.193727,
+                0.32509
+              ],
+              [
+                0,
+                0.325287,
+                0.421649
+              ],
+              [
+                0,
+                0.466859,
+                0.435836
+              ]
+            ],
+            [
+              [
+                0,
+                0.193324,
+                0.324698
+              ],
+              [
+                0,
+                0.29581,
+                0.435949
+              ],
+              [
+                0,
+                0.404907,
+                0.496967
+              ]
+            ],
+            [
+              [
+                0,
+                0.19314,
+                0.324519
+              ],
+              [
+                0,
+                0.282404,
+                0.442453
+              ],
+              [
+                0,
+                0.376731,
+                0.524768
+              ]
+            ]
+          ]
+        }
+      ],
+      "anatomy": {
+        "clusters": 4,
+        "surfaces": {
+          "basal perianth tube": 4,
+          "perianth tepal": 24
+        },
+        "organs": {
+          "central style": 4,
+          "stamen anther chamber": 24,
+          "stamen filament": 12,
+          "stigma branch": 12
+        },
+        "instanceGroups": []
+      }
+    },
+    "freesia": {
+      "dynamics": [
+        {
+          "constrained": true,
+          "patchCount": 21,
+          "nodes": 294,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 126,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "5cd11252668d99b09750091fa869e8905709b64ad069c39c3ca4387a03ff2a55"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 126,
+                  "maxDistance": 0.010195,
+                  "rmsDistance": 0.001711,
+                  "stateSha256": "0d9b60e2134e69e769e7c842c86e9193bb011bdcb15c010bc18e047563088a52"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 126,
+                  "maxDistance": 0.010181,
+                  "rmsDistance": 0.00171,
+                  "stateSha256": "d390fb5fdd5bb9898d19964e99bcc47adde842d44fb461f53812382a03feaa61"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 126,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "911e4c7267223b62664191cba85faf3e0c0d33dfb148c537e826515afbdde2bf"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 126,
+                  "maxDistance": 0.015011,
+                  "rmsDistance": 0.003503,
+                  "stateSha256": "44d1550ea30d2c282bee91160dd0b44ce60af6a933f0aa2ce637184e27d9513e"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 126,
+                  "maxDistance": 0.015024,
+                  "rmsDistance": 0.003505,
+                  "stateSha256": "423695985073a5ec419d493d1437a3522cd253fcd02cbf89f9dbfcfe67a6d20b"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 126,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "d1c688e09fc226cd5f82abf6b596750c8c2c7e9a6fedd7de672946ac6600bcbf"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 126,
+                  "maxDistance": 0.015307,
+                  "rmsDistance": 0.003499,
+                  "stateSha256": "168c935ddb42e80c846c0ca4d954a614fbe4905733009ee15a40ae809553f066"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 126,
+                  "maxDistance": 0.015284,
+                  "rmsDistance": 0.0035,
+                  "stateSha256": "560134a275bd9236a3cafc7fe5521aaf6fb6c0aa484c66a0a8d5736db07fd978"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 126,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "5cd11252668d99b09750091fa869e8905709b64ad069c39c3ca4387a03ff2a55"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 126,
+                  "maxDistance": 0.010195,
+                  "rmsDistance": 0.001711,
+                  "stateSha256": "0d9b60e2134e69e769e7c842c86e9193bb011bdcb15c010bc18e047563088a52"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 126,
+                  "maxDistance": 0.010181,
+                  "rmsDistance": 0.00171,
+                  "stateSha256": "d390fb5fdd5bb9898d19964e99bcc47adde842d44fb461f53812382a03feaa61"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        },
+        {
+          "constrained": false,
+          "patchCount": 21,
+          "nodes": 728,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 238,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "cdaf5f8aea0b0c25b35bdb03304086d646c3b721ac59f521fb6e23d7dc47d230"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 238,
+                  "maxDistance": 0.014543,
+                  "rmsDistance": 0.00184,
+                  "stateSha256": "b40407d98aebbdd3abf7492f58bc0d23e76a7e6020923d19c39d0ee9d627010b"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 238,
+                  "maxDistance": 0.014561,
+                  "rmsDistance": 0.00184,
+                  "stateSha256": "3e884b23a0045a96e0b6f6b57afc92f2ee3425bb5095fc3992c7129617531f56"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 238,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "0e0d951d0d95833efcb4ea21b17b1a8979a690c2eb6b5ae2b0f0017d641bd09b"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 238,
+                  "maxDistance": 0.010108,
+                  "rmsDistance": 0.001528,
+                  "stateSha256": "55dacdb466d977fc459360f533482e4f52289aaaaa300169470d726d03acf225"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 238,
+                  "maxDistance": 0.010198,
+                  "rmsDistance": 0.001531,
+                  "stateSha256": "bd7dac4a69f8d0161681ddc6765b1947638af01b38a6de0b4b1847c8cde1cfc3"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 238,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "5b6199eabf9eb85a35c7fab6eb4d6574185cc4243602b9855433f4f7e0157092"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 238,
+                  "maxDistance": 0.015072,
+                  "rmsDistance": 0.003122,
+                  "stateSha256": "16c16d00e2ac9a5ec920ce761b99f789080dbf4ec8962963163dfc62774af2ca"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 238,
+                  "maxDistance": 0.015038,
+                  "rmsDistance": 0.003122,
+                  "stateSha256": "53365b22eb9d7c18ca7ad30785d0430d4c6a2b2f5d530004b7367ddd9e13aa57"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 238,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "cdaf5f8aea0b0c25b35bdb03304086d646c3b721ac59f521fb6e23d7dc47d230"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 238,
+                  "maxDistance": 0.014543,
+                  "rmsDistance": 0.00184,
+                  "stateSha256": "b40407d98aebbdd3abf7492f58bc0d23e76a7e6020923d19c39d0ee9d627010b"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 238,
+                  "maxDistance": 0.014561,
+                  "rmsDistance": 0.00184,
+                  "stateSha256": "3e884b23a0045a96e0b6f6b57afc92f2ee3425bb5095fc3992c7129617531f56"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        }
+      ],
+      "surfaceCount": 21,
+      "surfaceLandmarksPerStage": 63,
+      "hashes": [
+        "452a418c2a7c5434a9a7d14d16957dd969d78cfb8d5f86598f980732c3411780",
+        "b566518a2d9ed5ed4e786c639bc9582292698599d61a32bb92118ea0da4773e5",
+        "56c12d4887a1d1d6068c0a703dcd5493f891021cd919e09b1836546d32d3d724",
+        "a08c05fe86a6ef74acf033cad8f70aeaf18e3bd3dc8896bd23cba467a5e3defd",
+        "95a3d4c84687031ac249a8dc673accd74f244d6495dbd93d6a6c972c9647d463"
+      ],
+      "firstSurfacePerRole": [
+        {
+          "index": 0,
+          "name": "six-lobed fused funnel",
+          "role": "tube",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                -0.63449,
+                0.072697,
+                0.002717
+              ],
+              [
+                -0.614065,
+                0.166471,
+                0.163849
+              ],
+              [
+                -0.59991,
+                0.247028,
+                0.338247
+              ]
+            ],
+            [
+              [
+                -0.634466,
+                0.072752,
+                0.002678
+              ],
+              [
+                -0.613544,
+                0.168562,
+                0.166747
+              ],
+              [
+                -0.589584,
+                0.268379,
+                0.314751
+              ]
+            ],
+            [
+              [
+                -0.634411,
+                0.072874,
+                0.002592
+              ],
+              [
+                -0.612397,
+                0.173163,
+                0.173124
+              ],
+              [
+                -0.566868,
+                0.315353,
+                0.263061
+              ]
+            ],
+            [
+              [
+                -0.634357,
+                0.072996,
+                0.002507
+              ],
+              [
+                -0.611251,
+                0.177764,
+                0.179502
+              ],
+              [
+                -0.544151,
+                0.362326,
+                0.211371
+              ]
+            ],
+            [
+              [
+                -0.634332,
+                0.073052,
+                0.002468
+              ],
+              [
+                -0.61073,
+                0.179855,
+                0.1824
+              ],
+              [
+                -0.533825,
+                0.383678,
+                0.187875
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 1,
+          "name": "spathe valve",
+          "role": "calyx",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                -0.634836,
+                0.069035,
+                -0.008374
+              ],
+              [
+                -0.628515,
+                0.100227,
+                0.050244
+              ],
+              [
+                -0.622193,
+                0.13142,
+                0.108861
+              ]
+            ],
+            [
+              [
+                -0.634826,
+                0.069074,
+                -0.008313
+              ],
+              [
+                -0.627815,
+                0.101857,
+                0.049384
+              ],
+              [
+                -0.620803,
+                0.13464,
+                0.107081
+              ]
+            ],
+            [
+              [
+                -0.634806,
+                0.069162,
+                -0.008177
+              ],
+              [
+                -0.626264,
+                0.105467,
+                0.047481
+              ],
+              [
+                -0.617722,
+                0.141772,
+                0.103139
+              ]
+            ],
+            [
+              [
+                -0.634785,
+                0.06925,
+                -0.008041
+              ],
+              [
+                -0.624711,
+                0.109082,
+                0.045575
+              ],
+              [
+                -0.614636,
+                0.148915,
+                0.099191
+              ]
+            ],
+            [
+              [
+                -0.634776,
+                0.06929,
+                -0.007979
+              ],
+              [
+                -0.624005,
+                0.110726,
+                0.044708
+              ],
+              [
+                -0.613233,
+                0.152163,
+                0.097395
+              ]
+            ]
+          ]
+        }
+      ],
+      "anatomy": {
+        "clusters": 7,
+        "surfaces": {
+          "six-lobed fused funnel": 7,
+          "spathe valve": 14
+        },
+        "organs": {
+          "bifid style tip": 42,
+          "central style": 7,
+          "stamen anther chamber": 42,
+          "stamen filament": 21
+        },
+        "instanceGroups": []
+      }
+    },
+    "lisianthus": {
+      "dynamics": [
+        {
+          "constrained": true,
+          "patchCount": 55,
+          "nodes": 410,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 260,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "9f7d4cc17a6eef2731a7c4c5385c20cda5de8a4b0f2787db7ec991a7e3a71d17"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 260,
+                  "maxDistance": 0.013177,
+                  "rmsDistance": 0.003619,
+                  "stateSha256": "eb15e35686493cf71c3e4ae3d45e195d1908ad956c737c588d000c1e60525c7f"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 260,
+                  "maxDistance": 0.013173,
+                  "rmsDistance": 0.003622,
+                  "stateSha256": "35dbed390868ef18cba893264f64d9632c2b5d63d2dfa3c926356bbb700cc4bc"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 260,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "ff2abd28f7368232e27507a9263bfaa852bd9ae558af5b8a84065db829e1ef5f"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 260,
+                  "maxDistance": 0.012762,
+                  "rmsDistance": 0.003799,
+                  "stateSha256": "468dd92e8954d4647b56450cafd1f5136dd395474b08871de5141b7897e624a6"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 260,
+                  "maxDistance": 0.012725,
+                  "rmsDistance": 0.003804,
+                  "stateSha256": "85fff54de1fba4b8c67ae97cb28edd305c6d365c7f1242b46fcff4c56ecd1abe"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 260,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "ff915c784e7b0f02202fd9e810b9756e4a39e9f2d1d7cd7fad057bee061d2476"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 260,
+                  "maxDistance": 0.013195,
+                  "rmsDistance": 0.003435,
+                  "stateSha256": "a4c04de4679c1e8e98e72e38b24c0a0177c5a12fc073c4b7897c24e49e1d58ad"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 260,
+                  "maxDistance": 0.013106,
+                  "rmsDistance": 0.003437,
+                  "stateSha256": "6347ac6b33126d1a4a87d7d9b130add0237ecc256440b1e0cc7f81de3916a2df"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 260,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "9f7d4cc17a6eef2731a7c4c5385c20cda5de8a4b0f2787db7ec991a7e3a71d17"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 260,
+                  "maxDistance": 0.013177,
+                  "rmsDistance": 0.003619,
+                  "stateSha256": "eb15e35686493cf71c3e4ae3d45e195d1908ad956c737c588d000c1e60525c7f"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 260,
+                  "maxDistance": 0.013173,
+                  "rmsDistance": 0.003622,
+                  "stateSha256": "35dbed390868ef18cba893264f64d9632c2b5d63d2dfa3c926356bbb700cc4bc"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        },
+        {
+          "constrained": false,
+          "patchCount": 55,
+          "nodes": 1020,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 520,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "af50056452641e9fa5aa9f31c5e84ba17173d21b1fce0a24c13cf46e631721d7"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 520,
+                  "maxDistance": 0.021289,
+                  "rmsDistance": 0.005031,
+                  "stateSha256": "0ea940ff08284768ff78802a91b66ea37be09dffc93cc9ef720a92a2f27ac323"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 520,
+                  "maxDistance": 0.021329,
+                  "rmsDistance": 0.005045,
+                  "stateSha256": "9226c7e9617bdfe9f76a601f9f80f08318849b5c5eec94831e47cb9bdf0a08a1"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 520,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "5dcfac8a6e81f5500d5d6dbc558488a39769ba1fdc2133488dd3cd16adabff7a"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 520,
+                  "maxDistance": 0.020911,
+                  "rmsDistance": 0.004778,
+                  "stateSha256": "315dfaf40e62d45f032ba02b73f19a1d3038e128e0cdeeb2b523a2fbcdbc405d"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 520,
+                  "maxDistance": 0.020866,
+                  "rmsDistance": 0.004763,
+                  "stateSha256": "63c307b9267ef4434c481dc64e073ea70b27082de73b9914c8f4f5f566bbfa8f"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 520,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "3272db48a9e4c45c61b1b1ac755943d84aa041ad7ee330569a37e703cd16bf25"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 520,
+                  "maxDistance": 0.021044,
+                  "rmsDistance": 0.006418,
+                  "stateSha256": "b399bb036e7b21c42290d1e0e66863fd348668e28da132bf035a0dada25d9b22"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 520,
+                  "maxDistance": 0.021048,
+                  "rmsDistance": 0.00642,
+                  "stateSha256": "4f1e7d24b2e7e8d27fbf10dfe291ca3fa2c4b1e7e72c48ad6b0d3418b1db8086"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 520,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "af50056452641e9fa5aa9f31c5e84ba17173d21b1fce0a24c13cf46e631721d7"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 520,
+                  "maxDistance": 0.021289,
+                  "rmsDistance": 0.005031,
+                  "stateSha256": "0ea940ff08284768ff78802a91b66ea37be09dffc93cc9ef720a92a2f27ac323"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 520,
+                  "maxDistance": 0.021329,
+                  "rmsDistance": 0.005045,
+                  "stateSha256": "9226c7e9617bdfe9f76a601f9f80f08318849b5c5eec94831e47cb9bdf0a08a1"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        }
+      ],
+      "surfaceCount": 60,
+      "surfaceLandmarksPerStage": 180,
+      "hashes": [
+        "c22405cbfd44bda3e1944a05f7f22a8424052c7375aa91513c51f47fbbfc2d58",
+        "a855bd1338812d805b42f5b885057ac3dba0b8ac9a9c7489a6f2de6b0bca051f",
+        "51fcb90509f8197ae3e8862c02621b7b75f0722698cc52b38cbf2908beb0df64",
+        "154fccb5294a326407addc92040b374db634185be23e4d8bd81b8fa946b6fa39",
+        "cd971352a54e9df4779526cfb8fc9cf3e51190409034ccbc295bf7d79ee531bf"
+      ],
+      "firstSurfacePerRole": [
+        {
+          "index": 0,
+          "name": "short fused corolla base",
+          "role": "tube",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                -0.434042,
+                0.042951,
+                0.054172
+              ],
+              [
+                -0.435639,
+                0.086917,
+                0.062627
+              ],
+              [
+                -0.437235,
+                0.130884,
+                0.071083
+              ]
+            ],
+            [
+              [
+                -0.434042,
+                0.042807,
+                0.054164
+              ],
+              [
+                -0.435196,
+                0.087834,
+                0.060706
+              ],
+              [
+                -0.43635,
+                0.132861,
+                0.067247
+              ]
+            ],
+            [
+              [
+                -0.434041,
+                0.04249,
+                0.054148
+              ],
+              [
+                -0.434222,
+                0.089851,
+                0.056478
+              ],
+              [
+                -0.434403,
+                0.137211,
+                0.058808
+              ]
+            ],
+            [
+              [
+                -0.434039,
+                0.042174,
+                0.054132
+              ],
+              [
+                -0.433247,
+                0.091868,
+                0.052251
+              ],
+              [
+                -0.432455,
+                0.141561,
+                0.050369
+              ]
+            ],
+            [
+              [
+                -0.434039,
+                0.04203,
+                0.054125
+              ],
+              [
+                -0.432804,
+                0.092784,
+                0.050329
+              ],
+              [
+                -0.43157,
+                0.143539,
+                0.046533
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 1,
+          "name": "corolla lobe",
+          "role": "petal",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                -0.458766,
+                0.073001,
+                0.164071
+              ],
+              [
+                -0.474717,
+                0.243938,
+                0.325665
+              ],
+              [
+                -0.489366,
+                0.489122,
+                0.34399
+              ]
+            ],
+            [
+              [
+                -0.459585,
+                0.070829,
+                0.167608
+              ],
+              [
+                -0.480373,
+                0.217219,
+                0.336448
+              ],
+              [
+                -0.498146,
+                0.431485,
+                0.375894
+              ]
+            ],
+            [
+              [
+                -0.461399,
+                0.066017,
+                0.175443
+              ],
+              [
+                -0.492905,
+                0.158021,
+                0.360338
+              ],
+              [
+                -0.517597,
+                0.303786,
+                0.44658
+              ]
+            ],
+            [
+              [
+                -0.463215,
+                0.061199,
+                0.183288
+              ],
+              [
+                -0.505453,
+                0.098743,
+                0.38426
+              ],
+              [
+                -0.537075,
+                0.175914,
+                0.517362
+              ]
+            ],
+            [
+              [
+                -0.464041,
+                0.059007,
+                0.186856
+              ],
+              [
+                -0.51116,
+                0.071784,
+                0.39514
+              ],
+              [
+                -0.545933,
+                0.117759,
+                0.549553
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 6,
+          "name": "superior ovary",
+          "role": "calyx",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                -0.457231,
+                0.030127,
+                0.076089
+              ],
+              [
+                -0.459996,
+                0.052065,
+                0.087435
+              ],
+              [
+                -0.464145,
+                0.086483,
+                0.10528
+              ]
+            ],
+            [
+              [
+                -0.457231,
+                0.030127,
+                0.076089
+              ],
+              [
+                -0.459996,
+                0.052065,
+                0.087435
+              ],
+              [
+                -0.464145,
+                0.086483,
+                0.10528
+              ]
+            ],
+            [
+              [
+                -0.457231,
+                0.030127,
+                0.076089
+              ],
+              [
+                -0.459996,
+                0.052065,
+                0.087435
+              ],
+              [
+                -0.464145,
+                0.086483,
+                0.10528
+              ]
+            ],
+            [
+              [
+                -0.457231,
+                0.030127,
+                0.076089
+              ],
+              [
+                -0.459996,
+                0.052065,
+                0.087435
+              ],
+              [
+                -0.464145,
+                0.086483,
+                0.10528
+              ]
+            ],
+            [
+              [
+                -0.457231,
+                0.030127,
+                0.076089
+              ],
+              [
+                -0.459996,
+                0.052065,
+                0.087435
+              ],
+              [
+                -0.464145,
+                0.086483,
+                0.10528
+              ]
+            ]
+          ]
+        }
+      ],
+      "anatomy": {
+        "clusters": 5,
+        "surfaces": {
+          "corolla lobe": 25,
+          "linear calyx tooth": 25,
+          "short fused corolla base": 5,
+          "superior ovary": 5
+        },
+        "organs": {
+          "central style": 5,
+          "stamen anther chamber": 50,
+          "stamen filament": 25,
+          "stigma lobe": 10
+        },
+        "instanceGroups": []
+      }
+    },
+    "camellia": {
+      "dynamics": [
+        {
+          "constrained": true,
+          "patchCount": 36,
+          "nodes": 348,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 222,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "d183d87fcdae59fc9e5e2473621c3abe59e826054dd6d1d1bd539322d5fe92c1"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 222,
+                  "maxDistance": 0.020917,
+                  "rmsDistance": 0.004639,
+                  "stateSha256": "fb171abd6738a646bbdb0d8c26b8a1c37c98cce4dfa52f2a709a001ab593c372"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 222,
+                  "maxDistance": 0.020916,
+                  "rmsDistance": 0.004639,
+                  "stateSha256": "c027b8eab1ddfc754bced6e4ac2770649e2fe87e24e1f5e21c155ee068f282f9"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 222,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "390e6f04b28ad42be43c0caec464fa871df16abb42aa65862a0663768014090d"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 222,
+                  "maxDistance": 0.021112,
+                  "rmsDistance": 0.005231,
+                  "stateSha256": "3cbf606df727803839de9e9c16b6b52112fc98ee81e03662d039f3458c9c7734"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 222,
+                  "maxDistance": 0.021101,
+                  "rmsDistance": 0.005229,
+                  "stateSha256": "ee9e5d66dab7932c5a43057f82d126c267233a273598a4c0c43b2c3f4caa7a3c"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 222,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "a5ce50772f1b294ad4dba97d62b2bcebd9777404c2dd5d2aff35cd804b50bb81"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 222,
+                  "maxDistance": 0.020113,
+                  "rmsDistance": 0.005992,
+                  "stateSha256": "a12b51bb59f34ccf86f96f609b9122eb23031c0deb6e316ef9ff959ca684e4eb"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 222,
+                  "maxDistance": 0.020123,
+                  "rmsDistance": 0.005992,
+                  "stateSha256": "0ffa5678e855b10c1c3beef4a336ab3be5a8dab6f7e4d32a28c1bdc3b665aae0"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 222,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "d183d87fcdae59fc9e5e2473621c3abe59e826054dd6d1d1bd539322d5fe92c1"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 222,
+                  "maxDistance": 0.020917,
+                  "rmsDistance": 0.004639,
+                  "stateSha256": "fb171abd6738a646bbdb0d8c26b8a1c37c98cce4dfa52f2a709a001ab593c372"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 222,
+                  "maxDistance": 0.020916,
+                  "rmsDistance": 0.004639,
+                  "stateSha256": "c027b8eab1ddfc754bced6e4ac2770649e2fe87e24e1f5e21c155ee068f282f9"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        },
+        {
+          "constrained": false,
+          "patchCount": 36,
+          "nodes": 850,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 430,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "fbc156d63a27d18fc24b4d2929c0a1d0a5923ebbd53d3654016f335a117de64c"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 430,
+                  "maxDistance": 0.028365,
+                  "rmsDistance": 0.005797,
+                  "stateSha256": "92fadfd34a33b766166b8d0b58abc7e19710246f2e9fe13d961fb76cc1eb8ddf"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 430,
+                  "maxDistance": 0.028382,
+                  "rmsDistance": 0.005795,
+                  "stateSha256": "bcbe7c360a6b78ea3b35752c1354053ec910d60138ca17fe674f4fa12a3d87e7"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 430,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "0600eba2a4831f5a5162ec501160ea6fc1c635445eaa55e3fa266c244dac5f1e"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 430,
+                  "maxDistance": 0.028612,
+                  "rmsDistance": 0.006433,
+                  "stateSha256": "4faa15e6f2e79d2d9fa8c59a464d5a43bcf15116896e320cffe6cce5ddcd98e5"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 430,
+                  "maxDistance": 0.028582,
+                  "rmsDistance": 0.00644,
+                  "stateSha256": "5867812e1517ef7a4b5e883a9c214ae4b2ad3fc6dcfe49b78d8bd37fe729d885"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 430,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "c85ef810d7d4353bf8938985747cbba3094ad15a0aa02d3aa6491990cc301cf9"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 430,
+                  "maxDistance": 0.028867,
+                  "rmsDistance": 0.007985,
+                  "stateSha256": "3a38b2c8cc5f8805440e1056beed82628d7c4d1c22d354a8eac241577045f451"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 430,
+                  "maxDistance": 0.028777,
+                  "rmsDistance": 0.007962,
+                  "stateSha256": "a6761f77093e46c4b40b78f9fbaceb7f6231936d5ccf8a6d012883c8414dda67"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 430,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "fbc156d63a27d18fc24b4d2929c0a1d0a5923ebbd53d3654016f335a117de64c"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 430,
+                  "maxDistance": 0.028365,
+                  "rmsDistance": 0.005797,
+                  "stateSha256": "92fadfd34a33b766166b8d0b58abc7e19710246f2e9fe13d961fb76cc1eb8ddf"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 430,
+                  "maxDistance": 0.028382,
+                  "rmsDistance": 0.005795,
+                  "stateSha256": "bcbe7c360a6b78ea3b35752c1354053ec910d60138ca17fe674f4fa12a3d87e7"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        }
+      ],
+      "surfaceCount": 38,
+      "surfaceLandmarksPerStage": 114,
+      "hashes": [
+        "c1d655ffbe351d7e6b3a72d53e6aaa72ed88eb6fc9433c8f8e302c5822f302c4",
+        "f5d93fa03acf3d01d5e90569712e4817f6cc15bd4766500354d0ff21d32528c5",
+        "474fee6d1f87d10125449ce9006aa5366bf7e6eb522e4e02eaedcc175ca77dfa",
+        "2270d4b31c7b91218e599488c2708b32d43b2a1ad15d7903f20f1068427de1b1",
+        "7213b96d49a52bf0a5d063454cda383fc3226876b1c3ddeef5753408b115ee31"
+      ],
+      "firstSurfacePerRole": [
+        {
+          "index": 0,
+          "name": "single-form petal",
+          "role": "petal",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                -0.133977,
+                0.129232
+              ],
+              [
+                0,
+                -0.01457,
+                0.430354
+              ],
+              [
+                0,
+                0.342568,
+                0.539721
+              ]
+            ],
+            [
+              [
+                0,
+                -0.13381,
+                0.128387
+              ],
+              [
+                0,
+                -0.066189,
+                0.44268
+              ],
+              [
+                0,
+                0.224326,
+                0.578605
+              ]
+            ],
+            [
+              [
+                0,
+                -0.133442,
+                0.126526
+              ],
+              [
+                0,
+                -0.17975,
+                0.469798
+              ],
+              [
+                0,
+                -0.035806,
+                0.664149
+              ]
+            ],
+            [
+              [
+                0,
+                -0.133075,
+                0.124666
+              ],
+              [
+                0,
+                -0.293311,
+                0.496916
+              ],
+              [
+                0,
+                -0.295939,
+                0.749693
+              ]
+            ],
+            [
+              [
+                0,
+                -0.132908,
+                0.123821
+              ],
+              [
+                0,
+                -0.34493,
+                0.509242
+              ],
+              [
+                0,
+                -0.414181,
+                0.788576
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 7,
+          "name": "protective bracteole or sepal",
+          "role": "calyx",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                -0.110944,
+                0.032965
+              ],
+              [
+                0,
+                -0.133823,
+                0.334721
+              ],
+              [
+                0,
+                0.213344,
+                0.338323
+              ]
+            ],
+            [
+              [
+                0,
+                -0.11163,
+                0.033566
+              ],
+              [
+                0,
+                -0.148438,
+                0.297374
+              ],
+              [
+                0,
+                0.12969,
+                0.307431
+              ]
+            ],
+            [
+              [
+                0,
+                -0.113215,
+                0.034957
+              ],
+              [
+                0,
+                -0.182246,
+                0.21098
+              ],
+              [
+                0,
+                -0.063823,
+                0.23597
+              ]
+            ],
+            [
+              [
+                0,
+                -0.114817,
+                0.03636
+              ],
+              [
+                0,
+                -0.216381,
+                0.123749
+              ],
+              [
+                0,
+                -0.259212,
+                0.163815
+              ]
+            ],
+            [
+              [
+                0,
+                -0.115547,
+                0.037001
+              ],
+              [
+                0,
+                -0.231957,
+                0.083947
+              ],
+              [
+                0,
+                -0.348367,
+                0.130892
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 16,
+          "name": "connate inner petal base",
+          "role": "tube",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                0.095555,
+                -0.078793
+              ],
+              [
+                0,
+                0.147732,
+                -0.040369
+              ],
+              [
+                0,
+                0.199909,
+                -0.001945
+              ]
+            ],
+            [
+              [
+                0,
+                0.095555,
+                -0.078793
+              ],
+              [
+                0,
+                0.147732,
+                -0.040369
+              ],
+              [
+                0,
+                0.199909,
+                -0.001945
+              ]
+            ],
+            [
+              [
+                0,
+                0.095555,
+                -0.078793
+              ],
+              [
+                0,
+                0.147732,
+                -0.040369
+              ],
+              [
+                0,
+                0.199909,
+                -0.001945
+              ]
+            ],
+            [
+              [
+                0,
+                0.095555,
+                -0.078793
+              ],
+              [
+                0,
+                0.147732,
+                -0.040369
+              ],
+              [
+                0,
+                0.199909,
+                -0.001945
+              ]
+            ],
+            [
+              [
+                0,
+                0.095555,
+                -0.078793
+              ],
+              [
+                0,
+                0.147732,
+                -0.040369
+              ],
+              [
+                0,
+                0.199909,
+                -0.001945
+              ]
+            ]
+          ]
+        }
+      ],
+      "anatomy": {
+        "clusters": 2,
+        "surfaces": {
+          "connate filament collar": 2,
+          "connate inner petal base": 2,
+          "protective bracteole or sepal": 18,
+          "single-form petal": 14,
+          "superior ovary": 2
+        },
+        "organs": {
+          "central style": 2,
+          "stamen anther chamber": 256,
+          "stamen filament": 128,
+          "style lobe": 6
+        },
+        "instanceGroups": []
+      }
+    },
+    "magnolia": {
+      "dynamics": [
+        {
+          "constrained": true,
+          "patchCount": 10,
+          "nodes": 138,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 57,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "5c0307189e57cacc3600304bb33fa760a772f3c55a918f0a621fa0d88d7c589e"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 57,
+                  "maxDistance": 0.00425,
+                  "rmsDistance": 0.000822,
+                  "stateSha256": "18cd7596ec5ee4ce96397cfe6a1874d99719eda0ea65c2bf0022f2d124193136"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 57,
+                  "maxDistance": 0.004246,
+                  "rmsDistance": 0.000822,
+                  "stateSha256": "a86627b5f87b7e75b9e8ca2b27603c71c9897f4914d4615d2cabac67af0f824d"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 57,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "d86f0d6433e0b36e38f9010c96fde109ba3cf0af099cf25fe4b83ea9fdc1a277"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 57,
+                  "maxDistance": 0.016213,
+                  "rmsDistance": 0.004837,
+                  "stateSha256": "a10612dc92f5a2b53e1f767fd509a31e7c34f64369c5f9697a19ff49dfedace1"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 57,
+                  "maxDistance": 0.016187,
+                  "rmsDistance": 0.004837,
+                  "stateSha256": "fde176f51229a89144f21d09cbe45838d8fe5675466b5c0aa720f945cd3fdc7c"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 57,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "dc402fbe2fb68513b85f48b8fb1fb152d8808a185146bd837a06bdbda03396d5"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 57,
+                  "maxDistance": 0.024057,
+                  "rmsDistance": 0.009182,
+                  "stateSha256": "25cd00c8213335b1bbf637feed6bdad4452607d6fb111f05b1955dcac87eccf1"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 57,
+                  "maxDistance": 0.024055,
+                  "rmsDistance": 0.009183,
+                  "stateSha256": "7385cade3cbc88c505638dd28d10fbd91c5edac8c325d82f5c91a809d4d171cf"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 57,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "5c0307189e57cacc3600304bb33fa760a772f3c55a918f0a621fa0d88d7c589e"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 57,
+                  "maxDistance": 0.00425,
+                  "rmsDistance": 0.000822,
+                  "stateSha256": "18cd7596ec5ee4ce96397cfe6a1874d99719eda0ea65c2bf0022f2d124193136"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 57,
+                  "maxDistance": 0.004246,
+                  "rmsDistance": 0.000822,
+                  "stateSha256": "a86627b5f87b7e75b9e8ca2b27603c71c9897f4914d4615d2cabac67af0f824d"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        },
+        {
+          "constrained": false,
+          "patchCount": 10,
+          "nodes": 385,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 115,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "0dc84239b19850d3b4ae8a02ab865d56a29079cb79f702cfda06cd057c082673"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 115,
+                  "maxDistance": 0.0359,
+                  "rmsDistance": 0.008049,
+                  "stateSha256": "baf2edf28627914fc4eb718c4c9a073b5daa377e14759c5ac405c6fc57a4804a"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 115,
+                  "maxDistance": 0.035904,
+                  "rmsDistance": 0.008049,
+                  "stateSha256": "33ab46ca2cd7cc2b67cc22b48b37ec78da5e4bf4a5b1173d4caff0903831c0e1"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 115,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "6c7d38820b9ff36db598b27c81081761860ca7eaa9a1642f82636bac8c19509a"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 115,
+                  "maxDistance": 0.03513,
+                  "rmsDistance": 0.008704,
+                  "stateSha256": "08095e63a27d5182e1a09aa863c65bc5fbf12298175b0c8432532db19a2e947f"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 115,
+                  "maxDistance": 0.035127,
+                  "rmsDistance": 0.008704,
+                  "stateSha256": "5430c96c31bd8fd58b751288280f759e4cf13438a3b86c375e098c49ca4f72a9"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 115,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "3a32678dcd71454d71360a9e384247a246ce5f61214dda3c2a6627ab9cb61551"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 115,
+                  "maxDistance": 0.035233,
+                  "rmsDistance": 0.013172,
+                  "stateSha256": "c1c429a4a5171df485717aedaf44b2f1e47ae0e9f961e9e2a8e189befeec1913"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 115,
+                  "maxDistance": 0.035223,
+                  "rmsDistance": 0.013142,
+                  "stateSha256": "a1f075cfa5411821def4c791eeb95a2bd41c7fc321be3be128c73be8922e4204"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 115,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "0dc84239b19850d3b4ae8a02ab865d56a29079cb79f702cfda06cd057c082673"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 115,
+                  "maxDistance": 0.0359,
+                  "rmsDistance": 0.008049,
+                  "stateSha256": "baf2edf28627914fc4eb718c4c9a073b5daa377e14759c5ac405c6fc57a4804a"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 115,
+                  "maxDistance": 0.035904,
+                  "rmsDistance": 0.008049,
+                  "stateSha256": "33ab46ca2cd7cc2b67cc22b48b37ec78da5e4bf4a5b1173d4caff0903831c0e1"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        }
+      ],
+      "surfaceCount": 13,
+      "surfaceLandmarksPerStage": 39,
+      "hashes": [
+        "d2e4c0139b2b13c644f08bc98c1ebd6942bb612804101c0e9baf769877609507",
+        "9fad64c36b7c94861e513fe5c4a877eea5d555e9eea03d269deaec38d71aaf58",
+        "b8371053ca6856be68d7e5c0a7fd5212cc6a585c73b27c2aa9023e0253f5f496",
+        "abfe217392c7d6d33ba8047ebef3582c2bb249025fc48743ef0a85cdad21283a",
+        "7c7601baf0e739f98102baad553bed2233698983a21e9ee3834d7a7adcde9868"
+      ],
+      "firstSurfacePerRole": [
+        {
+          "index": 0,
+          "name": "receptacular neck",
+          "role": "bract",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                -0.05539,
+                -0.072182
+              ],
+              [
+                0,
+                0.017219,
+                -0.075463
+              ],
+              [
+                0,
+                0.089828,
+                -0.078744
+              ]
+            ],
+            [
+              [
+                0,
+                -0.05539,
+                -0.072182
+              ],
+              [
+                0,
+                0.017219,
+                -0.075463
+              ],
+              [
+                0,
+                0.089828,
+                -0.078744
+              ]
+            ],
+            [
+              [
+                0,
+                -0.05539,
+                -0.072182
+              ],
+              [
+                0,
+                0.017219,
+                -0.075463
+              ],
+              [
+                0,
+                0.089828,
+                -0.078744
+              ]
+            ],
+            [
+              [
+                0,
+                -0.05539,
+                -0.072182
+              ],
+              [
+                0,
+                0.017219,
+                -0.075463
+              ],
+              [
+                0,
+                0.089828,
+                -0.078744
+              ]
+            ],
+            [
+              [
+                0,
+                -0.05539,
+                -0.072182
+              ],
+              [
+                0,
+                0.017219,
+                -0.075463
+              ],
+              [
+                0,
+                0.089828,
+                -0.078744
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 1,
+          "name": "substantial tepal",
+          "role": "petal",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                -0.141004,
+                0.210585
+              ],
+              [
+                0,
+                0.242505,
+                0.666848
+              ],
+              [
+                0,
+                0.85596,
+                0.817388
+              ]
+            ],
+            [
+              [
+                0,
+                -0.141139,
+                0.208761
+              ],
+              [
+                0,
+                0.152618,
+                0.674166
+              ],
+              [
+                0,
+                0.655969,
+                0.861391
+              ]
+            ],
+            [
+              [
+                0,
+                -0.141437,
+                0.204719
+              ],
+              [
+                0,
+                -0.046533,
+                0.690381
+              ],
+              [
+                0,
+                0.212876,
+                0.958881
+              ]
+            ],
+            [
+              [
+                0,
+                -0.141736,
+                0.200671
+              ],
+              [
+                0,
+                -0.245954,
+                0.706617
+              ],
+              [
+                0,
+                -0.230819,
+                1.056504
+              ]
+            ],
+            [
+              [
+                0,
+                -0.141872,
+                0.198831
+              ],
+              [
+                0,
+                -0.33665,
+                0.714002
+              ],
+              [
+                0,
+                -0.432608,
+                1.100902
+              ]
+            ]
+          ]
+        }
+      ],
+      "anatomy": {
+        "clusters": 1,
+        "surfaces": {
+          "elongate floral receptacle": 1,
+          "protective bud bract": 2,
+          "receptacular neck": 1,
+          "substantial tepal": 9
+        },
+        "organs": {
+          "apical floral axis": 1
+        },
+        "instanceGroups": [
+          {
+            "name": "spiral stamens",
+            "poses": 179,
+            "prototypeSurfaces": {},
+            "prototypeOrgans": {
+              "stamen anther chamber": 2,
+              "stamen filament": 1
+            }
+          },
+          {
+            "name": "spiral carpels",
+            "poses": 60,
+            "prototypeSurfaces": {},
+            "prototypeOrgans": {
+              "individual carpel ovary": 1,
+              "recurved carpel style": 1
+            }
+          }
+        ]
+      }
+    },
+    "gardenia": {
+      "dynamics": [
+        {
+          "constrained": true,
+          "patchCount": 39,
+          "nodes": 312,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 204,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "7e0d99c30722bc49a1e994e67eec45c647f100060903eb167913621e1bba6317"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 204,
+                  "maxDistance": 0.022236,
+                  "rmsDistance": 0.006457,
+                  "stateSha256": "c879cd0f6f2ecb916932e9e754e43fbeb37ef2978f85f69b081bac5b63ea7168"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 204,
+                  "maxDistance": 0.022211,
+                  "rmsDistance": 0.006493,
+                  "stateSha256": "4c7d696dd15e8ea4c645480875fea5343d4f7988acdade560e4c4a5bab632fed"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 204,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "a2ec6b441bc4936a806cedff2b1e8e017ce8f2b1df1c290c5c733f721b6b1e88"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 204,
+                  "maxDistance": 0.019077,
+                  "rmsDistance": 0.006156,
+                  "stateSha256": "2ee69a14736414a219d8a3db31f713f55cedb42541e583cb66f4a94bd9f0a0d8"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 204,
+                  "maxDistance": 0.019083,
+                  "rmsDistance": 0.006162,
+                  "stateSha256": "3e7a2074658db23d75d43adc385d9d6fbf9fa39f3575dc1fa98d1fc7ec0f8f1a"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 204,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "9a7a58a56c10a96f840556b02402ea6865f086dec7f4dec66ab8d30d941946f4"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 204,
+                  "maxDistance": 0.019713,
+                  "rmsDistance": 0.007252,
+                  "stateSha256": "5013a46a69168b6393be3452cca9fa019444ed0c0d4226824ec915e316109d04"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 204,
+                  "maxDistance": 0.01972,
+                  "rmsDistance": 0.007213,
+                  "stateSha256": "b3b7d6921fc6b8407dfc26fc9dd8be53c29d1b546d659de9accb31770df5c48d"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 204,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "7e0d99c30722bc49a1e994e67eec45c647f100060903eb167913621e1bba6317"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 204,
+                  "maxDistance": 0.022236,
+                  "rmsDistance": 0.006457,
+                  "stateSha256": "c879cd0f6f2ecb916932e9e754e43fbeb37ef2978f85f69b081bac5b63ea7168"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 204,
+                  "maxDistance": 0.022211,
+                  "rmsDistance": 0.006493,
+                  "stateSha256": "4c7d696dd15e8ea4c645480875fea5343d4f7988acdade560e4c4a5bab632fed"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        },
+        {
+          "constrained": false,
+          "patchCount": 39,
+          "nodes": 792,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 432,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "e9f27471fbc1d4ca361e69e82239de36b66e90c2a0d21de7c6d90ae7d8f7e76e"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 432,
+                  "maxDistance": 0.031953,
+                  "rmsDistance": 0.008715,
+                  "stateSha256": "e52107a17d646b43b10ff3493f9ffb98cca69c609d83afa4b878c7469629c671"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 432,
+                  "maxDistance": 0.031781,
+                  "rmsDistance": 0.008721,
+                  "stateSha256": "135c030f9e916fb77e78c4836648317f76ee9d38850157c3c72d1f881a11a784"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 432,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "71676f6d1b836df34da0e2f867c8bd4aade098b3635ed5eeae0069ca40238277"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 432,
+                  "maxDistance": 0.030977,
+                  "rmsDistance": 0.008971,
+                  "stateSha256": "ae31a322bbcbe7ee18c70ef534b1c557e2c798088b5829d8efcb2b5521de4922"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 432,
+                  "maxDistance": 0.031015,
+                  "rmsDistance": 0.00884,
+                  "stateSha256": "563f3327e724e48c673ea9bee03c220310a3adcde0711ab9584a67977c1d8a14"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 432,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "ac969886ba661e98d712cf7f8d8d119fbff52e45954a4e9c63df8defde801da7"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 432,
+                  "maxDistance": 0.030785,
+                  "rmsDistance": 0.009983,
+                  "stateSha256": "79092d0f4cca3335c8d1c3ddc4a988744dab944c0d34e31defc09aba43fea63f"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 432,
+                  "maxDistance": 0.029952,
+                  "rmsDistance": 0.009944,
+                  "stateSha256": "6d24e0a3f791c1fb1ad79ce008b134a93fd2f5fb8a7ab763a559d03f8f39fff8"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 432,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "e9f27471fbc1d4ca361e69e82239de36b66e90c2a0d21de7c6d90ae7d8f7e76e"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 432,
+                  "maxDistance": 0.031953,
+                  "rmsDistance": 0.008715,
+                  "stateSha256": "e52107a17d646b43b10ff3493f9ffb98cca69c609d83afa4b878c7469629c671"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 432,
+                  "maxDistance": 0.031781,
+                  "rmsDistance": 0.008721,
+                  "stateSha256": "135c030f9e916fb77e78c4836648317f76ee9d38850157c3c72d1f881a11a784"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        }
+      ],
+      "surfaceCount": 42,
+      "surfaceLandmarksPerStage": 126,
+      "hashes": [
+        "ae97eead03719c0547659e7a969a60e6973dde61aa9860920e753c6016165d17",
+        "949596019dd54baadd1b0e759a9400fc6bde729b963e18ad145550e1451703ad",
+        "1315d9b8e9efc49da5396b21f45af164c979cfc97a0de4d333c41306cb026ecf",
+        "97217920e574afb66f94341f732a2c106ae1c556f938a32f254452d58073ce24",
+        "e32b52f3ad2b8a6d0acb1d7442385fd43efb1536e8bdef1d754b9c264eb98d87"
+      ],
+      "firstSurfacePerRole": [
+        {
+          "index": 0,
+          "name": "inferior ovary",
+          "role": "calyx",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                -0.136839,
+                -0.018622
+              ],
+              [
+                0,
+                -0.039451,
+                0.028197
+              ],
+              [
+                0,
+                0.003441,
+                0.126037
+              ]
+            ],
+            [
+              [
+                0,
+                -0.136839,
+                -0.018622
+              ],
+              [
+                0,
+                -0.039451,
+                0.028197
+              ],
+              [
+                0,
+                0.003441,
+                0.126037
+              ]
+            ],
+            [
+              [
+                0,
+                -0.136839,
+                -0.018622
+              ],
+              [
+                0,
+                -0.039451,
+                0.028197
+              ],
+              [
+                0,
+                0.003441,
+                0.126037
+              ]
+            ],
+            [
+              [
+                0,
+                -0.136839,
+                -0.018622
+              ],
+              [
+                0,
+                -0.039451,
+                0.028197
+              ],
+              [
+                0,
+                0.003441,
+                0.126037
+              ]
+            ],
+            [
+              [
+                0,
+                -0.136839,
+                -0.018622
+              ],
+              [
+                0,
+                -0.039451,
+                0.028197
+              ],
+              [
+                0,
+                0.003441,
+                0.126037
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 1,
+          "name": "long fused corolla tube",
+          "role": "tube",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                -0.019664,
+                0.080911
+              ],
+              [
+                0,
+                0.121,
+                0.213196
+              ],
+              [
+                0,
+                0.275309,
+                0.332436
+              ]
+            ],
+            [
+              [
+                0,
+                -0.019664,
+                0.080911
+              ],
+              [
+                0,
+                0.121,
+                0.213196
+              ],
+              [
+                0,
+                0.275309,
+                0.332436
+              ]
+            ],
+            [
+              [
+                0,
+                -0.019664,
+                0.080911
+              ],
+              [
+                0,
+                0.121,
+                0.213196
+              ],
+              [
+                0,
+                0.275309,
+                0.332436
+              ]
+            ],
+            [
+              [
+                0,
+                -0.019664,
+                0.080911
+              ],
+              [
+                0,
+                0.121,
+                0.213196
+              ],
+              [
+                0,
+                0.275309,
+                0.332436
+              ]
+            ],
+            [
+              [
+                0,
+                -0.019664,
+                0.080911
+              ],
+              [
+                0,
+                0.121,
+                0.213196
+              ],
+              [
+                0,
+                0.275309,
+                0.332436
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 2,
+          "name": "pinwheel corolla lobe",
+          "role": "petal",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                0.16521,
+                0.422364
+              ],
+              [
+                0,
+                0.270973,
+                0.662732
+              ],
+              [
+                0,
+                0.538051,
+                0.744156
+              ]
+            ],
+            [
+              [
+                0,
+                0.165499,
+                0.421244
+              ],
+              [
+                0.01041,
+                0.223565,
+                0.66248
+              ],
+              [
+                0.029742,
+                0.437059,
+                0.75101
+              ]
+            ],
+            [
+              [
+                0,
+                0.166144,
+                0.418743
+              ],
+              [
+                0.033639,
+                0.117782,
+                0.661918
+              ],
+              [
+                0.096106,
+                0.21171,
+                0.766302
+              ]
+            ],
+            [
+              [
+                0,
+                0.166791,
+                0.416236
+              ],
+              [
+                0.056931,
+                0.01171,
+                0.661354
+              ],
+              [
+                0.162652,
+                -0.014253,
+                0.781637
+              ]
+            ],
+            [
+              [
+                0,
+                0.167085,
+                0.415096
+              ],
+              [
+                0.06753,
+                -0.036556,
+                0.661098
+              ],
+              [
+                0.192932,
+                -0.117075,
+                0.788615
+              ]
+            ]
+          ]
+        }
+      ],
+      "anatomy": {
+        "clusters": 3,
+        "surfaces": {
+          "calyx lobe": 18,
+          "inferior ovary": 3,
+          "long fused corolla tube": 3,
+          "pinwheel corolla lobe": 18
+        },
+        "organs": {
+          "central style": 3,
+          "included stigma lobe": 6,
+          "stamen anther chamber": 36,
+          "stamen filament": 18
+        },
+        "instanceGroups": []
+      }
+    },
+    "nasturtium": {
+      "dynamics": [
+        {
+          "constrained": true,
+          "patchCount": 48,
+          "nodes": 392,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 272,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "dc9a0b1d6463f945ff838e5878454730de8ee3eec284dfc168372faa3b1bbf7f"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 272,
+                  "maxDistance": 0.013101,
+                  "rmsDistance": 0.002851,
+                  "stateSha256": "251006bbea716ce32b92509eee297ff09484545cbc26a62c9cb5854d678fe75a"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 272,
+                  "maxDistance": 0.013111,
+                  "rmsDistance": 0.002856,
+                  "stateSha256": "f383a6cbf9a5011af8730792313be216d0aaca1a7224f771bf73d6708a1a66bd"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 272,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "e08ecae1a13e3c63f37039e93af45e0f4e371f7ed62004278b98ac37123c695d"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 272,
+                  "maxDistance": 0.013558,
+                  "rmsDistance": 0.004186,
+                  "stateSha256": "369e32b37d205b4995c8b792df82bf77b8d394d8ba1d4f4936d1436cd27fb2bb"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 272,
+                  "maxDistance": 0.013508,
+                  "rmsDistance": 0.004187,
+                  "stateSha256": "baa2439959ac56ec380e90fa2bc53f95e62eee785c1ae62555e2d86973a7beb9"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 272,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "e766da44689963a45731dfcd1ad56b2874e166db2698476ebd273561ef439287"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 272,
+                  "maxDistance": 0.012727,
+                  "rmsDistance": 0.002967,
+                  "stateSha256": "917bd36893968cc85309eb13759b5eec8d645ac947237a49362f45412d91dbfc"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 272,
+                  "maxDistance": 0.012735,
+                  "rmsDistance": 0.002967,
+                  "stateSha256": "32f4fc619a85240817851a2786e1bcd6a34dd1d1bee6ef7fe4ef67d1520070e8"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 272,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "dc9a0b1d6463f945ff838e5878454730de8ee3eec284dfc168372faa3b1bbf7f"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 272,
+                  "maxDistance": 0.013101,
+                  "rmsDistance": 0.002851,
+                  "stateSha256": "251006bbea716ce32b92509eee297ff09484545cbc26a62c9cb5854d678fe75a"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 272,
+                  "maxDistance": 0.013111,
+                  "rmsDistance": 0.002856,
+                  "stateSha256": "f383a6cbf9a5011af8730792313be216d0aaca1a7224f771bf73d6708a1a66bd"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        },
+        {
+          "constrained": false,
+          "patchCount": 48,
+          "nodes": 1040,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 640,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "a24b231f447f1a1f63198a155df094dee01228fcbea91c4175a0e6cf168dc1e2"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 640,
+                  "maxDistance": 0.017307,
+                  "rmsDistance": 0.003476,
+                  "stateSha256": "51d626222c97a6dd60f4cf3c108242655c5cdb8265451b49d2be99796cb43bb9"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 640,
+                  "maxDistance": 0.017234,
+                  "rmsDistance": 0.003485,
+                  "stateSha256": "df20db4c652cce94deebe14a8dff8049e4e8abf90a9bf3e16000032e892e2875"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 640,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "809467af820ab72fc29d8c5275c3ef4c814b40a0cca345be43e6570693902b71"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 640,
+                  "maxDistance": 0.02112,
+                  "rmsDistance": 0.004407,
+                  "stateSha256": "6e4e70fae1152eb9f92b85455dd01ae5706ca5b98fbd83b8e103a00d06b21e2b"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 640,
+                  "maxDistance": 0.021207,
+                  "rmsDistance": 0.004409,
+                  "stateSha256": "dc038a4d75c37b524cca4b857bec506dc00e599e0b41dbfd1b2cc3a1383d0306"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 640,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "6482af68d0329f0b5738033b9437922939ab91e3b174a317477f89a049116be8"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 640,
+                  "maxDistance": 0.020018,
+                  "rmsDistance": 0.004005,
+                  "stateSha256": "cc98d29e9b4ac17e6a476273a6ed7b8ca617e1ad438dec4dbcb4fdff2042f3fd"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 640,
+                  "maxDistance": 0.020148,
+                  "rmsDistance": 0.004004,
+                  "stateSha256": "510830fc6140f71f3a8468f249b29bf8139511f688ab30cb855befe1fc4391a6"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 640,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "a24b231f447f1a1f63198a155df094dee01228fcbea91c4175a0e6cf168dc1e2"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 640,
+                  "maxDistance": 0.017307,
+                  "rmsDistance": 0.003476,
+                  "stateSha256": "51d626222c97a6dd60f4cf3c108242655c5cdb8265451b49d2be99796cb43bb9"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 640,
+                  "maxDistance": 0.017234,
+                  "rmsDistance": 0.003485,
+                  "stateSha256": "df20db4c652cce94deebe14a8dff8049e4e8abf90a9bf3e16000032e892e2875"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        }
+      ],
+      "surfaceCount": 48,
+      "surfaceLandmarksPerStage": 144,
+      "hashes": [
+        "9acd2105e01edf4bff7b85053ec06298a2fb742a946d89574c46e5a71ff721db",
+        "451a89d5726881bcb28cf4b7712f8eedf6a139b316672ad093ef4910427d4c77",
+        "20fcb2b2b535c39fb06d06279e29138276146f917677640b333e9190b2251ed3",
+        "4380433563097a9daa9b1b02a89d115ba5730aeecd7726a1d9393773af54e8c8",
+        "8759d3c36bc6f66aaedfccd143c5e53b473a4558d44af72f0ce0cf834253ec70"
+      ],
+      "firstSurfacePerRole": [
+        {
+          "index": 0,
+          "name": "fused calyx cup",
+          "role": "bract",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                -0.449712,
+                0.0557,
+                0.029295
+              ],
+              [
+                -0.451701,
+                0.102767,
+                0.082193
+              ],
+              [
+                -0.45369,
+                0.149833,
+                0.13509
+              ]
+            ],
+            [
+              [
+                -0.449712,
+                0.0557,
+                0.029295
+              ],
+              [
+                -0.451701,
+                0.102767,
+                0.082193
+              ],
+              [
+                -0.45369,
+                0.149833,
+                0.13509
+              ]
+            ],
+            [
+              [
+                -0.449712,
+                0.0557,
+                0.029295
+              ],
+              [
+                -0.451701,
+                0.102767,
+                0.082193
+              ],
+              [
+                -0.45369,
+                0.149833,
+                0.13509
+              ]
+            ],
+            [
+              [
+                -0.449712,
+                0.0557,
+                0.029295
+              ],
+              [
+                -0.451701,
+                0.102767,
+                0.082193
+              ],
+              [
+                -0.45369,
+                0.149833,
+                0.13509
+              ]
+            ],
+            [
+              [
+                -0.449712,
+                0.0557,
+                0.029295
+              ],
+              [
+                -0.451701,
+                0.102767,
+                0.082193
+              ],
+              [
+                -0.45369,
+                0.149833,
+                0.13509
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 7,
+          "name": "upper guide petal",
+          "role": "petal",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                -0.426634,
+                0.103949,
+                0.080377
+              ],
+              [
+                -0.40819,
+                0.224918,
+                0.216694
+              ],
+              [
+                -0.483157,
+                0.24563,
+                0.396711
+              ]
+            ],
+            [
+              [
+                -0.426799,
+                0.103645,
+                0.080272
+              ],
+              [
+                -0.392965,
+                0.23051,
+                0.194172
+              ],
+              [
+                -0.446333,
+                0.263853,
+                0.348969
+              ]
+            ],
+            [
+              [
+                -0.427181,
+                0.102941,
+                0.080029
+              ],
+              [
+                -0.357745,
+                0.243446,
+                0.142074
+              ],
+              [
+                -0.36115,
+                0.306008,
+                0.23853
+              ]
+            ],
+            [
+              [
+                -0.427567,
+                0.10223,
+                0.079784
+              ],
+              [
+                -0.322184,
+                0.256508,
+                0.089471
+              ],
+              [
+                -0.27514,
+                0.348571,
+                0.12702
+              ]
+            ],
+            [
+              [
+                -0.427743,
+                0.101906,
+                0.079672
+              ],
+              [
+                -0.305958,
+                0.262469,
+                0.065468
+              ],
+              [
+                -0.235895,
+                0.367992,
+                0.076139
+              ]
+            ]
+          ]
+        }
+      ],
+      "anatomy": {
+        "clusters": 4,
+        "surfaces": {
+          "calyx sepal": 20,
+          "fringed lower petal": 12,
+          "fused calyx cup": 4,
+          "hollow dorsal spur": 4,
+          "upper guide petal": 8
+        },
+        "organs": {
+          "central style": 4,
+          "sealed spur tip": 4,
+          "stamen anther chamber": 64,
+          "stamen filament": 32,
+          "style branch": 12
+        },
+        "instanceGroups": []
+      }
+    },
+    "cosmos": {
+      "dynamics": [
+        {
+          "constrained": true,
+          "patchCount": 25,
+          "nodes": 274,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 146,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "17136fce807156c4db7cd4db46af0b61a95a707ab1a7caed4d98dd5c3fd9d830"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 146,
+                  "maxDistance": 0.014499,
+                  "rmsDistance": 0.003711,
+                  "stateSha256": "cd32895721b88244b88f75064b93f7324c900c6f9dac0e792b543f3edc15125b"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 146,
+                  "maxDistance": 0.014512,
+                  "rmsDistance": 0.003716,
+                  "stateSha256": "eb2552ecea63f5af95927de4616fc54ae3f753230cdcb1e03f19d5d619ab6a05"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 146,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "85fa3bc5269c768b4b296d9db6adeb10b6c175ae0c0d2e49ee1bc98e64c21700"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 146,
+                  "maxDistance": 0.014328,
+                  "rmsDistance": 0.004136,
+                  "stateSha256": "b0c5109ae5aa0e614830ff970a24a09badac16c788fc8c9ae6ac50c8c9480b01"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 146,
+                  "maxDistance": 0.014338,
+                  "rmsDistance": 0.004142,
+                  "stateSha256": "7ada21721002f546486a07d5ae2361808de9e73b74a8a351691132c015b4481f"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 146,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "99192ec74c5c4cc6613e683800031979c8ac120d0259d1f032026306a11f6344"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 146,
+                  "maxDistance": 0.01233,
+                  "rmsDistance": 0.004948,
+                  "stateSha256": "b6602cfae83db892e321082a85732a5358f877d798660c7e950ff7beac65d27c"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 146,
+                  "maxDistance": 0.012298,
+                  "rmsDistance": 0.004942,
+                  "stateSha256": "7c4e511f7bb91b88b7278e7ddf0a160cac299ac5f7b31b0a0272a7cf220b8c80"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 146,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "17136fce807156c4db7cd4db46af0b61a95a707ab1a7caed4d98dd5c3fd9d830"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 146,
+                  "maxDistance": 0.014499,
+                  "rmsDistance": 0.003711,
+                  "stateSha256": "cd32895721b88244b88f75064b93f7324c900c6f9dac0e792b543f3edc15125b"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 146,
+                  "maxDistance": 0.014512,
+                  "rmsDistance": 0.003716,
+                  "stateSha256": "eb2552ecea63f5af95927de4616fc54ae3f753230cdcb1e03f19d5d619ab6a05"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        },
+        {
+          "constrained": false,
+          "patchCount": 25,
+          "nodes": 608,
+          "stages": [
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 272,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "14eb67f7b01c2817857776c5f4bafbec75991b9304dd849811f64966188294b8"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 272,
+                  "maxDistance": 0.023959,
+                  "rmsDistance": 0.005653,
+                  "stateSha256": "eed90bd1387f4cce71f738c61a07e4a35b3fddefe989129c311da2bb73f59e82"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 272,
+                  "maxDistance": 0.024039,
+                  "rmsDistance": 0.005657,
+                  "stateSha256": "344d9da1dfdb2304f20dd0d8116bedc0e5a7ef264eb63df0a927bccde5984ccd"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0.5,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 272,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "bb652dfac366f502cccb489155cc7378299806123c8ce787c0e0748179fcfff6"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 272,
+                  "maxDistance": 0.022703,
+                  "rmsDistance": 0.006519,
+                  "stateSha256": "5107cb9d484db365f7d3531147f42731f6631764fd7e62efe6b22bf440d0d46c"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 272,
+                  "maxDistance": 0.022841,
+                  "rmsDistance": 0.006534,
+                  "stateSha256": "de0c30e2f6a5868efe7d8f3758155b5da05c7c89054789af1831d3c2455154ab"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 0,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 272,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "430102039c17b63b19eee00cf55cf03e0852cf372910269ba122178c4e93f529"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 272,
+                  "maxDistance": 0.019365,
+                  "rmsDistance": 0.006717,
+                  "stateSha256": "e0fcda219fb4162bd23dfea1a76efd8b6e40350af2887182b1be2fdc1b4256df"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 272,
+                  "maxDistance": 0.019248,
+                  "rmsDistance": 0.006798,
+                  "stateSha256": "4535a4af2580a0af5257d8860645344429955d172b948c699af0356362816178"
+                }
+              ],
+              "resetMatchesRest": true
+            },
+            {
+              "open": 1,
+              "checkpoints": [
+                {
+                  "frame": 0,
+                  "pinCount": 272,
+                  "maxDistance": 0,
+                  "rmsDistance": 0,
+                  "stateSha256": "14eb67f7b01c2817857776c5f4bafbec75991b9304dd849811f64966188294b8"
+                },
+                {
+                  "frame": 8,
+                  "pinCount": 272,
+                  "maxDistance": 0.023959,
+                  "rmsDistance": 0.005653,
+                  "stateSha256": "eed90bd1387f4cce71f738c61a07e4a35b3fddefe989129c311da2bb73f59e82"
+                },
+                {
+                  "frame": 18,
+                  "pinCount": 272,
+                  "maxDistance": 0.024039,
+                  "rmsDistance": 0.005657,
+                  "stateSha256": "344d9da1dfdb2304f20dd0d8116bedc0e5a7ef264eb63df0a927bccde5984ccd"
+                }
+              ],
+              "resetMatchesRest": true
+            }
+          ]
+        }
+      ],
+      "surfaceCount": 33,
+      "surfaceLandmarksPerStage": 99,
+      "hashes": [
+        "9753a8de8b25c9e46a2c903e2ae9116b60acaad93a15586a5cdb6523f13e1042",
+        "7424ddccf4d10ac01cfbb57ce5177f43b268a10e70c49458a11de0c6ab75304f",
+        "30c62fd129eb57574249a5dc6ae24f6cbef61939269f500ffa04cb3ea05bb7b5",
+        "626b531105ffaa61bbbdaa18c42bf22cd568785d1b0086592dbe1a6a0639ec4f",
+        "4b63d610a9e071232fa6ab97ede0e56b02a0e070d27e102932ffd12cce7e2bdb"
+      ],
+      "firstSurfacePerRole": [
+        {
+          "index": 0,
+          "name": "neuter ray ligule",
+          "role": "petal",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                -0.173587,
+                0.271871
+              ],
+              [
+                0,
+                -0.072872,
+                0.449791
+              ],
+              [
+                0,
+                0.237232,
+                0.438962
+              ]
+            ],
+            [
+              [
+                0,
+                -0.173376,
+                0.271155
+              ],
+              [
+                0,
+                -0.128585,
+                0.466681
+              ],
+              [
+                0,
+                0.120566,
+                0.480374
+              ]
+            ],
+            [
+              [
+                0,
+                -0.17291,
+                0.26958
+              ],
+              [
+                0,
+                -0.251154,
+                0.503839
+              ],
+              [
+                0,
+                -0.136101,
+                0.571479
+              ]
+            ],
+            [
+              [
+                0,
+                -0.172445,
+                0.268005
+              ],
+              [
+                0,
+                -0.373722,
+                0.540997
+              ],
+              [
+                0,
+                -0.392767,
+                0.662584
+              ]
+            ],
+            [
+              [
+                0,
+                -0.172234,
+                0.267289
+              ],
+              [
+                0,
+                -0.429435,
+                0.557886
+              ],
+              [
+                0,
+                -0.509434,
+                0.703995
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 1,
+          "name": "neuter ray corolla tube",
+          "role": "tube",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                -0.177307,
+                0.234823
+              ],
+              [
+                0,
+                -0.161872,
+                0.250574
+              ],
+              [
+                0,
+                -0.146436,
+                0.266325
+              ]
+            ],
+            [
+              [
+                0,
+                -0.177307,
+                0.234823
+              ],
+              [
+                0,
+                -0.161872,
+                0.250574
+              ],
+              [
+                0,
+                -0.146436,
+                0.266325
+              ]
+            ],
+            [
+              [
+                0,
+                -0.177307,
+                0.234823
+              ],
+              [
+                0,
+                -0.161872,
+                0.250574
+              ],
+              [
+                0,
+                -0.146436,
+                0.266325
+              ]
+            ],
+            [
+              [
+                0,
+                -0.177307,
+                0.234823
+              ],
+              [
+                0,
+                -0.161872,
+                0.250574
+              ],
+              [
+                0,
+                -0.146436,
+                0.266325
+              ]
+            ],
+            [
+              [
+                0,
+                -0.177307,
+                0.234823
+              ],
+              [
+                0,
+                -0.161872,
+                0.250574
+              ],
+              [
+                0,
+                -0.146436,
+                0.266325
+              ]
+            ]
+          ]
+        },
+        {
+          "index": 16,
+          "name": "outer involucral bract",
+          "role": "calyx",
+          "cluster": 0,
+          "uv": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              1
+            ]
+          ],
+          "coordinates": [
+            [
+              [
+                0,
+                -0.25652,
+                0.17835
+              ],
+              [
+                0,
+                -0.134803,
+                0.42299
+              ],
+              [
+                0,
+                0.182416,
+                0.493334
+              ]
+            ],
+            [
+              [
+                0,
+                -0.255359,
+                0.177408
+              ],
+              [
+                0,
+                -0.159853,
+                0.383867
+              ],
+              [
+                0,
+                0.103877,
+                0.440348
+              ]
+            ],
+            [
+              [
+                0,
+                -0.252487,
+                0.175077
+              ],
+              [
+                0,
+                -0.221849,
+                0.287045
+              ],
+              [
+                0,
+                -0.090493,
+                0.309219
+              ]
+            ],
+            [
+              [
+                0,
+                -0.249549,
+                0.172693
+              ],
+              [
+                0,
+                -0.285264,
+                0.188007
+              ],
+              [
+                0,
+                -0.289311,
+                0.175088
+              ]
+            ],
+            [
+              [
+                0,
+                -0.248201,
+                0.171599
+              ],
+              [
+                0,
+                -0.314346,
+                0.142587
+              ],
+              [
+                0,
+                -0.380491,
+                0.113575
+              ]
+            ]
+          ]
+        }
+      ],
+      "anatomy": {
+        "clusters": 1,
+        "surfaces": {
+          "head receptacle": 1,
+          "inner involucral bract": 8,
+          "neuter ray corolla tube": 8,
+          "neuter ray ligule": 8,
+          "outer involucral bract": 8
+        },
+        "organs": {},
+        "instanceGroups": [
+          {
+            "name": "bisexual disk florets",
+            "poses": 80,
+            "prototypeSurfaces": {
+              "disk corolla lobe": 5,
+              "disk corolla tube": 1
+            },
+            "prototypeOrgans": {
+              "disk style arm": 2,
+              "stamen anther chamber": 10,
+              "stamen filament": 5
+            }
+          }
+        ]
+      }
+    }
+  }
+}

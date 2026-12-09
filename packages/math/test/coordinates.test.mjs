@@ -246,3 +246,203 @@ test("finite input overflow returns no point or triangle", () => {
     /finite/,
   );
 });
+
+// Independent exact oracle for these integer fixtures, not the runtime formula.
+function integerDeterminant(matrix) {
+  const [a, b, c, d, e, f, g, h, i] = [
+    matrix[0],
+    matrix[4],
+    matrix[8],
+    matrix[1],
+    matrix[5],
+    matrix[9],
+    matrix[2],
+    matrix[6],
+    matrix[10],
+  ].map((value) => {
+    assert.ok(Number.isSafeInteger(value));
+    return BigInt(value);
+  });
+  return a * e * i + b * f * g + c * d * h - c * e * g - b * d * i - a * f * h;
+}
+const cancellationSingular = [
+  490668, 323573, 814241, 0, 685055, 536547, 1221602, 0, 678029, 396304,
+  1074333, 0, 0, 0, 0, 1,
+];
+
+test("rejects exact row-sum singularity despite rounded nonzero determinant", () => {
+  assert.equal(integerDeterminant(cancellationSingular), 0n);
+  assert.throws(
+    () => createSyntheticTransform(frame, cancellationSingular),
+    /matrix.*(singular|cancellation)/,
+  );
+});
+test("singular rejection survives exact power-of-two scaling and reflection", () => {
+  for (const scale of [2 ** -20, 1, 2 ** 20]) {
+    for (const sign of [-1, 1]) {
+      const m = cancellationSingular.map((v, i) =>
+        i === 15 ? 1 : i < 12 ? v * scale * (i < 3 ? sign : 1) : v,
+      );
+      assert.throws(
+        () => createSyntheticTransform(frame, m),
+        /matrix.*(singular|cancellation)/,
+      );
+    }
+  }
+});
+test("nearby nonsingular safe-integer fixture retains correct reflection sign", () => {
+  const m = [...cancellationSingular];
+  m[10] += 1;
+  const det = integerDeterminant(m);
+  assert.notEqual(det, 0n);
+  const tx = createSyntheticTransform(frame, m);
+  near(tx.point([1, 0, 0]), [490668, 323573, 814241]);
+  assert.equal(
+    tx.tangentFrame([0, 0, 1], [1, 0, 0], 1).sign,
+    det < 0n ? -1 : 1,
+  );
+});
+test("uniform well-conditioned scales retain normals and reflection parity", () => {
+  for (const scale of [1e-4, 1e-3, 1, 1e50, 1e100]) {
+    for (const sign of [-1, 1]) {
+      const m = [
+        sign * scale,
+        0,
+        0,
+        0,
+        0,
+        scale,
+        0,
+        0,
+        0,
+        0,
+        scale,
+        0,
+        0,
+        0,
+        0,
+        1,
+      ];
+      const tx = createSyntheticTransform(frame, m);
+      near(tx.normal([0, 0, 1]), [0, 0, 1]);
+      near(tx.vector([1 / scale, 0, 0]), [sign, 0, 0]);
+      assert.equal(tx.tangentFrame([0, 0, 1], [1, 0, 0], -1).sign, -sign);
+    }
+  }
+});
+test("existing absolute determinant domain retains its small-scale boundary", () => {
+  const below = 9.999e-5;
+  const m = [below, 0, 0, 0, 0, below, 0, 0, 0, 0, below, 0, 0, 0, 0, 1];
+  assert.throws(() => createSyntheticTransform(frame, m), /matrix.*singular/);
+  const at = 1e-4;
+  const tx = createSyntheticTransform(frame, [
+    at,
+    0,
+    0,
+    0,
+    0,
+    at,
+    0,
+    0,
+    0,
+    0,
+    at,
+    0,
+    0,
+    0,
+    0,
+    1,
+  ]);
+  near(tx.vector([1 / at, 1 / at, 1 / at]), [1, 1, 1]);
+});
+test("conservative cancellation domain is distinct from exact nonsingularity", () => {
+  // Subtracting row 1 from rows 2 and 3 gives determinant exactly s.
+  const make = (s) => [s, s, s, 0, s, s + 1, s, 0, s, s, s + 1, 0, 0, 0, 0, 1];
+  const supported = make(2 ** 20),
+    unsupported = make(2 ** 28);
+  assert.equal(integerDeterminant(supported), 2n ** 20n);
+  assert.equal(integerDeterminant(unsupported), 2n ** 28n);
+  const tx = createSyntheticTransform(frame, supported);
+  assert.equal(tx.tangentFrame([0, 0, 1], [1, 0, 0], 1).sign, 1);
+  assert.throws(
+    () => createSyntheticTransform(frame, unsupported),
+    /matrix.*cancellation/,
+  );
+});
+
+test("outward interval handling retains signed-zero and subnormal off-diagonal cases", () => {
+  for (const tiny of [0, -0, Number.MIN_VALUE, -Number.MIN_VALUE]) {
+    const m = [...identity];
+    m[4] = tiny;
+    const tx = createSyntheticTransform(frame, m);
+    assert.equal(tx.normal([1, 0, 0])[1], -tiny === 0 ? 0 : -tiny);
+    assert.equal(tx.tangentFrame([1, 0, 0], [0, 1, 0], 1).sign, 1);
+  }
+});
+test("finite upper-scale and mixed-scale diagonal controls retain orientation", () => {
+  for (const [x, y, z] of [
+    [5e102, 5e102, 5e102],
+    [-5e102, 5e102, 5e102],
+    [1e150, 1e-150, 1],
+  ]) {
+    const tx = createSyntheticTransform(frame, [
+      x,
+      0,
+      0,
+      0,
+      0,
+      y,
+      0,
+      0,
+      0,
+      0,
+      z,
+      0,
+      0,
+      0,
+      0,
+      1,
+    ]);
+    near(tx.normal([0, 0, 1]), [0, 0, 1]);
+    near(tx.vector([1 / x, 1 / y, 1 / z]), [1, 1, 1]);
+    assert.equal(tx.tangentFrame([0, 0, 1], [1, 0, 0], 1).sign, x < 0 ? -1 : 1);
+  }
+});
+
+test("independent integer row-dependency family is always rejected", () => {
+  for (let k = 1; k <= 128; k++) {
+    const a = [
+      ((k * 7919) % 1000003) - 500000,
+      ((k * 65537) % 1000033) - 500000,
+      ((k * 104729) % 1000037) - 500000,
+    ];
+    const b = [
+      ((k * 15485863) % 1000039) - 500000,
+      ((k * 32452843) % 1000081) - 500000,
+      ((k * 49979687) % 1000099) - 500000,
+    ];
+    const m = [
+      a[0],
+      b[0],
+      a[0] - 2 * b[0],
+      0,
+      a[1],
+      b[1],
+      a[1] - 2 * b[1],
+      0,
+      a[2],
+      b[2],
+      a[2] - 2 * b[2],
+      0,
+      0,
+      0,
+      0,
+      1,
+    ];
+    assert.equal(integerDeterminant(m), 0n);
+    assert.throws(
+      () => createSyntheticTransform(frame, m),
+      /matrix.*(singular|cancellation)/,
+    );
+  }
+});

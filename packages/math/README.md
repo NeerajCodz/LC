@@ -32,13 +32,39 @@ result. Every numeric input must be a dense finite array. Results do not alias
 inputs; matrix and frame input mutation cannot change a created transform.
 Normals and tangents must have nonzero length and be mutually perpendicular.
 
-This preview uses JS numbers, a source normal/tangent orthogonality tolerance of
-`1e-12`, and rejects `abs(det(A)) < 1e-12` or nonfinite arithmetic. The threshold
-comes from the bounded synthetic oracle domain, **not an approved SDK numerical
-policy or a condition-number guarantee**. Overflow and degenerate output are
-rejected. General basis/unit adapters, animated interpolation, typed binary
-buffers, hierarchy, seed ordering, general topology, tangent generation and
-production specimens belong to other work and are not implemented here.
+This preview uses JS numbers and a source normal/tangent orthogonality tolerance
+of `1e-12`. It retains the initial rounded-cofactor `abs(det(A)) >= 1e-12` domain,
+but that magnitude alone is **not a singularity test**: cancellation can leave a
+nonzero rounded determinant for an exactly singular matrix.
+
+Construction now also evaluates the six signed determinant products with
+**outward-rounded intervals**. Each elementary addition/multiplication expands
+to its adjacent representable doubles, including around signed zero/subnormals.
+Starting from singleton intervals for the exact input doubles therefore encloses
+the exact determinant polynomial. Construction rejects if this interval includes
+zero, if its sign disagrees with the cofactor result, or if an intermediate or
+interval endpoint is nonfinite. This is intentionally conservative: a nonzero
+exact determinant may still be unsupported when cancellation makes its sign
+uncertain. It is not an exact-value determinant API, a condition-number estimate,
+a guarantee of normal accuracy for ill-conditioned matrices, or approved SDK
+numerical policy. The existing absolute bound and finite-arithmetic restrictions
+remain; arbitrary tiny/huge scale support is not claimed.
+
+Review #6270831748 supplied an exactly singular safe-integer matrix whose third
+row is the sum of the first two; the old cofactor expression rounded its zero
+determinant to `-4`. An independent BigInt fixture now proves exact singularity,
+and the runtime rejects it and its power-of-two-scaled/reflected variants.
+Positive controls retain the nearby nonsingular integer case, uniform scales
+from `1e-4` through `5e102`, reflection parity, a mixed-scale diagonal and the
+small-scale determinant boundary. A separate exact-nonzero cancellation fixture
+shows the explicitly narrower supported domain. The same old weakness was found
+in the pinned #591 test oracle; that separately owned draft is **unchanged**, and
+agreement with it is not sufficient proof. See [determinant roundoff background](https://www.cs.cmu.edu/~quake/robust.html).
+
+Overflow and degenerate output are rejected. General basis/unit adapters,
+animated interpolation, typed binary buffers, hierarchy, seed ordering, general
+topology, tangent generation and production specimens belong to other work and
+are not implemented here.
 
 ## Run the code without an install
 

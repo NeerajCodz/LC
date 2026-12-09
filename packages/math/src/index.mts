@@ -77,10 +77,67 @@ function requireTriangle(positions: [Vec3, Vec3, Vec3], field: string): void {
   if (area === 0) fail(field, "degenerate triangle");
 }
 
+// Internal outward-rounded intervals enclose the determinant of the exact input
+// doubles. They are a conservative acceptance filter, not an exact-value API or
+// a condition-number estimate. Operations that overflow are unsupported.
+type Interval = readonly [number, number];
+const adjacentBits = new DataView(new ArrayBuffer(8));
+function nextUp(value: number): number {
+  if (value === 0) return Number.MIN_VALUE;
+  adjacentBits.setFloat64(0, value, false);
+  const bits = adjacentBits.getBigUint64(0, false);
+  adjacentBits.setBigUint64(0, value > 0 ? bits + 1n : bits - 1n, false);
+  return adjacentBits.getFloat64(0, false);
+}
+function outward(low: number, high: number): Interval {
+  if (!Number.isFinite(low) || !Number.isFinite(high))
+    fail("matrix", "determinant interval outside finite supported domain");
+  const bounds: Interval = [-nextUp(-low), nextUp(high)];
+  if (!bounds.every(Number.isFinite))
+    fail("matrix", "determinant interval outside finite supported domain");
+  return bounds;
+}
+function intervalProduct(left: Interval, right: Interval): Interval {
+  const products = [
+    left[0] * right[0],
+    left[0] * right[1],
+    left[1] * right[0],
+    left[1] * right[1],
+  ];
+  return outward(Math.min(...products), Math.max(...products));
+}
+function determinantSign(values: readonly number[]): 1 | -1 {
+  // Six signed triple products, independent of the cofactor evaluation below.
+  // Each arithmetic operation is expanded one representable double outward;
+  // this also encloses underflow around zero, rather than using a relative-only
+  // epsilon bound. Exact singularity necessarily leaves zero inside the result.
+  const terms = [
+    [0, 4, 8, 1],
+    [1, 5, 6, 1],
+    [2, 3, 7, 1],
+    [2, 4, 6, -1],
+    [1, 3, 8, -1],
+    [0, 5, 7, -1],
+  ] as const;
+  let total: Interval = [0, 0];
+  for (const [x, y, z, sign] of terms) {
+    const a = values[x]!,
+      b = values[y]!,
+      c = values[z]!;
+    const product = intervalProduct(intervalProduct([a, a], [b, b]), [c, c]);
+    const term: Interval = sign === 1 ? product : [-product[1], -product[0]];
+    total = outward(total[0] + term[0], total[1] + term[1]);
+  }
+  if (total[0] > 0) return 1;
+  if (total[1] < 0) return -1;
+  fail("matrix", "singular or unsupported determinant cancellation");
+}
+
 /**
  * Snapshot an explicit synthetic RH/+Y-up/+Z-front/metre frame and a
  * column-major 4x4 affine transform. Other conventions are deliberately rejected.
- * |det(A)| >= 1e-12 is this preview's bounded domain, not future SDK policy.
+ * Rounded |det(A)| >= 1e-12 plus a finite determinant interval excluding zero
+ * bounds this preview domain; neither is future SDK numerical policy.
  */
 export function createSyntheticTransform(
   frame: unknown,
@@ -114,6 +171,7 @@ export function createSyntheticTransform(
     m[6]!,
     m[10]!,
   ];
+  const parity = determinantSign([a, b, c, d, e, f0, g, h, i]);
   // Cofactor rows represent det(A)*A^-T, not A^-1.
   const cofactors = [
     e * i - f0 * h,
@@ -136,7 +194,8 @@ export function createSyntheticTransform(
       "matrix",
       "singular or outside the finite supported determinant domain",
     );
-  const parity = determinant < 0 ? -1 : 1;
+  if ((determinant < 0 ? -1 : 1) !== parity)
+    fail("matrix", "unsupported determinant cancellation sign disagreement");
   const linear = (q: Vec3): Vec3 => [
     a * q[0] + b * q[1] + c * q[2],
     d * q[0] + e * q[1] + f0 * q[2],

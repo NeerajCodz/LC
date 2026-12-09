@@ -1,10 +1,10 @@
-"""Run from anywhere inside a checkout containing BASE. Outputs private evidence on stdout."""
+"""Run from the root of a checkout containing BASE. Outputs private evidence on stdout."""
 import argparse, collections, hashlib, json, os, pathlib, re, subprocess, sys
 import yaml
 
 BASE = "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
 notice = re.compile(r"(^|[./_-])(licen[cs]es?|copying|notices?|patents?|copyrights?|ofl|spdx|third.party)([./_-]|$)", re.I)
-marker = re.compile(rb"copyright|spdx-|all rights reserved|permission is hereby|licen[cs](?:ed|e|ing)|creative commons|\\bCC(?:0|[- ]BY)\\b", re.I)
+marker = re.compile(rb"copyright|spdx-|all rights reserved|permission is hereby|licen[cs](?:ed|e|ing)|creative commons|\bCC(?:0|[- ]BY)\b", re.I)
 def sha(b):
     return hashlib.sha256(b).hexdigest()
 def git(*args):

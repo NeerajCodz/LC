@@ -1,0 +1,224 @@
+/**
+ * Private, provisional synthetic-coordinate preview. Not a stable LC ABI.
+ * Conventions are bounded by the reviewed CORE-004 oracle draft (#591).
+ * No renderer, scene, binary format, unit inference or physical calibration.
+ */
+export type Vec3 = [number, number, number];
+export type TriangleIndices = [number, number, number];
+export type SyntheticFrame = Readonly<{
+  handedness: "right";
+  up: "+Y";
+  front: "+Z";
+  units: "m";
+  calibration: "synthetic-not-measured";
+}>;
+export type TangentFrame = { normal: Vec3; tangent: Vec3; sign: 1 | -1 };
+export type Triangle = {
+  positions: [Vec3, Vec3, Vec3];
+  indices: TriangleIndices;
+};
+export interface SyntheticTransform {
+  readonly frame: SyntheticFrame;
+  /** Affine position: A*p + translation. */
+  point(value: unknown): Vec3;
+  /** Linear displacement: A*v. Magnitude is retained, including zero. */
+  vector(value: unknown): Vec3;
+  /** Unit inverse-transpose normal. */
+  normal(value: unknown): Vec3;
+  /** Unit tangent and normal; reflection flips handedness sign. */
+  tangentFrame(normal: unknown, tangent: unknown, sign: unknown): TangentFrame;
+  /** Exactly three positions and a permutation of their indices, not a mesh ABI. */
+  triangle(positions: unknown, indices: unknown): Triangle;
+}
+
+function fail(field: string, reason: string): never {
+  throw new RangeError(`${field}: ${reason}`);
+}
+function denseArray(value: unknown, length: number, field: string): unknown[] {
+  if (!Array.isArray(value) || value.length !== length)
+    fail(field, `expected an array of length ${length}`);
+  for (let i = 0; i < length; i++)
+    if (!Object.hasOwn(value, i)) fail(field, `missing own element ${i}`);
+  return value;
+}
+function numbers(value: unknown, length: number, field: string): number[] {
+  const values = denseArray(value, length, field);
+  // Copy now: operations never retain a caller's mutable array.
+  return values.map((x, i) => {
+    if (typeof x !== "number" || !Number.isFinite(x))
+      fail(field, `element ${i} must be finite`);
+    return x;
+  });
+}
+function vec3(value: unknown, field: string): Vec3 {
+  const a = numbers(value, 3, field);
+  return [a[0]!, a[1]!, a[2]!];
+}
+function unit(value: Vec3, field: string): Vec3 {
+  const length = Math.hypot(...value);
+  if (!Number.isFinite(length) || length === 0)
+    fail(field, "expected finite nonzero length");
+  return [value[0] / length, value[1] / length, value[2] / length];
+}
+function dot(a: Vec3, b: Vec3): number {
+  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+function requireTriangle(positions: [Vec3, Vec3, Vec3], field: string): void {
+  const [a, b, c] = positions;
+  const u: Vec3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+  const v: Vec3 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+  const cross: Vec3 = [
+    u[1] * v[2] - u[2] * v[1],
+    u[2] * v[0] - u[0] * v[2],
+    u[0] * v[1] - u[1] * v[0],
+  ];
+  const area = Math.hypot(...cross);
+  if (!Number.isFinite(area)) fail(field, "triangle area must be finite");
+  if (area === 0) fail(field, "degenerate triangle");
+}
+
+/**
+ * Snapshot an explicit synthetic RH/+Y-up/+Z-front/metre frame and a
+ * column-major 4x4 affine transform. Other conventions are deliberately rejected.
+ * |det(A)| >= 1e-12 is this preview's bounded domain, not future SDK policy.
+ */
+export function createSyntheticTransform(
+  frame: unknown,
+  matrix: unknown,
+): SyntheticTransform {
+  if (typeof frame !== "object" || frame === null || Array.isArray(frame))
+    fail("frame", "expected explicit synthetic frame");
+  const f = frame as Record<string, unknown>;
+  if (
+    f.handedness !== "right" ||
+    f.up !== "+Y" ||
+    f.front !== "+Z" ||
+    f.units !== "m" ||
+    f.calibration !== "synthetic-not-measured"
+  )
+    fail(
+      "frame",
+      "only explicit synthetic RH/+Y-up/+Z-front/meters is supported",
+    );
+  const m = numbers(matrix, 16, "matrix");
+  if (m[3] !== 0 || m[7] !== 0 || m[11] !== 0 || m[15] !== 1)
+    fail("matrix", "expected affine last row [0,0,0,1]");
+  const [a, b, c, d, e, f0, g, h, i] = [
+    m[0]!,
+    m[4]!,
+    m[8]!,
+    m[1]!,
+    m[5]!,
+    m[9]!,
+    m[2]!,
+    m[6]!,
+    m[10]!,
+  ];
+  // Cofactor rows represent det(A)*A^-T, not A^-1.
+  const cofactors = [
+    e * i - f0 * h,
+    f0 * g - d * i,
+    d * h - e * g,
+    c * h - b * i,
+    a * i - c * g,
+    b * g - a * h,
+    b * f0 - c * e,
+    c * d - a * f0,
+    a * e - b * d,
+  ];
+  const determinant = a * cofactors[0]! + b * cofactors[1]! + c * cofactors[2]!;
+  if (
+    !Number.isFinite(determinant) ||
+    Math.abs(determinant) < 1e-12 ||
+    !cofactors.every(Number.isFinite)
+  )
+    fail(
+      "matrix",
+      "singular or outside the finite supported determinant domain",
+    );
+  const parity = determinant < 0 ? -1 : 1;
+  const linear = (q: Vec3): Vec3 => [
+    a * q[0] + b * q[1] + c * q[2],
+    d * q[0] + e * q[1] + f0 * q[2],
+    g * q[0] + h * q[1] + i * q[2],
+  ];
+  const point = (value: unknown): Vec3 => {
+    const p = linear(vec3(value, "point"));
+    return vec3([p[0] + m[12]!, p[1] + m[13]!, p[2] + m[14]!], "point output");
+  };
+  const vector = (value: unknown): Vec3 =>
+    vec3(linear(vec3(value, "vector")), "vector output");
+  const normal = (value: unknown): Vec3 => {
+    const n = unit(vec3(value, "normal"), "normal");
+    const transformed = ([0, 1, 2] as const).map(
+      (r) =>
+        (cofactors[r * 3]! * n[0] +
+          cofactors[r * 3 + 1]! * n[1] +
+          cofactors[r * 3 + 2]! * n[2]) /
+        determinant,
+    );
+    return unit(vec3(transformed, "normal output"), "normal output");
+  };
+  const tangentFrame = (
+    normalValue: unknown,
+    tangentValue: unknown,
+    sign: unknown,
+  ): TangentFrame => {
+    const n = unit(vec3(normalValue, "normal"), "normal");
+    const t = unit(vec3(tangentValue, "tangent"), "tangent");
+    if (Math.abs(dot(n, t)) > 1e-12)
+      fail("tangent", "normal and tangent must be orthogonal");
+    if (sign !== 1 && sign !== -1) fail("sign", "expected +1 or -1");
+    return {
+      normal: normal(n),
+      tangent: unit(vec3(linear(t), "tangent output"), "tangent output"),
+      sign: sign === parity ? 1 : -1,
+    };
+  };
+  const triangle = (
+    positionsValue: unknown,
+    indicesValue: unknown,
+  ): Triangle => {
+    const raw = denseArray(positionsValue, 3, "positions");
+    const source: [Vec3, Vec3, Vec3] = [
+      vec3(raw[0], "positions[0]"),
+      vec3(raw[1], "positions[1]"),
+      vec3(raw[2], "positions[2]"),
+    ];
+    const labels = numbers(indicesValue, 3, "indices");
+    if (
+      !labels.every((x) => Number.isSafeInteger(x) && x >= 0 && x < 3) ||
+      new Set(labels).size !== 3
+    )
+      fail("indices", "expected three distinct integer indices in [0,3)");
+    requireTriangle(source, "positions");
+    const positions: [Vec3, Vec3, Vec3] = [
+      point(source[0]),
+      point(source[1]),
+      point(source[2]),
+    ];
+    requireTriangle(positions, "positions output");
+    // Publish only after validating the whole bounded triangle, never a partial result.
+    return {
+      positions,
+      indices:
+        parity === 1
+          ? [labels[0]!, labels[1]!, labels[2]!]
+          : [labels[0]!, labels[2]!, labels[1]!],
+    };
+  };
+  return Object.freeze({
+    frame: Object.freeze({
+      handedness: "right",
+      up: "+Y",
+      front: "+Z",
+      units: "m",
+      calibration: "synthetic-not-measured",
+    } as const),
+    point,
+    vector,
+    normal,
+    tangentFrame,
+    triangle,
+  });
+}

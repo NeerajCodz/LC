@@ -1,0 +1,1228 @@
+{
+  "frozen": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "quality": "high",
+  "three": "0.185.0",
+  "tsx": "4.23.13",
+  "sources": {
+    "components/flowers/FlowerPlant.tsx": "4ad32b088aaf18b7302281d7bf41bfd6e545b3527e8822e42ab74b168459b83f",
+    "components/flowers/PetalWhorl.tsx": "f13a3891d320d1ddd0d737ce07460dfad248a152394c20d14c229c6bf1492626",
+    "components/flowers/hibiscus/Hibiscus.tsx": "8f96ef7ee25a7fba4ab482e95fa990f065c0efc7bb611267dad2f8f105ed5940",
+    "components/flowers/lily/Lily.tsx": "5e20d3bd9f4ad52c83f8930d3ebecd04aca13001b2e912db76f5a8bb25f46a97",
+    "components/flowers/orchid/Orchid.tsx": "0f68a91baab5291f92c240fc738592a41cee4e98c6ba25b7747bbbd7c787cb75",
+    "components/flowers/peony/Peony.tsx": "0cd70771a8a5bec8eec70f0137f35e6b2b17a7b0cde3612a87f381510c8a091e",
+    "lib/flowers/structure.ts": "35ff0b52f20c5175d803e43954c0b6a9954531ff3a292d97fbddbaf5a648d50e",
+    "lib/three/geometry.ts": "7a2f746e46b76fc9e53fcb8d8d89b965255452370018cfa611dd48b0ecb191e6",
+    "lib/three/noise.ts": "d5ace314791867e7f82b1cf489d1fad7708a0f7cf8bae09594cdc7d831e92b14",
+    "pnpm-lock.yaml": "27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b"
+  },
+  "specimens": {
+    "lily": [
+      {
+        "layer": 0,
+        "instances": 3,
+        "offset": 0.3,
+        "colorOverride": null,
+        "seed": 132189477,
+        "profile": "e36c91fd2a6b30ce058fb205de733c89c98674cf517245c3a86e1cd9e60a05da",
+        "vertices": 3640,
+        "triangles": 7276,
+        "index": "41e1f11a0cfb66511b6b50a9a3be5b8f3be36dbba227ee4e779153ddb3cff3a1",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 3640,
+            "hash": "963ce0ff07f6c66d2112815990072941dd9a90785d9f63810bc0c7998973bdad"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 3640,
+            "hash": "4921b908e118edb176c244831e0f6bceaedbb258d5fddb3a2ee494696ae14eed"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 3640,
+            "hash": "4b7a349788b253198457f2e462cb87c0e607dc669648ab4f40a6b65104c1fc13"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 3640,
+            "hash": "a96032000a747c52ac77e35fda3009f40861443746bc0949f0423dc4c5cc8f1e"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 3640,
+              "hash": "c10476477cc937f765989085a10178a6e1b72e35fbed9220975af760210bc922"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 3640,
+              "hash": "4007943dcc1177c022784919a8e037cba944976e3c07b8ddeb04c2f5320986fd"
+            }
+          ]
+        },
+        "stages": [
+          "0313d1c6f31b3aac157c6f2650479af370cf4c84e5aecf36cf9ab8161e3c5718",
+          "ca72f76922a65f5cd0cb905a57909289b3af2789bbc8e60d63a303d039388173",
+          "c6e9d22ebaf25576ef9626af3b2f1b2485e7415461075879786335e9391e48f9"
+        ]
+      },
+      {
+        "layer": 1,
+        "instances": 3,
+        "offset": 1.3471975511965977,
+        "colorOverride": null,
+        "seed": 132189604,
+        "profile": "865657bfe362867c62ab040113b6cf5bc438a67927f4b9f5907676cb54cf880c",
+        "vertices": 4030,
+        "triangles": 8056,
+        "index": "f103580c891c0941fd7336aac5e6a8d503a9459e8fd2c0dfc5f735da633f0cc9",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4030,
+            "hash": "ae02750caa4e430e92e86fe225fde2a97d215f2e32a9e8232921a1966f5d9210"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4030,
+            "hash": "57dc67b80741a0d7de606885a858818f70a18ca36a60620b797d4df349f90d08"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4030,
+            "hash": "1b971b59e19b5f7c23218542600dcccd262b21a59d86ebb1a85aa046688fcf30"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 4030,
+            "hash": "8284a5aa04497dd1e322c2fc337bf9a3fd283e3fe942ad7aa0c0b7a2c2a890bd"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4030,
+              "hash": "3f54a3d6ef4a321037eeaed55f9a8b0903d29355ed36c67a3354363e90e43652"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4030,
+              "hash": "f8fa1bd28dcdaa846c2956063e34fb7a31606231f7d5326977e45fec93a6be0a"
+            }
+          ]
+        },
+        "stages": [
+          "618c0b3e11f05ba034407dff507f9be0c383ff0fddfd0e837281e583214f7dd4",
+          "1778666ecfba056596ede53aade90bfb9afc8086a02fdb407e2219244f90bfef",
+          "16b82ca4b35c0f5532a48193900503c52c96995cbd863fd6c1783de66448a4d5"
+        ]
+      }
+    ],
+    "orchid": [
+      {
+        "layer": 0,
+        "instances": 1,
+        "offset": 3.141592653589793,
+        "colorOverride": null,
+        "seed": 2900802106,
+        "profile": "a2ac36510e48a689b9771b5b6bbdfe4cec5be59d167478c5feae72c298fbeaf7",
+        "vertices": 3640,
+        "triangles": 7276,
+        "index": "41e1f11a0cfb66511b6b50a9a3be5b8f3be36dbba227ee4e779153ddb3cff3a1",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 3640,
+            "hash": "963ce0ff07f6c66d2112815990072941dd9a90785d9f63810bc0c7998973bdad"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 3640,
+            "hash": "d7f6e04f8fe3e5c580d47eaacd39495c47a10389a799a68e668fd5aa08064dae"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 3640,
+            "hash": "5631db4e417737ac5ff4b6d681101afccbe497a1952439d067e7d51e9ba5769e"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 3640,
+            "hash": "a96032000a747c52ac77e35fda3009f40861443746bc0949f0423dc4c5cc8f1e"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 3640,
+              "hash": "d53e2f8e253bffec08323ca121c71c7c6dfed828c90d4a76195cb1efc4b20472"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 3640,
+              "hash": "cd15c48aac74aa726f225fbbb6a2ea907522024671fabe60f5e9ad80fe1cafda"
+            }
+          ]
+        },
+        "stages": [
+          "a66f1ee8da0248f3edbcb5447426e028d27e8869183c8156eececefdf6ef9383",
+          "c20c594762df7d574231aa0e869bb613c75edb6e0fbec3d12bd59113a629a52e",
+          "fac5485c0a3ada96af199365c2b92a796100a24461db1b90e5bbd61d94083af7"
+        ]
+      },
+      {
+        "layer": 1,
+        "instances": 1,
+        "offset": 1.0471975511965976,
+        "colorOverride": null,
+        "seed": 2900802233,
+        "profile": "2c63d28d88f185d5b25ed61135cf37bf228d48e44389ffc76dc53db55a1f833c",
+        "vertices": 3770,
+        "triangles": 7536,
+        "index": "d0ea6d665c0c67b656e188df303f0d704acf4060e6d5b5685d445dd096e1a9f4",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 3770,
+            "hash": "ed0713f5d48f25fbfd47f8e16aae7a4ebf23d2a6179e6005feab206f8c5ad323"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 3770,
+            "hash": "e43d0ab4e529cace474a63037c95b2ee0c3c1ab25a0b64832299831ebc498e09"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 3770,
+            "hash": "c745725c8d8e3619e8eee7c4e7dee68088993df8da4c7eb217846fb6ee6ebea2"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 3770,
+            "hash": "be4deb346774dc727fee3b5e58f9f54ee2a95c47685e2a50f0cf7b8153ce6e10"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 3770,
+              "hash": "5cb5f36bdbd272d176b20b283059b1da397d798a13b31327c14e42b45a2dfe01"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 3770,
+              "hash": "01f50e6f663d60574ee57174ca3c3448036fe8e527bf6b46dfe4efe50f39a71b"
+            }
+          ]
+        },
+        "stages": [
+          "5ff6de4490a6d691ebe861ac09e00602922c50a8125ca4f8235de4c102d868cf",
+          "9ee1ed0e3f13659eb6c0f29fa1cd4f47d6845c5be1c4e5c3631214d7739b152d",
+          "e049373ee1cb3c31d95ec3ebadedee4d7b66125d0ef2cebdf79a50647e50930f"
+        ]
+      },
+      {
+        "layer": 2,
+        "instances": 1,
+        "offset": -1.0471975511965976,
+        "colorOverride": null,
+        "seed": 2900802360,
+        "profile": "06170556154bb4fac15cfb5080166df7c1e63e8e6ea3054246779ea851578ca2",
+        "vertices": 3770,
+        "triangles": 7536,
+        "index": "d0ea6d665c0c67b656e188df303f0d704acf4060e6d5b5685d445dd096e1a9f4",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 3770,
+            "hash": "ed0713f5d48f25fbfd47f8e16aae7a4ebf23d2a6179e6005feab206f8c5ad323"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 3770,
+            "hash": "9e81826c5b7f37f356a7d8d1db29bc51e4d58fb4694e7789e43653f95481a74c"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 3770,
+            "hash": "a7825a1e095a23a4202ae91c90df5985fce8538e322bb39dfeeed52ebbc528c9"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 3770,
+            "hash": "be4deb346774dc727fee3b5e58f9f54ee2a95c47685e2a50f0cf7b8153ce6e10"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 3770,
+              "hash": "0583f32191e003826c76745abcc01d14576827db92a4b694ca552399962a0c82"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 3770,
+              "hash": "6114667d464c2727451001d237c63f9ebde6b0705e95a122faf966e7904b4b83"
+            }
+          ]
+        },
+        "stages": [
+          "b69b52c8b1841286ac0b92d2fc705dfeed55b85c329f5e0c217f4c2024bf0521",
+          "3cda7c9fcd1506c29bbbae19a3ecf10c3e591df97cbba046085459c3bfac5974",
+          "b9a3433330c00d9a9b71be2d10ad2f9f9afd097812387af29193a57349be2b75"
+        ]
+      },
+      {
+        "layer": 3,
+        "instances": 1,
+        "offset": 1.5707963267948966,
+        "colorOverride": null,
+        "seed": 2900802487,
+        "profile": "57c6b5baa89b0cd8d2fb2b90a8f0da5d90d698a4a20c71673d47c99807af5033",
+        "vertices": 5590,
+        "triangles": 11176,
+        "index": "38c9be68e20f0d9466125d40b35c82051f05fb485d408a929a7de67fde25c1de",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5590,
+            "hash": "072c4ef53e4a0a02de689bd0d9849a7e138e43d70b4f42e039a84ce9296d1a79"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5590,
+            "hash": "7e6591e713fa37da75b999e9dc88c5b8ca77ab7a9a7a1edcaf84cece3262b99e"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5590,
+            "hash": "208bdc0e820770bf1b33da139033c85d49f1d64a5f41caa24f07baf11aa8f4e9"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 5590,
+            "hash": "f8c3c3a4378c20a5e31b9e41f6d1810923d9042441b8b1b2affc1d8ac640b67a"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 5590,
+              "hash": "0db4ebe21e5cfc1ca157772f69e37339be81e5f33fd0368f96903f48e8fb430c"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 5590,
+              "hash": "50ee9ad0a02a51585a05aed23cbea553337523b7f3cec935d8745593ce0ee964"
+            }
+          ]
+        },
+        "stages": [
+          "107b699e5ffbaa9db346f5e91395d72939948a4b5e9121f90d6282c5b4ada6c9",
+          "299e6bb070f449dc4996b244b51fa1c12cbe3b0f1177cf60f86d28f9e74ee7ce",
+          "28ead9a6df7784bafeb27909fce5451ad5b9fab85e449ffb690d13bffbd7203e"
+        ]
+      },
+      {
+        "layer": 4,
+        "instances": 1,
+        "offset": -1.5707963267948966,
+        "colorOverride": null,
+        "seed": 2900802614,
+        "profile": "627a94ff3b82eade28f777aa78b50e81455763caf5b63b8e1c78b1d6de9300eb",
+        "vertices": 5590,
+        "triangles": 11176,
+        "index": "38c9be68e20f0d9466125d40b35c82051f05fb485d408a929a7de67fde25c1de",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5590,
+            "hash": "072c4ef53e4a0a02de689bd0d9849a7e138e43d70b4f42e039a84ce9296d1a79"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5590,
+            "hash": "202f9ae64cfdf3cb9d16f6cc86efe3921e3fdc9cb23f3b75a8595138a5e805c8"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5590,
+            "hash": "c91c8436e2cbc8a865f09e05baec6acddb0beef58465c0723be75d396825317d"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 5590,
+            "hash": "f8c3c3a4378c20a5e31b9e41f6d1810923d9042441b8b1b2affc1d8ac640b67a"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 5590,
+              "hash": "250fd1dbc675bd79b7a9bece5a10bed4a36b6f424e9ea9cfaea4198f341f993e"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 5590,
+              "hash": "7d356761a1d73dfc13b1d69fc7c3f4342da39cea0c0d3881fe28800d03601662"
+            }
+          ]
+        },
+        "stages": [
+          "348d8c866e0a924e69a2b2dc7a6389b76922f29aad11c4c00741bce0572a190a",
+          "fadcc5207dff1aa4bbeead42806d7186746071e2e9d085032495803f4a322e6e",
+          "29fa18ff31012206438e40a32cba1363b143d5a5634d4eadd2d189fe5f42544b"
+        ]
+      },
+      {
+        "layer": 5,
+        "instances": 1,
+        "offset": 0,
+        "colorOverride": "#ae377f",
+        "seed": 2900802741,
+        "profile": "4c32c92335745e0698d072e9c3c4dc4ee1960147f1922e1b0fec839729766612",
+        "vertices": 5330,
+        "triangles": 10656,
+        "index": "48b2d9e0a02e7ad1a4eacea3cd3955d5b7bea70a5126db70ab6964de1c40832b",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5330,
+            "hash": "bd58e3b1489750b9a6b42b849b085cbfe61cdd60de6d38c2bcfb8da177586b95"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5330,
+            "hash": "a76b37162b5e99bbe4479be8405be30d9415d4c32ae69bf3ba998e8586f8af4a"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5330,
+            "hash": "4fe718b3286901e01396c25325e276f3537ce8f85acd10036ac26b735616fb05"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 5330,
+            "hash": "60c1dcdadb53df5ac260361bf1610e811971f0d7f96e01e602e4865e52bcb784"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 5330,
+              "hash": "cbdda30b932894da12046cc87beb8e005c80663ff528ca6b76fd070c3c7d254f"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 5330,
+              "hash": "6ea07678b5b14a7c1a23fc1f9343f3e9dc9ed966a78a9eabbd21344602b4fc96"
+            }
+          ]
+        },
+        "stages": [
+          "4dc72fc63075e5de50072d1aad333c8ad5777e1682516df3c618f5cf73d276c8",
+          "4241f57c41856b4ab7bf0c4eca69285f7e642bfec1d13969e3d4c53f91fd1dff",
+          "465bd6f967c58e9a2b6257a1196a84cd811058889d34d61036cae95c2e9c3c04"
+        ]
+      },
+      {
+        "layer": 6,
+        "instances": 1,
+        "offset": 0,
+        "colorOverride": "#e4c06d",
+        "seed": 2900802868,
+        "profile": "a00622419d07c8207ae2120d7a8ccd6f512276afc6da1ceb9272889a7fb43cc0",
+        "vertices": 5200,
+        "triangles": 10396,
+        "index": "d4a37003883126e6a463fbac5caad3fa03ed916992b453d06d93a486d2a0d9d7",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5200,
+            "hash": "632d038c0eb3a8b44bd99b023e194b488876b03c4d97501c78def34eb838c33f"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5200,
+            "hash": "ff678bd1f54bacca7cd99e56c5f52e0fa15f8f82bbce9e1adfb3c9efb5fb376f"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5200,
+            "hash": "88e52e8fc54cad794fbe7ac66057607a0744bcba133573c6f3f51664fb5559d2"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 5200,
+            "hash": "931bb2432827b982137e074fff518cbefcfd9663e8e2053f249f8b15b36b8332"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 5200,
+              "hash": "d9af0718434f3f5b880796394c4ddafd9547d574f2f8a83a780a2bad746f0ac2"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 5200,
+              "hash": "b9fe23222bbc4278840759abc4a9a8881f21ebe5a4672db379ccf37580e23512"
+            }
+          ]
+        },
+        "stages": [
+          "9ae5acd2407c91b23af6bec82c279e9dea016e6d1d1cd01cd22d41e403ce240a",
+          "b62f51d679c71b9fe33e45a434adc046d099f11d2862fd1527cd32e6a076fbd7",
+          "11761bc8b995454761b6586e8ffc8b67ef93abf16c5d7a417e95140acf4e99a6"
+        ]
+      }
+    ],
+    "hibiscus": [
+      {
+        "layer": 0,
+        "instances": 5,
+        "offset": 0.2,
+        "colorOverride": null,
+        "seed": 863535925,
+        "profile": "327d36ae9f4319c646d9fd61d62669819aa26fd8b8f6062333ccef867db58ccf",
+        "vertices": 5460,
+        "triangles": 10916,
+        "index": "8321bbd139ebcce2a5d328645943ac2e3d95d292836045196487512f9d948c9a",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5460,
+            "hash": "34d3fb7aff89f356445b6eee4a0012cf3d418b6316e6e672d7d55fb9dc3ca707"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5460,
+            "hash": "6370ae325c946bab4f58581b13780a1920e1c63d72509aa8edd6fa1f27a35d4f"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5460,
+            "hash": "a66df17af1ef666171c8dc979e45bbd7c20dd1e3c0891e64db2b67043092bf9d"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 5460,
+            "hash": "cfce5f702a99792e8f7e8174fc26d15068d82f8f4aa8a6e4eca954f559cb37a8"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 5460,
+              "hash": "586cb329b64ff896d21700e227842ec30547b960dd73efbccc2cac0c9c459cbb"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 5460,
+              "hash": "641496efb954f5b4e80d6351a81083049dabb6c131fbf484cac2176b1787c1a6"
+            }
+          ]
+        },
+        "stages": [
+          "b5466c57858cdf0a744d9882f709485815ab1234d2ef6784d926139e44d9585b",
+          "40f041fb320481e6960bd81a534a0b09f23cb1f3e545d7bd3e25b926776e1b48",
+          "6cd6995ea3cd0a0823f6e4a34c78e392b7134d1fd8cff7756badcf9ee0de07dc"
+        ]
+      }
+    ],
+    "peony": [
+      {
+        "layer": 0,
+        "instances": 7,
+        "offset": 0,
+        "colorOverride": null,
+        "seed": 3310221610,
+        "profile": "a4019c33af97f6d2390eaf04eb58f0d6105d72576e15e39fbd37778fd48d85e4",
+        "vertices": 5590,
+        "triangles": 11176,
+        "index": "38c9be68e20f0d9466125d40b35c82051f05fb485d408a929a7de67fde25c1de",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5590,
+            "hash": "072c4ef53e4a0a02de689bd0d9849a7e138e43d70b4f42e039a84ce9296d1a79"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5590,
+            "hash": "ef9a81080cbb80d3523d4bd44147f0be79c161f2adf06a30c896097363d61821"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5590,
+            "hash": "d46c11eee8e7d3751877a918d604c7a0aa4e52e289291cc8208de3ce0e600467"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 5590,
+            "hash": "f8c3c3a4378c20a5e31b9e41f6d1810923d9042441b8b1b2affc1d8ac640b67a"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 5590,
+              "hash": "eb7c103f088d7b06a5015052f39e44386353cc13f766654016dcabc52e03746e"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 5590,
+              "hash": "4e27453a478a640fe83b3ff3d7e20d23b60ad4eaebc0fb0934bb675e7491d021"
+            }
+          ]
+        },
+        "stages": [
+          "7e47f0717bd6f0e978a20b4332775bebe5c39ec98545e8f81748459564b69f73",
+          "1a4d05a809d6b6464b679fe49764be487e1edb98bb4b1ae8b7e0136eb688b224",
+          "66c6b0631bf0fdb35c75765c5f6921ac81b578db6c335d6a2c864b418083b5f0"
+        ]
+      },
+      {
+        "layer": 1,
+        "instances": 9,
+        "offset": 0.37,
+        "colorOverride": null,
+        "seed": 3310221737,
+        "profile": "085018668a08a53bfe6ca53350101d125c5a9951eb874ad253c039cfd9df41d0",
+        "vertices": 5330,
+        "triangles": 10656,
+        "index": "48b2d9e0a02e7ad1a4eacea3cd3955d5b7bea70a5126db70ab6964de1c40832b",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5330,
+            "hash": "bd58e3b1489750b9a6b42b849b085cbfe61cdd60de6d38c2bcfb8da177586b95"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5330,
+            "hash": "c2eafd2b97cbb67e4237b5e61b5516a524725153a4a3a6d8190fd5fd3b49999e"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 5330,
+            "hash": "d25e9fea4b2b467bcfda69b7285dffcad88e6e86976584e4b946fb94772bc47d"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 5330,
+            "hash": "60c1dcdadb53df5ac260361bf1610e811971f0d7f96e01e602e4865e52bcb784"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 5330,
+              "hash": "6c85df41a99966acc582fe60a8779a6e4049f21a5c91b6e71cf78e48e57d0274"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 5330,
+              "hash": "6b35a585287fe5b247b13fdcd6af96e525be2dd38325ba16218d6e5913de42b2"
+            }
+          ]
+        },
+        "stages": [
+          "e199c0b53b81fbf0256f1a26936c3f93001c75d89e60055cab78857d8e977727",
+          "cc6f6e07cda1169ecf9553160d8426993a5d09ba335cf772e559955ea2e1e1e3",
+          "06f43ac05e41c01a4b8f45f478e06adf386f3e0bdf29a5eda0d5babd03d275df"
+        ]
+      },
+      {
+        "layer": 2,
+        "instances": 12,
+        "offset": 0,
+        "colorOverride": null,
+        "seed": 3310221864,
+        "profile": "924aaf79eeac76692aaa0b52fb042fd0329b682839d8596a0fb6d4e35c089d85",
+        "vertices": 4160,
+        "triangles": 8316,
+        "index": "66613d48ea93002c1a420e8b466a963fd836174596735aaf269d5bf272350b93",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4160,
+            "hash": "c461f74127a367114cb95863baf30a3c16d2fd336081bcbd96523a1e93591c68"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4160,
+            "hash": "5a43db899de504975bf38fddc9dd3d208543e2f7f2ea3817e5873eec0279e2cd"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4160,
+            "hash": "92a378493459b2d7fa6ac2674a8b4d887b76b87f67d10f079fbc92cdd65ab2d9"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 4160,
+            "hash": "80e2596c0bd077e4e80db86f4a3508f39a45c8451804c27a97fc2dbda769481f"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4160,
+              "hash": "7aaae604c9e7d67e19da073d9cac2ba0f76c432e82ba2365d48554855d9f4912"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4160,
+              "hash": "ef578328b86d3bdcc5088f265dd0c29031e7b630769bdecb3fb83b0c058e04b9"
+            }
+          ]
+        },
+        "stages": [
+          "ebc8b8ed51d5a211c6c12d4effa7451aef68053e1e083f146573b300d32d8b98",
+          "adc7c09ce9d4dfec44d232e64176d867d935e03d8944982fb3b51a15f2cd8dc2",
+          "7c6c1920e46e0fa61c7f8d62cf65f01e4161f5a617c49797f7dab930797a3d31"
+        ]
+      },
+      {
+        "layer": 3,
+        "instances": 11,
+        "offset": 2.399,
+        "colorOverride": null,
+        "seed": 3310221991,
+        "profile": "88e7ee608d2389b317f14ab978a8cad4899c2194aa8af70dcf7020ef8d1575d7",
+        "vertices": 4160,
+        "triangles": 8316,
+        "index": "66613d48ea93002c1a420e8b466a963fd836174596735aaf269d5bf272350b93",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4160,
+            "hash": "c461f74127a367114cb95863baf30a3c16d2fd336081bcbd96523a1e93591c68"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4160,
+            "hash": "aa5b0f64a5f6cd6841d5581d305893c9c1d82a784a7ced18ed3b5114176cb6b5"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4160,
+            "hash": "5bdad7ba8cea93372c491bce49daa09595bc6a0e54e4844148d30be7d2124658"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 4160,
+            "hash": "80e2596c0bd077e4e80db86f4a3508f39a45c8451804c27a97fc2dbda769481f"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4160,
+              "hash": "6f06af79603da28e6307175be2715ac7837fbda7c3560b6162ecea886add5a18"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4160,
+              "hash": "ba245be4e23712921368fd4437fe3f659d18a2cc2e77b30ef8db84e118fa282e"
+            }
+          ]
+        },
+        "stages": [
+          "be0e57fac76a115834a528cd62d782ac210524191777d6dc339a0a22bd3ec2c4",
+          "2bf652e4a2f107b3c31ad4ee1b56fbd4eec6ef07082b34e5e26845861aa73b9b",
+          "b9aac39d1e7d87e5d8d65ee70882d0dad670cb29d45b8258b56f393a3fccef27"
+        ]
+      },
+      {
+        "layer": 4,
+        "instances": 10,
+        "offset": 4.798,
+        "colorOverride": null,
+        "seed": 3310222118,
+        "profile": "f861cf163eeb3f3a70da8a4619d3af6028b741abc22e93aa6b6fb1ced6159134",
+        "vertices": 4160,
+        "triangles": 8316,
+        "index": "66613d48ea93002c1a420e8b466a963fd836174596735aaf269d5bf272350b93",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4160,
+            "hash": "c461f74127a367114cb95863baf30a3c16d2fd336081bcbd96523a1e93591c68"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4160,
+            "hash": "3ed711d7bb7cca106b56b83de932398d76dfef246c0caa3a507deef60c80c163"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4160,
+            "hash": "0c942c781af16ed4466154c796f29df1a5bd99c88fe98d022bb99ade89c5ba10"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 4160,
+            "hash": "80e2596c0bd077e4e80db86f4a3508f39a45c8451804c27a97fc2dbda769481f"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4160,
+              "hash": "e7a9676383f2f6f80cefb699c325b7509b35a0571ea54d20040227a14178d377"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4160,
+              "hash": "3d7278e0b09e71e6a59f3e44ab9b120cc4627a9d9159c896337fc1a538f1068e"
+            }
+          ]
+        },
+        "stages": [
+          "bb890b9f216ed389cc134c3d987c85ddeef6c9809bd628819228f873b7dab461",
+          "644ed3d55858db00d05c32e90b0c0949c428f97718ac9b8f7bd930dd931a51fd",
+          "93bcab7c988e537c943753bf3aa17838286dfd755b8a241982263e1ae705b8df"
+        ]
+      },
+      {
+        "layer": 5,
+        "instances": 9,
+        "offset": 7.197,
+        "colorOverride": null,
+        "seed": 3310222245,
+        "profile": "ea8d9fcc87aa7a52dee03e36866e2a30f9e93eacee8fd224c8741f9e0724f299",
+        "vertices": 4290,
+        "triangles": 8576,
+        "index": "2e82907c31b4986f75522634d8fe96644b905f46e8861d33d9fed6a8822b2a98",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4290,
+            "hash": "4779580bc19db5da3572ce1ed97debd5515fb3f00ae2ce54b84ee4ee7207e321"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4290,
+            "hash": "b1a0e156d1ab6a0d1afc30a79a6fbc94fa97ce45171d8e2c57b1597115e48977"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4290,
+            "hash": "79eacf2f2079435ee142cac716f12222507912fd0255c9e9b63000bd7b1c3b66"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 4290,
+            "hash": "47cf3433e6ff4480244063737223470cab584d24b931be5fb6ebb606d26c3e29"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4290,
+              "hash": "4e9db947928a282e5ae5c0b145231c75ea01a440f1fd4b266337a41789cd0adc"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4290,
+              "hash": "7a2867b69a2f617c0378f44b26d3be872425e45911bd01beb9cf7474a7238012"
+            }
+          ]
+        },
+        "stages": [
+          "2c28946584ce22ea5508acdff3d26e9285c473011713cca9801ac97274820423",
+          "092becb525631213ef141ad3857110f4c5063a4dd47a1ceca126325a45b2ccc1",
+          "85eb16eb58a7d35ce62e53b761e9db0eeb501972346b60a081cb1d088a177921"
+        ]
+      },
+      {
+        "layer": 6,
+        "instances": 8,
+        "offset": 9.596,
+        "colorOverride": null,
+        "seed": 3310222372,
+        "profile": "ff69e7e90b54c8711a432e1db979b047a9d9df6fcbe545c931a5cd1519e9c9a7",
+        "vertices": 4290,
+        "triangles": 8576,
+        "index": "2e82907c31b4986f75522634d8fe96644b905f46e8861d33d9fed6a8822b2a98",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4290,
+            "hash": "4779580bc19db5da3572ce1ed97debd5515fb3f00ae2ce54b84ee4ee7207e321"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4290,
+            "hash": "5ad2cf80123bb972b379a6a71e0f42c52eef1780e7c98660a35dcf0fd164c8f2"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4290,
+            "hash": "62025691f849df76d89acb3a0b245aa542752fee8f4e093eed600f6d42074382"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 4290,
+            "hash": "47cf3433e6ff4480244063737223470cab584d24b931be5fb6ebb606d26c3e29"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4290,
+              "hash": "c29f88ea818c61d6677e52fcdb3fd715507efbf5d38fbca5a8d8044d8d00e98d"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4290,
+              "hash": "e9e1154f9af440171c23469698c785c1eba1778a4e6f3284da4369f7eb4e541d"
+            }
+          ]
+        },
+        "stages": [
+          "e92ed99a0b21535cac451f5e8bac69f2d8870a7d515658ac5078c22bc1dcab67",
+          "52dae01388790d2ecf78ad0b50d1b50d7e7b6ccebb2d5192694d4f8ed778821b",
+          "ba678074e9b72ac83b0b057912f0b3dc2bc37ca606a2aa7cff05115af40485b3"
+        ]
+      },
+      {
+        "layer": 7,
+        "instances": 7,
+        "offset": 11.995000000000001,
+        "colorOverride": null,
+        "seed": 3310222499,
+        "profile": "d5dae0a57b4fc6a2415e5516784e561b6fc4319fc9597f0565f1c933da90fd54",
+        "vertices": 4290,
+        "triangles": 8576,
+        "index": "2e82907c31b4986f75522634d8fe96644b905f46e8861d33d9fed6a8822b2a98",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4290,
+            "hash": "4779580bc19db5da3572ce1ed97debd5515fb3f00ae2ce54b84ee4ee7207e321"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4290,
+            "hash": "3f3d6cbc9a8b2c4adbb9a960908a0062d6246122fc9359accb9477319f0e809f"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4290,
+            "hash": "f8fc6363447c441da2b79a95b5e9f41d0c060afa4e7d716875185923157bf49d"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 4290,
+            "hash": "47cf3433e6ff4480244063737223470cab584d24b931be5fb6ebb606d26c3e29"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4290,
+              "hash": "c5ecee9549c340ddda97f373a786abef92a6c2d6865a790f617427c5dc8551d4"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4290,
+              "hash": "6f2b30d36e66c68b56aca72cbf379a5c4494f58bfbcbe11d0e2992398442dad5"
+            }
+          ]
+        },
+        "stages": [
+          "537f8c9f028f686926eab9f9f413a13c527cfcb957754082c81db6225c3129ea",
+          "0bf738ab1606155b65e578d2ca4b40bc26310ec318ef0afc3b43bdef4190824b",
+          "eb2410d92264b87bdd9e7c3be03eaaaf1f51a69e27c860d544ea6a144bb9b755"
+        ]
+      },
+      {
+        "layer": 8,
+        "instances": 6,
+        "offset": 14.394,
+        "colorOverride": null,
+        "seed": 3310222626,
+        "profile": "382868a90bf5a0e1821510c5154d33c89b6b59fa7d342962fb9f50479bca9f5a",
+        "vertices": 4420,
+        "triangles": 8836,
+        "index": "0f6ee2f4e4fd292e4dcaf6c8951384434855550d16c4815e27f79070e8b3f07b",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4420,
+            "hash": "24fa3ec11e97953630cc7a635664aad38f2e565d41b0d1866edc679fba23c161"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4420,
+            "hash": "0ceb0b0a174ee5a666a35821431d20a9263f62a8bfc04d83bcb926b4a8fbe9bf"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4420,
+            "hash": "11dbdc9681ad152ad8830015765a6e6d64c4fc97771b02de76cada0e1979543f"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 4420,
+            "hash": "6221ab4a59b22d85404b475655e084dfc4e3750efb814a265c4e9cfc28876adc"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4420,
+              "hash": "12b005449b14506db3dc2dd00a3314a3c78d3055d17bcd2bf1d9a281613fcf3e"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4420,
+              "hash": "f2d2a6a9c680bcb6ef83adc3193d02ac89b6df37c84ada162bb486184419ac7c"
+            }
+          ]
+        },
+        "stages": [
+          "77db4657a044f05a6537652ccbf8e6a768a99ed7c38a7d0928ed99d61a8e1897",
+          "12e6e399a185c6ad688e31621e9f0e3a3df8e4e41290e0b00128c83732eabf19",
+          "98fe83f2c06d5f0850b56ff1a86bb2e2590ddef67a8ca3bd02a478ab5f8dd991"
+        ]
+      },
+      {
+        "layer": 9,
+        "instances": 5,
+        "offset": 16.793,
+        "colorOverride": null,
+        "seed": 3310222753,
+        "profile": "449d1ee29dd35912df2d8a7a0e35e539611fa962b531eb81a1fb9f1830fe0d66",
+        "vertices": 4420,
+        "triangles": 8836,
+        "index": "0f6ee2f4e4fd292e4dcaf6c8951384434855550d16c4815e27f79070e8b3f07b",
+        "attributes": {
+          "color": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4420,
+            "hash": "24fa3ec11e97953630cc7a635664aad38f2e565d41b0d1866edc679fba23c161"
+          },
+          "normal": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4420,
+            "hash": "1ce097fb1b0220866f4bdd7f2a60d810210ca3a845f7a5398a350b1cc2c53c63"
+          },
+          "position": {
+            "type": "Float32Array",
+            "size": 3,
+            "count": 4420,
+            "hash": "76196f70308a62318afd1d0ea83cb73364940015bfc69496b07ef65a8419d6df"
+          },
+          "uv": {
+            "type": "Float32Array",
+            "size": 2,
+            "count": 4420,
+            "hash": "6221ab4a59b22d85404b475655e084dfc4e3750efb814a265c4e9cfc28876adc"
+          }
+        },
+        "morph": {
+          "normal": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4420,
+              "hash": "46a52dccbc475582b6f049f210dc97eb4e15d65469be82119a272f20eec16bc6"
+            }
+          ],
+          "position": [
+            {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 4420,
+              "hash": "0bc3b81173b75502f2f5d6a846654296bebfc9567322c3c025abc81ea58685c2"
+            }
+          ]
+        },
+        "stages": [
+          "650f873e77026911340d8c4c797613a94279367e0ff301f6f03074ec69d305cc",
+          "bf6c7b5bde028048dc33c08eda13251f4505f245d375a4101b80718a9360717d",
+          "8fca6f16d3e1ae3f74761c87629c72ebfda63e8638930635c84c22c204d31eea"
+        ]
+      }
+    ]
+  }
+}

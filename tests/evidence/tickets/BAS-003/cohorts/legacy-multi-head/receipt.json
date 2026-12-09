@@ -1,0 +1,675 @@
+{
+  "frozen": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "quality": "high",
+  "three": "0.185.0",
+  "tsx": "4.23.13",
+  "records": [
+    {
+      "slug": "jasmine",
+      "heads": [
+        {
+          "transform": {
+            "position": [
+              0,
+              0.25,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1
+          },
+          "whorls": [
+            {
+              "seed": 3402456086,
+              "authoredInstances": 5,
+              "meshHash": "c815b01ac709abce43296d158ac1ca812545e6e950df71b5e5f337cb7c7e0cca",
+              "positionsHash": "60e7484c6bdb99f89dc8cbe152552341ce697ff062726febb95e49f22a530f11",
+              "vertices": 3900,
+              "triangles": 7796
+            }
+          ]
+        },
+        {
+          "transform": {
+            "position": [
+              -0.52,
+              -0.05,
+              0.18
+            ],
+            "rotation": [
+              0.16,
+              0,
+              0.2
+            ],
+            "scale": 0.82
+          },
+          "whorls": [
+            {
+              "seed": 3402456807,
+              "authoredInstances": 5,
+              "meshHash": "458ab7d5b7b0a69d2f7b025059a7cf5fb00c4300d69ef42d50f88668c405c76c",
+              "positionsHash": "f03f54da83565907d94e944aea38c346413225065c46e4bddf861e15ecfc0f36",
+              "vertices": 3900,
+              "triangles": 7796
+            }
+          ]
+        },
+        {
+          "transform": {
+            "position": [
+              0.5,
+              0.02,
+              0.08
+            ],
+            "rotation": [
+              -0.06,
+              0,
+              -0.28
+            ],
+            "scale": 0.9
+          },
+          "whorls": [
+            {
+              "seed": 3402457528,
+              "authoredInstances": 5,
+              "meshHash": "9f0fda24bef05bd789179aaa834573ab73e1e62511bd5815e22418f029b1a82c",
+              "positionsHash": "4d3c2de653bc6ec3f0486629c48390f2eed14a4079c40c40e42af97a4a309bcc",
+              "vertices": 3900,
+              "triangles": 7796
+            }
+          ]
+        },
+        {
+          "transform": {
+            "position": [
+              -0.25,
+              0.01,
+              -0.43
+            ],
+            "rotation": [
+              -0.24,
+              0,
+              0.14
+            ],
+            "scale": 0.7
+          },
+          "whorls": [
+            {
+              "seed": 3402458249,
+              "authoredInstances": 5,
+              "meshHash": "a36e46fc5685455bf324d378effddd266356972ff3be51596a693f3bda371e31",
+              "positionsHash": "c9c500164357c8ae2e2ad828a4612dd646b3bc091c391e61bda657cba7b4ee65",
+              "vertices": 3900,
+              "triangles": 7796
+            }
+          ]
+        },
+        {
+          "transform": {
+            "position": [
+              0.28,
+              -0.18,
+              0.49
+            ],
+            "rotation": [
+              0.33,
+              0,
+              -0.16
+            ],
+            "scale": 0.65
+          },
+          "whorls": [
+            {
+              "seed": 3402458970,
+              "authoredInstances": 5,
+              "meshHash": "10e39761b3f0af8d860097ec68d3ea2913857c6a8cbb395557e9a9c6519a6959",
+              "positionsHash": "db255538d76debb1c6e759d8d8cfa0f703f6cfd968c1c27736619f85d6e3a4d0",
+              "vertices": 3900,
+              "triangles": 7796
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cherry-blossom",
+      "heads": [
+        {
+          "transform": {
+            "position": [
+              0,
+              0.1,
+              0
+            ],
+            "rotation": [
+              0.1,
+              0,
+              0
+            ],
+            "scale": 1
+          },
+          "whorls": [
+            {
+              "seed": 146984488,
+              "authoredInstances": 5,
+              "meshHash": "4091896450ec63f185d70648894d0bc15518174f1354b511d424e5c0947ee29e",
+              "positionsHash": "84faf651d17ba1da4fa444612f7831e9d553873e3a866271dfb973c0c29a9b71",
+              "vertices": 5070,
+              "triangles": 10136
+            }
+          ]
+        },
+        {
+          "transform": {
+            "position": [
+              -0.53,
+              -0.16,
+              0.1
+            ],
+            "rotation": [
+              0.22,
+              0.3,
+              0.16
+            ],
+            "scale": 0.77
+          },
+          "whorls": [
+            {
+              "seed": 146985209,
+              "authoredInstances": 5,
+              "meshHash": "3fe84a9043616c80c975774dd4204b77ff47a2e83aac328fe5263a466e5aa535",
+              "positionsHash": "e4083925b096db506639e9a7dbbbc1c2ea2519c7a437ceeb6188d8da4c61994d",
+              "vertices": 5070,
+              "triangles": 10136
+            }
+          ]
+        },
+        {
+          "transform": {
+            "position": [
+              0.56,
+              -0.16,
+              -0.02
+            ],
+            "rotation": [
+              -0.22,
+              0,
+              -0.1
+            ],
+            "scale": 0.9
+          },
+          "whorls": [
+            {
+              "seed": 146985930,
+              "authoredInstances": 5,
+              "meshHash": "b2666bed9058c229f70412d845f94d3a979c4523a216d8352202daffb0ceea45",
+              "positionsHash": "526ca1748df6b75e144e85e7f83654d1a39696f50d3ea95366d62486ad0d9c66",
+              "vertices": 5070,
+              "triangles": 10136
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "lavender",
+      "heads": [
+        {
+          "transform": {
+            "position": [
+              0,
+              -0.1,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1
+          },
+          "whorls": [
+            {
+              "seed": 3106452462,
+              "authoredInstances": 7,
+              "meshHash": "e7c4ac54b9000afa87280440b2db2afb94d6a7d00fe6da173cea475b5e923a14",
+              "positionsHash": "694ed854ddc111f00ac23dae934d954aa9486713cd18c07ae0a6572a82b1cb8c",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106452589,
+              "authoredInstances": 7,
+              "meshHash": "16db3712d52e1d668474c68dfd41e2bde440cca0394a2a24cc1276e6129592c2",
+              "positionsHash": "53a990ec8779506058e7811b2e4605d2d01c12cae2c2626006207b646e630ef7",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106452716,
+              "authoredInstances": 7,
+              "meshHash": "d7cab48319164ce42495e9cd214e9a3d239baaa2f33187be7877f3228702afd1",
+              "positionsHash": "b7702b15ef93158587f90e219ad45d4e29c1c990af830b438c1bc89b73b0ab6c",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106452843,
+              "authoredInstances": 7,
+              "meshHash": "4d4a34cd5a6db693820eb62206c059a3979c8e6b98093921580c258d11410391",
+              "positionsHash": "50f956ff72540260febba5b4ab2ae41a398c831ff65550a2be0c938de2c1889e",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106452970,
+              "authoredInstances": 7,
+              "meshHash": "26c451e3a5a8e381feed7e9670085f435d0ca23e2a7df349d22bb4345d1c3783",
+              "positionsHash": "6f4ce6811f9e5eb63324d575b1b9f18a4f683c73910819fef7e2488b2a97f545",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106453097,
+              "authoredInstances": 7,
+              "meshHash": "31f4c4fb3e3bcb3e7d72c65cfabecc09c633841d01ecb99af05a39773602a775",
+              "positionsHash": "cfe5b45c100779ca0a9429f71406e44ed7fd85372008972a480294a38ec38eb1",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106453224,
+              "authoredInstances": 7,
+              "meshHash": "2ba7eb67148836adf6777ac6bd7849c1a39046dbc087d2e518658d9ff787b291",
+              "positionsHash": "37f1b4b57eb4f4aad057df9770f74a443768fa88e38453b492b7cfd175814f3d",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106453351,
+              "authoredInstances": 7,
+              "meshHash": "187ecd81e311f088dfa2a11222c2614279587ca4a1770ac8d77ed62bd39a38dd",
+              "positionsHash": "15f517c92c2ce73ffd879d41e5790f8a58abd4fe34519a64515538676cc9b69c",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106453478,
+              "authoredInstances": 7,
+              "meshHash": "04f68282518eb65e878f5c8159150e2850c9ff3d01402c26ff1ea82dfc95d705",
+              "positionsHash": "766e2014f2d6c04d546415f8222a70a63099b5f3163bccabe182869e09546512",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106453605,
+              "authoredInstances": 7,
+              "meshHash": "ffacbae7ec5986e0b4d93a7dd2fc3fb116e52a798f9812b884f477810ae983fb",
+              "positionsHash": "fac6506e31e48afab4f36e99e7a36633debb350565575212101c7d4174832f50",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106453732,
+              "authoredInstances": 7,
+              "meshHash": "80f4263f3a348df92df21370945ce9066b0684fcb727d2118ba1a7279315b044",
+              "positionsHash": "4aa6cdf457c448e1c56d723c60111acad833f58095187dce589606fbe97273fd",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106453859,
+              "authoredInstances": 7,
+              "meshHash": "f201d46518870497e4322057c9a44bd8651bfd433c357b6682409b60c4fd253e",
+              "positionsHash": "165a6f25bc5b12b717c8667d6c3edd5be4bd0aa8a268a85d4c2ed7890ee054f7",
+              "vertices": 4030,
+              "triangles": 8056
+            }
+          ]
+        },
+        {
+          "transform": {
+            "position": [
+              -0.39,
+              -0.38,
+              0.02
+            ],
+            "rotation": [
+              0,
+              0,
+              0.21
+            ],
+            "scale": 0.84
+          },
+          "whorls": [
+            {
+              "seed": 3106453183,
+              "authoredInstances": 7,
+              "meshHash": "40cb52316c0bd9a087629c41d7ba1ee3858b14d00bdc74b5bf290cc5fe1d0fcc",
+              "positionsHash": "46ce0379208d965e6d4334af27af51fc45f9af966962c63047acb05f49619326",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106453310,
+              "authoredInstances": 7,
+              "meshHash": "ba95860d744a6d3a7787927b67ad59ed3962243ea8b4e44db4a947b6859f796d",
+              "positionsHash": "7d7df1ad0c3d6cb959be517759da93a9e91e36fce130fa69f810e7362353b3a8",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106453437,
+              "authoredInstances": 7,
+              "meshHash": "780de564765de06c669546bfe659a4117533512ef7397017c21830081b422d36",
+              "positionsHash": "ec3325c279c4b9abf0e6f20ee548c6672359f230bf547b6bc35db229a852056a",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106453564,
+              "authoredInstances": 7,
+              "meshHash": "86a1158d5a5e312ac1bd7f3ec2c9e9024c2943817a08212ff2d1977f32634297",
+              "positionsHash": "c88e025ddc54f4364e4c1f25fa7b138f313b6c08410ca48eb74532af6d13cfa4",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106453691,
+              "authoredInstances": 7,
+              "meshHash": "1f426b7509eaaa66976626eae6e9ddb6d1510645526dbd8b87ff8b174c54986a",
+              "positionsHash": "f33c575f4734bfa6bb8b1e9a8f060e8a4f0a9e61cc60afda2322f493bd3b0c43",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106453818,
+              "authoredInstances": 7,
+              "meshHash": "eab010d1f241d8d032b48b154410c30a7ca3ebe97ff7e15a5347a94070ce3db9",
+              "positionsHash": "60c42de18229bebafffb952ceb039f839473327cbb00826e1d49596cc7946e70",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106453945,
+              "authoredInstances": 7,
+              "meshHash": "0b9b2e078b1ad45a609ff5e168455a068d4ac4981cbfcfc596a1a8e3704ed568",
+              "positionsHash": "76b4340340a881a306b04386b42d57a0b7ee0ca461ed8b2f10a9d7597429bc41",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454072,
+              "authoredInstances": 7,
+              "meshHash": "9fc7d989629f351b5dc6be62e0f2272ebdae2da859b29c734a31f8b688f17364",
+              "positionsHash": "102715c6ea91f245f712e21d115e926ce03abe66621278c3f8f6639ea4aae29e",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454199,
+              "authoredInstances": 7,
+              "meshHash": "586a7cb2eb9d445376d80f7ff93bb97175909e6dbe2d452b3442c5e19289150c",
+              "positionsHash": "80ec4b2ff3605fb6f4b1a7d3084dcafff65ac23dda49febece4768f96a6f9893",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454326,
+              "authoredInstances": 7,
+              "meshHash": "e6eafdae0bee0303f0895dd2264258d95a5ec157c397b842556a4f8cb1385a4b",
+              "positionsHash": "fe9adfad3b41df0758fa7783fcfe5121b5bf7f3e469144d274d2f6bfeec7c06e",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454453,
+              "authoredInstances": 7,
+              "meshHash": "8deca653a1f86a6778577e49a683a42101a12c941969be9d49ade2f6739ec424",
+              "positionsHash": "33220c03df622ebf1a299b931e46412a7b7299a00f3bce7fb906674e218bffe0",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454580,
+              "authoredInstances": 7,
+              "meshHash": "825eed720bef045df365266452f5fab1b600118ea7d79500bad47bd7c689684e",
+              "positionsHash": "aa2867a8e60d99b13599a92c802e473e53e79eae78d3443c55919ebbce8d1c46",
+              "vertices": 4030,
+              "triangles": 8056
+            }
+          ]
+        },
+        {
+          "transform": {
+            "position": [
+              0.39,
+              -0.53,
+              -0.04
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.2
+            ],
+            "scale": 0.79
+          },
+          "whorls": [
+            {
+              "seed": 3106453904,
+              "authoredInstances": 7,
+              "meshHash": "f641f0e1d62fc7dd2041dc652a94cf9f22ebd36bd30d674700b707e79bb0811e",
+              "positionsHash": "c7a491553fd66012ce8ca0eeaa93b785bd453d012feba75f8553bd63ddad0ee2",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454031,
+              "authoredInstances": 7,
+              "meshHash": "87aa3596534259e3c01a8f21107aa8cad8fd1ec81255935e2a3b7f2019a88bc7",
+              "positionsHash": "e021ae79f4ebda9317a80bbba42fef4e8c53c0777c975228dc617221ee6b219c",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454158,
+              "authoredInstances": 7,
+              "meshHash": "b12fd9ec8548f534fe83b495680c54922e86d9bb43ae25b92fa11cb0bf54047d",
+              "positionsHash": "94bc87443d82df2f8e793eee590274f26c163aa470c9e62dc73bf50e67b2a690",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454285,
+              "authoredInstances": 7,
+              "meshHash": "746831cd96d34f28a93e3597b9d60f28c38218a14ea106cafe5427585db1d813",
+              "positionsHash": "b1e21e16f249a8d78a5168912c6e8bf8a89f0e7cf6f168b4b3793787e43f2ae0",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454412,
+              "authoredInstances": 7,
+              "meshHash": "112bef4c713badbf7ee04c003c4429a775950bae69b0ac447b8f2a1ca6b73a17",
+              "positionsHash": "5dd674d57bb7ac72c9a6c7452418d08f655097e776bbce20ffb0e0c633da177a",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454539,
+              "authoredInstances": 7,
+              "meshHash": "a96125165a5c97d2aa7adcc53d1ea835347f59a147e465233391d7901e678356",
+              "positionsHash": "7d30c640c2ddf991c15b718b31f45e658c1fe0dac975214efbb147bcd4f76bfa",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454666,
+              "authoredInstances": 7,
+              "meshHash": "440f268a4d058787ca64d24287435df4ca239000712a7c4e9e8b45fd8196a77c",
+              "positionsHash": "968d9814cc5eb8dd9fc6f6f7ecd15d949790e6c7ae31b540b443648606c18554",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454793,
+              "authoredInstances": 7,
+              "meshHash": "b8f013265232974a6670fc6a195fbc5dc5e298073ec1cad70d929c95273f961f",
+              "positionsHash": "d13bf7d4ae9098e047338189dcc83c619bacb91693a54d804f16c4e2d08b27b0",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454920,
+              "authoredInstances": 7,
+              "meshHash": "ce6118cdb010966c488a19dce89f1526faac116225401197a15205de48cf242b",
+              "positionsHash": "c8587811ded178a4d9c0ddaeab26f53689655ce80455fdd02f7d9a346942a414",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106455047,
+              "authoredInstances": 7,
+              "meshHash": "ca439024fdfb3d0a625164d325856779f4b445eb9a2336fc8572abdefdb414b6",
+              "positionsHash": "e232da0de9fb12c5fd512945de75ba892a013ae7f0b4262940e874b04a61e24a",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106455174,
+              "authoredInstances": 7,
+              "meshHash": "31abe7141c05b54beb1f7bcd84dadfc674fa1e649138f08a297325efe2f36c78",
+              "positionsHash": "40b2737366b9b03302e97e4d0d92894e897696c40240165569ccee4c97f23d6f",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106455301,
+              "authoredInstances": 7,
+              "meshHash": "49da9d75d90a8e5fcc7f6712041ed771b179bfa66e5fd8cff391a7992c779623",
+              "positionsHash": "463dd1f554acfb64ba90fe78ab05096c9e8567e6a5b9cfdce7c0ca19b3621275",
+              "vertices": 4030,
+              "triangles": 8056
+            }
+          ]
+        },
+        {
+          "transform": {
+            "position": [
+              0.18,
+              -0.25,
+              -0.27
+            ],
+            "rotation": [
+              -0.12,
+              0,
+              -0.12
+            ],
+            "scale": 0.87
+          },
+          "whorls": [
+            {
+              "seed": 3106454625,
+              "authoredInstances": 7,
+              "meshHash": "8ce7770e4e6af1abc17165e9e31841ac09407ca62e4c46451091d35262b8f824",
+              "positionsHash": "0c681791f443448cbfe047ab7c25e47cca8eeec5ea6514f3dd18e04b8ae2dc1c",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454752,
+              "authoredInstances": 7,
+              "meshHash": "c71f68c0b1b2d5d4207364fe30b0bbaca92872c43f2bef87cf63c27ce7ce655c",
+              "positionsHash": "e8f0968a37313aa20e3c467e276711b4c8717a95020cd92d6a8e4df66b657e67",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106454879,
+              "authoredInstances": 7,
+              "meshHash": "7fd44c32a2d59c7d0ed0f5a1684b74154b319cf61c682e86fef51f6839538e7c",
+              "positionsHash": "e17108d0c81dd405508fc1f68d15f7584810b11fc277a0eafab0a92b7bb183c7",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106455006,
+              "authoredInstances": 7,
+              "meshHash": "66d26a2ce65ea649d90917641e50ccb84817b000ce80cadf5fa85e9c91e645b6",
+              "positionsHash": "ca08300fc4adffffe513668979f6a63852000841a784bc775edacba3905de47b",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106455133,
+              "authoredInstances": 7,
+              "meshHash": "411b7a87e948447314a12635f5b4012c70d1e781a81262e29dc82332b9d1f469",
+              "positionsHash": "98d13d1688f2ce454b6cf0f65686ae6e0bfde965a8d70e300956a91223edaad1",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106455260,
+              "authoredInstances": 7,
+              "meshHash": "1d9c48052d7f83d7ff5b2740780cf7b4ad99924da44f17753eca5f11838c2e19",
+              "positionsHash": "ade7e0b77b24f0a49818ee1a32a8b6fe9d18e8d402ce861856814ad4d1270839",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106455387,
+              "authoredInstances": 7,
+              "meshHash": "300631db366c387e76e1f951cb53acff42fb635f542015db55ae67211e75a5bf",
+              "positionsHash": "55ddc4db956b5db5a812e335bbfb3358702101fcacc1736302c33d9a2f31e0e5",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106455514,
+              "authoredInstances": 7,
+              "meshHash": "08e9adc8245ca8a5ba3a456af110c9e048c45333f90b4f3e1078a7a47f54c21e",
+              "positionsHash": "cfa99de18c915d35c5ecb77e14335cd9339265bd40d8617fe6393bbe9b2d198e",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106455641,
+              "authoredInstances": 7,
+              "meshHash": "701c83fcab494c4bd6e2e714735f946612230a6a603dc245206e3e13c2f3378f",
+              "positionsHash": "603ede22dfd96199a84c38d40601b58802a3a5e718df18536b76521fcfb86d37",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106455768,
+              "authoredInstances": 7,
+              "meshHash": "7877b76ddbc1fc72af772b15c7a7fa24093db357931cfa92d90abcb471194b1c",
+              "positionsHash": "edca053277c3de250dd46e981b3dd382dce30c1e9e53ac2252168d9dd46a6690",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106455895,
+              "authoredInstances": 7,
+              "meshHash": "9b8039f55136d8884fdb116e6d3da965ef49dd3bd0753c66bb1424fbb61de850",
+              "positionsHash": "24f5544ba4827f8e36241c48c008a5b9f5966e9ef9904202818666aeb1f37876",
+              "vertices": 4030,
+              "triangles": 8056
+            },
+            {
+              "seed": 3106456022,
+              "authoredInstances": 7,
+              "meshHash": "f1767e6b54ae6641fdb8b4c42b1e47e827d899aa5317a52c0124aa86697c7e93",
+              "positionsHash": "93dc59ee719c059dacb30773e36bc2fac5f19efc4c7db656e2021167e4cb0e1d",
+              "vertices": 4030,
+              "triangles": 8056
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

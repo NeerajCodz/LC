@@ -1,6 +1,6 @@
 {
   "status": "proposed-not-enforced",
-  "interpretation": "Each chain is a synthetic dependency path or ordered input list, not a claim about current source imports. Prefixes type:, global:, local:, app:, snapshot:, and sidecar: denote fixture kinds, not real module specifiers.",
+  "interpretation": "owner is the consumer. dependency-path follows resolved edges outward from owner; blender-inputs is an input bundle, not a chain of imports.",
   "cases": [
     {
       "id": "app-render",
@@ -12,7 +12,8 @@
         "@lc/core"
       ],
       "expect": "allow",
-      "reason": "Only public exports; browser lifecycle remains at adapter."
+      "reason": "Only public exports; browser lifecycle remains at adapter.",
+      "kind": "dependency-path"
     },
     {
       "id": "compile",
@@ -22,7 +23,8 @@
         "@lc/core"
       ],
       "expect": "allow",
-      "reason": "Compile an installed neutral specimen offline."
+      "reason": "Compile an installed neutral specimen offline.",
+      "kind": "dependency-path"
     },
     {
       "id": "export-contract",
@@ -31,17 +33,19 @@
         "@lc/exporters/contracts"
       ],
       "expect": "allow",
-      "reason": "Versioned exporter interface, not renderer objects."
+      "reason": "Versioned exporter interface, not renderer objects.",
+      "kind": "dependency-path"
     },
     {
       "id": "master",
       "owner": "blender",
-      "chain": [
+      "expect": "allow",
+      "reason": "Read serialized data with verified rights, not executable modules.",
+      "kind": "blender-inputs",
+      "inputs": [
         "snapshot:versioned",
         "sidecar:authorized"
-      ],
-      "expect": "allow",
-      "reason": "Read serialized data with verified rights, not executable modules."
+      ]
     },
     {
       "id": "identity",
@@ -50,7 +54,8 @@
         "@lc/core/ids"
       ],
       "expect": "allow",
-      "reason": "Metadata and provenance only."
+      "reason": "Metadata and provenance only.",
+      "kind": "dependency-path"
     },
     {
       "id": "view-host",
@@ -59,7 +64,8 @@
         "three"
       ],
       "expect": "allow",
-      "reason": "Peer runtime belongs to renderer adapter."
+      "reason": "Peer runtime belongs to renderer adapter.",
+      "kind": "dependency-path"
     },
     {
       "id": "react-direct",
@@ -68,7 +74,14 @@
         "react"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "react-direct-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "react-transitive",
@@ -78,7 +91,14 @@
         "react"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "react-transitive-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "react-type-only",
@@ -87,7 +107,14 @@
         "type:react"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "react-type-only-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "next-direct",
@@ -96,7 +123,14 @@
         "next/server"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "next-direct-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "next-transitive",
@@ -106,7 +140,14 @@
         "next/server"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "next-transitive-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "next-type-only",
@@ -115,7 +156,14 @@
         "type:next/server"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "next-type-only-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "three-direct",
@@ -124,7 +172,14 @@
         "three"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "three-direct-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "three-transitive",
@@ -134,7 +189,14 @@
         "three"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "three-transitive-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "three-type-only",
@@ -143,7 +205,14 @@
         "type:three"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "three-type-only-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "dom-direct",
@@ -152,7 +221,14 @@
         "global:HTMLElement"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "dom-direct-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "dom-transitive",
@@ -162,7 +238,14 @@
         "global:HTMLElement"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "dom-transitive-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "dom-type-only",
@@ -171,7 +254,14 @@
         "type:global:HTMLElement"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "dom-type-only-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "canvas-direct",
@@ -180,7 +270,14 @@
         "global:CanvasRenderingContext2D"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "canvas-direct-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "canvas-transitive",
@@ -190,7 +287,14 @@
         "global:CanvasRenderingContext2D"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "canvas-transitive-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "canvas-type-only",
@@ -199,7 +303,14 @@
         "type:global:CanvasRenderingContext2D"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "canvas-type-only-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "webgpu-direct",
@@ -208,7 +319,14 @@
         "global:GPUDevice"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "webgpu-direct-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "webgpu-transitive",
@@ -218,7 +336,14 @@
         "global:GPUDevice"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "webgpu-transitive-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "webgpu-type-only",
@@ -227,7 +352,14 @@
         "type:global:GPUDevice"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "webgpu-type-only-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "bpy-direct",
@@ -236,7 +368,14 @@
         "bpy"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "bpy-direct-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "bpy-transitive",
@@ -246,7 +385,14 @@
         "bpy"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "bpy-transitive-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "bpy-type-only",
@@ -255,7 +401,14 @@
         "type:bpy"
       ],
       "expect": "deny",
-      "reason": "Neutral core must remain host-independent even in its public types."
+      "reason": "Neutral core must remain host-independent even in its public types.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "bpy-type-only-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "nonportable-core"
     },
     {
       "id": "alias",
@@ -264,7 +417,14 @@
         "@/components/flowers/Flower"
       ],
       "expect": "deny",
-      "reason": "Root alias is not a package public interface."
+      "reason": "Root alias is not a package public interface.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "alias-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "package-boundary-escape"
     },
     {
       "id": "relative",
@@ -273,7 +433,14 @@
         "../../apps/web/app/page"
       ],
       "expect": "deny",
-      "reason": "Resolve relative escapes before checking boundaries."
+      "reason": "Resolve relative escapes before checking boundaries.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "relative-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "package-boundary-escape"
     },
     {
       "id": "app-cycle",
@@ -283,7 +450,14 @@
         "app:web"
       ],
       "expect": "deny",
-      "reason": "A package must not depend back on an application."
+      "reason": "A package must not depend back on an application.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "app-cycle-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "package-app-cycle"
     },
     {
       "id": "taxonomy-render",
@@ -292,7 +466,14 @@
         "three"
       ],
       "expect": "deny",
-      "reason": "Taxonomy must be usable without a renderer."
+      "reason": "Taxonomy must be usable without a renderer.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "taxonomy-render-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "renderer-in-taxonomy"
     },
     {
       "id": "master-jsx",
@@ -301,17 +482,32 @@
         "app:web/Flower.tsx"
       ],
       "expect": "deny",
-      "reason": "A Blender master cannot consume browser JSX."
+      "reason": "A Blender master cannot consume browser JSX.",
+      "kind": "dependency-path",
+      "resolutionControl": {
+        "id": "master-jsx-resolves",
+        "mode": "resolve-all-edges",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "host-code-in-blender"
     },
     {
       "id": "master-rights",
       "owner": "blender",
-      "chain": [
+      "expect": "deny",
+      "reason": "Snapshot authorization does not imply sidecar redistribution rights.",
+      "kind": "blender-inputs",
+      "inputs": [
         "snapshot:versioned",
         "sidecar:unauthorized"
       ],
-      "expect": "deny",
-      "reason": "Snapshot authorization does not imply sidecar redistribution rights."
+      "resolutionControl": {
+        "id": "master-rights-resolves",
+        "mode": "locate-all-inputs",
+        "expect": "success"
+      },
+      "expectedPolicyClass": "unauthorized-sidecar"
     }
-  ]
+  ],
+  "controlProtocol": "For each deny case first execute its resolutionControl with the identical files, environment, declaration libraries, aliases, peers, export maps and data. Resolve every hop including type-only and ambient declarations; for inputs, verify all bytes exist without loading or executing them. Resolve-only success is a positive control, not a policy allow. Then run the policy on those same resolved identities and require the case-specific class below. Missing files, unknown symbols, uninstalled peers and other diagnostics are inconclusive, never a successful denial."
 }

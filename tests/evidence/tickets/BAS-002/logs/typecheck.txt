@@ -1,0 +1,4 @@
+
+> living-colors@1.0.0 typecheck <checkout>
+> tsc --noEmit
+

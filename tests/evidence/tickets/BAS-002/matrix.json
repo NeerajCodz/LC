@@ -1,0 +1,128 @@
+[
+  {
+    "command": [
+      "pnpm",
+      "typecheck"
+    ],
+    "script": "tsc --noEmit",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "environment": "environment.json",
+    "before": "",
+    "startedUTC": "2026-12-09T20:52:39+00:00",
+    "status": "pass",
+    "exit": 0,
+    "log": "logs/typecheck.txt",
+    "logSHA256": "0905d16411852c3ec4b9b36b3b727c191e9065e981092ef766ac6facfe11a479",
+    "durationSeconds": 3.267,
+    "endedUTC": "2026-12-09T20:52:43+00:00",
+    "after": ""
+  },
+  {
+    "command": [
+      "pnpm",
+      "lint"
+    ],
+    "script": "eslint .",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "environment": "environment.json",
+    "before": "",
+    "startedUTC": "2026-12-09T20:52:43+00:00",
+    "status": "pass",
+    "exit": 0,
+    "log": "logs/lint.txt",
+    "logSHA256": "fe7c8c0b46f737429fb4abe6a937d32a7e5fbfd1f41cee4d7745af100e76930e",
+    "durationSeconds": 18.106,
+    "endedUTC": "2026-12-09T20:53:01+00:00",
+    "after": ""
+  },
+  {
+    "command": [
+      "pnpm",
+      "test"
+    ],
+    "script": "tsx --test tests/*.test.ts",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "environment": "environment.json",
+    "before": "",
+    "startedUTC": "2026-12-09T20:53:01+00:00",
+    "status": "fail",
+    "exit": 1,
+    "log": "logs/test.txt",
+    "logSHA256": "54584948e17eaa891b07c0267a037bb50567caf56ec84393d17d92d41bfe0eab",
+    "durationSeconds": 0.494,
+    "endedUTC": "2026-12-09T20:53:01+00:00",
+    "after": ""
+  },
+  {
+    "command": [
+      "pnpm",
+      "docs:check"
+    ],
+    "script": "node scripts/check-documentation.mjs",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "environment": "environment.json",
+    "before": "",
+    "startedUTC": "2026-12-09T20:53:01+00:00",
+    "status": "pass",
+    "exit": 0,
+    "log": "logs/docs-check.txt",
+    "logSHA256": "bea6423d33fb8dd7ed05b77d10b14da89e9fd8507cfb36fdda6f056cb39ceed8",
+    "durationSeconds": 0.563,
+    "endedUTC": "2026-12-09T20:53:02+00:00",
+    "after": ""
+  },
+  {
+    "command": [
+      "pnpm",
+      "flowers:check"
+    ],
+    "script": "tsx scripts/export-flower-catalog.ts && python scripts/flower_inventory.py --check",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "environment": "environment.json",
+    "before": "",
+    "startedUTC": "2026-12-09T20:53:02+00:00",
+    "status": "blocked",
+    "exit": 1,
+    "log": "logs/flowers-check.txt",
+    "logSHA256": "e24e1232818e52ff16010670deac32570d963b65ef957492b99a26d37b4c72ec",
+    "durationSeconds": 0.471,
+    "endedUTC": "2026-12-09T20:53:02+00:00",
+    "after": ""
+  },
+  {
+    "command": [
+      "pnpm",
+      "test:taxonomy"
+    ],
+    "script": "python -m unittest discover -s tests/taxonomy -p test_*.py",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "environment": "environment.json",
+    "before": "",
+    "startedUTC": "2026-12-09T20:53:02+00:00",
+    "status": "pass",
+    "exit": 0,
+    "log": "logs/test-taxonomy.txt",
+    "logSHA256": "04e70d82b9656b13ace3ed5cba1c4834966b780356fccf2f89f614c85f8c0b62",
+    "durationSeconds": 1.027,
+    "endedUTC": "2026-12-09T20:53:03+00:00",
+    "after": ""
+  },
+  {
+    "command": [
+      "pnpm",
+      "build"
+    ],
+    "script": "next build",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "environment": "environment.json",
+    "before": "",
+    "startedUTC": "2026-12-09T20:53:03+00:00",
+    "status": "pass",
+    "exit": 0,
+    "log": "logs/build.txt",
+    "logSHA256": "e18c893485c6d4c41c3c438117846a66ab8a1d44c3612470eadb7de6aaf31dc8",
+    "durationSeconds": 25.995,
+    "endedUTC": "2026-12-09T20:53:29+00:00",
+    "after": ""
+  }
+]

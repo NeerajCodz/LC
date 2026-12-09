@@ -1,0 +1,22 @@
+{
+  "status": "draft-only",
+  "base": "8986891451e0cafac8133a6c61358ca99e14b226",
+  "node": "v24.22.3",
+  "fixtureCommand": "node --test tests/evidence/tickets/CORE-004/test_transforms.mjs",
+  "fixtureTestsPassed": 19,
+  "rootTest": {
+    "command": "npm test",
+    "result": "blocked: sh: tsx: not found; dependencies not installed in isolated checkout"
+  },
+  "fullSuite": "not-run",
+  "productionImport": "not-run",
+  "gpu": "not-run",
+  "playwright": "not-run",
+  "acceptance": "not assessed",
+  "sha256": {
+    "README.md": "015f21782de6a2d4dd0f65ad7cb2c6abb254a6baa3425a59fddd6f900a0bacf2",
+    "test_transforms.mjs": "5f5532fbac848f97ab2e7910f4818ba4e4e2e4e8b2b6688a76229b4f3d48a6a9",
+    "transforms.mjs": "0c248f077d26f483e6414dee6785c9c054206e5c3ac23f61f121565fa85e72d2",
+    "verification.txt": "868484206984c1670737a4a57ebf6a5376c06dcfca172e9e295fcb1e18c30f9a"
+  }
+}

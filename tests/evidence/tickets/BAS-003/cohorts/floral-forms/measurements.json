@@ -1,0 +1,1965 @@
+{
+  "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "lock": "27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b",
+  "node": "v24.22.3",
+  "three": "185",
+  "specimens": [
+    {
+      "slug": "pansy",
+      "geometry": {
+        "meshes": 112,
+        "vertices": 24684,
+        "triangles": 48936,
+        "bufferSha256": "44c1d346a8bc069d42ef6fa748e546f7cec6447475f76b9d39303d5df3c7b51e"
+      },
+      "motion": {
+        "seed": 917,
+        "patches": 24,
+        "nodes": 276,
+        "checkpoints": [
+          {
+            "bloom": 0,
+            "frame": 6,
+            "contacts": 1083,
+            "pinned": 96,
+            "maxFreeOffset": 0.01253027774251369,
+            "rest": "bb4ebc3c28b4a2bc1a7169f8e9b004fe380e7bbb9fc484e40a0862dd9d720183",
+            "positions": "389fd91c298051c9edd7de2ce42ed367356ea4c20f6c83d73c9035e9df2c279b",
+            "normals": "522dafc40fee51e0b48cdbd5e56210cfb1b9bf6d757a618b476240213d158618",
+            "velocity": "c092c5f6e0cc84673a8d42d98382bf58004877644069d0f89b35b16d242d502d"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 12,
+            "contacts": 506,
+            "pinned": 96,
+            "maxFreeOffset": 0.017040456198191656,
+            "rest": "97977cd893b8b0d3bd98050561f4ba39c9c0397829cfe1b8f6076227197d58b6",
+            "positions": "30f48f0e900aa92de2f0be75e3df3cdc19dd0144b465fa420deeebe4b0d15e8f",
+            "normals": "72bb45fba03232d45d78155d505ccb9b204252e10dd950ab8df89625f5d1ab30",
+            "velocity": "0a4dc971589e2204954f5f9d14800f7aa6c6222b4205b65040f97cb6feb2157c"
+          },
+          {
+            "bloom": 1,
+            "frame": 18,
+            "contacts": 667,
+            "pinned": 96,
+            "maxFreeOffset": 0.015304592621828475,
+            "rest": "d7e8bcf0f5ebcc84045ae1c71dd0faa1eafefc97915f2c1c34a26ef93acc2aa7",
+            "positions": "e482c82085ed39a13acb7194f51968417a57d60266661b8a450c442a10c7e728",
+            "normals": "1708a16bbc2457a806ff29d73f6da25fdceee75eed14282f97d6beaa68a32784",
+            "velocity": "a9962d8ef6f8240c00e658ffbe8cb50fafb837409e59621e2318d0ec683b2253"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 24,
+            "contacts": 510,
+            "pinned": 96,
+            "maxFreeOffset": 0.01534094788754733,
+            "rest": "97977cd893b8b0d3bd98050561f4ba39c9c0397829cfe1b8f6076227197d58b6",
+            "positions": "2e81e870e31bca1671b4cdb3533e4689df6b48f369ab0e76ae3d1d41db922c50",
+            "normals": "b3d2563937a0e08e3a94effe6fc7ac791b20c64c9555f11f6a6fa092f44d4f73",
+            "velocity": "fad6597bfeb5e7af1b9335db425dbcff59849d0c787f792eac62265bce19c924"
+          },
+          {
+            "bloom": 0,
+            "frame": 30,
+            "contacts": 1290,
+            "pinned": 96,
+            "maxFreeOffset": 0.012571750168503131,
+            "rest": "bb4ebc3c28b4a2bc1a7169f8e9b004fe380e7bbb9fc484e40a0862dd9d720183",
+            "positions": "3c449a9986a139839782bcc56948dc994d82c41ad90dcc6723978c91b7ff203d",
+            "normals": "ee1e6b0329c6120b65d9743a3c8688acd43bf11e05acd51bfc83cb9ec015caf5",
+            "velocity": "700c45a97f0c77750bb4ed457f5f99fc3eae4f648dc83cee2a0172bf35269d14"
+          }
+        ]
+      },
+      "instanceGroups": []
+    },
+    {
+      "slug": "african-violet",
+      "geometry": {
+        "meshes": 120,
+        "vertices": 22494,
+        "triangles": 44532,
+        "bufferSha256": "5df4e09635b7c1cab4bdcd7a7f91cc053b475c0965ef49a5f94c1caa629939a1"
+      },
+      "motion": {
+        "seed": 918,
+        "patches": 6,
+        "nodes": 144,
+        "checkpoints": [
+          {
+            "bloom": 0,
+            "frame": 6,
+            "contacts": 478,
+            "pinned": 36,
+            "maxFreeOffset": 0.007921127159897888,
+            "rest": "f31149fafbbc87ef1303d939db8e3f0a41f4d7820fbf300a854c6d8b026a19c7",
+            "positions": "7a89341e92a9b7b95a65bdb643755b664935f8450c4f9025dc61727290a31e3c",
+            "normals": "275e50b424ae9b372babb5f66f42341365d021f85001b2626569fad1f72d9402",
+            "velocity": "bdfb4b9d04d982f2df8dacdd930192499a206cb46c0c80c3b316223f56144818"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 12,
+            "contacts": 83,
+            "pinned": 36,
+            "maxFreeOffset": 0.007091595203944,
+            "rest": "d2e4a71b711102476d7158fd1f90b14b83d61bad1c2157fd1e17e53dc338e186",
+            "positions": "09622d7e40fde470eee6f213cc5ad84fe2fe90bea5eabd47ffedfbcbcbdc0897",
+            "normals": "f5c33053522f3b903c88f6e38a4ae9693217769b4f4d217df949e66955cd8fed",
+            "velocity": "396de7132f90411f637f8fb8f33bb3e35fedffe30963cefef62670cd93befe5b"
+          },
+          {
+            "bloom": 1,
+            "frame": 18,
+            "contacts": 106,
+            "pinned": 36,
+            "maxFreeOffset": 0.007687446073815321,
+            "rest": "0a0acab204133c455b17e07e7d1f5f56877e251f698f175b595d5d1d4c5e229f",
+            "positions": "865212c93eab676beb357bb2e475073832f09f2fbb3c915dc13dfb0b1f4437ee",
+            "normals": "dd99ba9134309ae87c328c9bba15db32f8a4153179ef20f8c83fb599774331d0",
+            "velocity": "c28fad8cfb701997e478e77273a629c4b5bccbcdbcc22272471e4e032a40be06"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 24,
+            "contacts": 88,
+            "pinned": 36,
+            "maxFreeOffset": 0.0070993290938558065,
+            "rest": "d2e4a71b711102476d7158fd1f90b14b83d61bad1c2157fd1e17e53dc338e186",
+            "positions": "a771128544f23d5de54dcf21fcc64d3d0ee57a4e412a325a7a9cbe6ac450adb0",
+            "normals": "63b000f106c5cf8199391ae9440ea943e021ab263a6c33383409753fb58cbc74",
+            "velocity": "b8a80d36718fb012d7b39cf0d9c8f84d445d6fbf6194a9ff953dfc8f3b02737c"
+          },
+          {
+            "bloom": 0,
+            "frame": 30,
+            "contacts": 445,
+            "pinned": 36,
+            "maxFreeOffset": 0.007933890746842623,
+            "rest": "f31149fafbbc87ef1303d939db8e3f0a41f4d7820fbf300a854c6d8b026a19c7",
+            "positions": "a68a2cb7b93650c3d019a3e03b75fbfa25402967bd3b8fb6b7852b71e2696774",
+            "normals": "4980fbdf2abe68a3fdcb2b2c992659b8c96d5dc25740cf1a72936f05baeef298",
+            "velocity": "19425adb55fa793a7e07c800ca3207d53e52dbd92c2902be10e4aa789944dd93"
+          }
+        ]
+      },
+      "instanceGroups": [
+        {
+          "name": "five imbricated perianth tips",
+          "cluster": 0,
+          "instances": 1,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "22b6f43bd8d27738d3213f29e96b62d01d9d6c0ab4f9732aaae803186f51eab7"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "b3f689962d5d23d2c4d34e32885e60cb9af0119e64bbf4ce2446694c45d9cdb9"
+            },
+            {
+              "bloom": 1,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "434b26042aff3fb844a4c4c6be0d81a079b0ce84cfb8190679024404e5dc4822"
+            }
+          ]
+        },
+        {
+          "name": "five imbricated perianth tips",
+          "cluster": 1,
+          "instances": 1,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "22b6f43bd8d27738d3213f29e96b62d01d9d6c0ab4f9732aaae803186f51eab7"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "28597dc76c906b94c63f9e5439895907df855fc4a823728e605393add60abd08"
+            },
+            {
+              "bloom": 1,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "434b26042aff3fb844a4c4c6be0d81a079b0ce84cfb8190679024404e5dc4822"
+            }
+          ]
+        },
+        {
+          "name": "five imbricated perianth tips",
+          "cluster": 2,
+          "instances": 1,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "22b6f43bd8d27738d3213f29e96b62d01d9d6c0ab4f9732aaae803186f51eab7"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "b763a1c97a77b9e7feb50f29317e1324099d462dafdae58198a76f43220246a5"
+            },
+            {
+              "bloom": 1,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "434b26042aff3fb844a4c4c6be0d81a079b0ce84cfb8190679024404e5dc4822"
+            }
+          ]
+        },
+        {
+          "name": "five imbricated perianth tips",
+          "cluster": 3,
+          "instances": 1,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "22b6f43bd8d27738d3213f29e96b62d01d9d6c0ab4f9732aaae803186f51eab7"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "601c7a31e9ed5f8323416e39adc3c56cb3cc7dde80bc3ea854e76b652d06dfcb"
+            },
+            {
+              "bloom": 1,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "434b26042aff3fb844a4c4c6be0d81a079b0ce84cfb8190679024404e5dc4822"
+            }
+          ]
+        },
+        {
+          "name": "five imbricated perianth tips",
+          "cluster": 4,
+          "instances": 1,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "22b6f43bd8d27738d3213f29e96b62d01d9d6c0ab4f9732aaae803186f51eab7"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "797abc4886e0de722277e3bcfe410ee2b239290294c67e2007c51ee69d62f13c"
+            },
+            {
+              "bloom": 1,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "434b26042aff3fb844a4c4c6be0d81a079b0ce84cfb8190679024404e5dc4822"
+            }
+          ]
+        },
+        {
+          "name": "five imbricated perianth tips",
+          "cluster": 5,
+          "instances": 1,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "22b6f43bd8d27738d3213f29e96b62d01d9d6c0ab4f9732aaae803186f51eab7"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "ac0b129e9bcef342cecfb0eab4d561debbe527cfe2ad336525277a7bbe61ff5b"
+            },
+            {
+              "bloom": 1,
+              "matrices": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+              "morphWeights": "434b26042aff3fb844a4c4c6be0d81a079b0ce84cfb8190679024404e5dc4822"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bluebell",
+      "geometry": {
+        "meshes": 222,
+        "vertices": 28474,
+        "triangles": 56140,
+        "bufferSha256": "526a0dfddc52e9bf1cb6309c2c738b58c2103bba08a595aae84e7b4ae5ccae18"
+      },
+      "motion": {
+        "seed": 919,
+        "patches": 10,
+        "nodes": 320,
+        "checkpoints": [
+          {
+            "bloom": 0,
+            "frame": 6,
+            "contacts": 1823,
+            "pinned": 80,
+            "maxFreeOffset": 0.010123546622890658,
+            "rest": "dbfc20d4286f2828cb7bfe7ecf8cbe09d25b2f914815d11f2f099d2df6ba18db",
+            "positions": "9a21594c8390095a085387afbace34f96c9202f84c5c868418c5dac0d116b14a",
+            "normals": "560dca589a5eef2cf6f05950a75b06977fb7b35d9d0e61d5066bfc8247b80453",
+            "velocity": "531c4696d117c7aae969e0e019a5dd5bd83ead54e1e837774e6fb622964117da"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 12,
+            "contacts": 463,
+            "pinned": 80,
+            "maxFreeOffset": 0.013124479623231138,
+            "rest": "04fe5310f347ee55d9ddbbb73308f808c4006f8a7e1119e87dac94e8e7aee610",
+            "positions": "7e312e3b8407d223bf5c2fb27880ac8e3789e4e88298b94bef27b92d98a9fd19",
+            "normals": "c03c40bf50ce4f4c92eea77314650864652ba9c3f6153ebd259b2be0d404385c",
+            "velocity": "8e119ec1d9ebfe75e4cae6bd826f4fb255ab9b6763bd29bcbd633d0434bb2bba"
+          },
+          {
+            "bloom": 1,
+            "frame": 18,
+            "contacts": 464,
+            "pinned": 80,
+            "maxFreeOffset": 0.011882692636749103,
+            "rest": "6affbb8bd8df4fee81fe3862f41c2ead01daae314f1103de2fc89af50fe5291c",
+            "positions": "e4ff194bd208681bfaa6cf32fef8aec2fdd8a6236560d3f2d70cfde110bbd6ac",
+            "normals": "44da5c93b1cb0521c8d747d4559dbf3b2b4c1a8e3074bcdd0e434e10b981c5d3",
+            "velocity": "19cacbc9b30a351ed7cc310392fda5e1d2b26a187325ca4db88b35292c385608"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 24,
+            "contacts": 481,
+            "pinned": 80,
+            "maxFreeOffset": 0.013125236258724672,
+            "rest": "04fe5310f347ee55d9ddbbb73308f808c4006f8a7e1119e87dac94e8e7aee610",
+            "positions": "5d6aa3c3750eb1998ec27b278b01c8f2e4f5735a19f4a1af2677498a1d38788a",
+            "normals": "8e64dc4b559dcf77560693edb587eab0fc5035203876c9d37d6f2fab818183cb",
+            "velocity": "2c6d86c872ea22ad84580ec0c54a81c0269821ef042151202a132352597caf8e"
+          },
+          {
+            "bloom": 0,
+            "frame": 30,
+            "contacts": 1748,
+            "pinned": 80,
+            "maxFreeOffset": 0.01011959784673173,
+            "rest": "dbfc20d4286f2828cb7bfe7ecf8cbe09d25b2f914815d11f2f099d2df6ba18db",
+            "positions": "9fec40e22fee9f87c67999681ae24fcc57055150e9e96eefcd2b620c46136620",
+            "normals": "2c1ea4834557a2820432b5746185320d3bf268ed121d39342eb25cd6c258a786",
+            "velocity": "caf7aa074331a5a3ca0b60531efe0964ae300dc181f304daaf8b8a54baef581c"
+          }
+        ]
+      },
+      "instanceGroups": []
+    },
+    {
+      "slug": "hyacinth",
+      "geometry": {
+        "meshes": 522,
+        "vertices": 61590,
+        "triangles": 121260,
+        "bufferSha256": "db4541acb571f00764142122ed9a00c7eaa2e49c6682603d91853dc33c0b2b19"
+      },
+      "motion": {
+        "seed": 920,
+        "patches": 21,
+        "nodes": 504,
+        "checkpoints": [
+          {
+            "bloom": 0,
+            "frame": 6,
+            "contacts": 13092,
+            "pinned": 252,
+            "maxFreeOffset": 0.022252261731613248,
+            "rest": "ebb846910bb1247a9a13cca69780a08b453f9643f942825ed51186a906b75eab",
+            "positions": "e1595fc8fd264be2247790e349557fc6ae58874b58cb4429a1a1d1aa3c07d635",
+            "normals": "071eab31785212039b81ddf562a09689fcf6733266dc3714a66cac42cfb804ea",
+            "velocity": "ef8286f23b2b9de53dfe5f121d203193a37554e36df0d32af86f73b5510beed4"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 12,
+            "contacts": 2294,
+            "pinned": 252,
+            "maxFreeOffset": 0.02138219005432691,
+            "rest": "a1c849e0ef779d99d6c4b2671119ae7566150872666835819e47917f987542ef",
+            "positions": "84d3e5ad14cda7c3c5a3ec76ec2bff24ff406a80389be4dde101d5e2e1011484",
+            "normals": "f7c1c855be45f0e9395fce31afe4d604e930adc7a12d8eff54461fd8832142d0",
+            "velocity": "e8081c432f0343482f9116c84e3278334ee7260f7590ae1b0b3c35e69d03a357"
+          },
+          {
+            "bloom": 1,
+            "frame": 18,
+            "contacts": 1730,
+            "pinned": 252,
+            "maxFreeOffset": 0.016224235855615474,
+            "rest": "d51a0c123ff2315d3e715bb13acfe2c660b8c70bbf4ee3144345db194d1b9962",
+            "positions": "287ecb9efb298522d047f5a36c362618c0ca102a75fafb8e17e0818d7c85d2fc",
+            "normals": "5a804c3a2ebd0e9a6723320d989273bebc9291c1293eb37c352d80e993e6cbde",
+            "velocity": "5ff8bd7d1720b7d6c45bafa695eb146d2357020f39d49d73535eef42be06dbc8"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 24,
+            "contacts": 2293,
+            "pinned": 252,
+            "maxFreeOffset": 0.021382308722352385,
+            "rest": "a1c849e0ef779d99d6c4b2671119ae7566150872666835819e47917f987542ef",
+            "positions": "4efba8d25afb48b9f934cdeab39f2e6899eb9867f10a6355458b890b80c5d28e",
+            "normals": "093a287a801808433cd5eee11c14d4a33ebc7add39cddbc94ad098177b326776",
+            "velocity": "bd4eba3042fb3cb7c56890843096e4c1900c46529877bfe11d3c0f75a60a9226"
+          },
+          {
+            "bloom": 0,
+            "frame": 30,
+            "contacts": 13017,
+            "pinned": 252,
+            "maxFreeOffset": 0.022252114686130395,
+            "rest": "ebb846910bb1247a9a13cca69780a08b453f9643f942825ed51186a906b75eab",
+            "positions": "7d98d6456a04844aac45491bf74ca1579dd608e82c332d83e693c9ab49900ae6",
+            "normals": "ffe7cc440e1ba07ea586a61f5596595fce20db71c65c03d55973948afcacab4d",
+            "velocity": "5c52199e6302e6a391e46dd1290f86cc9e0efef4ebca853579b90c90b4eced12"
+          }
+        ]
+      },
+      "instanceGroups": []
+    },
+    {
+      "slug": "amaryllis",
+      "geometry": {
+        "meshes": 110,
+        "vertices": 24458,
+        "triangles": 48500,
+        "bufferSha256": "51fddd47817273e7300f776fa443202d01de45264a38caa58861411c0ab39f98"
+      },
+      "motion": {
+        "seed": 921,
+        "patches": 26,
+        "nodes": 372,
+        "checkpoints": [
+          {
+            "bloom": 0,
+            "frame": 6,
+            "contacts": 11680,
+            "pinned": 102,
+            "maxFreeOffset": 0.025260325233787836,
+            "rest": "c820c8fcfda52f89c4fab4aee93a3787f62cfc98fe8fd45bf52064725fe5df66",
+            "positions": "e1857c15b46b47ab2025483c264cf7ed31c632f601feb7f27d251f1023293689",
+            "normals": "2730a132c80d7131f9de728b02110aa1f5476aafe9d595570835e3b7a180881f",
+            "velocity": "707aa538a20cae1bf1c30d76d8310ad8c24c39ab07a085bfedde2d96b4e9d607"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 12,
+            "contacts": 5741,
+            "pinned": 102,
+            "maxFreeOffset": 0.02525551607862309,
+            "rest": "14c93a0554599b112dc720bb35257e7744ecf55aa3a3e19fd791f54007515e91",
+            "positions": "ef73b11481911699ca19104c3d75fa8b522e259e97ace747c38bdc70d9bd691d",
+            "normals": "8a6ce47a443961dc79732ae6b5049033c8c04d10789d587843cb5d03e3652fb7",
+            "velocity": "b9da8d6f532b714441dabba44dd62129474b14f06a6ef89aa3e018de952364a7"
+          },
+          {
+            "bloom": 1,
+            "frame": 18,
+            "contacts": 5537,
+            "pinned": 102,
+            "maxFreeOffset": 0.025263197312922443,
+            "rest": "a8280d5ed3c73330768ebd8e10e33f010bb09262512526ce774a1c5dbb7c5e35",
+            "positions": "538a52ed6e76439360aaf827e0f6668374eb9cd295a8c4a925c45b2319c10e06",
+            "normals": "cf7e491661f9a0ea7ebfe347b8942079d5c287f75bb70f0f2ec1b7a58663bc85",
+            "velocity": "0212483c68ec74e0d50989d450c5386888d9e0df54235093f850e9246c64bc08"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 24,
+            "contacts": 5704,
+            "pinned": 102,
+            "maxFreeOffset": 0.02525544487239494,
+            "rest": "14c93a0554599b112dc720bb35257e7744ecf55aa3a3e19fd791f54007515e91",
+            "positions": "b0f5554838193e3d8a06ca232cc12341f3078320f64153e2648795fd68bb1527",
+            "normals": "dee7f5cb91142b7d04a8a29157ad34336dc0cffc05bf63ee6a00240c83fa04fa",
+            "velocity": "9dbacb987afbe014a7b705dcd588f646f884a037e8afa9e9092bca4b267214a7"
+          },
+          {
+            "bloom": 0,
+            "frame": 30,
+            "contacts": 10845,
+            "pinned": 102,
+            "maxFreeOffset": 0.025262793921179423,
+            "rest": "c820c8fcfda52f89c4fab4aee93a3787f62cfc98fe8fd45bf52064725fe5df66",
+            "positions": "28352f2c2710021dfcb73fac04d732cde54f127931e60287babba2e796a9fc25",
+            "normals": "e6f32faa44e965b560d27e77dd8c31ed0fc1ce0869524140de2cbb87f8f68439",
+            "velocity": "754bef47d0ce762d23cf6f67e1a7b21879203b94d7a33d5a378310e08f4a6814"
+          }
+        ]
+      },
+      "instanceGroups": []
+    },
+    {
+      "slug": "canna",
+      "geometry": {
+        "meshes": 68,
+        "vertices": 24112,
+        "triangles": 47968,
+        "bufferSha256": "a6144b33e1f7db2c042e8641aadb3083e90a994452ca55139fcd9364fdf346c7"
+      },
+      "motion": {
+        "seed": 922,
+        "patches": 40,
+        "nodes": 376,
+        "checkpoints": [
+          {
+            "bloom": 0,
+            "frame": 6,
+            "contacts": 6310,
+            "pinned": 104,
+            "maxFreeOffset": 0.015400170464893594,
+            "rest": "fa586f75f233f883a1be7b80fd65217a935a3c22d65d7986158b47b61276d85c",
+            "positions": "9850271811f72668e371416e44312041d05de8ab6fd110b5f45ff0fe07b4489f",
+            "normals": "131e6b397363077055c0769cca61959a317d563395881507f61c8c56749b27f6",
+            "velocity": "4848533341fbabd4b7c2e15b65c04962826ee2434d2db074c81ea7673ed39742"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 12,
+            "contacts": 2940,
+            "pinned": 104,
+            "maxFreeOffset": 0.015906903843916697,
+            "rest": "5525d7da99303f4c8cdb0fa259ecd73b111b92023cc675b7dc34d4be46a4382f",
+            "positions": "f6d8c2986634f6147535a4c673f1a0a77ca530ec440861d552e54d8b99c9f24a",
+            "normals": "9c516cfa638a11ce6218d4351ad81b5b55f03708d89ace70c6d60245839a831a",
+            "velocity": "38225ed1476fda2208e42b322581216dd28540836f67ba8eacabedcd21596126"
+          },
+          {
+            "bloom": 1,
+            "frame": 18,
+            "contacts": 2199,
+            "pinned": 104,
+            "maxFreeOffset": 0.01621613119176643,
+            "rest": "1560918b3a1ecaef847de091a2e31408b0ba8efa9e4bb5e90627325815cdfc8d",
+            "positions": "1ff70b1c64e144ad9bc5163dc586a5745e002f34747fbd5d961880053d0288e9",
+            "normals": "2be6b52a45d6000a8682f3afc236bfb51547cd2b25988ea9e3d71df22ba292f7",
+            "velocity": "c832d2869df47605b01e69f62616c1aec940ec8daf39f7cc743bf81f07465406"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 24,
+            "contacts": 2923,
+            "pinned": 104,
+            "maxFreeOffset": 0.015951468256619514,
+            "rest": "5525d7da99303f4c8cdb0fa259ecd73b111b92023cc675b7dc34d4be46a4382f",
+            "positions": "63df3f0b768d004ab9d90bd330a705b9365b2a4d10fd2148a0ca11e4ddad8bde",
+            "normals": "4592cb48d612c1da4b24090482c8f4d4ca04b4abac9771b87001ef97ee2bbc81",
+            "velocity": "73d9b1aba84c6152eb3d99f5207e1885e4901fd12fa1ff05d79cd9a616b1a8e8"
+          },
+          {
+            "bloom": 0,
+            "frame": 30,
+            "contacts": 6071,
+            "pinned": 104,
+            "maxFreeOffset": 0.015668605175508415,
+            "rest": "fa586f75f233f883a1be7b80fd65217a935a3c22d65d7986158b47b61276d85c",
+            "positions": "67ea9fac2260691528f30cf19cc30a11889aca0602589b8b65eba462c0bd2df4",
+            "normals": "aab728b1f0d715d43ac83ace0ad1920f0af0e9ab4c5d13511969e8b46eb6314a",
+            "velocity": "3a7da5d6f4a8cd46b99011635b27e3508cf7a3bd23d7701a53211e9ca8d44a6c"
+          }
+        ]
+      },
+      "instanceGroups": [
+        {
+          "name": "ovary papillae",
+          "cluster": 0,
+          "instances": 24,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "d7672bed3a6b4245ff8db9a30d0b6aad959e5ad0538e8c743385a3a19f59301b",
+              "morphWeights": "e34af2311cfe54f9a33aa51b33021eee2df99622903a913aeca1bc4ce1d941a7"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "d7672bed3a6b4245ff8db9a30d0b6aad959e5ad0538e8c743385a3a19f59301b",
+              "morphWeights": "db5d3a8bd3aadbf0b84b3a9623990900125e0d1941962c21d3a762156ea45259"
+            },
+            {
+              "bloom": 1,
+              "matrices": "d7672bed3a6b4245ff8db9a30d0b6aad959e5ad0538e8c743385a3a19f59301b",
+              "morphWeights": "64ee94f25c2c25d19bd16b538f79511977bb1fc376ecc15b6f53cefbd3825496"
+            }
+          ]
+        },
+        {
+          "name": "ovary papillae",
+          "cluster": 1,
+          "instances": 24,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "d7672bed3a6b4245ff8db9a30d0b6aad959e5ad0538e8c743385a3a19f59301b",
+              "morphWeights": "e34af2311cfe54f9a33aa51b33021eee2df99622903a913aeca1bc4ce1d941a7"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "d7672bed3a6b4245ff8db9a30d0b6aad959e5ad0538e8c743385a3a19f59301b",
+              "morphWeights": "2a0fcad099dad8aef1267ad052e142e7513bf8f52552bdc29e6c3e87f559097c"
+            },
+            {
+              "bloom": 1,
+              "matrices": "d7672bed3a6b4245ff8db9a30d0b6aad959e5ad0538e8c743385a3a19f59301b",
+              "morphWeights": "64ee94f25c2c25d19bd16b538f79511977bb1fc376ecc15b6f53cefbd3825496"
+            }
+          ]
+        },
+        {
+          "name": "ovary papillae",
+          "cluster": 2,
+          "instances": 24,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "d7672bed3a6b4245ff8db9a30d0b6aad959e5ad0538e8c743385a3a19f59301b",
+              "morphWeights": "e34af2311cfe54f9a33aa51b33021eee2df99622903a913aeca1bc4ce1d941a7"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "d7672bed3a6b4245ff8db9a30d0b6aad959e5ad0538e8c743385a3a19f59301b",
+              "morphWeights": "56933b2a5db34fce01c0d025d9d53b4422319bc7303f7fced7b0a3e8c45e3c0d"
+            },
+            {
+              "bloom": 1,
+              "matrices": "d7672bed3a6b4245ff8db9a30d0b6aad959e5ad0538e8c743385a3a19f59301b",
+              "morphWeights": "64ee94f25c2c25d19bd16b538f79511977bb1fc376ecc15b6f53cefbd3825496"
+            }
+          ]
+        },
+        {
+          "name": "ovary papillae",
+          "cluster": 3,
+          "instances": 24,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "d7672bed3a6b4245ff8db9a30d0b6aad959e5ad0538e8c743385a3a19f59301b",
+              "morphWeights": "e34af2311cfe54f9a33aa51b33021eee2df99622903a913aeca1bc4ce1d941a7"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "d7672bed3a6b4245ff8db9a30d0b6aad959e5ad0538e8c743385a3a19f59301b",
+              "morphWeights": "58ef5b76201deef80df33c2fed756d855dbe2d32e289ca8c50d3e1ba33be1c0e"
+            },
+            {
+              "bloom": 1,
+              "matrices": "d7672bed3a6b4245ff8db9a30d0b6aad959e5ad0538e8c743385a3a19f59301b",
+              "morphWeights": "64ee94f25c2c25d19bd16b538f79511977bb1fc376ecc15b6f53cefbd3825496"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "agapanthus",
+      "geometry": {
+        "meshes": 170,
+        "vertices": 21170,
+        "triangles": 41744,
+        "bufferSha256": "3c3274713e8ace2cd3334af70bc23f1451f485cc5d054f8835c9e7a89fbf3bf2"
+      },
+      "motion": {
+        "seed": 923,
+        "patches": 21,
+        "nodes": 378,
+        "checkpoints": [
+          {
+            "bloom": 0,
+            "frame": 6,
+            "contacts": 1147,
+            "pinned": 126,
+            "maxFreeOffset": 0.002048826388799259,
+            "rest": "71ef64a1ca1eb1d85a158b12d06813d5be04b1307eb487dd200912ded24cf4b7",
+            "positions": "1a8a682dc9ad62f0763b4ccaaaef6924ab0cacb077310e428cf265e83b3486a5",
+            "normals": "993b856e4ed9384e9ad783921b170c4db76589832cffa2b0f779d0e2357ebc8a",
+            "velocity": "f36dcf514f697dadbad95e0292ab2c2f7e49e49ebd6769cc4379a700257b3dbe"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 12,
+            "contacts": 0,
+            "pinned": 126,
+            "maxFreeOffset": 0.0000250607892449148,
+            "rest": "6f69d617a6e977a6814cf56fa6228c0199a85f565a3a760983c105d425392a6a",
+            "positions": "94ed145a20e2e11ed65d39eda5d4db7fe532a1f7df79ce110bdb6b5379cf8dc4",
+            "normals": "86905dfbb27d80d9b8cfb1014aa2992b37175291900c1b7132a7e3a67f8393d7",
+            "velocity": "6b85f9bf34755c1642d9142754d8ca416aee3a7f71f7b0342cfa47f2f4b18e9c"
+          },
+          {
+            "bloom": 1,
+            "frame": 18,
+            "contacts": 32,
+            "pinned": 126,
+            "maxFreeOffset": 0.005755405123822065,
+            "rest": "61c57f816d50715c7465e5014ed0f13dd071a33c9a5abb749157523c66fb713f",
+            "positions": "dfb6fda18a131d5fec823bd67365867a5195fc43eb82f6db3fb99028ee3b49e7",
+            "normals": "781c43fe482e02cfebf348b90274869b25132094aeba2f50aab5dcab0b155304",
+            "velocity": "653782ce57715a8e52c6cd51a51d26a5127f5d1e23c99d690053e56c5fa84ce1"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 24,
+            "contacts": 0,
+            "pinned": 126,
+            "maxFreeOffset": 0.000029332046557279316,
+            "rest": "6f69d617a6e977a6814cf56fa6228c0199a85f565a3a760983c105d425392a6a",
+            "positions": "1c329fab95e358cf6d13a60e5f2798b130f81adbbfd9f2d371be85eb6b4eb36c",
+            "normals": "c60f9e9fb4e6ce465bd26b2d54067684718cbfd6681393c4adf500ffee01ea1b",
+            "velocity": "e8e848530a07d5ceefba915cd9d42702f19d9994718330d9d0a2f26fdc1d26bb"
+          },
+          {
+            "bloom": 0,
+            "frame": 30,
+            "contacts": 1000,
+            "pinned": 126,
+            "maxFreeOffset": 0.0020502724006267467,
+            "rest": "71ef64a1ca1eb1d85a158b12d06813d5be04b1307eb487dd200912ded24cf4b7",
+            "positions": "85669ec9179da936bd6b62cc696e601452dc99eef8506b9fcd77a4d4daac653f",
+            "normals": "276f626d6ff9e7870611936689bec82e895c12c3566f27bb74d52cf56dcbc712",
+            "velocity": "6e5b8abc5d612af008781cd3eba275056d1b715ccff5d5a1b96acdc55748b22f"
+          }
+        ]
+      },
+      "instanceGroups": [
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 0,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "91137ea56985d169539bef108c5d39244ff23658d80bb542622b47a5aff6d4cc"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 0,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "91137ea56985d169539bef108c5d39244ff23658d80bb542622b47a5aff6d4cc"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 1,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "89a3c955ed04b3ee4044be23e3ac4c5dd9976b8a0cd4d1e7f96cd17ca0f132ea"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 1,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "89a3c955ed04b3ee4044be23e3ac4c5dd9976b8a0cd4d1e7f96cd17ca0f132ea"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 2,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "a790432103a3012588b94a85d706118a6a9ff27cab20d1f93b7b19015b7ce40a"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 2,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "a790432103a3012588b94a85d706118a6a9ff27cab20d1f93b7b19015b7ce40a"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 3,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "62e4f90ffa7e3dfc5e6150ed74149c7ac4afc4f68aa31321ad779f70557fa9b3"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 3,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "62e4f90ffa7e3dfc5e6150ed74149c7ac4afc4f68aa31321ad779f70557fa9b3"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 4,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "6b18ebc1e27b002206fcbbcf97496dca4e9291a22f1be2d38206e9ad12f2e51e"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 4,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "6b18ebc1e27b002206fcbbcf97496dca4e9291a22f1be2d38206e9ad12f2e51e"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 5,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "ff8d291213e5220f2e3154f76f105b8d6d0ebcef551def95c55d444649233641"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 5,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "ff8d291213e5220f2e3154f76f105b8d6d0ebcef551def95c55d444649233641"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 6,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "2dbd6f0486bfc6c14c26bd82d38fa2853c2b96fdaa07ed7e713f94d4e7ecf288"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 6,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "2dbd6f0486bfc6c14c26bd82d38fa2853c2b96fdaa07ed7e713f94d4e7ecf288"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 7,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "54c880ad7f3f01283243d3aa4cce59d5b66dd10671d8c0aa7fe57590eb41ecb0"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 7,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "54c880ad7f3f01283243d3aa4cce59d5b66dd10671d8c0aa7fe57590eb41ecb0"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 8,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "1866a474f23bc84673af61e809ad051c2c61227f760dcd56aa43e540034d2fa9"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 8,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "1866a474f23bc84673af61e809ad051c2c61227f760dcd56aa43e540034d2fa9"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 9,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "add47e3a9fd3eeb186fa6427ddac1e788be2673075cb3d1e55897d96f486253e"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 9,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "add47e3a9fd3eeb186fa6427ddac1e788be2673075cb3d1e55897d96f486253e"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 10,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "959aac58ed7ecff8773cd3846368c2e3481c29eb72f7c014d429525473035b2b"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 10,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "959aac58ed7ecff8773cd3846368c2e3481c29eb72f7c014d429525473035b2b"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 11,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "9d861eabcefc809c02d4604752ba5c2a9a6bf36950085ea192de52e8c61bf7cd"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 11,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "9d861eabcefc809c02d4604752ba5c2a9a6bf36950085ea192de52e8c61bf7cd"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 12,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "528bf517c21ca5e8176677b8aefcc286586c68c040865de725d67e8d3f5a1d02"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 12,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "528bf517c21ca5e8176677b8aefcc286586c68c040865de725d67e8d3f5a1d02"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 13,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "ce74d867cbe12710bb3c34b7dfcf4a7c8dddd5f62f67f43b3b78eb2c235b6588"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 13,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "ce74d867cbe12710bb3c34b7dfcf4a7c8dddd5f62f67f43b3b78eb2c235b6588"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 14,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "15ba74275a44e6a385bfd07735be51950237288dad8fcf36cd1134bc3557bd97"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 14,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "15ba74275a44e6a385bfd07735be51950237288dad8fcf36cd1134bc3557bd97"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 15,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "742d3e19e9eb057a3694bcd3f537a87f4a3854ef7224723907bf85fac2a5b3da"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 15,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "742d3e19e9eb057a3694bcd3f537a87f4a3854ef7224723907bf85fac2a5b3da"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 16,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "e1e1414b81c73f13584d1190349a6865248ce9a7c7648fc2590867ebdc1202fa"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 16,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "e1e1414b81c73f13584d1190349a6865248ce9a7c7648fc2590867ebdc1202fa"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 17,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "8a83b891229df24ce94afd0375f550917178cb0ff327ebcce5777536d4275c01"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 17,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "8a83b891229df24ce94afd0375f550917178cb0ff327ebcce5777536d4275c01"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 18,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "64c32a6efc9c5e345d4d8fe76900133111e183b8d9fe29348406b7f4b646bccf"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 18,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "64c32a6efc9c5e345d4d8fe76900133111e183b8d9fe29348406b7f4b646bccf"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 19,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "0c9592e1a590efe61b1778f1a2f3371af32a993c3f66d92359a562ed90a91218"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 19,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "0c9592e1a590efe61b1778f1a2f3371af32a993c3f66d92359a562ed90a91218"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six imbricated perianth tips",
+          "cluster": 20,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "1f3e78c472397ed78f7b2ec0657840f701021900c8b64553d5174c98eaf1629e"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        },
+        {
+          "name": "six retained stamens",
+          "cluster": 20,
+          "instances": 6,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "764be05c081c2d80c544329c64154792b16c9e2559cc2b45c640b34fe4abfcfc"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "1f3e78c472397ed78f7b2ec0657840f701021900c8b64553d5174c98eaf1629e"
+            },
+            {
+              "bloom": 1,
+              "matrices": "b8797e3e5302c4ad99299594bbdbbff53e789cb8af7ea7b0a14dccc6c81467fe",
+              "morphWeights": "3ef417f20d6fd1ba41aa50854ba93c7294379b1488fb1e4073fade3a80cb1547"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "wisteria",
+      "geometry": {
+        "meshes": 353,
+        "vertices": 85967,
+        "triangles": 170522,
+        "bufferSha256": "9b3441bbc3a353f861669b48a03555c0ea56522bf80d865e609600c79801528a"
+      },
+      "motion": {
+        "seed": 924,
+        "patches": 80,
+        "nodes": 480,
+        "checkpoints": [
+          {
+            "bloom": 0,
+            "frame": 6,
+            "contacts": 2132,
+            "pinned": 160,
+            "maxFreeOffset": 0.015077711829203711,
+            "rest": "9f0c35c2eb22ef3c27a6f028014ca7ec88c0eb0a459d0cf1c47baa8a92847f3b",
+            "positions": "9e13257fd0fd3f4c0ceae418db95bcb69c3461312bd4c786c4bf8a5956a4da06",
+            "normals": "ab7a0481f6cc4cb59c2680bca37e99e8e6afd55539ac28c593bc414620f01695",
+            "velocity": "3211830cf8ae5fdc1a0123ef12417203b37df1826b33a88fce136b0449fc36a1"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 12,
+            "contacts": 1416,
+            "pinned": 160,
+            "maxFreeOffset": 0.020906375599023894,
+            "rest": "bbb08c3bad1c8194d2eab08148820b9b56997b34c11c40a404a7e4f3440774d4",
+            "positions": "744e1e3624b8a89b4317e2b83a67b3d5e507f25d7c08ca320afdb20a74983279",
+            "normals": "c70a323860f574c2289e3ec67d78a08f8986d5183c1db0031c692e9ca6e4c6c6",
+            "velocity": "5c74c3d46f3ad6c5bc0701cd8fe7e88700fad77d572e6806c9f74f7e658ff7a5"
+          },
+          {
+            "bloom": 1,
+            "frame": 18,
+            "contacts": 1184,
+            "pinned": 160,
+            "maxFreeOffset": 0.015268409858255071,
+            "rest": "0024d7c2871f5294ddae3dc81f6804a69d5784b4827f3eff3daaa0888f6254d3",
+            "positions": "c7c7591e293f3e5d3c157b205f5e36f64a57e289f03df57f3477830f7056081f",
+            "normals": "0e6c010c715b27924fcd9b8f5863d5af4a9d46f6c1619f4309979eb71b732074",
+            "velocity": "98387c07cf25f8387486cd8eca05707db15f0e6c17053d3d506ef02a0c7228c4"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 24,
+            "contacts": 1329,
+            "pinned": 160,
+            "maxFreeOffset": 0.04558070336192954,
+            "rest": "bbb08c3bad1c8194d2eab08148820b9b56997b34c11c40a404a7e4f3440774d4",
+            "positions": "a0c940df3eb74a15e488600ce56569dae6aad639750e7bde682936c4b02a30ee",
+            "normals": "b388d5d1f07e3804a1abcc6189c3f35ac51a0bbcf071a0e1b70be4faa9c28409",
+            "velocity": "053f50b4063067b18c78c6c14e45d5ca247f609e5a122081bba4f638b0d61dda"
+          },
+          {
+            "bloom": 0,
+            "frame": 30,
+            "contacts": 2269,
+            "pinned": 160,
+            "maxFreeOffset": 0.04461479942125329,
+            "rest": "9f0c35c2eb22ef3c27a6f028014ca7ec88c0eb0a459d0cf1c47baa8a92847f3b",
+            "positions": "86a8299c72502c79dbbccdc1ab1ac6ead1e1988bfb7bf3c3bd92627a2dc5fcd5",
+            "normals": "dda4965ac8301260bfdf7485acf8e18645fd34c9a373ad979687b1e35c328191",
+            "velocity": "e92735d25d6613aa89f15abc546fc4d50847273710bde27fb46f7208c5e52be6"
+          }
+        ]
+      },
+      "instanceGroups": []
+    },
+    {
+      "slug": "bottlebrush",
+      "geometry": {
+        "meshes": 58,
+        "vertices": 12503,
+        "triangles": 24870,
+        "bufferSha256": "31d9c3a98f4bd0d46606c0c1801b165deed5fd56da6544ea8d6c55cd4b0dbca7"
+      },
+      "motion": {
+        "seed": 925,
+        "patches": 24,
+        "nodes": 288,
+        "checkpoints": [
+          {
+            "bloom": 0,
+            "frame": 6,
+            "contacts": 0,
+            "pinned": 96,
+            "maxFreeOffset": 0.000006771142356193555,
+            "rest": "a745927a11705b5e1a0ade4955cfdd8a8ab481697d0256b11f05501e7dfa6017",
+            "positions": "984264310e1ba70bed5a73b1dff494ba80ef6f0763b578b3047827306fa19fda",
+            "normals": "73257a0377279d108f7cbabfe308ea74eb72a649bb97c90275cde5fb8b202afe",
+            "velocity": "c9ae6b285e6e6895ab8149fc3c0ac1c1176bd2a9679434e430908fada7a19e07"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 12,
+            "contacts": 0,
+            "pinned": 96,
+            "maxFreeOffset": 0.000010875911038375938,
+            "rest": "8c6d6c960c703550a95b755e92ae38be7a49b322f87fb1339097b3c67509123b",
+            "positions": "0dc1f59a2bb3a6335c9406a818e380f9811145fdf21c2a70a247e16dbdc4e4f0",
+            "normals": "c9d58492df2102b24c7e7e1f510cf621ef1c8654f5f625d5c0eb7ec028a06e64",
+            "velocity": "5f657be2973f7abaff92c90b2c31d52dcbe275b7effcf7a099b96f3a6e1a8435"
+          },
+          {
+            "bloom": 1,
+            "frame": 18,
+            "contacts": 0,
+            "pinned": 96,
+            "maxFreeOffset": 0.000008782377483272813,
+            "rest": "b31a54e83c2b59806404db4c69dd7f1afbac90c3c592beddae16fb098e618637",
+            "positions": "37d56a4f2fec8d9b2013d877e09edd9e01f42815a49ea6aaae054ab2617e4dc4",
+            "normals": "739c4db34788728560545eb0aaa93b0b208946bbd8e615039cd167ebcad2ed7a",
+            "velocity": "d4f9c8c8bdf308e87a1d9342ab13bf46a4653061849f823903db67132f82feb0"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 24,
+            "contacts": 0,
+            "pinned": 96,
+            "maxFreeOffset": 0.000009748103838690409,
+            "rest": "8c6d6c960c703550a95b755e92ae38be7a49b322f87fb1339097b3c67509123b",
+            "positions": "b202e814aef46c4665ee6837094ce0ce78531312341cdfb0a111b4d24f2c336b",
+            "normals": "9277bfe96bce57b0183124430ce68215c26ce005ead84cdf4dcbb653a6174000",
+            "velocity": "0dfd99f7bca7e4379f106a27a6ad4eca4fbffc49377ed56475200f8aadb48528"
+          },
+          {
+            "bloom": 0,
+            "frame": 30,
+            "contacts": 0,
+            "pinned": 96,
+            "maxFreeOffset": 0.000013117615913321377,
+            "rest": "a745927a11705b5e1a0ade4955cfdd8a8ab481697d0256b11f05501e7dfa6017",
+            "positions": "0184bae6465d82458d8440b563ceca0b971ba8d4719017e5982746a5d57296fd",
+            "normals": "f9edfc091f9725a1268b0571baaaf385aee5e0cb6a525fbf7072041d12d5d1d6",
+            "velocity": "1b197091e3cad0a1f4ec88444b5f2e4942c61d9794ef59ef39b69067a18083e7"
+          }
+        ]
+      },
+      "instanceGroups": [
+        {
+          "name": "true flowers with five tiny petals",
+          "cluster": 0,
+          "instances": 24,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "944167a97fe8c68d003f91aef3701d8c21af42b672a983274746be8d82f62a0e",
+              "morphWeights": "e34af2311cfe54f9a33aa51b33021eee2df99622903a913aeca1bc4ce1d941a7"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "944167a97fe8c68d003f91aef3701d8c21af42b672a983274746be8d82f62a0e",
+              "morphWeights": "a82004538e9f4a16436cdb6a8a46088968395d025b9042698275da23eb2c5565"
+            },
+            {
+              "bloom": 1,
+              "matrices": "944167a97fe8c68d003f91aef3701d8c21af42b672a983274746be8d82f62a0e",
+              "morphWeights": "64ee94f25c2c25d19bd16b538f79511977bb1fc376ecc15b6f53cefbd3825496"
+            }
+          ]
+        },
+        {
+          "name": "crimson stamens with dark paired anthers",
+          "cluster": 0,
+          "instances": 576,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "503cf623b39dbfa7b64544f1099a58f77766a0daecabeac4de609692c2becd0a",
+              "morphWeights": "1dd0ae5084c63f1b665c9f022195c06a15f6e01b80c39fb512b074fe07fd2bc8"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "503cf623b39dbfa7b64544f1099a58f77766a0daecabeac4de609692c2becd0a",
+              "morphWeights": "393ae31533e67247ca3b0e67f0f2e6360f562e1df7e732065f7fccaff7d1d293"
+            },
+            {
+              "bloom": 1,
+              "matrices": "503cf623b39dbfa7b64544f1099a58f77766a0daecabeac4de609692c2becd0a",
+              "morphWeights": "05838f170176dfd62dad6285f27d4364597753d1cca583a7622951dc7dda07c9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "scabiosa",
+      "geometry": {
+        "meshes": 81,
+        "vertices": 15881,
+        "triangles": 31510,
+        "bufferSha256": "a414652f3f7c1332a7710c61aad5e546ba4666a5fe317317e1d7431d7b365207"
+      },
+      "motion": {
+        "seed": 926,
+        "patches": 27,
+        "nodes": 462,
+        "checkpoints": [
+          {
+            "bloom": 0,
+            "frame": 6,
+            "contacts": 389,
+            "pinned": 174,
+            "maxFreeOffset": 0.007925176171570228,
+            "rest": "442cc868f78687545b06bbc15d8104097e5e4384580c7342b017fa4f5b879e65",
+            "positions": "f425755c3b3d7cdee26fb9ef5bc62d1ec287dc1d79df9a3542fb1fd128d88efe",
+            "normals": "8d84011bcf897ea631a60247eeac19050fc7d11538ac556bdf359b7023fba62d",
+            "velocity": "9bd9f46587bdc78d9d40c7a71bdae3ef21b2f573746a3f3b7d8e8e6284f8c454"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 12,
+            "contacts": 363,
+            "pinned": 174,
+            "maxFreeOffset": 0.008235637422262422,
+            "rest": "8b0b3be0c3cc8fe5ec64ec534fe37f29b95493eee0bf97c314c93b8400b7fb31",
+            "positions": "6f6bcb8d34b6952c9e83e95ba78aabafefbe5dfce667ec8b21b6fe83ab5dcf20",
+            "normals": "625f003241f832a2c8dea6446f778e8dcf85a2f1b4c4bed436a71c511d2d0ac3",
+            "velocity": "0181c861ca45bc302ac4210674a9279c3848c6a525dc1f272f9ba36958b45236"
+          },
+          {
+            "bloom": 1,
+            "frame": 18,
+            "contacts": 578,
+            "pinned": 174,
+            "maxFreeOffset": 0.007493968647542803,
+            "rest": "5935edccbf128d18cb4ef2e0042b76f723d283ae2301753a474854bbc7fab5ac",
+            "positions": "6ffbebc5a74e84e4632e43b63955401bce827fe6c6e8fdfb0db1feab65134e20",
+            "normals": "f3218b8d42fb4d4f325e70ee801aff55340898ecb71fbe72f7e807fb542c5774",
+            "velocity": "60929cbaa093bd55e7dabaa364d9caa6314e7ef6b8a60915f17b43c6aeb1e31e"
+          },
+          {
+            "bloom": 0.5,
+            "frame": 24,
+            "contacts": 226,
+            "pinned": 174,
+            "maxFreeOffset": 0.009212205657167105,
+            "rest": "8b0b3be0c3cc8fe5ec64ec534fe37f29b95493eee0bf97c314c93b8400b7fb31",
+            "positions": "4ec766ddfb38eee39ee863f90787d6dd515c0ee03cf68dcf47459b4536e32343",
+            "normals": "3278862a15d9129588d4a5bcd234906308328ced726ec3958ecc904f077a488c",
+            "velocity": "ca371b061e66c46afe2738f3ba5b117de79005794b2c83bfac6b18dbc2d41b93"
+          },
+          {
+            "bloom": 0,
+            "frame": 30,
+            "contacts": 358,
+            "pinned": 174,
+            "maxFreeOffset": 0.00916524706918821,
+            "rest": "442cc868f78687545b06bbc15d8104097e5e4384580c7342b017fa4f5b879e65",
+            "positions": "bd22df730018297ba7097fefa98b6f6715b78461521bc2451fe905294dde104c",
+            "normals": "974c8e3c574c2441614916c899b1af70c2378a351e96548bffe6ddabca2dd8cf",
+            "velocity": "7b3ca9a3397028ec8dc658a39aa825587e1979e933a041073c1b2ec796e8bdde"
+          }
+        ]
+      },
+      "instanceGroups": [
+        {
+          "name": "marginal four-stamen florets",
+          "cluster": 0,
+          "instances": 16,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "7c21c4419d3b0fac125a9379bdffbd97c35b535dc9f6dc9e7f26d1964d2e49f5",
+              "morphWeights": "a71a3c3ee3297c92bcf4bbeb311923aec8bf13f9d804905122dbc1b1802e5c7a"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "ed47c29560c5e2738f9ea4d5a5e7bfd3120a797944bb15bfc9bb07443fa8b3df",
+              "morphWeights": "0506fd55439b598c183e2446b4c7228e8b3ca8ed76165ae9941cbbbb5b9cef61"
+            },
+            {
+              "bloom": 1,
+              "matrices": "41ea85135f4deef55ebca1e776bad1b940df7f76c4736d98f522ee0f070d7647",
+              "morphWeights": "885e62971209622046096c40c50b2ccbd4cb790a6972d65d95034ebff38dcc89"
+            }
+          ]
+        },
+        {
+          "name": "smaller central four-stamen florets",
+          "cluster": 0,
+          "instances": 25,
+          "stages": [
+            {
+              "bloom": 0,
+              "matrices": "e98ea7067f68db61d5dcb84e82736432035ad8cb1326c05a902835677fb86165",
+              "morphWeights": "51382b632e74ad2ba40f6e96e5d01b170d9b2ef0e2572a9ac59168aead0de5e3"
+            },
+            {
+              "bloom": 0.5,
+              "matrices": "2d1c31fba37c618d3a0c6edcc0ac55ddd676e64ac35509bc61094808d1c9436a",
+              "morphWeights": "a452b3b6eadeca4a3a5a283f3a95ecfff3e379e0fcb626409c2362d6eae1f6d6"
+            },
+            {
+              "bloom": 1,
+              "matrices": "77ebcad7170b3c6bfabc5ae691e778f9cce8b240e0384ba4e0879a184a82defb",
+              "morphWeights": "179207c68a8a11bce5f12fb4229d8a34b9cdeedd20d0a0cb46b949b6df9a3bea"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

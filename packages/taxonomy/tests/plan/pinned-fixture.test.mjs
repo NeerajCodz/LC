@@ -19,7 +19,8 @@ assert.equal(fixture.synthetic, true);
 
 function fromPlan(snapshot) {
   assert.equal(snapshot.schema, 'TAX-001/conflict-history-draft-1');
-  const { schema: _planMarker, ...input } = snapshot;
+  const input = { ...snapshot };
+  delete input.schema;
   return input;
 }
 

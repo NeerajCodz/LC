@@ -1,0 +1,311 @@
+{
+  "frozen": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "quality": "high",
+  "three": "0.185.0",
+  "tsx": "4.23.13",
+  "sources": {
+    "components/flowers/daffodil/Daffodil.tsx": "b91bf40a95fdc512df71d26cf2c8d5ce6bda249db85ef084d1eb965aee785342",
+    "components/flowers/calla-lily/CallaLily.tsx": "05ce3a068d499aebab49b7da681acd492ce5544a608164d04f13b523abbefc49",
+    "components/flowers/FloralParts.tsx": "1f0a78bc34cf79edf262fbf9e82abedd464578e2703cdf67d90105f334fc3502",
+    "components/flowers/FlowerPlant.tsx": "4ad32b088aaf18b7302281d7bf41bfd6e545b3527e8822e42ab74b168459b83f",
+    "components/flowers/PetalWhorl.tsx": "f13a3891d320d1ddd0d737ce07460dfad248a152394c20d14c229c6bf1492626",
+    "lib/flowers/structure.ts": "35ff0b52f20c5175d803e43954c0b6a9954531ff3a292d97fbddbaf5a648d50e",
+    "lib/three/geometry.ts": "7a2f746e46b76fc9e53fcb8d8d89b965255452370018cfa611dd48b0ecb191e6",
+    "lib/three/noise.ts": "d5ace314791867e7f82b1cf489d1fad7708a0f7cf8bae09594cdc7d831e92b14",
+    "lib/three/floralSurfaces.ts": "d906e0381a51e2e0121d5444ce606ac2e62a004eb1ed39603a563bcb7440dda5",
+    "lib/three/floralOrgans.ts": "c8bcad6807c61163fd23a272884774cac1d28b74c257da49ff3a2f5104414ccd",
+    "lib/three/spadixGeometry.ts": "5bf49a5e58e31cf372aa45ac6b13fdbf7a1355b6927fbcdd49fbf98d1921da0f"
+  },
+  "daffodil": {
+    "whorls": [
+      {
+        "layer": {
+          "count": 3,
+          "radius": 0.025,
+          "height": 0,
+          "angle": 1.12,
+          "profile": {
+            "length": 0.94,
+            "width": 0.61,
+            "cup": 0.03,
+            "curl": 0.05,
+            "edge": 0.045,
+            "ripple": 0.015,
+            "twist": 0.025,
+            "taper": 0.6,
+            "thickness": 0.014
+          },
+          "offset": 0.1
+        },
+        "seed": 2168659044,
+        "geometry": {
+          "attributes": {
+            "position": {
+              "count": 4550,
+              "itemSize": 3,
+              "type": "Float32Array",
+              "sha256": "6043286acdb371bc923418c8a5e30a6628772e88fb22c529e45b20ad627c16c2"
+            },
+            "normal": {
+              "count": 4550,
+              "itemSize": 3,
+              "type": "Float32Array",
+              "sha256": "31c97f19576e186014cda22fbbb81a09b53e14be64d6456208dc895d5bb00b59"
+            },
+            "color": {
+              "count": 4550,
+              "itemSize": 3,
+              "type": "Float32Array",
+              "sha256": "5f277313b1403b8afbf3c5134cfbddffcd06bdbfd0f0d1c47f7cb902fa4f465d"
+            },
+            "uv": {
+              "count": 4550,
+              "itemSize": 2,
+              "type": "Float32Array",
+              "sha256": "c1459c44ab52ac280cc71ca95d5586f771b1c09b8ed56fc2de3dc558987cb7c1"
+            }
+          },
+          "index": {
+            "count": 27288,
+            "itemSize": 1,
+            "type": "Uint16Array",
+            "sha256": "439c61ec3186028c8c18f41df6e96ee895cff7e2ba2d597fe40eff303defa199"
+          },
+          "morph": {
+            "position": [
+              {
+                "count": 4550,
+                "itemSize": 3,
+                "type": "Float32Array",
+                "sha256": "79a6efbd271ef5bf46c930ec64601133476925f4d1e7153723d9edb51d1a5f2f"
+              }
+            ],
+            "normal": [
+              {
+                "count": 4550,
+                "itemSize": 3,
+                "type": "Float32Array",
+                "sha256": "8228bf9a34a7983bbab77478cc335c59e8f5ff350a16807ccae753b855d1d4a7"
+              }
+            ]
+          },
+          "morphTargetsRelative": false
+        }
+      },
+      {
+        "layer": {
+          "count": 3,
+          "radius": 0.018,
+          "height": 0.015,
+          "angle": 1.08,
+          "profile": {
+            "length": 0.88,
+            "width": 0.59,
+            "cup": 0.08,
+            "curl": 0.06,
+            "edge": 0.055,
+            "ripple": 0.015,
+            "twist": 0.025,
+            "taper": 0.6,
+            "thickness": 0.012
+          },
+          "offset": 1.1471975511965977,
+          "delay": 0.04
+        },
+        "seed": 2168659171,
+        "geometry": {
+          "attributes": {
+            "position": {
+              "count": 4550,
+              "itemSize": 3,
+              "type": "Float32Array",
+              "sha256": "6d3aa086f3c14a0714d45bbb2d90597fcfcac15b149373bf4a6c36b51cc77345"
+            },
+            "normal": {
+              "count": 4550,
+              "itemSize": 3,
+              "type": "Float32Array",
+              "sha256": "65243b60c415340079c71c6cfdef711617c32be41826e41656dc9cc3ff0237fc"
+            },
+            "color": {
+              "count": 4550,
+              "itemSize": 3,
+              "type": "Float32Array",
+              "sha256": "5f277313b1403b8afbf3c5134cfbddffcd06bdbfd0f0d1c47f7cb902fa4f465d"
+            },
+            "uv": {
+              "count": 4550,
+              "itemSize": 2,
+              "type": "Float32Array",
+              "sha256": "c1459c44ab52ac280cc71ca95d5586f771b1c09b8ed56fc2de3dc558987cb7c1"
+            }
+          },
+          "index": {
+            "count": 27288,
+            "itemSize": 1,
+            "type": "Uint16Array",
+            "sha256": "439c61ec3186028c8c18f41df6e96ee895cff7e2ba2d597fe40eff303defa199"
+          },
+          "morph": {
+            "position": [
+              {
+                "count": 4550,
+                "itemSize": 3,
+                "type": "Float32Array",
+                "sha256": "24439813f6897f4a90022e8d982588556c08640831d1d98f840ea1f3e6f57ceb"
+              }
+            ],
+            "normal": [
+              {
+                "count": 4550,
+                "itemSize": 3,
+                "type": "Float32Array",
+                "sha256": "3f6880cad672bcfda0e6047fcd1fc5231d494a2c0fff7aab30c7a800c907e378"
+              }
+            ]
+          },
+          "morphTargetsRelative": false
+        }
+      }
+    ],
+    "corona": {
+      "attributes": {
+        "position": {
+          "count": 6222,
+          "itemSize": 3,
+          "type": "Float32Array",
+          "sha256": "0849862728a2daa965ad8c847a004da52f7e27a2639c09e58c7a00032fe90dc6"
+        },
+        "normal": {
+          "count": 6222,
+          "itemSize": 3,
+          "type": "Float32Array",
+          "sha256": "23e9c8593d65e56295beead8bf02a5f5cf679f1d8e5957438c7d2c4c8c8f958e"
+        },
+        "uv": {
+          "count": 6222,
+          "itemSize": 2,
+          "type": "Float32Array",
+          "sha256": "cff5f3fcad25120ffdb6a938d0ecd46a976ead272a24f9a1aca62827609619c7"
+        },
+        "color": {
+          "count": 6222,
+          "itemSize": 3,
+          "type": "Float32Array",
+          "sha256": "700dc7d87682364785669145aa916a86ab5cf6d5206722b07491306c1b85b05b"
+        }
+      },
+      "index": {
+        "count": 37320,
+        "itemSize": 1,
+        "type": "Uint16Array",
+        "sha256": "059c1aa696221e8fd0b9e7f53c83402f189f92780294ce3a2f8ff8b65b947a50"
+      },
+      "morph": {
+        "position": [
+          {
+            "count": 6222,
+            "itemSize": 3,
+            "type": "Float32Array",
+            "sha256": "c2a8c7cec1ee0c387ce3d20173cc80ce8c4b919d90eeb0a498eac3e5d9c22dd0"
+          }
+        ],
+        "normal": [
+          {
+            "count": 6222,
+            "itemSize": 3,
+            "type": "Float32Array",
+            "sha256": "a8775bb6cae1d12f3d3ee0d8e7ff9292a5df8d739abf5b7380cab6362d0c051c"
+          }
+        ]
+      },
+      "morphTargetsRelative": false
+    }
+  },
+  "callaLily": {
+    "radialLayers": [],
+    "spathe": {
+      "attributes": {
+        "position": {
+          "count": 6222,
+          "itemSize": 3,
+          "type": "Float32Array",
+          "sha256": "28550585ef3adf1512666c804147036ea865c186afd699f225e5377b0a4b3d3d"
+        },
+        "normal": {
+          "count": 6222,
+          "itemSize": 3,
+          "type": "Float32Array",
+          "sha256": "24ff9c6571b4e8ed5d701197ae1051377a57399dbad2e1aa66edfb9e007f5110"
+        },
+        "uv": {
+          "count": 6222,
+          "itemSize": 2,
+          "type": "Float32Array",
+          "sha256": "cff5f3fcad25120ffdb6a938d0ecd46a976ead272a24f9a1aca62827609619c7"
+        },
+        "color": {
+          "count": 6222,
+          "itemSize": 3,
+          "type": "Float32Array",
+          "sha256": "700dc7d87682364785669145aa916a86ab5cf6d5206722b07491306c1b85b05b"
+        }
+      },
+      "index": {
+        "count": 37320,
+        "itemSize": 1,
+        "type": "Uint16Array",
+        "sha256": "059c1aa696221e8fd0b9e7f53c83402f189f92780294ce3a2f8ff8b65b947a50"
+      },
+      "morph": {
+        "position": [
+          {
+            "count": 6222,
+            "itemSize": 3,
+            "type": "Float32Array",
+            "sha256": "60f3b00fc839fe70597fc9c484206e6f9527af5522419985bff2149ee4456135"
+          }
+        ],
+        "normal": [
+          {
+            "count": 6222,
+            "itemSize": 3,
+            "type": "Float32Array",
+            "sha256": "30732ff2bee0e0283f869bbd7059ab833de9d8e6fc75b87e9cd820a40d96cf2d"
+          }
+        ]
+      },
+      "morphTargetsRelative": false
+    },
+    "spadix": {
+      "attributes": {
+        "position": {
+          "count": 18530,
+          "itemSize": 3,
+          "type": "Float32Array",
+          "sha256": "93fb03ad83f7627d6c00ce2e10b3d39daa8d83c75fccbe6d1f86cfcea19ee474"
+        },
+        "color": {
+          "count": 18530,
+          "itemSize": 3,
+          "type": "Float32Array",
+          "sha256": "c912b0906d1403165fbd78e2e5bd24ac211ae0ded7dc9872cf7ebf64b2819d29"
+        },
+        "normal": {
+          "count": 18530,
+          "itemSize": 3,
+          "type": "Float32Array",
+          "sha256": "f94b3f43bfcb3df5ee1e9220d1337d334e05a1578d54b05c7448912a9c4df13f"
+        }
+      },
+      "index": {
+        "count": 111168,
+        "itemSize": 1,
+        "type": "Uint16Array",
+        "sha256": "1d9fdd45bfc0c098d7c1b36802625ab66958f20e121e97041643aa0f51941302"
+      },
+      "morph": {},
+      "morphTargetsRelative": false
+    }
+  }
+}

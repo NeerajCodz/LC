@@ -1,0 +1,69 @@
+{
+  "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "tree": "45c9666a11dc78126da860bbe083c381940292fa",
+  "sourceSHA256": {
+    "package.json": "c0fef69393db63a9e8beb0ceb306ea91ad7d010e666f455c5fb67a6406ca0be0",
+    "pnpm-lock.yaml": "27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b",
+    "scripts/benchmark-petal-physics.ts": "e40b4bfdfb1c2fbc4fbac306221c00abaaeb1d861ca22518ee16c01385052309",
+    "lib/three/petalDynamics.ts": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+    "lib/three/specimenModel.ts": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+    "tests/five-floral-forms-models.ts": "2193494f85e1b357b1408e367bf359a037fe81ce50899877d9344d9e576c2c7c",
+    "tests/five-floral-forms-catalog.test.ts": "89a64a50e90d0266bf7c9f7de88b93df5af27d1682fd9679cbcc90207900b3bf",
+    "tests/five-floral-forms-dynamics.test.ts": "53fbd3cb7ea59d0ecb7283517dd76e1fb4bc4f3758e8ba364c7356b815355dff",
+    "tests/petal-dynamics.test.ts": "ccc7be5e5c89642f2387b4d6ae56664a5d47c0f9d473dc84593951071214915d"
+  },
+  "toolchain": {
+    "node": "v24.22.3",
+    "pnpm": "10.28.2",
+    "tsx": "4.23.13",
+    "dependencies": "reused BAS-002 frozen-lock installation"
+  },
+  "host": {
+    "platform": "linux",
+    "arch": "x64",
+    "osRelease": "6.18.64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalProcessors": 9,
+    "totalMemoryGiB": 9.733627319335938,
+    "availableMemoryMiBAtStart": 7245.90625
+  },
+  "startedAt": "2026-12-09T20:59:06.117Z",
+  "finishedAt": "2026-12-09T20:59:12.154Z",
+  "results": [
+    {
+      "command": "pnpm exec tsx scripts/benchmark-petal-physics.ts gazania,salvia,nicotiana,lantana,echinacea",
+      "exit": 1,
+      "stdout": "benchmark.stdout",
+      "stderr": "benchmark.stderr"
+    },
+    {
+      "command": "pnpm exec tsx --test tests/five-floral-forms-catalog.test.ts tests/five-floral-forms-dynamics.test.ts tests/petal-dynamics.test.ts",
+      "exit": 1,
+      "stdout": "behavior.stdout",
+      "stderr": "behavior.stderr"
+    },
+    {
+      "command": "node --import tsx scripts/benchmark-petal-physics.ts gazania,salvia,nicotiana,lantana,echinacea",
+      "exit": 0,
+      "stdout": "cpu-baseline.json",
+      "stderr": "loader-benchmark.stderr"
+    },
+    {
+      "command": "node --import tsx --test tests/five-floral-forms-catalog.test.ts tests/five-floral-forms-dynamics.test.ts tests/petal-dynamics.test.ts",
+      "exit": 0,
+      "stdout": "loader-behavior.stdout",
+      "stderr": "loader-behavior.stderr"
+    }
+  ],
+  "note": "Preferred CLI stderr omits only private absolute checkout location. Alternate benchmark stdout unchanged. No baseline taken from historical samples.",
+  "captureSHA256": "7b6393aad290d89f1ac98efb68db9191dbd1501e260fe32094babe863df8bf40",
+  "unavailable": [
+    "exclusive CPU scheduling",
+    "thermal/frequency telemetry",
+    "time-varying memory",
+    "p99 and stalls",
+    "physical device",
+    "browser/GPU"
+  ],
+  "equivalenceReplay": "10/10 records byte-identical in two runs; no acceptance tolerance defined"
+}

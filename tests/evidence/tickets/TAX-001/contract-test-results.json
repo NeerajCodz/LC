@@ -1,0 +1,29 @@
+{
+  "status": "passed scoped draft checks only",
+  "red": "21 assertion failures observed against permissive stub before implementation",
+  "commands": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests/evidence/tickets/TAX-001 -p test_*.py -v",
+      "exitCode": 0,
+      "testMethods": 4,
+      "negativeMutations": 19
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 npm run test:taxonomy",
+      "exitCode": 0,
+      "tests": 6,
+      "warning": "npm unknown env config http-proxy"
+    }
+  ],
+  "notRun": [
+    "full app suite",
+    "GPU",
+    "Playwright",
+    "production taxonomy integration"
+  ],
+  "fixtureSha256": {
+    "identity.py": "5b00bb2bcc15256b42070cb357054cfd6f379ae555c7a5625f57bbb2e81d74e2",
+    "fixtures.py": "5ce43bc2790f639b9012013517e5e9e04c7f38ee86425b66c3cb0b6fb976b0c1",
+    "test_identity.py": "a10b3b6fa09d46af26d71f95212545f3317b7478c3fa590196c64c68ae479396"
+  }
+}

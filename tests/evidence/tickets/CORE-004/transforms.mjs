@@ -2,8 +2,17 @@
 const fail = (name) => {
   throw new Error(name);
 };
+const dense = (a) => {
+  for (let i = 0; i < a.length; i++) if (!Object.hasOwn(a, i)) return false;
+  return true;
+};
 const vec = (a, n, name) => {
-  if (!Array.isArray(a) || a.length !== n || !a.every(Number.isFinite))
+  if (
+    !Array.isArray(a) ||
+    a.length !== n ||
+    !dense(a) ||
+    !a.every(Number.isFinite)
+  )
     fail(name);
   return a;
 };
@@ -34,6 +43,7 @@ export function convert(v) {
   if (
     !Array.isArray(v.indices) ||
     v.indices.length !== 3 ||
+    !dense(v.indices) ||
     !v.indices.every((x) => Number.isSafeInteger(x) && x >= 0) ||
     new Set(v.indices).size !== 3
   )

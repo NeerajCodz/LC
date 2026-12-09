@@ -1,27 +1,33 @@
-✔ nonuniform scale uses inverse-transpose normal, not point transform (3.862573ms)
-✔ reflection reverses winding and tangent parity (0.365741ms)
-✔ shear detects transpose mistakes (0.3584ms)
-✔ synthetic root and head anchors remain distinct in animated samples (0.892355ms)
-✔ rejects singular without output (0.697722ms)
-✔ rejects unknown scale without output (0.350438ms)
-✔ rejects missing front without output (0.369538ms)
-✔ rejects unknown handedness without output (0.180912ms)
-✔ rejects projective without output (0.2983ms)
-✔ rejects nonfinite point without output (0.454695ms)
-✔ rejects zero normal without output (0.390539ms)
-✔ rejects parallel tangent without output (0.359072ms)
-✔ rejects invalid parity without output (0.409497ms)
-✔ rejects malformed matrix without output (0.277238ms)
-✔ rejects invalid index without output (0.19908ms)
-✔ rejects degenerate triangle without output (1.516286ms)
-✔ identity preserves values and does not mutate input (0.560715ms)
-✔ 90-degree Y rotation explicitly maps +Z front to +X (0.259301ms)
-✔ triangle winding agrees with transformed normal after reflection (0.403448ms)
-ℹ tests 19
+✔ nonuniform scale uses inverse-transpose normal, not point transform (3.616764ms)
+✔ reflection reverses winding and tangent parity (0.381133ms)
+✔ shear detects transpose mistakes (0.351138ms)
+✔ synthetic root and head anchors remain distinct in animated samples (0.745732ms)
+✔ rejects singular without output (0.768808ms)
+✔ rejects unknown scale without output (0.716959ms)
+✔ rejects missing front without output (0.284789ms)
+✔ rejects unknown handedness without output (0.166801ms)
+✔ rejects projective without output (0.284498ms)
+✔ rejects nonfinite point without output (0.516578ms)
+✔ rejects zero normal without output (3.768833ms)
+✔ rejects parallel tangent without output (0.318329ms)
+✔ rejects invalid parity without output (0.181853ms)
+✔ rejects malformed matrix without output (1.483133ms)
+✔ rejects invalid index without output (0.148484ms)
+✔ rejects degenerate triangle without output (0.101903ms)
+✔ identity preserves values and does not mutate input (0.865833ms)
+✔ 90-degree Y rotation explicitly maps +Z front to +X (0.217067ms)
+✔ triangle winding agrees with transformed normal after reflection (0.468015ms)
+✔ rejects sparse matrix at input boundary (0.273121ms)
+✔ rejects sparse point at input boundary (0.065429ms)
+✔ rejects sparse normal at input boundary (0.05928ms)
+✔ rejects sparse tangent at input boundary (0.137066ms)
+✔ rejects sparse indices at input boundary (0.119119ms)
+✔ affine singular linear transform reaches determinant rejection (0.366812ms)
+ℹ tests 25
 ℹ suites 0
-ℹ pass 19
+ℹ pass 25
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 206.043141
+ℹ duration_ms 216.323018

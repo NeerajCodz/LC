@@ -136,3 +136,20 @@ test("triangle winding agrees with transformed normal after reflection", () => {
   ];
   assert.ok(cross.reduce((s, x, i) => s + x * r.normal[i], 0) > 0);
 });
+for (const field of ["matrix", "point", "normal", "tangent", "indices"]) {
+  test(`rejects sparse ${field} at input boundary`, () => {
+    const a = [...input[field]];
+    delete a[0];
+    assert.throws(
+      () => convert({ ...input, [field]: a }),
+      (error) => error.message === field,
+    );
+  });
+}
+test("affine singular linear transform reaches determinant rejection", () => {
+  const matrix = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+  assert.throws(
+    () => convert({ ...input, matrix }),
+    /^Error: singular or unsupported near-singular transform$/,
+  );
+});

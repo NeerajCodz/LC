@@ -3,7 +3,7 @@
   "base": "8986891451e0cafac8133a6c61358ca99e14b226",
   "node": "v24.22.3",
   "fixtureCommand": "node --test tests/evidence/tickets/CORE-004/test_transforms.mjs",
-  "fixtureTestsPassed": 19,
+  "fixtureTestsPassed": 25,
   "rootTest": {
     "command": "npm test",
     "result": "blocked: sh: tsx: not found; dependencies not installed in isolated checkout"
@@ -14,9 +14,15 @@
   "playwright": "not-run",
   "acceptance": "not assessed",
   "sha256": {
-    "README.md": "015f21782de6a2d4dd0f65ad7cb2c6abb254a6baa3425a59fddd6f900a0bacf2",
-    "test_transforms.mjs": "5f5532fbac848f97ab2e7910f4818ba4e4e2e4e8b2b6688a76229b4f3d48a6a9",
-    "transforms.mjs": "0c248f077d26f483e6414dee6785c9c054206e5c3ac23f61f121565fa85e72d2",
-    "verification.txt": "868484206984c1670737a4a57ebf6a5376c06dcfca172e9e295fcb1e18c30f9a"
+    "README.md": "5c610c8bfa8e3ad40bb74b5d408747ff2454196ca16cc5f82e326e20b5781047",
+    "test_transforms.mjs": "6e22f57c5fd38e479489b5457abf50ce34ee997f05bb4cbd32891765ecfbbc14",
+    "transforms.mjs": "f9a0cbb0ac37a9a1796f161289d40eca2d2f726b4fdd17a3100c115234d0a19f",
+    "verification.txt": "9ad42cdb769419f6425fa9000353a15925036870ca196c4cb76ed8030620dd33"
+  },
+  "reviewCorrection": {
+    "review": 6270215625,
+    "parent": "89ec6c7f57a5c09b7312eefb269e1499cdbaeb5a",
+    "before": "22 pass, 3 fail",
+    "after": "25 pass, 0 fail"
   }
 }

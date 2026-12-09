@@ -45,3 +45,11 @@ indices here are distinct nonnegative labels, not a buffer range validator.
 Node 24.22.3, standard library only. Initial identity-return stub failed behavior
 and rejection assertions before the evaluator was implemented. No GPU,
 Playwright, renderer or browser execution. No release or issue closure.
+
+## Review correction
+
+Sparse JavaScript arrays are rejected at the input boundary using explicit own
+index checks, before `every` can skip holes. Regressions cover matrix, point,
+normal, tangent and indices. An affine matrix with a zero Y scale and bottom-right
+entry 1 separately reaches determinant rejection, rather than the projective
+check. Before correction, three of 25 checks failed; all 25 pass after correction.

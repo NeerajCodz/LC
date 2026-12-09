@@ -162,3 +162,8 @@ rejectsMutation('rejects an unknown-scale calibration given a numeric conversion
 }, 'literal');
 rejectsMutation('rejects custom properties on coordinate arrays', x => { x.nodes[1].frame.translation.units = 'cm'; }, 'shape');
 rejectsMutation('rejects symbol fields on records', x => { x.nodes[1][Symbol('renderer')] = {}; }, 'unknown-field');
+
+rejectsMutation('rejects executable Array subclasses before overridden methods can run', x => {
+  class Nodes extends Array { map() { throw new Error('must not execute'); } }
+  x.nodes = new Nodes(...x.nodes);
+}, 'shape');

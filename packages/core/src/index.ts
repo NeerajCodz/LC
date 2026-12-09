@@ -91,7 +91,8 @@ function finite(value: unknown, path: string): number {
   return value;
 }
 function denseArray(value: unknown, path: string, length?: number): unknown[] {
-  if (!Array.isArray(value) || (length !== undefined && value.length !== length)) fail('shape', path, 'expected a dense array of the required length');
+  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype ||
+      (length !== undefined && value.length !== length)) fail('shape', path, 'expected a plain dense array of the required length');
   for (let i = 0; i < value.length; i++) {
     const descriptor = Object.getOwnPropertyDescriptor(value, String(i));
     if (!descriptor || !('value' in descriptor)) fail('shape', `${path}[${i}]`, 'expected an own data element');

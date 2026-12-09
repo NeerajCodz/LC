@@ -16,3 +16,9 @@ node --require tsx/cjs "$EVIDENCE/capture.cjs" | cmp - "$EVIDENCE/measurements.j
 ```
 
 Two fresh processes matched the committed output byte for byte in the capture environment. No React scene, foliage outside the head model, material/shader appearance, GPU simulation, browser interactions, runtime performance, exports, or botanical correctness was validated. No visual release gate is satisfied by this evidence.
+
+## Joined-organ scale fallback
+
+Run `node --require tsx/cjs "$EVIDENCE/check-joined-organs.cjs"` from the same clean V1 checkout. At low quality the frozen assembly's *included*, bloom-following organ pass contains no mesh in cluster 0 of jade-vine, kangaroo-paw and gloriosa. For every other cluster (28 of 31), the test constructs the selected parts, joins the geometry, and calls the same Three mesh morph initialization as the renderer. All 28 have morph influences: the fallback scale of `0.5 + 0.5 * open` is not selected. The non-included pass does not apply the fallback.
+
+The capture intentionally measures every authored ordinary organ buffer, including fine parts that the joined low-quality pass may omit. The per-organ interpolation is a measurement convention, not proof that every rendered part uses the same carrier. The recorded bounds and hashes describe that CPU stream, **not the exact rendered scene**. The separate fallback check does not change the recorded stream.

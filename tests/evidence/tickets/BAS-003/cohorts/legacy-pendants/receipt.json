@@ -1,0 +1,2457 @@
+{
+  "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "sources": {
+    "components/flowers/bleeding-heart/BleedingHeart.tsx": "8c1d253c62020cc5b0743c791d05bbbccddc9ee7",
+    "components/flowers/FloralParts.tsx": "866180d1d295f2440bf9be8a35bac7ecd55c3b68",
+    "components/flowers/fuchsia/FuchsiaOrgans.tsx": "13983b2ab4b5016e75f716c6dcc52e699593e97a",
+    "components/flowers/fuchsia/Fuchsia.tsx": "50ece7f65e6160aa083060bcba72e6ccce790aab",
+    "components/flowers/fuchsia/FuchsiaStem.tsx": "fed402c68312f58a0996c71988ec4a8accf8b208",
+    "components/flowers/fuchsia/fuchsiaGeometry.ts": "1ea70d2b84872f59566052dc0cbf13324b42bbaf",
+    "lib/three/floralSurfaces.ts": "23d67d7c3acb09fad5fb4499e7ee505d22214873",
+    "lib/three/floralOrgans.ts": "71da0cd3c3326a23d2903ba2d73b7ecabc76c4a0",
+    "lib/three/organicTube.ts": "cdad3aa8504c6b13a5a12cfc787fb769e57c326b"
+  },
+  "placements": {
+    "bleedingHeart": {
+      "pendants": [
+        {
+          "index": 0,
+          "pivot": [
+            -0.4,
+            0.7188477366255144,
+            0
+          ],
+          "pouchDelay": 0
+        },
+        {
+          "index": 1,
+          "pivot": [
+            -0.010000000000000009,
+            0.758008230452675,
+            0
+          ],
+          "pouchDelay": 0.035
+        },
+        {
+          "index": 2,
+          "pivot": [
+            0.38,
+            0.7470946502057614,
+            0
+          ],
+          "pouchDelay": 0.07
+        },
+        {
+          "index": 3,
+          "pivot": [
+            0.7699999999999999,
+            0.6861069958847736,
+            0
+          ],
+          "pouchDelay": 0.10500000000000001
+        },
+        {
+          "index": 4,
+          "pivot": [
+            1.1600000000000001,
+            0.575045267489712,
+            0
+          ],
+          "pouchDelay": 0.14
+        }
+      ],
+      "innerOffset": [
+        0,
+        -0.2,
+        0
+      ],
+      "pouchScale": 0.58
+    },
+    "fuchsia": [
+      {
+        "position": [
+          0.96,
+          0.71,
+          0.02
+        ],
+        "scale": 1,
+        "phase": 0.2
+      },
+      {
+        "position": [
+          -0.85,
+          0.6,
+          0.12
+        ],
+        "scale": 0.82,
+        "phase": 2.4
+      }
+    ]
+  },
+  "qualities": {
+    "low": {
+      "bleeding": {
+        "arc": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 79,
+              "normalized": false,
+              "sha256": "086cd787ee4e18171dc09991951c4bd19d71696be694a32f3438c0bc3c779db3"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 79,
+              "normalized": false,
+              "sha256": "0364b8fc736812e033c52fecfb0567bd88f26fca6fed47e333e6c986423b552f"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 79,
+              "normalized": false,
+              "sha256": "5e7995f23b53aa85368cd4e8bca3344759f4b234ae4d964eae3d7a879575b4de"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 462,
+            "normalized": false,
+            "sha256": "e54ce276c6e1606a3f99122e3717334f04d0196e0ea4fbbc523752714cf47836"
+          },
+          "morph": {},
+          "relative": false,
+          "localBounds": [
+            [
+              -0.38063398003578186,
+              -0.0036405199207365513,
+              -0.01766250841319561
+            ],
+            [
+              1.301109790802002,
+              0.7660831809043884,
+              0.015650752931833267
+            ]
+          ]
+        },
+        "pedicel": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 122,
+              "normalized": false,
+              "sha256": "f8c9bab3bd336794eeffb09c32d2dc116d1db5203b047dc1b4e37cae94cfd839"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 122,
+              "normalized": false,
+              "sha256": "8b60d14879638332b7ba894f0805933e0abedc4d334b52040f25af17998968db"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 122,
+              "normalized": false,
+              "sha256": "c54f88f14216a0e4198aeed6df28609a37df002c76af64638162b369e22b5d19"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 720,
+            "normalized": false,
+            "sha256": "2dc7ddf82b9ad2c16eb6f87e74b8a42b20a175eeff4a7e21c4a0bd434416c9a5"
+          },
+          "morph": {},
+          "relative": false,
+          "localBounds": [
+            [
+              -0.003978474531322718,
+              -0.2202124446630478,
+              -0.006878824904561043
+            ],
+            [
+              0.016772842034697533,
+              0.0002526844327803701,
+              0.0069764526560902596
+            ]
+          ]
+        },
+        "pouch": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1242,
+              "normalized": false,
+              "sha256": "0d171d4a40e7036635569b3a3fac52c7fcfe63263877be1bbab08e12b563ea35"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1242,
+              "normalized": false,
+              "sha256": "fb7479d8b9fe770f44f0e4bd243ed7945473d0c759bcdadd7a388f4d336a3e2b"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1242,
+              "normalized": false,
+              "sha256": "0f93c69a56b97efd826023c86263ad876c30695202a527f88230cbcb862f9d76"
+            },
+            "uv": {
+              "type": "Float32Array",
+              "size": 2,
+              "count": 1242,
+              "normalized": false,
+              "sha256": "532d42cc02f748246f499a00c575893f035f5b3f88aa826652bd9a0c1e8476c9"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 7440,
+            "normalized": false,
+            "sha256": "cf43ebd20c50cbfa7e3fdaea01f7aa5d480d33c4652d8e74fe2adc8f37c72988"
+          },
+          "morph": {
+            "normal": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 1242,
+                "normalized": false,
+                "sha256": "0bc8c05fda9da7e8e22108a15e13face7fe97a15a79e5b75caaa582e91ddf4d5"
+              }
+            ],
+            "position": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 1242,
+                "normalized": false,
+                "sha256": "4a97997db9fa7ba73441df2a45a8fa62fbcd3ad367a9f5e1f0b937f066a2ce10"
+              }
+            ]
+          },
+          "relative": false,
+          "localBounds": [
+            [
+              -0.4617394208908081,
+              -0.8119584918022156,
+              -0.28481683135032654
+            ],
+            [
+              0.4617394208908081,
+              0.011999945156276226,
+              0.28481683135032654
+            ]
+          ]
+        },
+        "whiteTip": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 122,
+              "normalized": false,
+              "sha256": "4ffb411849c030f273a068e43aa62df54eed896d2407903ba628ca6588bb5447"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 122,
+              "normalized": false,
+              "sha256": "a39399e4f2f5484c1e94188bf4e571b899f4b53583770e02b2135edf9f6044a5"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 122,
+              "normalized": false,
+              "sha256": "bcfc0cf35140e170fe3c8b6868d0831a563b36d8f3aa92bb9d38e1e692588959"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 720,
+            "normalized": false,
+            "sha256": "2dc7ddf82b9ad2c16eb6f87e74b8a42b20a175eeff4a7e21c4a0bd434416c9a5"
+          },
+          "morph": {},
+          "relative": false,
+          "localBounds": [
+            [
+              -0.04035354033112526,
+              -0.6003013849258423,
+              -0.000036007699236506596
+            ],
+            [
+              0.03995238244533539,
+              -0.34759339690208435,
+              0.061440642923116684
+            ]
+          ]
+        }
+      },
+      "fuchsia": {
+        "sepals": [
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "6e537b22686c2c17177fec33b53489c3e0b0eb6881293d99d0949d361cf3646d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "3e5d7ef732419d03ac6f33ef1e38a8441cbaa37665c2c624a6897e87d906f7de"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "e95d458a27f7e275c41059590dadf58d5895f9186dfd64f546de59e6a6b84a8d"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 870,
+                "normalized": false,
+                "sha256": "254322790d315105f87271ef4c732c5a425634dfebd9adeaa51efa496d04b4ab"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 5208,
+              "normalized": false,
+              "sha256": "7599407c58e4078b4f7d7cf7618ebec7c0b5488c868c5b95cdee436b51d0b419"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "c8f032ccd0b07cf4101d486fef908b35c59abee52763317c691fb740e0544df1"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "db5f5920f33639a74074ed6baa5a6e3205ecfd1e9677cf282bee338b3b30f4ad"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.13937875628471375,
+                -1.3323835134506226,
+                -0.0016984972171485424
+              ],
+              [
+                0.13836677372455597,
+                -0.4658045172691345,
+                0.696147620677948
+              ]
+            ]
+          },
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "6e537b22686c2c17177fec33b53489c3e0b0eb6881293d99d0949d361cf3646d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "5637c5639941a58f5777171e3843ac0087b445416fc076ce226745fd95876f5d"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "b29b80fc7931199cda8c9d37d6186ddfff10ebe24e145cedc4e6196a78559b1c"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 870,
+                "normalized": false,
+                "sha256": "254322790d315105f87271ef4c732c5a425634dfebd9adeaa51efa496d04b4ab"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 5208,
+              "normalized": false,
+              "sha256": "7599407c58e4078b4f7d7cf7618ebec7c0b5488c868c5b95cdee436b51d0b419"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "c8f032ccd0b07cf4101d486fef908b35c59abee52763317c691fb740e0544df1"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "db5f5920f33639a74074ed6baa5a6e3205ecfd1e9677cf282bee338b3b30f4ad"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.13836677372455597,
+                -1.3323835134506226,
+                -0.0016984972171485424
+              ],
+              [
+                0.13836677372455597,
+                -0.46580129861831665,
+                0.6966214776039124
+              ]
+            ]
+          },
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "6e537b22686c2c17177fec33b53489c3e0b0eb6881293d99d0949d361cf3646d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "7d22bc40b1426181f77aab00d7bca523c1638691d63a70b0cc2481aa4c07284a"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "b21d1d6b5c8aca6651f055e8bcaaced3dc32c0db916dcd4b5f0171212959253a"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 870,
+                "normalized": false,
+                "sha256": "254322790d315105f87271ef4c732c5a425634dfebd9adeaa51efa496d04b4ab"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 5208,
+              "normalized": false,
+              "sha256": "7599407c58e4078b4f7d7cf7618ebec7c0b5488c868c5b95cdee436b51d0b419"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "c8f032ccd0b07cf4101d486fef908b35c59abee52763317c691fb740e0544df1"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "db5f5920f33639a74074ed6baa5a6e3205ecfd1e9677cf282bee338b3b30f4ad"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.13836677372455597,
+                -1.3323835134506226,
+                -0.0016984972171485424
+              ],
+              [
+                0.13836677372455597,
+                -0.46580711007118225,
+                0.695209801197052
+              ]
+            ]
+          },
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "6e537b22686c2c17177fec33b53489c3e0b0eb6881293d99d0949d361cf3646d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "0f32191d7917c65c4db69457d61b6f9349b005f7fd8b17bafb0a1e04f421f6f3"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "7243bbc73449816f5696e069412750fa872ddd24705faabee64424ed143326b1"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 870,
+                "normalized": false,
+                "sha256": "254322790d315105f87271ef4c732c5a425634dfebd9adeaa51efa496d04b4ab"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 5208,
+              "normalized": false,
+              "sha256": "7599407c58e4078b4f7d7cf7618ebec7c0b5488c868c5b95cdee436b51d0b419"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "c8f032ccd0b07cf4101d486fef908b35c59abee52763317c691fb740e0544df1"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "db5f5920f33639a74074ed6baa5a6e3205ecfd1e9677cf282bee338b3b30f4ad"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.13836677372455597,
+                -1.3323835134506226,
+                -0.0016984972171485424
+              ],
+              [
+                0.13968175649642944,
+                -0.46580618619918823,
+                0.6975526809692383
+              ]
+            ]
+          }
+        ],
+        "petals": [
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "6e537b22686c2c17177fec33b53489c3e0b0eb6881293d99d0949d361cf3646d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "9946ee1433b87b009f6201c7e7a4d14d37904e1f3d05a890582277cb6f5f0e63"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "58e63991acd2ac3930efc11fbb25a40e28229875be3081fe93d2835cc5a41589"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 870,
+                "normalized": false,
+                "sha256": "254322790d315105f87271ef4c732c5a425634dfebd9adeaa51efa496d04b4ab"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 5208,
+              "normalized": false,
+              "sha256": "7599407c58e4078b4f7d7cf7618ebec7c0b5488c868c5b95cdee436b51d0b419"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "b0037ab2462c1b7620751fbb637b665d260b5aaf1421eb765a7c3d3e1653fe10"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "ed276bd8da8fbd798a35216f7edcf95904df2b7a44b6040291e3dba3af955332"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.1252172440290451,
+                -1.0177476406097412,
+                0.03243183717131615
+              ],
+              [
+                0.14486238360404968,
+                -0.4686596691608429,
+                0.1684674769639969
+              ]
+            ]
+          },
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "6e537b22686c2c17177fec33b53489c3e0b0eb6881293d99d0949d361cf3646d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "f40f13b998c68e62ae43b417d2a7378b4cc25cd5fd6ba9b4a04f7ff300893b9a"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "27b6680c6302f47737d55a584c19013cc6eb31df7c1b50614fac424f19b77bcd"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 870,
+                "normalized": false,
+                "sha256": "254322790d315105f87271ef4c732c5a425634dfebd9adeaa51efa496d04b4ab"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 5208,
+              "normalized": false,
+              "sha256": "7599407c58e4078b4f7d7cf7618ebec7c0b5488c868c5b95cdee436b51d0b419"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "b0037ab2462c1b7620751fbb637b665d260b5aaf1421eb765a7c3d3e1653fe10"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "ed276bd8da8fbd798a35216f7edcf95904df2b7a44b6040291e3dba3af955332"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.12521708011627197,
+                -1.016044020652771,
+                0.03243183717131615
+              ],
+              [
+                0.1448540985584259,
+                -0.4686596691608429,
+                0.16846749186515808
+              ]
+            ]
+          },
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "6e537b22686c2c17177fec33b53489c3e0b0eb6881293d99d0949d361cf3646d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "db3657eca03e67192db16373632a5b0a8ac0e0b01600e80940ae5f4fdcdfc26b"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "52bbafd2139cad317f53b932f4f799a22cec6bf94aabf72e501c17435f872c23"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 870,
+                "normalized": false,
+                "sha256": "254322790d315105f87271ef4c732c5a425634dfebd9adeaa51efa496d04b4ab"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 5208,
+              "normalized": false,
+              "sha256": "7599407c58e4078b4f7d7cf7618ebec7c0b5488c868c5b95cdee436b51d0b419"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "b0037ab2462c1b7620751fbb637b665d260b5aaf1421eb765a7c3d3e1653fe10"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "ed276bd8da8fbd798a35216f7edcf95904df2b7a44b6040291e3dba3af955332"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.12521761655807495,
+                -1.0152921676635742,
+                0.03243183717131615
+              ],
+              [
+                0.1448468416929245,
+                -0.4686596691608429,
+                0.1684674769639969
+              ]
+            ]
+          },
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "6e537b22686c2c17177fec33b53489c3e0b0eb6881293d99d0949d361cf3646d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "3abb06dcd4781c9aa9f3ddf228f8138082ef44bce63c909b0b19cb3d2710ddf9"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 870,
+                "normalized": false,
+                "sha256": "a309dde46d636a011bd67b2bd5099b5efb238992313dd74840fee08834d3a1a5"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 870,
+                "normalized": false,
+                "sha256": "254322790d315105f87271ef4c732c5a425634dfebd9adeaa51efa496d04b4ab"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 5208,
+              "normalized": false,
+              "sha256": "7599407c58e4078b4f7d7cf7618ebec7c0b5488c868c5b95cdee436b51d0b419"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "b0037ab2462c1b7620751fbb637b665d260b5aaf1421eb765a7c3d3e1653fe10"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 870,
+                  "normalized": false,
+                  "sha256": "ed276bd8da8fbd798a35216f7edcf95904df2b7a44b6040291e3dba3af955332"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.12521837651729584,
+                -1.017089605331421,
+                0.03243183717131615
+              ],
+              [
+                0.14484772086143494,
+                -0.4686596691608429,
+                0.1684674322605133
+              ]
+            ]
+          }
+        ],
+        "hypanthium": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1008,
+              "normalized": false,
+              "sha256": "a68905a18a40e887b26e2a1694e22d3785555da9c70bc5e8d5da2652832303d2"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1008,
+              "normalized": false,
+              "sha256": "445569866219afe0e49a4ec2350c702f018a0230c58691180acaeb9dda17ed9b"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1008,
+              "normalized": false,
+              "sha256": "fbd40369f53d57c19dabfed0191661f6836ccfb2137ec6b54148dd4643eb9a9f"
+            },
+            "uv": {
+              "type": "Float32Array",
+              "size": 2,
+              "count": 1008,
+              "normalized": false,
+              "sha256": "754f837146b48b844141d9be8ae9785c6cb0480ace5c4cd1a3abe37fb375df41"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 6048,
+            "normalized": false,
+            "sha256": "4f8a8977cb5c785dd9018f38c363fbbc333b469375a14f4c76feab1e8e599344"
+          },
+          "morph": {
+            "normal": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 1008,
+                "normalized": false,
+                "sha256": "445569866219afe0e49a4ec2350c702f018a0230c58691180acaeb9dda17ed9b"
+              }
+            ],
+            "position": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 1008,
+                "normalized": false,
+                "sha256": "fbd40369f53d57c19dabfed0191661f6836ccfb2137ec6b54148dd4643eb9a9f"
+              }
+            ]
+          },
+          "relative": false,
+          "localBounds": [
+            [
+              -0.06915859133005142,
+              -0.47029316425323486,
+              -0.06915859133005142
+            ],
+            [
+              0.06915859133005142,
+              -0.12963315844535828,
+              0.06915859133005142
+            ]
+          ]
+        },
+        "ovary": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 152,
+              "normalized": false,
+              "sha256": "ee89f2070798034057557adf1f86d5ad173b27ae30b90fe00f04ce577e599664"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 152,
+              "normalized": false,
+              "sha256": "dbdcc22172649eb692b79f01d75628274c1c811e4cabd2cfb4f04d6880f07757"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 152,
+              "normalized": false,
+              "sha256": "7de0bdae9706a1791b1b134181802ddc2138a8f8aeda9ee6260343c6bfb10d57"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 900,
+            "normalized": false,
+            "sha256": "9c7e8abd2ecedc4f2676dc7d881142eaa862ccfe0164544083853aa7d370e5b0"
+          },
+          "morph": {},
+          "relative": false,
+          "localBounds": [
+            [
+              -0.0333232544362545,
+              -0.14000000059604645,
+              -0.03503028303384781
+            ],
+            [
+              0.033649127930402756,
+              0,
+              0.03498782590031624
+            ]
+          ]
+        },
+        "pistil": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 535,
+              "normalized": false,
+              "sha256": "161430487dca4201afee44bacbac0078ee0f5020a0e79f736ae5f21af8795b9c"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 535,
+              "normalized": false,
+              "sha256": "8c17bb89e848472f8dca5288ff99a94969be2104871a9d5437863c1f3a349e64"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 535,
+              "normalized": false,
+              "sha256": "6cd5bfa377b9ed65c559d6878641a0bd58fdc5a0288c736927aa4965af226489"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 3150,
+            "normalized": false,
+            "sha256": "81db956506a57bdaa047c330c1c26c28a01e62201f3eee758afa321ffed39e2b"
+          },
+          "morph": {
+            "normal": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 535,
+                "normalized": false,
+                "sha256": "8e744632e334bdd5437b7dee85a3e7fd600eddb845bf098da9e18b9f259f51f7"
+              }
+            ],
+            "position": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 535,
+                "normalized": false,
+                "sha256": "576a6932ba9013ead433964c46a241322ec722d0781f06f723a7ad75fe572d09"
+              }
+            ]
+          },
+          "relative": false,
+          "localBounds": [
+            [
+              -0.012760077603161335,
+              -1.6349999904632568,
+              -0.014804492704570293
+            ],
+            [
+              0.04030804708600044,
+              -0.07992546260356903,
+              0.037566471844911575
+            ]
+          ]
+        },
+        "stamens": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 2568,
+              "normalized": false,
+              "sha256": "705537d68d304f308ee91c0a34e9759888854f9d0f32631150799c443b59fb95"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 2568,
+              "normalized": false,
+              "sha256": "8d4cd68def1a374d8c9150d2e0950699fb86bc1abdef8ec17b0f243097a81812"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 2568,
+              "normalized": false,
+              "sha256": "46ca57225ea37cca43439094ca46764abdf71a1231ef51008a1ba4f624cad9ad"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 15120,
+            "normalized": false,
+            "sha256": "7cd74f95e2df44cbe64d715c83b83976876e78a73409f2c40ebe8dfa14e8848d"
+          },
+          "morph": {
+            "normal": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 2568,
+                "normalized": false,
+                "sha256": "be2f2da533bfa315fe7e333ce6c8c62cdc22fbb2e41d948c2e0561ce1fd3615f"
+              }
+            ],
+            "position": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 2568,
+                "normalized": false,
+                "sha256": "dfcd2f72fc2b8ecb2b7a29440a9313723b0a15673eb0253334493b3300dc4f50"
+              }
+            ]
+          },
+          "relative": false,
+          "localBounds": [
+            [
+              -0.13683763146400452,
+              -1.4527610540390015,
+              -0.12086989730596542
+            ],
+            [
+              0.13635319471359253,
+              -0.4397079646587372,
+              0.12972716987133026
+            ]
+          ]
+        },
+        "branches": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 404,
+              "normalized": false,
+              "sha256": "084dc6b92d0031024ce732039dc683cd6de47c280668f417ddb5ceebe0222fb7"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 404,
+              "normalized": false,
+              "sha256": "19d9a9c189c34e07d7374bee9bf64f74371e5fbd5c76e9d85c6e4e43b50e7b49"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 404,
+              "normalized": false,
+              "sha256": "39aa659cf00b7947e29a5ee572daea3f67d3af77d934b36eda822ffff5cd2789"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 2400,
+            "normalized": false,
+            "sha256": "fecd8b07e3ed10153f9881e67bbb9f94a5fe26aa9c3653d9004b214eb38ac084"
+          },
+          "morph": {},
+          "relative": false,
+          "localBounds": [
+            [
+              -0.850405752658844,
+              -0.0023090140894055367,
+              -0.03863608092069626
+            ],
+            [
+              0.9608957767486572,
+              0.8239559531211853,
+              0.12337260693311691
+            ]
+          ]
+        },
+        "pedicel": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 149,
+              "normalized": false,
+              "sha256": "79cde03e4d5b4d5630ab60c7bfe636b84ead5bace731cf3c2511f2912f16428a"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 149,
+              "normalized": false,
+              "sha256": "d7b4bd0d199d35edb96f2af135accb96de1163b10e2177d30e06622ecd1174d1"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 149,
+              "normalized": false,
+              "sha256": "4050b7427b9a6fc406977bc25db7ae8790d7d56ce94081c01c253ad6e9dfdd7d"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 882,
+            "normalized": false,
+            "sha256": "fc3b49ab0542c949f6615283b8460ddd1fee719e56eb61a391ad72125638d178"
+          },
+          "morph": {},
+          "relative": false,
+          "localBounds": [
+            [
+              -0.003334475914016366,
+              -0.6701801419258118,
+              -0.0035604413133114576
+            ],
+            [
+              0.03299622982740402,
+              0.00036386557621881366,
+              0.022370699793100357
+            ]
+          ]
+        },
+        "wood": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 372,
+              "normalized": false,
+              "sha256": "9cc59b44ecd07143cea1aaed299c1d899756371bb2bfa4aec75f80a1472663c7"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 372,
+              "normalized": false,
+              "sha256": "fb332ddaf0d9ce24c6461876be3ad9af095382fa95f05cbd78976bb0a9af8b35"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 372,
+              "normalized": false,
+              "sha256": "3f5eeb366fb7cc626192cfa1ec507c2ba887a2404e1251381d45caf99d81459a"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 2220,
+            "normalized": false,
+            "sha256": "7fca9d2ca515564b4ab34bb6bc39cfe51312bf8564d6cff69d94a5266dd92d96"
+          },
+          "morph": {},
+          "relative": false,
+          "localBounds": [
+            [
+              -0.01298546977341175,
+              -2.6012046337127686,
+              -0.042550135403871536
+            ],
+            [
+              0.10411250591278076,
+              0.0009235292673110962,
+              0.04789057746529579
+            ]
+          ]
+        }
+      }
+    },
+    "high": {
+      "bleeding": {
+        "arc": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 302,
+              "normalized": false,
+              "sha256": "7c6ac9d11f978bf4f1ed94ab833a832f3638bdc6dc6ac76f1d251f28a44e2f13"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 302,
+              "normalized": false,
+              "sha256": "2e8a4103aa7bdc0d9123419273bb3288053e90501c333ba29bdca2eb268a634f"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 302,
+              "normalized": false,
+              "sha256": "f402da628af4af0e4b38d4b2dbfc0605f939848cd976e98640c8938fadee50e6"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 1800,
+            "normalized": false,
+            "sha256": "2d3c585c999443511626dcb3d3607b794aad6ea2f60346351eae9979f79d1517"
+          },
+          "morph": {},
+          "relative": false,
+          "localBounds": [
+            [
+              -0.3821142315864563,
+              -0.003771451534703374,
+              -0.017557863146066666
+            ],
+            [
+              1.3011137247085571,
+              0.7682324647903442,
+              0.017801400274038315
+            ]
+          ]
+        },
+        "pedicel": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 530,
+              "normalized": false,
+              "sha256": "792b93b193bcd320cea0a512578a6204b4b8be186e93395e8ef5324aff25e155"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 530,
+              "normalized": false,
+              "sha256": "abd8781565c18f06e51797b8a8100fcd23191cf30e32707a03e28587b81a4f40"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 530,
+              "normalized": false,
+              "sha256": "78d22dd714b5f35614c14476a7a417c352566afd202da674e9c3d08b2bbd44ca"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 3168,
+            "normalized": false,
+            "sha256": "6aabfb38f5cc4890d516d48d1deb29fd59acd2eb995e197ba8a0b236b97c9209"
+          },
+          "morph": {},
+          "relative": false,
+          "localBounds": [
+            [
+              -0.003967141266912222,
+              -0.22021116316318512,
+              -0.006985133048146963
+            ],
+            [
+              0.016751905903220177,
+              0.0002516901586204767,
+              0.007046001963317394
+            ]
+          ]
+        },
+        "pouch": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 6222,
+              "normalized": false,
+              "sha256": "700dc7d87682364785669145aa916a86ab5cf6d5206722b07491306c1b85b05b"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 6222,
+              "normalized": false,
+              "sha256": "a4f2ed16370b9a56e407e46b07ea0b572642d9388b9ba07a06f2707edf151b16"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 6222,
+              "normalized": false,
+              "sha256": "1c3e27f6f4ed18f2fc0e55ce995e6a6f9aa8369d047e20ebeb4d67938147cab9"
+            },
+            "uv": {
+              "type": "Float32Array",
+              "size": 2,
+              "count": 6222,
+              "normalized": false,
+              "sha256": "cff5f3fcad25120ffdb6a938d0ecd46a976ead272a24f9a1aca62827609619c7"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 37320,
+            "normalized": false,
+            "sha256": "059c1aa696221e8fd0b9e7f53c83402f189f92780294ce3a2f8ff8b65b947a50"
+          },
+          "morph": {
+            "normal": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 6222,
+                "normalized": false,
+                "sha256": "d92888191c57e96b2cd2804737e90132c5d98060f7e0acaa3cc2a001d88a9ed8"
+              }
+            ],
+            "position": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 6222,
+                "normalized": false,
+                "sha256": "735bfdc74813cfe1cdd8ebc5a9bb2e2dca6a93d5e241077b10fbef05728f0061"
+              }
+            ]
+          },
+          "relative": false,
+          "localBounds": [
+            [
+              -0.4660366475582123,
+              -0.8119596242904663,
+              -0.28499993681907654
+            ],
+            [
+              0.4660366475582123,
+              0.011999947018921375,
+              0.28499993681907654
+            ]
+          ]
+        },
+        "whiteTip": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 530,
+              "normalized": false,
+              "sha256": "e697d9f40da63e7503faba67b9718cc692801cc4a16869ddb533dc11c3c6e8ba"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 530,
+              "normalized": false,
+              "sha256": "013e4f2af941e8c6e132e8b9b960c714f860690202cdf3628f094781c6148a63"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 530,
+              "normalized": false,
+              "sha256": "cdc0dabb52ddc550d8eacc6e162cb997b5b52131bf00a17237242804c0826a26"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 3168,
+            "normalized": false,
+            "sha256": "6aabfb38f5cc4890d516d48d1deb29fd59acd2eb995e197ba8a0b236b97c9209"
+          },
+          "morph": {},
+          "relative": false,
+          "localBounds": [
+            [
+              -0.04002971202135086,
+              -0.6003016829490662,
+              -0.00015155441360548139
+            ],
+            [
+              0.04035181552171707,
+              -0.34755411744117737,
+              0.06126467138528824
+            ]
+          ]
+        }
+      },
+      "fuchsia": {
+        "sepals": [
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "7aeec1faad39c70cd10be887ad6fc901891eb71b94a46b3835145f8c3bb14b8d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "bfe56b47695238e75ad4fd370beaba4899e4eaab5431ba9ffb36d6e2f0f13c55"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "6ece605676916fe2c8a16ab7fcc0fb79b78c2393627863abb87a48d6fd74778d"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "e99629f0f2b37a7b9ccd3f9b3a7f30f256f7e110f973d22c1c8fd626afb3e7bb"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 28848,
+              "normalized": false,
+              "sha256": "034c85da7b0c97ff58cdc02560b110e18138e1cb6dac5bea93842db29a336127"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "1772f5a083fc8b50b865909ebadbcabfbd3b1956ebe7eda3f795a7048213eb09"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "228f12ed75bcd5aaa9ae508f1311eff33045737e788fe6d701cfa4752b461441"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.1394641250371933,
+                -1.3323835134506226,
+                -0.0016984972171485424
+              ],
+              [
+                0.13835309445858002,
+                -0.4658026397228241,
+                0.6961494088172913
+              ]
+            ]
+          },
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "7aeec1faad39c70cd10be887ad6fc901891eb71b94a46b3835145f8c3bb14b8d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "f596dddaaa08b86e52c7300839113bb307fa58214d349a1bc8524bc6578f0dcb"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "a896f4b6e84e8d8a6d46d331adfc230eab6b56933002af02f335c8a0eb841e20"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "e99629f0f2b37a7b9ccd3f9b3a7f30f256f7e110f973d22c1c8fd626afb3e7bb"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 28848,
+              "normalized": false,
+              "sha256": "034c85da7b0c97ff58cdc02560b110e18138e1cb6dac5bea93842db29a336127"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "1772f5a083fc8b50b865909ebadbcabfbd3b1956ebe7eda3f795a7048213eb09"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "228f12ed75bcd5aaa9ae508f1311eff33045737e788fe6d701cfa4752b461441"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.13835309445858002,
+                -1.3323835134506226,
+                -0.0016984972171485424
+              ],
+              [
+                0.13835309445858002,
+                -0.4658021628856659,
+                0.696620762348175
+              ]
+            ]
+          },
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "7aeec1faad39c70cd10be887ad6fc901891eb71b94a46b3835145f8c3bb14b8d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "5a07b11b41aea07068c8f6fe32a381e60f08bbe01e3088d0fa8df3337e614fe3"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "3fbfdf00550ce77480fcad80d4cbe08106741d61b3d70b672ddfb55766218c74"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "e99629f0f2b37a7b9ccd3f9b3a7f30f256f7e110f973d22c1c8fd626afb3e7bb"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 28848,
+              "normalized": false,
+              "sha256": "034c85da7b0c97ff58cdc02560b110e18138e1cb6dac5bea93842db29a336127"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "1772f5a083fc8b50b865909ebadbcabfbd3b1956ebe7eda3f795a7048213eb09"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "228f12ed75bcd5aaa9ae508f1311eff33045737e788fe6d701cfa4752b461441"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.13835309445858002,
+                -1.3323835134506226,
+                -0.0016984972171485424
+              ],
+              [
+                0.13835309445858002,
+                -0.4658052623271942,
+                0.6952112317085266
+              ]
+            ]
+          },
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "7aeec1faad39c70cd10be887ad6fc901891eb71b94a46b3835145f8c3bb14b8d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "14ce0a35f4c51a2e1faff91efa669bb84d5c726568a03858826fddb312e18d21"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "c5430a7cc971e0a9f8e16b49dc15cd8872bd1d31e8538fc78320b57255feb288"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "e99629f0f2b37a7b9ccd3f9b3a7f30f256f7e110f973d22c1c8fd626afb3e7bb"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 28848,
+              "normalized": false,
+              "sha256": "034c85da7b0c97ff58cdc02560b110e18138e1cb6dac5bea93842db29a336127"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "1772f5a083fc8b50b865909ebadbcabfbd3b1956ebe7eda3f795a7048213eb09"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "228f12ed75bcd5aaa9ae508f1311eff33045737e788fe6d701cfa4752b461441"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.13835309445858002,
+                -1.3323835134506226,
+                -0.0016984972171485424
+              ],
+              [
+                0.13976705074310303,
+                -0.4657995402812958,
+                0.6975572109222412
+              ]
+            ]
+          }
+        ],
+        "petals": [
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "7aeec1faad39c70cd10be887ad6fc901891eb71b94a46b3835145f8c3bb14b8d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "0e05ed85c3706d67b813f9a315122a86d9f74800563441562b8997ae11603e05"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "74256b13e381052d6560d2fbf73b6c5d1b8030bbc997699108936175cd5dc7b0"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "e99629f0f2b37a7b9ccd3f9b3a7f30f256f7e110f973d22c1c8fd626afb3e7bb"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 28848,
+              "normalized": false,
+              "sha256": "034c85da7b0c97ff58cdc02560b110e18138e1cb6dac5bea93842db29a336127"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "0c4d1399abae29d2a072ae6f08f9d71b929dc85740d4f7dae734ff950fa88cbf"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "4fc3930cac2c499fc8d35e49bd53e5d8f130d4f1beafb0cf8cc48cd8a2c0c64f"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.12522241473197937,
+                -1.0183669328689575,
+                0.03243183717131615
+              ],
+              [
+                0.14488445222377777,
+                -0.4686596691608429,
+                0.1685848981142044
+              ]
+            ]
+          },
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "7aeec1faad39c70cd10be887ad6fc901891eb71b94a46b3835145f8c3bb14b8d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "248500280e26d1008e3e734930a675aa7bbccc7cd65eaa9fa8c997cc22b32072"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "5df5389c8325a2af8cb4b9d6b1f1b9efb9b8e8f5cec52ef335852eba5f35b6d0"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "e99629f0f2b37a7b9ccd3f9b3a7f30f256f7e110f973d22c1c8fd626afb3e7bb"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 28848,
+              "normalized": false,
+              "sha256": "034c85da7b0c97ff58cdc02560b110e18138e1cb6dac5bea93842db29a336127"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "0c4d1399abae29d2a072ae6f08f9d71b929dc85740d4f7dae734ff950fa88cbf"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "4fc3930cac2c499fc8d35e49bd53e5d8f130d4f1beafb0cf8cc48cd8a2c0c64f"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.12522169947624207,
+                -1.0163955688476562,
+                0.03243183717131615
+              ],
+              [
+                0.14487506449222565,
+                -0.4686596691608429,
+                0.1685848981142044
+              ]
+            ]
+          },
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "7aeec1faad39c70cd10be887ad6fc901891eb71b94a46b3835145f8c3bb14b8d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "427a65e3cc9c90fe8b006f9556c1643b4b9c03eed566a9e510d9d8c3bf6991ea"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "9baaf74ea8153c0ca608714f40f06e398026194d0ae6f8f8c5f607247efd7598"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "e99629f0f2b37a7b9ccd3f9b3a7f30f256f7e110f973d22c1c8fd626afb3e7bb"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 28848,
+              "normalized": false,
+              "sha256": "034c85da7b0c97ff58cdc02560b110e18138e1cb6dac5bea93842db29a336127"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "0c4d1399abae29d2a072ae6f08f9d71b929dc85740d4f7dae734ff950fa88cbf"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "4fc3930cac2c499fc8d35e49bd53e5d8f130d4f1beafb0cf8cc48cd8a2c0c64f"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.1252240091562271,
+                -1.0160114765167236,
+                0.03243183717131615
+              ],
+              [
+                0.14486685395240784,
+                -0.4686596691608429,
+                0.1685849130153656
+              ]
+            ]
+          },
+          {
+            "attrs": {
+              "color": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "7aeec1faad39c70cd10be887ad6fc901891eb71b94a46b3835145f8c3bb14b8d"
+              },
+              "normal": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "03fc8a363123b8689363c7438ccbcab8104a6a76e80ca635db05e46e044cabe6"
+              },
+              "position": {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "c860fc6f0e5f1505d6449a327725217a48397ec489ab4f115fd6c0eea3adf46e"
+              },
+              "uv": {
+                "type": "Float32Array",
+                "size": 2,
+                "count": 4810,
+                "normalized": false,
+                "sha256": "e99629f0f2b37a7b9ccd3f9b3a7f30f256f7e110f973d22c1c8fd626afb3e7bb"
+              }
+            },
+            "index": {
+              "type": "Uint16Array",
+              "size": 1,
+              "count": 28848,
+              "normalized": false,
+              "sha256": "034c85da7b0c97ff58cdc02560b110e18138e1cb6dac5bea93842db29a336127"
+            },
+            "morph": {
+              "normal": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "0c4d1399abae29d2a072ae6f08f9d71b929dc85740d4f7dae734ff950fa88cbf"
+                }
+              ],
+              "position": [
+                {
+                  "type": "Float32Array",
+                  "size": 3,
+                  "count": 4810,
+                  "normalized": false,
+                  "sha256": "4fc3930cac2c499fc8d35e49bd53e5d8f130d4f1beafb0cf8cc48cd8a2c0c64f"
+                }
+              ]
+            },
+            "relative": false,
+            "localBounds": [
+              [
+                -0.1252272129058838,
+                -1.0182561874389648,
+                0.03243183717131615
+              ],
+              [
+                0.14486786723136902,
+                -0.4686596691608429,
+                0.1685849279165268
+              ]
+            ]
+          }
+        ],
+        "hypanthium": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 3552,
+              "normalized": false,
+              "sha256": "794a81739c1b50cd74aad76882643c01e71abbdfa45748c2b4d8d4fb53b520cc"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 3552,
+              "normalized": false,
+              "sha256": "63333f780632ba4a3d8ead47b3aca17508a9cf117814a791fb378eedfa6e3dbc"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 3552,
+              "normalized": false,
+              "sha256": "1def2792f5481fbf0604e565cc0179852e95f7765185d93acddd470c088a8212"
+            },
+            "uv": {
+              "type": "Float32Array",
+              "size": 2,
+              "count": 3552,
+              "normalized": false,
+              "sha256": "762a021cd07b6b8c50512151a5f80d28da9430716a24edf32a972d7258b1470e"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 21312,
+            "normalized": false,
+            "sha256": "f23ce9e6cf29facfb20fe2d8a63eb7958624c60c4492fd8475ad6bc9e5fff3b9"
+          },
+          "morph": {
+            "normal": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 3552,
+                "normalized": false,
+                "sha256": "63333f780632ba4a3d8ead47b3aca17508a9cf117814a791fb378eedfa6e3dbc"
+              }
+            ],
+            "position": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 3552,
+                "normalized": false,
+                "sha256": "1def2792f5481fbf0604e565cc0179852e95f7765185d93acddd470c088a8212"
+              }
+            ]
+          },
+          "relative": false,
+          "localBounds": [
+            [
+              -0.06914592534303665,
+              -0.47029316425323486,
+              -0.06914592534303665
+            ],
+            [
+              0.06914592534303665,
+              -0.12963315844535828,
+              0.06914592534303665
+            ]
+          ]
+        },
+        "ovary": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 582,
+              "normalized": false,
+              "sha256": "bd6187ee863d094aac8e4349214cc1f556eacb317b6981df288a84d3f83fa953"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 582,
+              "normalized": false,
+              "sha256": "d476541d3f42197d24525ecc92dcd969723248a3bdc1d419e8d838e36987130a"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 582,
+              "normalized": false,
+              "sha256": "a0a562d69ef6cb25c63879bce79674fe2dee8abb07f0366b1b097ba79f50dfd3"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 3480,
+            "normalized": false,
+            "sha256": "ec11b5b729ddc98a4ee2b099a8579cea4f6bfffd327d0ff4a48b3b71f2b36e87"
+          },
+          "morph": {},
+          "relative": false,
+          "localBounds": [
+            [
+              -0.034952014684677124,
+              -0.14000000059604645,
+              -0.035183556377887726
+            ],
+            [
+              0.035376206040382385,
+              0,
+              0.03533126041293144
+            ]
+          ]
+        },
+        "pistil": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1750,
+              "normalized": false,
+              "sha256": "4f76b2fdbc9ce4ced3d69190327762b7bb96db52766ab97b996926ca1d2628dd"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1750,
+              "normalized": false,
+              "sha256": "c0739ba489952d121f45ecc66119e068799ab295479c4fdcc2cf8da45fbff431"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1750,
+              "normalized": false,
+              "sha256": "579afcc58fba1485250a2d828b39293f125bccf1110210d727ac96b8f54016ea"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 10440,
+            "normalized": false,
+            "sha256": "07709b678b6ba5411b7ff13445a85a64362d6add264939082d165d57c466acf0"
+          },
+          "morph": {
+            "normal": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 1750,
+                "normalized": false,
+                "sha256": "ee586389a1c88051f34f251d0c09e49b5ccf06e07084e519a4ec8f4846fd9f12"
+              }
+            ],
+            "position": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 1750,
+                "normalized": false,
+                "sha256": "7becf28b689c14d1fd973927452a9f656c3daace9b446af0eedb61ef1fae5862"
+              }
+            ]
+          },
+          "relative": false,
+          "localBounds": [
+            [
+              -0.012927682138979435,
+              -1.6349999904632568,
+              -0.015113736502826214
+            ],
+            [
+              0.040983978658914566,
+              -0.07992217689752579,
+              0.03903268650174141
+            ]
+          ]
+        },
+        "stamens": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 8400,
+              "normalized": false,
+              "sha256": "e47a00b3efb0ab3caa6db7b58d5a4211ec73c2a86bdbca77ea9eb1a64ff63b9a"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 8400,
+              "normalized": false,
+              "sha256": "4e045fbe01a4a46bbf17e470d03c14eadf155ff26cbdecf480e87d3324931cc1"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 8400,
+              "normalized": false,
+              "sha256": "6faf12ccb9a3725843b6fe2a3ddde67af453c41ab1c88ceca6a7e1c4b98bf334"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 50112,
+            "normalized": false,
+            "sha256": "5b4bfdf20a0460eaf813412c764879e7dfac9c921935a6de4cb43f5477e1b449"
+          },
+          "morph": {
+            "normal": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 8400,
+                "normalized": false,
+                "sha256": "485289eac827e7ec35e9a40be8ac9b8a6f06c4257b1cf9d150ae9410e8e2d9db"
+              }
+            ],
+            "position": [
+              {
+                "type": "Float32Array",
+                "size": 3,
+                "count": 8400,
+                "normalized": false,
+                "sha256": "dd26ba302ffc542ca98598e6f3a4e458c545b29a2cbf23cd1419c71897917053"
+              }
+            ]
+          },
+          "relative": false,
+          "localBounds": [
+            [
+              -0.13699088990688324,
+              -1.4527738094329834,
+              -0.1208181157708168
+            ],
+            [
+              0.13705123960971832,
+              -0.4397021234035492,
+              0.1300845742225647
+            ]
+          ]
+        },
+        "branches": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1376,
+              "normalized": false,
+              "sha256": "08db6956af3693067e00433dc4dfbe9106059766b8de32ad97fa231f1009b59c"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1376,
+              "normalized": false,
+              "sha256": "0faa8aafe804e18473b088b6607e9e8d6c70cd549f22415560790578b72d20e2"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1376,
+              "normalized": false,
+              "sha256": "b0d1657ec49d47401effc86bc5bece7ca060ebe6ffec2a484f7dd421d5a9ecd2"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 8232,
+            "normalized": false,
+            "sha256": "4bed7583473f8774d891ee1fdca67f74291d0e667d37999c92c831807024c5d4"
+          },
+          "morph": {},
+          "relative": false,
+          "localBounds": [
+            [
+              -0.8503871560096741,
+              -0.0023911818861961365,
+              -0.03889825567603111
+            ],
+            [
+              0.9609154462814331,
+              0.824921727180481,
+              0.12356676161289215
+            ]
+          ]
+        },
+        "pedicel": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 494,
+              "normalized": false,
+              "sha256": "fa4e239206b03ae3cf4eada297ad63895e01f5bfd8efa47b9942bb5d5d337b4b"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 494,
+              "normalized": false,
+              "sha256": "dc9085759652e8783be39d4c4bf84ca5ee9be1d42a1ea0a4b98cc5a9199a9aa5"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 494,
+              "normalized": false,
+              "sha256": "4ba24e67956d36bb8f5c5c79c1f6538100c16a4afed9a81f96bf7d5c64bfdb69"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 2952,
+            "normalized": false,
+            "sha256": "d90eafa715eaa93469cce87403c88f4d06f4721f0b737ba9c6463f92cc5bbdbd"
+          },
+          "morph": {},
+          "relative": false,
+          "localBounds": [
+            [
+              -0.003415928455069661,
+              -0.6701893210411072,
+              -0.003831497160717845
+            ],
+            [
+              0.033249981701374054,
+              0.00038244228926487267,
+              0.023188143968582153
+            ]
+          ]
+        },
+        "wood": {
+          "attrs": {
+            "color": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1172,
+              "normalized": false,
+              "sha256": "1cf737484f3732d638a7b668b5d207b55c4c11a0a40869d645bf6d734a83c4e3"
+            },
+            "normal": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1172,
+              "normalized": false,
+              "sha256": "8ef20b6058d382683421de37c851d147361087a9b59c00b7cfded30e3de18dc7"
+            },
+            "position": {
+              "type": "Float32Array",
+              "size": 3,
+              "count": 1172,
+              "normalized": false,
+              "sha256": "586854e3227d246f1cc085e251faa06d12359d70bec3f61a80d27467ee12c892"
+            }
+          },
+          "index": {
+            "type": "Uint16Array",
+            "size": 1,
+            "count": 7020,
+            "normalized": false,
+            "sha256": "a4459100f53c02d3ae6937223db9ec2f1547466032899b12fe8e45f75102e013"
+          },
+          "morph": {},
+          "relative": false,
+          "localBounds": [
+            [
+              -0.012678532861173153,
+              -2.6014420986175537,
+              -0.0449560210108757
+            ],
+            [
+              0.10672354698181152,
+              0.0008917587692849338,
+              0.04945778474211693
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

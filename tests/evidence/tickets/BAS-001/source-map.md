@@ -1,0 +1,24 @@
+# Source map at the frozen revision
+
+Existing anchors on the left are tracked in the capture. The right column maps the proposed §23.2 layout; it is not a list of implemented packages. Splitting a row requires testing all listed consumers before removal. No source or asset was migrated.
+
+| Existing path(s) | Proposed path(s) / boundary | Rationale and caveat |
+|---|---|---|
+| `app/` | `apps/web/app/` | Preserve the app router, canonical and legacy URLs; no built-route parity demonstrated. |
+| `components/Experience.tsx`, `components/Gallery.tsx`, `components/AngleGallery.tsx`, `components/Garden.tsx`, `components/ui/` | `apps/web/components/` and its UI directory | App-specific scenes, controls and pages consume the SDK, not the reverse. |
+| `components/flowers/Flower.tsx`, `components/flowers/FlowerPlant.tsx`, `components/flowers/PetalWhorl.tsx` | `packages/react/`, `packages/engine/`, `packages/three/`, `packages/geometry/` | Split typed dispatch, plant assembly and petal generation from React nodes and Three buffers. |
+| `components/flowers/rose/` (representative of per-species directories) | `packages/species/src/<slug>/` with compatibility layer | Retain species-specific anatomy and authored choices; package presence is not fidelity evidence. |
+| `lib/flowers/types.ts`, `lib/flowers/catalog.ts`, `lib/flowers/structures.ts`, `lib/flowers/structure.ts`, `lib/flowers/foliage.ts` | `packages/core/`, `packages/species/`, `packages/taxonomy/`, React props | Retain identity and authored morphology while separating taxonomy assertions from UI metadata. |
+| `lib/flowers/palettes.ts`, `lib/flowers/wind.ts` | materials/species; physics/animation packages | Separate pigment defaults and authored response coefficients; neither is calibrated measurement. |
+| `lib/three/noise.ts`, `lib/three/easing.ts`, `lib/three/geometry.ts`, `lib/three/parametricShell.ts`, `lib/three/organicTube.ts` | math/animation; geometry packages | Preserve deterministic seeds, sealed surfaces, folded normals and numerical conventions. |
+| `lib/three/specimenModel.ts`, `lib/three/floralOrgans.ts`, `lib/three/floralSurfaces.ts`, `lib/three/botanicalBlades.ts`, `lib/three/pubescence.ts`, `lib/three/spadixGeometry.ts` | core/geometry/physics and species packages | Split shared model/shape operations from species prescriptions, not just their imports. |
+| `lib/three/petalDynamics.ts`, `lib/three/petalContacts.ts`, `lib/three/petalDeformation.ts`, `lib/three/surfaceBatch.ts`, `lib/three/surfaceBatchPose.ts`, `lib/three/organBatch.ts`, `lib/three/floretInstances.ts` | physics; Three + engine contracts | Preserve contact and anchored deformation semantics independently of instancing. |
+| `lib/three/materials.ts`, `lib/three/specimenMaterials.ts`, `lib/three/botanicalBladeMaterial.ts`, `lib/three/specimenTissue.ts` | materials, Three materials and Blender authoring pipeline | Runtime shaders do not automatically serialize to interchangeable materials. |
+| `lib/gpu/tissue-atlas.ts`, `lib/gpu/tissue-fallback.ts`, `lib/gpu/shaders/`, `lib/three/studio-environment.ts` | materials/GPU/Three; studio environment in Three + web | Preserve non-WebGPU fallback; neither backend nor studio equivalence is tested here. |
+| `components/scene/PreviewStage.tsx`, `components/scene/RenderBudget.tsx`, `components/scene/SceneReady.tsx`, `components/scene/GardenDynamics.tsx` | web + reusable scene policies | Browser retention, lifecycle, and resource budgets have different ownership from simulation. |
+| `hooks/useActiveFrame.tsx`, `hooks/useBloomAnimation.ts`, `hooks/useFlowerInteraction.ts`, `hooks/useExperienceSettings.ts` | React + web | Preserve interaction timing; do not couple the neutral evaluator to UI state. |
+| `lib/three/events.ts`, `lib/three/previewResidency.ts`, `lib/three/shadows.ts`, `lib/three/sceneProgramPreparation.ts` | Three adapter and web | Separate scene-specific resource management from portable species behaviors. |
+| `data/taxonomy/`, `scripts/flower_inventory.py`, `scripts/export-flower-catalog.ts`, `docs/FLOWERS.md` | taxonomy/scripts; documentation stays in docs | Keep the target taxonomy distinct from shipped specimens and retain lineage. |
+| `docs/specimens/`, `docs/research/`, `docs/validation/` | docs | Preserve reference context and explicit uncertainties; a citation is not redistribution clearance. |
+| `tests/`, `tests/browser/`, `tests/gpu/`, `playwright.config.ts` | package tests, app browser tests and root integration | Keep runtime/device evidence independent of neutral unit tests and preserve port/server mode. |
+| `scripts/patch-fiber.mjs`, `package.json`, `pnpm-lock.yaml`, `tsconfig.json`, `AGENTS.md` | Web/React compatibility patch; workspace and app/package configs | Preserve the dependency-specific startup patch until separately tested; separate app-only dependencies from portable packages. |

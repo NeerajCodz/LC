@@ -1,0 +1,114 @@
+{
+  "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "sha256": {
+    "components/flowers/nicotiana/nicotianaGeometry.ts": "5752a3f82987a5a1d063b7caa9cc0784e7770d18e97690aa0725becec2f92202",
+    "lib/three/petalDynamics.ts": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+    "lib/three/specimenModel.ts": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+    "tests/five-floral-forms-models.ts": "2193494f85e1b357b1408e367bf359a037fe81ce50899877d9344d9e576c2c7c",
+    "scripts/benchmark-petal-physics.ts": "e40b4bfdfb1c2fbc4fbac306221c00abaaeb1d861ca22518ee16c01385052309"
+  },
+  "slug": "nicotiana",
+  "budget": "constrained",
+  "nodes": 280,
+  "stepSeconds": 0.016666666666666666,
+  "steps": 90,
+  "time": "zero-based frame / 60",
+  "forces": {
+    "wind": 0.7,
+    "time": "frame/60",
+    "pulse": 0,
+    "x": 0,
+    "y": 0.4,
+    "z": 0.2,
+    "proximity": 0.8
+  },
+  "rest": "full bloom, authored cluster transforms and pins",
+  "stateEncoding": "all nodes in existing solver order; contiguous Float64 little-endian, SHA-256; probe is first mobile node",
+  "checkpoints": [
+    {
+      "completedSteps": 0,
+      "positionsSHA256": "dfcbbf3aec3c790570bfe1dd3c95afcb1f54efb5b052797622787af03db20645",
+      "previousSHA256": "dfcbbf3aec3c790570bfe1dd3c95afcb1f54efb5b052797622787af03db20645",
+      "velocitySHA256": "53192a12b178687771e5a607727c1a7102e095fc05515a6e827a4eeff529a280",
+      "probeNode": 10,
+      "position": [
+        -0.33134861813496425,
+        -0.007349663528034178,
+        0.4843309321978069
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "completedSteps": 1,
+      "positionsSHA256": "434d47a3d8d6592d4412844e5b33c7b2e2840b85a3f73429c176783dd77dd22e",
+      "previousSHA256": "dfcbbf3aec3c790570bfe1dd3c95afcb1f54efb5b052797622787af03db20645",
+      "velocitySHA256": "971cf9308509f56912f75007cc0b650d2bcef372259631a323127ab8d9926e80",
+      "probeNode": 10,
+      "position": [
+        -0.3313463720507478,
+        -0.007349947491262009,
+        0.4843319780257817
+      ],
+      "velocity": [
+        0.00013476505298704033,
+        -0.000017037793669863466,
+        0.00006274967848995949
+      ]
+    },
+    {
+      "completedSteps": 30,
+      "positionsSHA256": "ba88f10e717c317143856437af662d5d45e5610ef51ce82418e2724f7645659b",
+      "previousSHA256": "e60bf0a0f96d85e00d928fe84a0585ff9ca0b0cca2d98b8c8f78ea1ab97da33d",
+      "velocitySHA256": "94c7494b5101420ae411d0d79bd76dd83ac250efbf9206704fb44becb2f77174",
+      "probeNode": 10,
+      "position": [
+        -0.33134576030222174,
+        -0.007350028879547918,
+        0.48433228314064414
+      ],
+      "velocity": [
+        7.151533132354615e-7,
+        -9.560468573061032e-8,
+        3.623944677677571e-7
+      ]
+    },
+    {
+      "completedSteps": 60,
+      "positionsSHA256": "aae25ed8f7d29c4b810a918b69e23627fa5484726d13d25cf2579ce2e7015f87",
+      "previousSHA256": "8e1b5c0c82ce181055aaadcf40379bee380d6c69e39dffbc859691838392088c",
+      "velocitySHA256": "3c68ef1dae635d5f7043661cab2cd9a85e4486a3b13d8698fce2a0935ab0fecc",
+      "probeNode": 10,
+      "position": [
+        -0.33134567480225896,
+        -0.007350042593706627,
+        0.4843323372773678
+      ],
+      "velocity": [
+        -3.6033829253767635e-7,
+        3.9837713648738227e-8,
+        -1.4321741459433213e-7
+      ]
+    },
+    {
+      "completedSteps": 90,
+      "positionsSHA256": "e6045ce135f4822ad398e0fb29d6366c51a63abbc7fcdcbb607b52ea96cfaced",
+      "previousSHA256": "cc7393484b909d919d13f29ea29ee624b08458b60f9157e012ac5618dc7c79c5",
+      "velocitySHA256": "7716a25405ece5e5b9a4ba4ad4dc866077afad638103b8f3cd272bbc874d9f48",
+      "probeNode": 10,
+      "position": [
+        -0.33134609462011844,
+        -0.007349991621447884,
+        0.4843321489782185
+      ],
+      "velocity": [
+        -0.0000011906268837513778,
+        1.4827922889537604e-7,
+        -5.512937573115551e-7
+      ]
+    }
+  ]
+}

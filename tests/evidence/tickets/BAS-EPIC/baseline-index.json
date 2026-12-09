@@ -1,5 +1,5 @@
 {
-  "snapshotMainCommit": "30f28927d382f2757eaba24c751f7f496eea6c5f",
+  "snapshotMainCommit": "afd5924a0e5b44490845f89ffa264cd8c23da8ce",
   "children": [
     {
       "issue": 14,
@@ -151,17 +151,225 @@
     {
       "issue": 16,
       "root": "tests/evidence/tickets/BAS-003/",
-      "evidence": "missing-at-snapshot"
+      "evidence": "partial-merged-receipt",
+      "evidenceMainCommit": "afd5924a0e5b44490845f89ffa264cd8c23da8ce",
+      "artifactsSHA256": {
+        "README.md": "f2b381b876ad45fce328b90632a7d6f954260fee5d71cae832c2e9833fe0f0f8",
+        "capture.ts": "f8d085c71d70bf760d9cd3ade4fc7d370701c92fffca3849a5416bf4c74b050d",
+        "cohorts/next-specimen/README.md": "7e17f30f53cb7404049dda3248a0a866d2b7177ef61972f40df16f71cee44dff",
+        "cohorts/next-specimen/capture.json": "331b117a5637213dd30ac696ed4c74883836db6768aff73c0d801c17b5b2e00c",
+        "cohorts/next-specimen/capture.ts": "1ea5c1267812637115ba0b77e21b7323912a626146a4049a0aaf0dc8a4b80838",
+        "cohorts/specimen-geometry/README.md": "5e6166336c308e06652f27d1bbafa1da1f95fc1e54c16d8618b6f85a9c876eb5",
+        "cohorts/specimen-geometry/capture.ts": "4d5553d447b5ce54661edacda2ecfd51eafe397c758a4c3615be31ff5cb17d09",
+        "cohorts/specimen-geometry/measurements.json": "3aeb75daf679ef6564c213dec6bd1502b084e98b196d0d3bb2afb8eab43fc16b",
+        "cohorts/ten-specimen/README.md": "5fd9e542af08480fe8f378b3f94b4ffc388d608ede181993fe0b34cc16063d45",
+        "cohorts/ten-specimen/capture.ts": "9f042aef488736eef1d6bcc02aa0b4435ea9d7d9a9096a900ca40d3aeba2793e",
+        "cohorts/ten-specimen/measurements.json": "31a31b554ece03c31bba90e7b1fc001f36060e8b3ef0264ace147cdd722425cc",
+        "five-floral-forms/README.md": "18fd6c700b4b62969d4e15e78fe1d246009612753bb59e184a28bfe1e19c5f9b",
+        "five-floral-forms/SHA256SUMS": "ddfdb0d7efe44646c07cc6c8470102c8fb35690e4eb0ebedf5a25faa5935e087",
+        "five-floral-forms/capture.ts": "e1b2d3d54bce57de9f42f646703c66ea1ed9397f9372dd7728ff3c5d9d7170ca",
+        "five-floral-forms/echinacea.json": "2e95454516adae5fdce068cd934083ee815bafa6ea2770f0c80d6481ed4b6377",
+        "five-floral-forms/gazania.json": "64fa31161fb51a0f3dc956294b93ccf4cf0f9c03680907d5f6ee4d16ee0ba31c",
+        "five-floral-forms/lantana.json": "d863021f62af5e0d35b722f70a9db1c6bb4be6a02b4cec615885bc8980c42e2f",
+        "five-floral-forms/nicotiana.json": "ce9b50f6d19aa9a772f83fe7ebf80f680ab51ed489db1386dd0a6372aee70c09",
+        "five-floral-forms/salvia.json": "80adf46406e6582c21d20263526a40cd0ab396ee7c8f01d85c98364073fee243",
+        "receipt.json": "80f4c1f60cca63f7e071b0273f2c3c457d9297754380fe6ea947f6641330f7bb"
+      },
+      "cpuSpecimensByArtifact": {
+        "receipt.json": [
+          "borage",
+          "rose"
+        ],
+        "cohorts/next-specimen/capture.json": [
+          "cyclamen",
+          "hardy-begonia",
+          "hydrangea",
+          "king-protea",
+          "snapdragon"
+        ],
+        "cohorts/specimen-geometry/measurements.json": [
+          "bougainvillea",
+          "carnation",
+          "foxglove",
+          "plumeria",
+          "sweet-pea"
+        ],
+        "cohorts/ten-specimen/measurements.json": [
+          "alstroemeria",
+          "delphinium",
+          "gerbera",
+          "gladiolus",
+          "hellebore",
+          "lily-of-the-valley",
+          "petunia",
+          "primrose",
+          "snowdrop",
+          "zinnia"
+        ],
+        "five-floral-forms/echinacea.json": [
+          "echinacea"
+        ],
+        "five-floral-forms/gazania.json": [
+          "gazania"
+        ],
+        "five-floral-forms/lantana.json": [
+          "lantana"
+        ],
+        "five-floral-forms/nicotiana.json": [
+          "nicotiana"
+        ],
+        "five-floral-forms/salvia.json": [
+          "salvia"
+        ]
+      },
+      "withoutMergedCpuSample": [
+        "african-violet",
+        "agapanthus",
+        "amaryllis",
+        "anemone",
+        "anthurium",
+        "bat-flower",
+        "bird-of-paradise",
+        "bleeding-heart",
+        "bluebell",
+        "bottlebrush",
+        "calla-lily",
+        "camellia",
+        "canna",
+        "cherry-blossom",
+        "chrysanthemum",
+        "columbine",
+        "cosmos",
+        "crocus",
+        "daffodil",
+        "dahlia",
+        "daisy",
+        "freesia",
+        "fritillaria",
+        "fuchsia",
+        "gardenia",
+        "gloriosa",
+        "hibiscus",
+        "hollyhock",
+        "hoya",
+        "hyacinth",
+        "impatiens",
+        "iris",
+        "ixora",
+        "jade-vine",
+        "jasmine",
+        "kangaroo-paw",
+        "lavender",
+        "lily",
+        "lisianthus",
+        "lobelia",
+        "lotus",
+        "lupine",
+        "magnolia",
+        "marigold",
+        "morning-glory",
+        "nasturtium",
+        "nigella",
+        "orchid",
+        "pansy",
+        "passionflower",
+        "pentas",
+        "peony",
+        "poppy",
+        "ranunculus",
+        "scabiosa",
+        "sunflower",
+        "torenia",
+        "tuberose",
+        "tulip",
+        "wisteria"
+      ],
+      "limitation": "CPU samples differ by cohort; visual boards not run here.",
+      "captureSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
     },
     {
       "issue": 17,
       "root": "tests/evidence/tickets/BAS-004/",
-      "evidence": "missing-at-snapshot"
+      "evidence": "merged-receipt",
+      "evidenceMainCommit": "4a136680de2451bcb3a043b9ccb6924dcb216b9a",
+      "artifactsSHA256": {
+        "README.md": "8dd51d7a7ac76ef71994e32990d92daacb2b597ad91ba6be2f2fd3da893cabe6",
+        "inventory.py": "6ac6e363d6236e30603301cd04f8b2883fd494e7b587a0e7fadf6107aa0562b5",
+        "test_markers.py": "3aa26d246611e9bdcfb6fab3a7827d953d7e7337e8e58e8300aa65bc2d417183"
+      },
+      "privateArchiveDigestAsReported": "ccac9bb4e87ffb81e16cb590c258e8a6d3b4e1b979c3ad22f2b1f037d8e155ea",
+      "limitation": "Public audit receipt only; private bytes not revalidated. No redistribution clearance.",
+      "captureSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
     },
     {
       "issue": 18,
       "root": "tests/evidence/tickets/BAS-005/",
-      "evidence": "missing-at-snapshot"
+      "evidence": "partial-merged-receipt",
+      "evidenceMainCommit": "17a3132fefb3750348dfc6de10182a99227e08b7",
+      "artifactsSHA256": {
+        "README.md": "02d3ed41dd116942f363307661990f2fcd583d63068c84212f71b23d80c0d802",
+        "behavior.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "behavior.stderr": "64190412782c87fef5b18cde082caeeb3e0f13daf6aca89ff7f89581ee6745d0",
+        "behavior.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "benchmark.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "benchmark.stderr": "61f5b829e6bcc6213a50dc2d1d5f3dac917dc60b8a662dbee85af3680302345d",
+        "benchmark.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "checkpoints.ts": "7018cf37211033fa38585e0577e7cf60c9ecbaff590b92622a4ab0665b0fb3c8",
+        "cpu-baseline.json": "7b6393aad290d89f1ac98efb68db9191dbd1501e260fe32094babe863df8bf40",
+        "equivalence/echinacea-constrained.json": "fa305fff92f7c898f855d5d034f6d5aaf5bac9282f785525646069b04306aad8",
+        "equivalence/echinacea-desktop.json": "fc0ba736b5064e0ee23b38d509eafa8c1dbe744427dcae2ff8ef558be544bf79",
+        "equivalence/gazania-constrained.json": "ced3ee924daa66176f8a6be645bdae4e8ffdc45a7b84a12249c0f1ecd04e4dd1",
+        "equivalence/gazania-desktop.json": "4667035767f9df640d647721a4a9d13c36f2baf53535cfc1c96c4f7ecd0e814f",
+        "equivalence/lantana-constrained.json": "d267cc479f39387a22d210184e0f231da3facd6baecc28b3aa199acd4f05a043",
+        "equivalence/lantana-desktop.json": "e84ecd1000acdc85d62b6778fb92a8a13a9fe762bd954ee14fd99be1c495f572",
+        "equivalence/nicotiana-constrained.json": "c6349db29d2f5d729f8d7466137d6b790d4c7158c485f02cd23d3946392e6855",
+        "equivalence/nicotiana-desktop.json": "ecc2f4bbca3f8c422ae29045f156b724bd3b4d68558a381bac52b57bfbbe111e",
+        "equivalence/salvia-constrained.json": "0c2184b585b182c9a1dae18a6a831a19b9a486ba63f2ddfba820193c511ba9f9",
+        "equivalence/salvia-desktop.json": "e267152ae2c10a1a9daecc32956763c33799c8ea83a33d6dded25730a6d53bf9",
+        "loader-behavior.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "loader-behavior.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "loader-behavior.stdout": "96fa487eab57bc4454000cbc9c57fb77096717c135e235c6e4438c989f48f49f",
+        "loader-benchmark.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "loader-benchmark.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run-manifest.json": "fca3b2f888048cb4b05584405be54d7e8b50000993ff2695ed4594f55bf6f8f7",
+        "verify.mjs": "de3889915161245f59b47bec923e883e1542a4ccfb5a0eb4d3bc1cad2940d9fe"
+      },
+      "recordedRuns": [
+        {
+          "command": "pnpm exec tsx scripts/benchmark-petal-physics.ts gazania,salvia,nicotiana,lantana,echinacea",
+          "exit": 1,
+          "stdout": "benchmark.stdout",
+          "stderr": "benchmark.stderr"
+        },
+        {
+          "command": "pnpm exec tsx --test tests/five-floral-forms-catalog.test.ts tests/five-floral-forms-dynamics.test.ts tests/petal-dynamics.test.ts",
+          "exit": 1,
+          "stdout": "behavior.stdout",
+          "stderr": "behavior.stderr"
+        },
+        {
+          "command": "node --import tsx scripts/benchmark-petal-physics.ts gazania,salvia,nicotiana,lantana,echinacea",
+          "exit": 0,
+          "stdout": "cpu-baseline.json",
+          "stderr": "loader-benchmark.stderr"
+        },
+        {
+          "command": "node --import tsx --test tests/five-floral-forms-catalog.test.ts tests/five-floral-forms-dynamics.test.ts tests/petal-dynamics.test.ts",
+          "exit": 0,
+          "stdout": "loader-behavior.stdout",
+          "stderr": "loader-behavior.stderr"
+        }
+      ],
+      "unavailable": [
+        "exclusive CPU scheduling",
+        "thermal/frequency telemetry",
+        "time-varying memory",
+        "p99 and stalls",
+        "physical device",
+        "browser/GPU"
+      ],
+      "limitation": "Alternate loader evidence does not satisfy the failed preferred CLI.",
+      "captureSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
     }
   ],
   "specialistLanes": {

@@ -14,3 +14,7 @@ PYTHONDONTWRITEBYTECODE=1 npm run test:taxonomy
 ```
 
 The baseline source hashes and comparison observations are in `provenance-review.json`. Draft validation is structural; it cannot establish whether references truly support a biological assertion. Source/capture vetting is still required. AC4 organ-frame corrections, recoverable source surfaces and healthy variation validation are deliberately **not implemented**. Full multi-source conflicts, E4 sampling/instrument protocols, integration with the eventual neutral core and a production migration runner remain pending. No GPU/browser work or package changes are included.
+
+## Review regression controls
+
+Taxonomy names and synonyms require nonempty text, so nested state cannot be smuggled through name values. This restricted draft accepts only E1 descriptive identification references for a cultivar designation; E0 inspiration, E2 imagery and E3/E4 calibration-only records cannot establish that identity. An E1 label is still not proof of suitable source content: independent source review remains required. Measured values must be finite numbers (not booleans, strings, dictionaries, NaN or infinities). Negative, zero and positive finite values remain structurally allowed because trait-specific physical domains are not defined by this prototype.

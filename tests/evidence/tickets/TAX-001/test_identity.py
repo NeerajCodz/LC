@@ -39,6 +39,30 @@ class IdentityDraftTests(unittest.TestCase):
             with self.subTest(label=label):
                 data=fixture(); mutation(data)
                 with self.assertRaises(ValueError): validate(data)
+    def test_taxonomy_values_reject_nested_state(self):
+        for field, value in [('acceptedName', {'renderer':'three'}), ('synonyms', [{'renderer':'three'}]), ('synonyms', ['']), ('reason', {'camera':'global'})]:
+            with self.subTest(field=field, value=value):
+                data=fixture()
+                data['concepts'][1 if field!='reason' else 0][field]=value
+                with self.assertRaises(ValueError): validate(data)
+    def test_cultivar_requires_identification_reference_not_inspiration(self):
+        for grade in ['E0','E2','E3','E4']:
+            with self.subTest(grade=grade):
+                data=fixture()
+                data['references'].append({'id':'ref:designation','grade':grade,'locator':'fixture://designation','permission':'synthetic'})
+                data['specimen']['cultivar']={'name':'synthetic designation','references':['ref:designation']}
+                with self.assertRaises(ValueError): validate(data)
+        data=fixture()
+        data['specimen']['cultivar']={'name':'synthetic designation','references':['ref:description']}
+        self.assertTrue(validate(data))
+    def test_measured_values_must_be_finite_numbers(self):
+        for value in [float('nan'), float('inf'), -float('inf'), True, '0.01', {'renderer':'three'}]:
+            with self.subTest(value=value):
+                data=fixture(); data['traits'][1]['value']=value
+                with self.assertRaises(ValueError): validate(data)
+        for value in [0, -0.01, 0.01]:
+            data=fixture(); data['traits'][1]['value']=value
+            self.assertTrue(validate(data))
     def test_revision_rejects_rollback_and_unknown_concept(self):
         for concept, revision in [('missing',2), ('concept:synthetic-accepted',1)]:
             with self.assertRaises(ValueError): revise_identity(fixture(),concept,revision)

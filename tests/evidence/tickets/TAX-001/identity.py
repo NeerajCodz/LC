@@ -19,6 +19,10 @@ def unique(records):
     return set(ids)
 
 
+def nonempty_text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
 def validate(data):
     shape(data, 'schema concepts specimen variant individual asset target aliases references traits')
     require(data['schema'] == 'TAX-001/draft-1', 'schema version')
@@ -26,13 +30,14 @@ def validate(data):
     for c in data['concepts']:
         shape(c, 'id status acceptedName source synonyms reason')
         require(c['status'] in ('accepted','unresolved','conflicted'), 'concept status')
-        require(isinstance(c['synonyms'], list), 'synonyms')
+        require(isinstance(c['synonyms'], list) and all(nonempty_text(n) for n in c['synonyms']), 'string synonyms')
+        require(c['reason'] is None or nonempty_text(c['reason']), 'text reason')
         if c['status'] == 'accepted':
-            require(bool(c['acceptedName']), 'accepted name')
+            require(nonempty_text(c['acceptedName']), 'accepted name')
             shape(c['source'], 'backbone version identifier')
             require(all(isinstance(v,str) and v for v in c['source'].values()), 'versioned source identity')
         else:
-            require(c['acceptedName'] is None and c['source'] is None and bool(c['reason']), 'explicit unresolved concept')
+            require(c['acceptedName'] is None and c['source'] is None and nonempty_text(c['reason']), 'explicit unresolved concept')
     specimen=data['specimen']
     shape(specimen,'id slug revision taxon cultivar')
     require(isinstance(specimen['slug'],str) and bool(specimen['slug']), 'stable slug')
@@ -46,8 +51,11 @@ def validate(data):
         require(r['grade'] in ('E0','E1','E2','E3','E4') and bool(r['locator']) and bool(r['permission']),'reference provenance')
     if specimen['cultivar'] is not None:
         shape(specimen['cultivar'],'name references')
-        require(bool(specimen['cultivar']['name']) and bool(specimen['cultivar']['references']),'cultivar evidence')
+        require(nonempty_text(specimen['cultivar']['name']) and bool(specimen['cultivar']['references']),'cultivar evidence')
         require(all(r in refs for r in specimen['cultivar']['references']),'cultivar reference')
+        # This draft permits explicit descriptive identification, not inspiration
+        # or calibration-only sources as designation evidence. Content review remains required.
+        require(all(refs[r]['grade']=='E1' for r in specimen['cultivar']['references']), 'cultivar identification grade')
     variant=data['variant']; shape(variant,'id specimen trait bounds units')
     require(variant['specimen']==specimen['id'], 'variant parent')
     bounds=variant['bounds']
@@ -76,6 +84,7 @@ def validate(data):
         if status in ('measured','source-backed'):
             require(bool(trait['references']) and all(refs[r]['grade']!='E0' for r in trait['references']),'supporting reference')
         if status=='measured':
+            require(type(trait['value']) in (int,float) and math.isfinite(trait['value']), 'finite numeric measurement')
             require(all(refs[r]['grade'] in ('E3','E4') for r in trait['references']),'calibrated measurement grade')
             require(bool(trait['calibration']) and bool(trait['conditions']) and bool(trait['units']),'measurement protocol')
             require(type(trait['uncertainty']) in (int,float) and math.isfinite(trait['uncertainty']) and trait['uncertainty']>=0,'measurement uncertainty')

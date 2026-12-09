@@ -1,0 +1,316 @@
+{
+  "frozen": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "quality": "high",
+  "three": "0.185.0",
+  "tsx": "4.23.13",
+  "sources": {
+    "components/flowers/passionflower/PassionHeart.tsx": "7c7086e01a216f37e2461668e7bad48cef8e19338d5fcd1b6c29ba0ab91e1ac5",
+    "components/flowers/passionflower/passionflowerGeometry.ts": "7a60eb6128161a0c8d5e55ac6d3620ea476a2c2d4dd0a1d0c1677f28cdcc3c7d",
+    "lib/three/organicTube.ts": "cf79787a538a3fa220316417dc60c7ee6cb8afa1ad6ea0b4bcf0d535a080ffa8",
+    "lib/three/floralOrgans.ts": "c8bcad6807c61163fd23a272884774cac1d28b74c257da49ff3a2f5104414ccd",
+    "lib/three/noise.ts": "d5ace314791867e7f82b1cf489d1fad7708a0f7cf8bae09594cdc7d831e92b14",
+    "pnpm-lock.yaml": "27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b"
+  },
+  "corona": [
+    {
+      "ring": 0,
+      "authoredInstances": 64,
+      "vertices": 446,
+      "triangles": 888,
+      "index": {
+        "width": 1,
+        "type": "Uint16Array",
+        "sha256": "4ad3c173306ee3dcf5844d65ebdbc21913cf9eeb3226e8c55b5c71d0a3ac30d2"
+      },
+      "attrs": {
+        "color": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "4ea40f5723a46ccd6d36ca9e4a66f44164dd938eb5baf0108fba9a128700e3cb"
+        },
+        "normal": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "1040562d7402e87704805dc8caf9bc99a73818aade662a5801533545af478873"
+        },
+        "position": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "1d6b03288558928afc1a72e966c7fec43c3d33bbaef10641daf2de94e27b2279"
+        }
+      },
+      "relative": false,
+      "closed": {
+        "position": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "0a5eedcf52215c33969f966c8de71dfd57021fcc86afcfe04b4e2342233ff41e"
+        },
+        "normal": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "2fa758198da2b63243ad0607ef97193742bcdae17518fe2ee79cce24a8509023"
+        }
+      },
+      "positionStages": [
+        {
+          "closedWeight": 1,
+          "sha256": "674962a03d4f92cd66b30d72cee0bca52b342dccd6ccf174779290904bb2d46c"
+        },
+        {
+          "closedWeight": 0.5,
+          "sha256": "c03458d323addae0cda73a2450b7142b92f24adae141af5caa43ff270e4fc340"
+        },
+        {
+          "closedWeight": 0,
+          "sha256": "06ba146182f887c4d2d48abed6f810f42c1a2660365a6e786aa8e81f0a56cbad"
+        }
+      ]
+    },
+    {
+      "ring": 1,
+      "authoredInstances": 56,
+      "vertices": 446,
+      "triangles": 888,
+      "index": {
+        "width": 1,
+        "type": "Uint16Array",
+        "sha256": "4ad3c173306ee3dcf5844d65ebdbc21913cf9eeb3226e8c55b5c71d0a3ac30d2"
+      },
+      "attrs": {
+        "color": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "4ea40f5723a46ccd6d36ca9e4a66f44164dd938eb5baf0108fba9a128700e3cb"
+        },
+        "normal": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "d63990b59c1a068f001789ed84585f1f460486d56e9d4897f8e269e4f8f0c06b"
+        },
+        "position": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "90677e12ea2379ef8853d823f826142d6d2feb710583ce92107046451e0a4f7b"
+        }
+      },
+      "relative": false,
+      "closed": {
+        "position": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "208385b3aa9fb2da7f91086fc81f8b8206f5ee8a8d4a345c9156c3c297cb4fc0"
+        },
+        "normal": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "89fc70217ce3ef9bb935ac6e472049607ceb197e07a616bcf1a800af248465f5"
+        }
+      },
+      "positionStages": [
+        {
+          "closedWeight": 1,
+          "sha256": "3751a34c05f685e2c9e5de581edccd454f916b9fe121fc833eaa1e5eeb6bf9b9"
+        },
+        {
+          "closedWeight": 0.5,
+          "sha256": "5eb87fd543a9e0a51a601c4f7e0265f1ad5f8f4d79d8967057360edbb03a9927"
+        },
+        {
+          "closedWeight": 0,
+          "sha256": "82db4a7e2b6fcb38ca11ff36a27a0653871803c78c0921740b8b33690507d0d7"
+        }
+      ]
+    },
+    {
+      "ring": 2,
+      "authoredInstances": 40,
+      "vertices": 446,
+      "triangles": 888,
+      "index": {
+        "width": 1,
+        "type": "Uint16Array",
+        "sha256": "4ad3c173306ee3dcf5844d65ebdbc21913cf9eeb3226e8c55b5c71d0a3ac30d2"
+      },
+      "attrs": {
+        "color": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "d6fde88e2736a7f7484cf846f2b5cc20fd1cf805cee82db07f6cfdd1e5d94331"
+        },
+        "normal": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "3875aaf1f5cf36577e369f9cb22700596c2f8ad82a05c86b4b394af448fe96a0"
+        },
+        "position": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "abfe4c15e0f3b73d31c3a3ef40b88deb8a0349e520290ecccd6af436c1af84a7"
+        }
+      },
+      "relative": false,
+      "closed": {
+        "position": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "4e249837246bcf8fccf9647ddaba463c8d1275bed602f1f7577a5a3cd37320ad"
+        },
+        "normal": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "cfa1cb40b0cfef2068bcba3d7fb7ebe8c3cb72552961f680ed8af861d8168042"
+        }
+      },
+      "positionStages": [
+        {
+          "closedWeight": 1,
+          "sha256": "981ebae7de930cc15323cba924d118b9211a62d897d18f3de582f2cd92666aa4"
+        },
+        {
+          "closedWeight": 0.5,
+          "sha256": "da84aa6ccef772de306f00c2fb041bc626a5069dde0878a6cf9b77cfc0dc2c60"
+        },
+        {
+          "closedWeight": 0,
+          "sha256": "6ed5f32567a08a66f7b259dead54a3c13aedb66f58fa091425735d1c1f5012c1"
+        }
+      ]
+    },
+    {
+      "ring": 3,
+      "authoredInstances": 32,
+      "vertices": 446,
+      "triangles": 888,
+      "index": {
+        "width": 1,
+        "type": "Uint16Array",
+        "sha256": "4ad3c173306ee3dcf5844d65ebdbc21913cf9eeb3226e8c55b5c71d0a3ac30d2"
+      },
+      "attrs": {
+        "color": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "d6fde88e2736a7f7484cf846f2b5cc20fd1cf805cee82db07f6cfdd1e5d94331"
+        },
+        "normal": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "e6493d929f2e9a714dbaf5dc414e1fe30512249a1eaa68167ef51fccf3ef6eaa"
+        },
+        "position": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "7550c8230ec6545f966fddd392e920ce0e7f9d39062d3e399862a7d883c2c63c"
+        }
+      },
+      "relative": false,
+      "closed": {
+        "position": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "6a7059c029da34de44904189292d8f170a4fba00c7a653fd6491af1ff1611cac"
+        },
+        "normal": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "609e64b063c85570e47bf17fa4e1b5f72e7325ea7464dc93fbec49cb30519ec7"
+        }
+      },
+      "positionStages": [
+        {
+          "closedWeight": 1,
+          "sha256": "d5bb7db59a7aef319f214606e19602a9b862b5d6e5a6db6290100e33fa367c06"
+        },
+        {
+          "closedWeight": 0.5,
+          "sha256": "8c41616271083dca54b4d9ee770addedf3ff48b23c84551d9cb8c7c1eb56d3c5"
+        },
+        {
+          "closedWeight": 0,
+          "sha256": "1d13da0a818d915222d1699a8d8c022d9efd77bfa5afef9457a4a206a5b96e40"
+        }
+      ]
+    }
+  ],
+  "organs": {
+    "axis": {
+      "vertices": 13866,
+      "triangles": 27568,
+      "index": {
+        "width": 1,
+        "type": "Uint16Array",
+        "sha256": "df175e8170ee57639031bcf9f2435c6550470c63a705a2ca25e9463a96f4d894"
+      },
+      "attrs": {
+        "color": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "2af6349c833ddae27b20ff4ec60e7e9126a8177254fba09e24820eb63075d7ce"
+        },
+        "normal": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "136efe855b039255412db19ddc190c5e1823c2c34fadc20cf28aaaa53f18f4e5"
+        },
+        "position": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "54bbd74d35a2dcef8027e2acb62cb6a8dbc85dd1c32d0ca9a208d8bdcdffd496"
+        }
+      }
+    },
+    "stamen": {
+      "vertices": 1118,
+      "triangles": 2224,
+      "index": {
+        "width": 1,
+        "type": "Uint16Array",
+        "sha256": "562c534f0f70f68d699197598b55cff90357e196f9fa1ef97557e6bbcdae1627"
+      },
+      "attrs": {
+        "color": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "2444b8089932f937f3ed517562d978336062a9b1387dc5dc077b3f3d5d8a4ad2"
+        },
+        "normal": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "631082babcfd1eec89edf85ea414547577ad50f5728c2acf1d03817f321571be"
+        },
+        "position": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "c90559a8e05919ec5f02fcc417f28c54f033c2df5be721dcf8d41ab768620b87"
+        }
+      }
+    },
+    "style": {
+      "vertices": 870,
+      "triangles": 1732,
+      "index": {
+        "width": 1,
+        "type": "Uint16Array",
+        "sha256": "f5439252e4984cc788f2e6cd7d3aad7086da4866c766bc2a1b421de0102efcb2"
+      },
+      "attrs": {
+        "color": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "07c8b541bee21119c388b0115676d51dd68bb7b5d3b5b382be9ef6a6bacaf7e5"
+        },
+        "normal": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "cfe3c5c8b98068950bdcbb709a40ae7d173937033f544494c3edd5645abfdf82"
+        },
+        "position": {
+          "width": 3,
+          "type": "Float32Array",
+          "sha256": "93e4093793f5f37eb506ddd1f700a59ec195c5fd890f2a74df54f06c3a6b9c15"
+        }
+      }
+    }
+  }
+}

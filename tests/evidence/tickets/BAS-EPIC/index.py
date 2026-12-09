@@ -1,13 +1,14 @@
 """Offline, read-only BAS-EPIC index of pinned first-parent main history."""
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = "tests/evidence/tickets/"
-SNAPSHOT = "30f28927d382f2757eaba24c751f7f496eea6c5f"
+SNAPSHOT = "afd5924a0e5b44490845f89ffa264cd8c23da8ce"
 SOURCE = "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
 
 
@@ -30,15 +31,16 @@ def build():
             return git("show", f"{commit}:{root}{name}")
 
         hashes = {n[len(root):]: hashlib.sha256(read(n[len(root):])).hexdigest() for n in names}
-        manifest = {}
-        for line in read("SHA256SUMS").decode().splitlines():
-            sha, name = line.split("  ", 1)
-            name = name.removeprefix("./")
-            if name in manifest or hashes.get(name) != sha:
-                raise ValueError(f"Invalid digest: {root}{name}")
-            manifest[name] = sha
-        if set(manifest) != set(hashes) - {"SHA256SUMS"}:
-            raise ValueError(f"Incomplete child manifest: {root}")
+        for checksum in (n for n in hashes if Path(n).name == "SHA256SUMS"):
+            manifest = {}
+            for line in read(checksum).decode().splitlines():
+                sha, entry = line.split("  ", 1)
+                name = str(Path(checksum).parent / entry.removeprefix("./"))
+                if name in manifest or hashes.get(name) != sha:
+                    raise ValueError(f"Invalid digest: {root}{name}")
+                manifest[name] = sha
+            if number in (14, 15) and set(manifest) != set(hashes) - {checksum}:
+                raise ValueError(f"Incomplete child manifest: {root}")
         row.update(evidence="merged-receipt", evidenceMainCommit=commit, artifactsSHA256=hashes)
         if number == 14:
             rev = read("capture.txt").decode().split("$ git rev-parse HEAD\n", 1)[1].splitlines()[0]
@@ -54,8 +56,44 @@ def build():
                         raise ValueError(f"Source or log mismatch: {root}{path}")
                     runs[path].append(dict(command=record["command"], status=record["status"], log=log))
             row["recordedRuns"] = runs
-        else:
-            raise ValueError(f"New merged child needs explicit reconciliation: #{number}")
+        elif number == 16:
+            pilot = json.loads(read("receipt.json"))
+            rev = pilot["revision"]
+            catalog = {r["slug"] for r in pilot["coverage"]}
+            by_file = {"receipt.json": sorted(r["slug"] for r in pilot["coverage"]
+                                              if not r["geometry"].startswith("omitted"))}
+            for path in sorted(n for n in hashes if n.endswith(".json") and n != "receipt.json"):
+                d = json.loads(read(path))
+                if d.get("source", d.get("revision")) != rev:
+                    raise ValueError(f"Cohort source mismatch: {path}")
+                by_file[path] = sorted(d["specimens"]) if "specimens" in d else [d["slug"]]
+            covered = {slug for values in by_file.values() for slug in values}
+            if not covered <= catalog or len(catalog) != 87:
+                raise ValueError("Unexpected baseline catalog or unknown specimen")
+            row.update(evidence="partial-merged-receipt", cpuSpecimensByArtifact=by_file,
+                       withoutMergedCpuSample=sorted(catalog - covered),
+                       limitation="CPU samples differ by cohort; visual boards not run here.")
+        elif number == 17:
+            public = read("README.md").decode()
+            rev = re.search(r"Frozen revision: `([0-9a-f]{40})`", public)[1]
+            archive = re.search(r"archive SHA-256 is `([0-9a-f]{64})`", public)[1]
+            row.update(privateArchiveDigestAsReported=archive,
+                       limitation="Public audit receipt only; private bytes not revalidated. No redistribution clearance.")
+        elif number == 18:
+            receipt = json.loads(read("run-manifest.json"))
+            rev = receipt["revision"]
+            if hashes.get("cpu-baseline.json") != receipt["captureSHA256"]:
+                raise ValueError("BAS-005 capture digest mismatch")
+            for source, digest in receipt["sourceSHA256"].items():
+                if hashlib.sha256(git("show", f"{rev}:{source}")).hexdigest() != digest:
+                    raise ValueError(f"BAS-005 source hash mismatch: {source}")
+            for run in receipt["results"]:
+                if run["stdout"] not in hashes or run["stderr"] not in hashes:
+                    raise ValueError("BAS-005 missing output")
+            row.update(evidence="partial-merged-receipt", recordedRuns=receipt["results"],
+                       unavailable=receipt["unavailable"],
+                       limitation="Alternate loader evidence does not satisfy the failed preferred CLI.")
+
         if rev != SOURCE:
             raise ValueError(f"Unexpected captured revision: {root}")
         row["captureSource"] = rev

@@ -1,0 +1,719 @@
+{
+  "frozen": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "quality": "high",
+  "three": "0.185.0",
+  "tsx": "4.23.13",
+  "sources": {
+    "components/flowers/FlowerPlant.tsx": "4ad32b088aaf18b7302281d7bf41bfd6e545b3527e8822e42ab74b168459b83f",
+    "components/flowers/PetalWhorl.tsx": "f13a3891d320d1ddd0d737ce07460dfad248a152394c20d14c229c6bf1492626",
+    "components/flowers/chrysanthemum/Chrysanthemum.tsx": "fb1c774b325e19bda6693f507286bf12b1ac661bbbc5204b11dcfd422ea0af89",
+    "components/flowers/dahlia/Dahlia.tsx": "980ac297b037843d470eb5e22baebf98c860365314e841c5e44a960fcd69016c",
+    "components/flowers/daisy/Daisy.tsx": "0c476ad26cd3530103c19943151e8a76b82475b4062ca01646c2113188cf465e",
+    "components/flowers/marigold/Marigold.tsx": "c430f853d8de8f67be0b02fd29aff9fc5b19b4ba7065e52cbcf19ccf7e6fb550",
+    "components/flowers/sunflower/Sunflower.tsx": "fc0183458f33bdf35cd2e06759fad027fdd53bb91db43b96bc8a03dd543f8f4c",
+    "lib/flowers/structure.ts": "35ff0b52f20c5175d803e43954c0b6a9954531ff3a292d97fbddbaf5a648d50e",
+    "lib/three/geometry.ts": "7a2f746e46b76fc9e53fcb8d8d89b965255452370018cfa611dd48b0ecb191e6",
+    "lib/three/noise.ts": "d5ace314791867e7f82b1cf489d1fad7708a0f7cf8bae09594cdc7d831e92b14",
+    "pnpm-lock.yaml": "27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b"
+  },
+  "specimens": {
+    "marigold": [
+      {
+        "layer": 0,
+        "instances": 26,
+        "seed": 3697693284,
+        "profile": "a92d9b0a136b94d7a9628018559ea46e0c2b000623f2c94b7ac5d0aa0124a6b0",
+        "vertices": 3250,
+        "triangles": 6496,
+        "index": "241ea788028ca7bdfac6b8f86d93a7b0f7a178bae2e341558f638aab25929e34",
+        "attributes": "e8fa61682a7d5a0ceb31372b300d243867c4f4f4235024a4e2b8030086398bcf",
+        "morph": "a53ec453709dc17ba70ea015cf7db0aa187074319ad96b08b31ec2cbcdfa0ba7",
+        "stages": [
+          "293461dcfe85748b551923ab5c040413f77b834e31444cb30e86d73c13a1cc65",
+          "f2d3b75ffee66817885d78a24706ef64d283beb15cfab6a6e7eaafc47510d6ef",
+          "2b3b6ceee5a2ac120651e5d50aa623e1ffda87ea32530763922b9f6870b8c549"
+        ]
+      },
+      {
+        "layer": 1,
+        "instances": 25,
+        "seed": 3697693411,
+        "profile": "83a9643a27898fd0a756d92e90b38afd5169f878b94aa235509f3c4641e6c252",
+        "vertices": 3250,
+        "triangles": 6496,
+        "index": "241ea788028ca7bdfac6b8f86d93a7b0f7a178bae2e341558f638aab25929e34",
+        "attributes": "d3af272be82c8b8b0dae795827d9314519dfea62d8f0a1af88bf1aaefccd1b32",
+        "morph": "703b474618471abc6b5af10d9e5ba00143de678c68a255d2d5af41e51249c455",
+        "stages": [
+          "fcdb584aab2e16da256a781bcc59f21a5d8b9ce73158e4faebd3cada3be14b82",
+          "568d77b9d6e6ae92a9284d57d527e14dc2554ea750b7d54639218073fd3b5559",
+          "ece07918fa1ed7d8dcef080bf7b2f9ef589ec7742657686ec9b69032473370d7"
+        ]
+      },
+      {
+        "layer": 2,
+        "instances": 24,
+        "seed": 3697693538,
+        "profile": "a09787a032e4803385ab2d89d30f8c82aef288676289cf170574bacce9c2b035",
+        "vertices": 3250,
+        "triangles": 6496,
+        "index": "241ea788028ca7bdfac6b8f86d93a7b0f7a178bae2e341558f638aab25929e34",
+        "attributes": "2c1c510acf44e273dd6e8e8110c83ce791d455f3b6a3fe90a92866cec9703282",
+        "morph": "3f1609637cab1fcd33cb5d4d876efd4fafb344f85e5029ae09fe136830ebb454",
+        "stages": [
+          "d3b7801a5b4039ba14b008156eb360882ce64347ccc11defb5486042eecafb0c",
+          "13358b98d87216f2887a7f26af3ae3e5c0691a3f27cb4b67ccc7b365df00dd90",
+          "c28e5ffcc8b3a597619c328ffdd086996582b05b47121b65fe26650c6f1fa064"
+        ]
+      },
+      {
+        "layer": 3,
+        "instances": 23,
+        "seed": 3697693665,
+        "profile": "c6eb72741ec668548583520a19ba9bada68ae7f5d1036c20753bbc28587adbf3",
+        "vertices": 3250,
+        "triangles": 6496,
+        "index": "241ea788028ca7bdfac6b8f86d93a7b0f7a178bae2e341558f638aab25929e34",
+        "attributes": "33cbd6501cddbae11f9157b37431ef717a0f0bdaf365b8e99a818168a8cb391c",
+        "morph": "ef2706eb30358309eebf4ccf6401b94375a12c816b26b9e6e7c0e14b32be83b5",
+        "stages": [
+          "425e100c337cba5361befb5829e65d6a9521eac55bbdfc9f1fea3bfcb95fa426",
+          "486683ec3457d35dc5ae88e0305598852728471a52eb6b6427f988aad61b247d",
+          "b477af73dd10616781f84e3a34aa9be7fe6f7d8f4b69446e785754ab9ff68295"
+        ]
+      },
+      {
+        "layer": 4,
+        "instances": 22,
+        "seed": 3697693792,
+        "profile": "407b70a5f659abfd6a9a10f1b57755d161bbfba28be7078f6a8c1dd15d5be417",
+        "vertices": 3250,
+        "triangles": 6496,
+        "index": "241ea788028ca7bdfac6b8f86d93a7b0f7a178bae2e341558f638aab25929e34",
+        "attributes": "7b809ebbfcbe4cccfc5a1673d9fa2815fe3caa1b3de9e7f8ef1105e2b8ebc442",
+        "morph": "c5693d9940c7c0d1a3d055cd8c1e18439cc4da81ab14765fe9c44a49980747ce",
+        "stages": [
+          "f7fa7ec9dd837846ef2db8bde0eda3b6bc7cb7eff79dd41cbcaff26580381c43",
+          "615eb460d2e3884a80361a0f8f9303135b4c6941ae638c46ef245ff75da64e03",
+          "506edb2d7009349aa5ad65deae1228bbfe577d30d2ff5eaec02bbc5d51e628e7"
+        ]
+      },
+      {
+        "layer": 5,
+        "instances": 21,
+        "seed": 3697693919,
+        "profile": "fdee6957e2cf02908848b92da4337c2b22c1bc528e14e673062b0712d64e05bc",
+        "vertices": 3250,
+        "triangles": 6496,
+        "index": "241ea788028ca7bdfac6b8f86d93a7b0f7a178bae2e341558f638aab25929e34",
+        "attributes": "e3503619f1d6843a029efa4dc990280ff1a4e0de72f0f3755228aee758696f30",
+        "morph": "aa5d9906e57a1d665e08c7b0c333836fc532dcec512df337dd26565f0c1883eb",
+        "stages": [
+          "57283ed482e63997298caa102ef26d060305a9ec31c4b8d03e2c3913134af601",
+          "4864e2607bddead75baa51ce4df3f666c47f0f260da1774efeb08c6d7536d4bc",
+          "0e074b8a291cdee5c1511a563cc7c09159b05611fe6fbb3f02c19a382cc9b02e"
+        ]
+      },
+      {
+        "layer": 6,
+        "instances": 20,
+        "seed": 3697694046,
+        "profile": "0973ead83bf92d088a16ea7eaab70a6e8806773fec10e606ce1d93ce251a7287",
+        "vertices": 3380,
+        "triangles": 6756,
+        "index": "02d75aa6dce2c10a395cd5e8062eafc3d33fcb6c3d3642c3c04c29c35501ce72",
+        "attributes": "d58c38add0e7edea1a8541ee7c17ab0c1c19f8c862c9cbb988f35d3132b5746f",
+        "morph": "8b761793261cc705f66d4d15adc841edd2d688a789e3d7d568997b5b3d37cdda",
+        "stages": [
+          "b242e511d1d88f6c03b1911971418e2aa17c54e66ee4590df2e690b0f6ffd56b",
+          "67f30ed228335ab2ce4e91c81d9cbb687325989bd4b330b88c66eac6138f8217",
+          "07d573ab506b7cefba62806cb8c964ae6e92230f4a69fb9383a93f31d9625c4d"
+        ]
+      },
+      {
+        "layer": 7,
+        "instances": 19,
+        "seed": 3697694173,
+        "profile": "f00f8e8423b9ac45834dfb314ecb8b7a6dd7428da7e7f943fabab69bf5592e56",
+        "vertices": 3380,
+        "triangles": 6756,
+        "index": "02d75aa6dce2c10a395cd5e8062eafc3d33fcb6c3d3642c3c04c29c35501ce72",
+        "attributes": "570061655b61d421d4ef38b490bf54608ab74a629dd25f6769cab742154211ff",
+        "morph": "8b594f71aa00a5b67140b86fbd5eb7f545fa44ec6435c47d1cfb2b13882c098c",
+        "stages": [
+          "8735c417e0fc559ad5eed576f51acad70777f77efc5e03a72b84e37d1de83502",
+          "3c7d66106f8d9d0e3e9a9195c4642393de133ba599ca0569ea27928dc930d389",
+          "9fda65b779c008b0dcbc0e7de35e5fb041c3acc927b5507a032387b14df6a356"
+        ]
+      },
+      {
+        "layer": 8,
+        "instances": 18,
+        "seed": 3697694300,
+        "profile": "d1bc42bb5cb153f73485f9e490d7b97594896d70e83161f60a774fd5c6a10f4f",
+        "vertices": 3380,
+        "triangles": 6756,
+        "index": "02d75aa6dce2c10a395cd5e8062eafc3d33fcb6c3d3642c3c04c29c35501ce72",
+        "attributes": "33326a2265c475f5ea542d4565fbfe20a91f63727d6878fce8697748e730c15a",
+        "morph": "7f302cd2a6f1ac3c384cb998d714be98f13271ae1ca47faf0aca15d8da9c72f3",
+        "stages": [
+          "8b1122dcb2dc916e5d6dd3c01b17beec271c36b371ec779a0b22fd1ff90c4fb5",
+          "23febca2ebd530347968904ec57b74c838f718a014973bbc695f10bfb315b26a",
+          "17e6d02684f2ea6e04f35d8713e76bdd4a93f66bb3aca2e76eb805f07a40d67f"
+        ]
+      },
+      {
+        "layer": 9,
+        "instances": 17,
+        "seed": 3697694427,
+        "profile": "1fdfcef97c956b25f66bb03e24c1af56fb2a8bdc2a8baecc662afb7c93736120",
+        "vertices": 3380,
+        "triangles": 6756,
+        "index": "02d75aa6dce2c10a395cd5e8062eafc3d33fcb6c3d3642c3c04c29c35501ce72",
+        "attributes": "4429404817088b919e7848eb1cd09090a2ab405d7d5329b8a4878e20e2a1c8d4",
+        "morph": "ba4c3ed13c4271ffe307a8fadb46145f2647b3bb023f3467392022d2e01934c4",
+        "stages": [
+          "d6a0f45e6bd9fe43f3e4d437d13aeb3f0690845176a5f262d1a35cf4b541bdf6",
+          "a8cfcb60f20cc864a83a97d490f4841f8e249602831a50b2b4e42cccfd37a719",
+          "b7612a6a5b723a74b94c785996111b0baa7b69ef94e786396d7adaf4a72cf376"
+        ]
+      },
+      {
+        "layer": 10,
+        "instances": 16,
+        "seed": 3697694554,
+        "profile": "e0b38f71810aac9c49ffd9e3824ee5563b033971d66393d36ef1a0d92cc60a79",
+        "vertices": 3380,
+        "triangles": 6756,
+        "index": "02d75aa6dce2c10a395cd5e8062eafc3d33fcb6c3d3642c3c04c29c35501ce72",
+        "attributes": "62f1ba6ecfb1edaab7e41ad8544c0ccd62b1bcedc4208a88b9ca120100430433",
+        "morph": "786d1aa409c7bb46006ba706a949df2c87d9cf5bfc810a340c4535218fec9ac8",
+        "stages": [
+          "4f0ab8ac137aa9c5dbbe4edebe2627ff52b871c328bd8b2b15f3df5f14123d61",
+          "2169a5aa21c1e4d34c3780f6455ae40d4d9b418d7e05d332b6d81c3734ca682b",
+          "adf160c8cf5634d816fb865e5c8797238b44e8cb4091681ac8406240e7d1e076"
+        ]
+      }
+    ],
+    "dahlia": [
+      {
+        "layer": 0,
+        "instances": 27,
+        "seed": 159919728,
+        "profile": "b1d8ae5faab8824ccf300f3ed47db8a6195dfcf32eaaf04fe219eb47051b8bd0",
+        "vertices": 2990,
+        "triangles": 5976,
+        "index": "5a3fe30bf050adc8eb92e8f34c440a08ba3ef8e986ce9844878ff7ed2cb4567e",
+        "attributes": "6b4bc4f5b3b537cf86933ef3d456fecbe697c978186cb5fc4c37eae2b1964029",
+        "morph": "c56dc21b9fd0c0d132ff4061f3ee6e251aa69f4e75652619c7541d523c5ac020",
+        "stages": [
+          "cf28dd00e71f97d7f5ccd42ec6150843e7f532e206972851db270f9e1fcab741",
+          "5ef9ba3c89d4894da94529a5ca88d1a387065aa64e9c701f737e776269a90dc0",
+          "bfc85d89f065ded52d705d8e4de50fc970261eb1a133ff9c8d13bb552f5997ec"
+        ]
+      },
+      {
+        "layer": 1,
+        "instances": 26,
+        "seed": 159919855,
+        "profile": "856e97dc594381d11826c47140145361b1116ad2d8ae68c4ddd628b978ec4c08",
+        "vertices": 2990,
+        "triangles": 5976,
+        "index": "5a3fe30bf050adc8eb92e8f34c440a08ba3ef8e986ce9844878ff7ed2cb4567e",
+        "attributes": "34a062386ddd8e4ffc946a141864cac9f9d35a94bbd01fee4717236504b857c7",
+        "morph": "7ccaa021523961e76dde4f1855b5c69d5c343f32dc41e439a1be85659f9024ed",
+        "stages": [
+          "a5d6306fc768390818928574a88cc8677e46333342972405c51a0fa05f39f28a",
+          "d873df93a7a390ba9f0d3e0406870fb1a123a3784c951aa0b8fc3f6da0b9a1a4",
+          "81c383f88e542d6fd43c06aea6ac8458b2e52bc3016fee29327d3fa4991d3ec1"
+        ]
+      },
+      {
+        "layer": 2,
+        "instances": 25,
+        "seed": 159919982,
+        "profile": "d0c717d2d4ee73f4c721e419172246986abd2323ac1049b16d5330db81ac8458",
+        "vertices": 2990,
+        "triangles": 5976,
+        "index": "5a3fe30bf050adc8eb92e8f34c440a08ba3ef8e986ce9844878ff7ed2cb4567e",
+        "attributes": "5ee4877cc55c2c82f094506ea2cbacf785f26e96440fa706d1d9d252b8ca3485",
+        "morph": "ece8b21f07a510b8e003561fdd77a1156d792c9d7d5633895c40fc6482c46395",
+        "stages": [
+          "9770861998aa336226040149fe6516fe86c1b26b0d2a9bfa94e15b312e7f4252",
+          "0e35cbc0ba8c10fb8d7f98d8f4f3a28d30037abfce6e44485327b6254e51b62b",
+          "5649fa7d5da65d27a3ff9c3d9d07ca7fe62bc5729ff05c6e5500952fd0df0cd4"
+        ]
+      },
+      {
+        "layer": 3,
+        "instances": 24,
+        "seed": 159920109,
+        "profile": "3620d857155361d7b3ab561c7c02f295cf647a5ba6f77e77798b75a9dc30ebf1",
+        "vertices": 3120,
+        "triangles": 6236,
+        "index": "700a3c90449a49e7d9aa37e2ba4ab6c3b0d4f361a503500612327592f8f1b100",
+        "attributes": "154812a8a2defdc82b2f1ac03b57d9a14f6da818d857ef099bc5a17f88a79cd8",
+        "morph": "1d656be2d3da690becd708bcbc310b246904a20c2097c01e0ef87b3566df980c",
+        "stages": [
+          "1d19787c75882866190b2841501baf5b94fd568a46ac0643a2d462b439c98920",
+          "331bfe651e147336246f753c4f0350a6385c25fd52a89e0a75ee742a78cb1dee",
+          "a5c388a2fb605d056a24c9d2513078f1c2739e026d4e678a51fac1820f6111d8"
+        ]
+      },
+      {
+        "layer": 4,
+        "instances": 23,
+        "seed": 159920236,
+        "profile": "750c35bb1a1316b2a9547aa462fb04c9717496a04981049b33eaf5b541194c5b",
+        "vertices": 3120,
+        "triangles": 6236,
+        "index": "700a3c90449a49e7d9aa37e2ba4ab6c3b0d4f361a503500612327592f8f1b100",
+        "attributes": "874276d7feb402fa5e9f8145d1983e518580713ef218f21eb00806a055c88cb5",
+        "morph": "5fd5a2f9dedd3c3fc417b442ef8ff89a7d843e712fad1ea9511d3e1e76cb4682",
+        "stages": [
+          "ccd8bde3c97b64c0a299b87cb1f76858196871c099434b024572f159691f2b08",
+          "7fe325587ca30278b6f57295670018892b45d53de2265bb9fbc515b4aff02102",
+          "1a4714533683cfa032c11ddcfdfae07b6ad9608d58532404951f6c85d32b9a68"
+        ]
+      },
+      {
+        "layer": 5,
+        "instances": 22,
+        "seed": 159920363,
+        "profile": "d5dc40c589c3083345029efe8ba59b3bf492ed8ef6b914b3049d7ed6946e3a98",
+        "vertices": 3120,
+        "triangles": 6236,
+        "index": "700a3c90449a49e7d9aa37e2ba4ab6c3b0d4f361a503500612327592f8f1b100",
+        "attributes": "75ee5d52da8e24b3fc08b3467b58240cfcd95a12433b39e8784fb65530c727c4",
+        "morph": "d3521f4ee1caeef624148ed51756b01ddaf5cd2c017d786343da1b32d32243b5",
+        "stages": [
+          "7a1fd9bf8cb855760bde3d2650df65c5622d093bb6421642db515b8a7d8659d5",
+          "d429347f29499fb55617cb008f98f60f8ae8a37c25e2716a9428aeae8ad0114b",
+          "40e778180c5681e2f6d47b517eb83452eed47ddab5d46453f16b9606ae39f15c"
+        ]
+      },
+      {
+        "layer": 6,
+        "instances": 21,
+        "seed": 159920490,
+        "profile": "e6664d8c0013acbb801356007c7e60bb2ab33bfde6dc9b87a0647670d24bc143",
+        "vertices": 3120,
+        "triangles": 6236,
+        "index": "700a3c90449a49e7d9aa37e2ba4ab6c3b0d4f361a503500612327592f8f1b100",
+        "attributes": "3b056d654981799870bb78653cd5d17fdd91f8cc87c49b0ef1478a0c73861e3d",
+        "morph": "216335ef2b60d1ef3fa0eb7a6780df96735730da2ab6dc08ba4c5e7bdc13e293",
+        "stages": [
+          "b8be0273ffc40c351cd73cd5fe24046d2982de49c65ad678f5dc416574d3b7ea",
+          "4f7675c9b1897d824dafa9949e83ad6ef95ec0db4623a2828561b74104735261",
+          "b32263d131ec0347164bcb311cfb6cee0795ddbefc3597066660904474ccd332"
+        ]
+      },
+      {
+        "layer": 7,
+        "instances": 20,
+        "seed": 159920617,
+        "profile": "d02ddf1487ca5847586e42db63b9d3d4c320908ef87dde1d5d3ef73f8ddcd9f0",
+        "vertices": 3120,
+        "triangles": 6236,
+        "index": "700a3c90449a49e7d9aa37e2ba4ab6c3b0d4f361a503500612327592f8f1b100",
+        "attributes": "8a1f782b9a1515a7b6bbb07ed036076646b46a5c319c4621077b1ef76bc84f28",
+        "morph": "c406cec0eb9b68e0cc3a10551cdfd3c64fe58b08642307cc9dcb1f596861282d",
+        "stages": [
+          "ee9817047226705c2659235fe4f11dba65b2476fb158cc73b0bd0b8f140dcf0c",
+          "7edcdb52cd076138b41e40024ae0bc10a6bd2af3cdefbd3acc4f8274ab40f08f",
+          "5a0a3733f6dcc211c57c634b1ce8b97d8b4e1390d0fabc83ab0f7bd2b2cdee1a"
+        ]
+      },
+      {
+        "layer": 8,
+        "instances": 19,
+        "seed": 159920744,
+        "profile": "a971cebc588815d4114ab0ebd9ba4cbad928e7254a76b1afe23707dcc33eb731",
+        "vertices": 3120,
+        "triangles": 6236,
+        "index": "700a3c90449a49e7d9aa37e2ba4ab6c3b0d4f361a503500612327592f8f1b100",
+        "attributes": "402c13d6bd9748d46b3afc764fbb7ae2e9cd4de7f3c9b8abf233bd1e1b6a0858",
+        "morph": "824fca2f74ed94dde09fa935dab5cbf53a5003474211f74c63e8678b35608990",
+        "stages": [
+          "28460dbd1be345f6eaebf851244f50da99a570c52c1ef2085e62bc9a7c49e342",
+          "95aea679df1864b1bd5e96c072f9e03c39648b002e491677f80d47851bffef95",
+          "7ea736aa5ec44e1a89736686697d5f6a93c7fb84d59c2767b462dd9a16175596"
+        ]
+      },
+      {
+        "layer": 9,
+        "instances": 18,
+        "seed": 159920871,
+        "profile": "a3129950f371495d58850f1f11d67fea10ba5f92eacb99e9144c7a7aeb8623b1",
+        "vertices": 3250,
+        "triangles": 6496,
+        "index": "241ea788028ca7bdfac6b8f86d93a7b0f7a178bae2e341558f638aab25929e34",
+        "attributes": "560135ac4b051219bdf4ef849c473500686232b6e274331fa70bca44d8908b0b",
+        "morph": "6b8099c1498447c1215a476e2fb63524d8d3b0e598d1106fcf18a682cb101e97",
+        "stages": [
+          "bffa6bb13dab3ded11860b2117e92ebc8bbdfc1813dbb117251c4e3e5405809c",
+          "ade0eb1656f5c2b7874b5c84e0fb9f05d5dea77581b42ef452823fed3ce39ae7",
+          "f1eef2a9e1f365aef1691a78cc235ff11b42e20f902a18d89346267931357345"
+        ]
+      },
+      {
+        "layer": 10,
+        "instances": 17,
+        "seed": 159920998,
+        "profile": "687bd78e7748c1662235f98135e8efaf7c6f3bcae517ba97f28b737c6712e7a1",
+        "vertices": 3250,
+        "triangles": 6496,
+        "index": "241ea788028ca7bdfac6b8f86d93a7b0f7a178bae2e341558f638aab25929e34",
+        "attributes": "c4b57e2ee16b22a46f6747eb7fa81aed9d2e60995e06eaaa243b254428aca1e3",
+        "morph": "6b6d4ef884cd636dcfea5711d63d5d8e139b28fbc4af20e571a916d891ffcc54",
+        "stages": [
+          "3b8932875faaa5661285c66b54e82b5a92471bd46e3efb94ed7070c91dd363cc",
+          "6cde99a0938d75fa548821d74d04a73b0c5cf2a1241cd99c36b53e54704b79c2",
+          "900fb385070e1c80482051908278aff3b6b08af604fd60d4797480f017b83e52"
+        ]
+      },
+      {
+        "layer": 11,
+        "instances": 16,
+        "seed": 159921125,
+        "profile": "685a2f66b7d6a3baa766d8575ce9f7d5c56ac2e805c8e9fb0fcbef8c5ae372a8",
+        "vertices": 3380,
+        "triangles": 6756,
+        "index": "02d75aa6dce2c10a395cd5e8062eafc3d33fcb6c3d3642c3c04c29c35501ce72",
+        "attributes": "6c9e75e244b669c5c83e979f49cdc758d30a3f5db4b953a9b8b4676fb0531998",
+        "morph": "fc666c1273e2384c853cd5a34b50b9181e39ba9e1fafa57c37b6c76e7eee9a49",
+        "stages": [
+          "c31a1d3995a2f0cdbd99f9048ba80806a92d803eec3dd53b490127d6d223dc11",
+          "0ed0d8ab48667ef71395d56916067ae60577da770363b6efc2dff09c1867d3e0",
+          "423353c54e9ed86c2d0bf9d1cf39ff662017debc0cff6c3a6afd61230fa862b3"
+        ]
+      },
+      {
+        "layer": 12,
+        "instances": 15,
+        "seed": 159921252,
+        "profile": "8b44f2174c0e3877e8e5551a9fd5983f768d617f01a6f0748b5316e6cdb394e5",
+        "vertices": 3510,
+        "triangles": 7016,
+        "index": "680d5df0e6a5972c9997ae028fc5a99f0c7128b140bf5985f180ab8829debc8c",
+        "attributes": "e76cc16ba6e47594ebbed4940ecb981577126d72fdaeaa89f7fde1d1d37c5850",
+        "morph": "3aac7f2906c73357315bb20b2131bf8e1630ddd1af4b067a642bf68dc0197002",
+        "stages": [
+          "e89e162824d5ff37dee93488f8071657346a04ff9b4888ea94d8f2166cf88eb1",
+          "850e0c671848b5c5aa2002480e4c0c4e5e44405fb014b439d4612c1fd4c2b0da",
+          "34e03d7568fb86f1659abb7ba49c3600d804d273a95a76bed9b1fc458379b4f8"
+        ]
+      }
+    ],
+    "chrysanthemum": [
+      {
+        "layer": 0,
+        "instances": 30,
+        "seed": 3378990395,
+        "profile": "38724d7869ec1265662c0cf506ec6f0c20bd8ffd5496eb97a1b048853fcf7205",
+        "vertices": 1950,
+        "triangles": 3896,
+        "index": "9e3d60ad7dfbc699068b443f27d6b0162b15bdfe88be9673621f3c60d050dfdf",
+        "attributes": "ed91bfc4f273561cf926bc15c1f6b5d5928d8f3076d886303e05a379d639a368",
+        "morph": "8645d2f00e1ac16a897942de9b6eb9773d2663f15e40228365d30945f8545457",
+        "stages": [
+          "95f80b46e58c5c459d65a71bb0e9ac992a06d5a0ef0073183ee7cb045769c9e7",
+          "7b71b1f2ba100a865028c68b14d66b60a74d87c0ab2150bb933c0b3245944a9b",
+          "f59a66308d2fd27c9d847e3826f12d4ca3fb5a1847c107c59116d920ca27a18f"
+        ]
+      },
+      {
+        "layer": 1,
+        "instances": 29,
+        "seed": 3378990522,
+        "profile": "71e78c26da46b26429c368dead4c56e4164eea7b3829738d14371921a8ddefdc",
+        "vertices": 1950,
+        "triangles": 3896,
+        "index": "9e3d60ad7dfbc699068b443f27d6b0162b15bdfe88be9673621f3c60d050dfdf",
+        "attributes": "7269a60a3b0ceab6be652abf541d6efd506eca4d4c7cb67986c87e8dfd5b2b4c",
+        "morph": "2cd32996c0af1d4c1483f72eced92c5e3b320b2dea3e7cb76ab79842666e98d0",
+        "stages": [
+          "d066d1dbd8c5514c437f6d5ba14c23b10c37a748ffab106536aef27ce6f3b027",
+          "a498cc60834450d5b78480af107f19df900e30af50d820b73f3d2881a75c16e7",
+          "8207a83a5800d78de22afc49832c15a5e856fd36ff0a32df369226699ec0ac7f"
+        ]
+      },
+      {
+        "layer": 2,
+        "instances": 28,
+        "seed": 3378990649,
+        "profile": "8445e51f384640e297e8d9eae94ebe2f303eed6331a79ff4aa735e289f424d11",
+        "vertices": 1950,
+        "triangles": 3896,
+        "index": "9e3d60ad7dfbc699068b443f27d6b0162b15bdfe88be9673621f3c60d050dfdf",
+        "attributes": "ea2593780c1ec9d7579f9de564da565504d470864f573e1563ca60847d9b9c9c",
+        "morph": "a91ba4d59a944c693730c9a2b22b375e02a16b749c3801771c05e2b657fb563a",
+        "stages": [
+          "3bf0f4eabcbe365e51b7ce110f914bee43049552454f002543472f9b53a75fc1",
+          "0ad2ca0edd8f978267f86e07d8edff3b17d534f402dbb92595ee696cf4cbb900",
+          "8446ec5ccd40be4f128403b47f58311d9e0acb31dc9bd1bb4b2f42ced772bf95"
+        ]
+      },
+      {
+        "layer": 3,
+        "instances": 27,
+        "seed": 3378990776,
+        "profile": "5eef928f8a68fafa797b2bb315ba604a245b4db678910ad29d062f0b5fbe9047",
+        "vertices": 1950,
+        "triangles": 3896,
+        "index": "9e3d60ad7dfbc699068b443f27d6b0162b15bdfe88be9673621f3c60d050dfdf",
+        "attributes": "ef6c67d8395639108a99c7c1a04a3a3bedaa1a057097a53ef845b42fea3f6f0b",
+        "morph": "bba47da7eabfa8a91c0afbcc9096eb4c6e8809dc0f2505dcb85283d21256d037",
+        "stages": [
+          "7202e6417001113a754a7b8f2dd5098f90be52bf2795905a09a542ca7af9b7a6",
+          "f6911e4be054c41220f180166b14dd627d7cb978060a14afe9d412a78fbf1930",
+          "592710b60afbd0c9739f45c1bd52c85f0fcf00de90c6d4787442f0c0c180df73"
+        ]
+      },
+      {
+        "layer": 4,
+        "instances": 26,
+        "seed": 3378990903,
+        "profile": "efedb87fa1275ac5cbde71cc5249eabd097b7fed5e1781a90d7cb1a38a914c62",
+        "vertices": 1950,
+        "triangles": 3896,
+        "index": "9e3d60ad7dfbc699068b443f27d6b0162b15bdfe88be9673621f3c60d050dfdf",
+        "attributes": "d952b85d02385bb5d073cf2453c6b4d4b292db002c2600635a57283bfb6ff039",
+        "morph": "bb5a74c48982ff79507269e941033d95ce76941de7d6fceb394a0716c3879ca6",
+        "stages": [
+          "6b334abfd7906013044533ed42e30259514c10765f6a25f7a9c0b5f5149f9009",
+          "5a4dc578775152ab12d24ce674e117594e66bc91c5ba001064d9c1563cc306a1",
+          "622a2ae552c2c95d09d2e2f04a797b75e9dcd94d3c8292e5000b430baf923408"
+        ]
+      },
+      {
+        "layer": 5,
+        "instances": 25,
+        "seed": 3378991030,
+        "profile": "7cdface725f9133415220f24bb5b7680bcff1c6bea38eefc0537f7b38f614fd2",
+        "vertices": 2080,
+        "triangles": 4156,
+        "index": "2497822e2e8cd7e103dfd09a45f593f4ef8f257d70abc85998b3554bbd130767",
+        "attributes": "48f9a8912a7cf2f6c2ec77ed18d052b3160baa49809f9a66057c38a3d69ead87",
+        "morph": "82b72067aea5cbd0e2f6885064a32f1ab9a457785540f28c77e2f8eaa9930f87",
+        "stages": [
+          "3ae2c370a90211246d86f96c43f46098f3d7efbc57338db871ed1e040c931040",
+          "5026a0e2c8790e35aa8783052b78bc590b9c3edc0e4f1c053959024029cb7228",
+          "ad4d583999a0224c16adc6821ed0d3b5156c1b89e8b06c321f38d088aec02fbd"
+        ]
+      },
+      {
+        "layer": 6,
+        "instances": 24,
+        "seed": 3378991157,
+        "profile": "05af9401eb85f49da3ce77d3fa5e34e13edf6e891d2373f320ecf56ba0bbc529",
+        "vertices": 2080,
+        "triangles": 4156,
+        "index": "2497822e2e8cd7e103dfd09a45f593f4ef8f257d70abc85998b3554bbd130767",
+        "attributes": "d8b16be1d7681330aca06866e16226aef6b840cfd6707a47811f8c4e2f55694c",
+        "morph": "7110f143840b85f0bda846bf51296c8ea6916f26ec7983ab42aa3670c6d9d1a4",
+        "stages": [
+          "44e5e7a63cabfdacd6b700c3fd7b59da7c120c583f5ae2854645a619e60f3d40",
+          "3c062cd176f6716e93448fe8f47d53ef58fd2b68bf250a54ea42fec2fa47ebcb",
+          "3ff6dd6bbcd967a2d999a954e42b532d82a34b48a98c555d220ef68622b1cbf4"
+        ]
+      },
+      {
+        "layer": 7,
+        "instances": 23,
+        "seed": 3378991284,
+        "profile": "6c54f704079229f3f0413503bf6cfe3660e5aa71e3903075ef76a20fa8af533a",
+        "vertices": 2080,
+        "triangles": 4156,
+        "index": "2497822e2e8cd7e103dfd09a45f593f4ef8f257d70abc85998b3554bbd130767",
+        "attributes": "569dac795f154987acfeb0b6b654123e25041bd0794257e8d6d64147833eb1b5",
+        "morph": "c7c129cfe5659972160dc237d176c7cf0ea6c360a8c37eb097084360f3616db6",
+        "stages": [
+          "0a311c7399c05087f6ecf43f90a04df2c6734acf30436ae1dce15a3cf7642def",
+          "d563629f79ef6d9a5a4fc9c6f1ada1427044412021cd485cbed1cdb12f009e0d",
+          "46f1d79aba775b65d922562fb191877e4fe230671a8986fa2eecc17fcc34e996"
+        ]
+      },
+      {
+        "layer": 8,
+        "instances": 22,
+        "seed": 3378991411,
+        "profile": "b4bc1bcd0311a19ce0ce96582b0cd06b7b31a9d30a5a5637995b06a3f141c256",
+        "vertices": 2210,
+        "triangles": 4416,
+        "index": "58629b272252d0a903e68295252918aa47beaa7fc4af4266142a4ca78fdb280d",
+        "attributes": "b5c8e075744430dfa4a5935669b5f6a1bd753f333f9be9748284112c9be0a86f",
+        "morph": "efc0670d00e00ed7967500f1b31f0ca90861dc4f83ee6f8c20e88117a4546b6c",
+        "stages": [
+          "aa72b7743578d88a63f7d037c06d1a0db02e17c73ca0a84b64f89b2c40c4579f",
+          "5785f194411cb3c0c3e9e151f991b022152c37815655790f9b61c358610acd37",
+          "3074efe6c0794c107d449a9def9adadaba3bc04d9c8aa35c321968646af4f2a8"
+        ]
+      },
+      {
+        "layer": 9,
+        "instances": 21,
+        "seed": 3378991538,
+        "profile": "7dc6a86465ef3ce017939bb332629219bc806e158231deea4f47236f8d1ce689",
+        "vertices": 2210,
+        "triangles": 4416,
+        "index": "58629b272252d0a903e68295252918aa47beaa7fc4af4266142a4ca78fdb280d",
+        "attributes": "b198eac3929639a74ba30b9ffc1bf247a0eb223eced3c1d1209544760e5c243f",
+        "morph": "79014fa3adba5caa68f4b13bacca3654bb88e4e2f3db0b7d11d6413f5c50c293",
+        "stages": [
+          "f255f39577e127fb112ef8a0a7d818f1be886249826869333b8b187de54e42db",
+          "acb479082a8af289676bc7655c52366fbf0a6a5492b740a5f2944a8d018d5746",
+          "c1d4e68cd0e6e814714993012954febf6af14ba92b566db294e22826685c5623"
+        ]
+      },
+      {
+        "layer": 10,
+        "instances": 20,
+        "seed": 3378991665,
+        "profile": "05f27f63d3640afa86b34ebea157f0a39eb80b4cc6484df763ade17bee0a4a91",
+        "vertices": 2340,
+        "triangles": 4676,
+        "index": "caf669a1bc7f301775542e98406754e8f3597888cc5e9a8fe4467537b7c1e65b",
+        "attributes": "12c3393fbf718d9a2fc7caea5b88f737078747eb448b9c1ad8088eda8966d54e",
+        "morph": "5fab530659483e317ce91c5cc7c2ca65ab191304b140c741f355d062f9bb3abb",
+        "stages": [
+          "893779dc0f5f6072a6767946c40dbd18e6f17644c8cbc4b6ba7c70224551d9e0",
+          "491138a10c11c91d801bbc36e722b9a654a54c45eaa381431e5c49e61dbdef4d",
+          "85388cb945e328ee18649a7d5cb37f8503888a974f8065caee45b6a99985f8d3"
+        ]
+      },
+      {
+        "layer": 11,
+        "instances": 19,
+        "seed": 3378991792,
+        "profile": "db45d7b4ac5189098b7e3130474c9e3e0ebbf65767988ae5f0daa04e9c157da1",
+        "vertices": 2340,
+        "triangles": 4676,
+        "index": "caf669a1bc7f301775542e98406754e8f3597888cc5e9a8fe4467537b7c1e65b",
+        "attributes": "24f6b42a6cb3cf5a781bdb7fa80897000aef2f1288b39b458c33de29edbf6584",
+        "morph": "cbacd50e65176e4413b890d224276b3e4972e318aee6fdb46811ab0188684864",
+        "stages": [
+          "e903ef09cb9482e394991cb8ca5c975b598f16daface6d815de02e8e7f55061d",
+          "d2ef6ef0a5c05b391b358b6a4a3b88cb0e5bc70c8ffa34a330244a2a0815377b",
+          "47cd9a211aed628419d27393bba62623e3f12d4af2b32c36011b6a3767b577ab"
+        ]
+      },
+      {
+        "layer": 12,
+        "instances": 18,
+        "seed": 3378991919,
+        "profile": "5f0084cff65b2edb3d67a9d583b14b2c6082e2a9d5b8d43725df3c0367875121",
+        "vertices": 2470,
+        "triangles": 4936,
+        "index": "feb9095d2ddeb2e15c97e205580be4709692f4ff1a5b02fce48745d48f81d30b",
+        "attributes": "3fd7c01cba9158fc276204b65d87bae8cc15d5f7248160a9ce947afab237fa82",
+        "morph": "ab013268f2629931fcb06530d52b1f99e92e50f3858c440a6da69d2176d78811",
+        "stages": [
+          "ea929a6085f3718d0ab76821d2dc4d9b8f21db6315aaf98b96ef421b2137ae36",
+          "5e9245530a9592e0bd9aaf6bbce6e4ec3f18181049f68ada51547cd65aa2e067",
+          "a1f2ce4e9d3a384d83ef9b1b4bc25db0f58acadd37ed31e65830ec5fe44861ab"
+        ]
+      },
+      {
+        "layer": 13,
+        "instances": 17,
+        "seed": 3378992046,
+        "profile": "430397f0a8eba60c504195bbd4a52e72d97aa3baf2385560850ece52ce7aa865",
+        "vertices": 2730,
+        "triangles": 5456,
+        "index": "03cb311c7e88486ef88d349b76095abb28962b342b76e1555e45eb645e7817db",
+        "attributes": "4d62679028f44f0a7a1cb40af8b5aea147de53029fda6a32a0426ea00633106e",
+        "morph": "1680f785a5639eede3e368828ccbaed8a5592d6b3296cdd233779eece50eacb9",
+        "stages": [
+          "4e9b2b99c749d47bfaea5848d89ff5059b3b06e98f0fa9b8f7a0365e7c111721",
+          "ba9a305e4865661b059b3ab0fa129b0d1a779f428a0f804d37aa3712a1f4fdd8",
+          "671b7d09710286fb2253756174f81de33d36875c5242f41ddb79ad87613185ee"
+        ]
+      }
+    ],
+    "daisy": [
+      {
+        "layer": 0,
+        "instances": 23,
+        "seed": 3934612025,
+        "profile": "b41662876b926062945cc2fbab946778d67f72e90c489db3ed4456f66fe7d542",
+        "vertices": 2860,
+        "triangles": 5716,
+        "index": "c474e0f4d29d2d2ab55506f96d0afb7eedf4f130aa7e6b6f92e057a3b9a2dec0",
+        "attributes": "fc5b62f1bc83b98f05efd7c3e1030cda772aff7f92598f321f3e6f6085159cd7",
+        "morph": "ac385223249f6e9d97d3203b46c2b96b7af09d266b34ac402d16b71bb97a889c",
+        "stages": [
+          "19ff1c067fbbd64ea067ee06633e8e10b35df05fe4a0b87aff56f95941b52f58",
+          "9622c66e16c017cfa310c28798194ea49d025dd418ec47a5b4e8e5aa8756766b",
+          "527916edfa9951be74f36d01dc28a2ac44ad5844fa4b981a1c39618b50ff5a2a"
+        ]
+      },
+      {
+        "layer": 1,
+        "instances": 17,
+        "seed": 3934612152,
+        "profile": "d6ae0daa327cd7756145b963fc707c2c178bd7605f42a4cca53806b6c6b97294",
+        "vertices": 2860,
+        "triangles": 5716,
+        "index": "c474e0f4d29d2d2ab55506f96d0afb7eedf4f130aa7e6b6f92e057a3b9a2dec0",
+        "attributes": "221178563ad3764865c70df7500dd7ee0f2513c6cf968fa92ce1fe3e7b0cf826",
+        "morph": "227ab984977dbc87a844fac050161f4a9f9748bca74f7d88ec246d343492d56f",
+        "stages": [
+          "92f1aa8f5abd8e5c29ab8af98f51f6987431f2d72d6b0dfd0f650881b22351bb",
+          "bf367ac4f04d391b9a135f89d7f2272388874a9c3260bba28b3da2ab2cb3c5d8",
+          "d741745a535c74ac99e34c5daf2a5f7848e652d91cc3cc424d3af936998191b4"
+        ]
+      }
+    ],
+    "sunflower": [
+      {
+        "layer": 0,
+        "instances": 24,
+        "seed": 1324078842,
+        "profile": "bdef0e3b00ac83b5b7dfe7b210d296aea26fc574f971dd5a9d6c552546a34f4e",
+        "vertices": 3120,
+        "triangles": 6236,
+        "index": "700a3c90449a49e7d9aa37e2ba4ab6c3b0d4f361a503500612327592f8f1b100",
+        "attributes": "a94906edf403da6b6b79cb0e9a5a95f58522d285a0aa58ab2da0f657265d829c",
+        "morph": "69ada8f6fdd444c5ffe55e5e4e6d21c797a03d6fd87ece68f3f2cb87132b669b",
+        "stages": [
+          "1673471961f26167f5dab081acc5c13481efbcc260ed26d5a3b6d786ac89615d",
+          "35038ce6d06266185aaac3af569e392e2ebd500f51f1b3cc8b1b859b529f2b3d",
+          "361959d6826651fdcb939130b99f2c74cacccbee038b8867d097af1446dd45d4"
+        ]
+      },
+      {
+        "layer": 1,
+        "instances": 21,
+        "seed": 1324078969,
+        "profile": "faebee48491dc7dbfe259292683ca51e1604d9b8e58b0a7f07cb838f6898f67b",
+        "vertices": 3380,
+        "triangles": 6756,
+        "index": "02d75aa6dce2c10a395cd5e8062eafc3d33fcb6c3d3642c3c04c29c35501ce72",
+        "attributes": "6f8e3bca651044e1822907aee92319658272142ad9c09e273972b3c22c8866be",
+        "morph": "de7e6cb7d42f716aeda3c61b0cee4fc3c8ac2066e5d6775c0d505af660541331",
+        "stages": [
+          "3d0c54f90def9c59ff6aa72538e9f2f01d19d6b1b241176f745dbccdc933b3a7",
+          "a12c15e19d5e182bcbe675ce518127d2d2c2a437edceebe0716d2b8e7064f2bd",
+          "735e203dfa6ac2d9a5b146b73de6ccfc5184e93084ee48ea12afab91a2c77396"
+        ]
+      },
+      {
+        "layer": 2,
+        "instances": 14,
+        "seed": 1324079096,
+        "profile": "184b982703157d39722ad622697f5e56593377083ddf85fe1f04e15ad4f1a7d2",
+        "vertices": 3900,
+        "triangles": 7796,
+        "index": "8514edfc10e778946232f35a774187c6c7a0b223ea29a7bd2da12d1be6f923cd",
+        "attributes": "f9ac749ce4b39cc5fcb8c54e11c171306ff4ffc6b195ac7e817263fcd2f4feac",
+        "morph": "57bf2e3ec2bd016c9efb08021a4573db06aad65e50cb7e0213bb0bc3412dc8f8",
+        "stages": [
+          "ac6f31f182c151e3df1e309299f52fbce198383a0d6e3300ab17badbbf0eabd2",
+          "e973dc6f5d63eb86ed4aae3e895d3a5faf72aa7dbbcc56b41d2e887cc5221eb3",
+          "2e91e251d3adf6ac4f4c162ab419eae86bd7bbb0096d276ad1cb4a751eabc703"
+        ]
+      }
+    ]
+  }
+}

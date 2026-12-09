@@ -1,0 +1,82 @@
+{
+  "frozen": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "node": "v24.22.3",
+  "three": "0.185.0",
+  "tsx": "4.23.13",
+  "quality": "high",
+  "corolla": {
+    "position": {
+      "type": "Float32Array",
+      "count": 17080,
+      "itemSize": 3,
+      "sha256": "28785f8287068d00f5e1c14d674cd9fbb7667b1078de9a025edad53431152dbe"
+    },
+    "normal": {
+      "type": "Float32Array",
+      "count": 17080,
+      "itemSize": 3,
+      "sha256": "76301af0683ea286aa7c1c9537e63e9b3728ff11a2250ddf2453e8014a366371"
+    },
+    "index": {
+      "type": "Uint16Array",
+      "count": 102480,
+      "itemSize": 1,
+      "sha256": "cd00a7e5ec67980af47d3c8208c604015e625d71ae461e1a9ebd86f72036d48a"
+    },
+    "morphTargetsRelative": false,
+    "target0": {
+      "position": {
+        "type": "Float32Array",
+        "count": 17080,
+        "itemSize": 3,
+        "sha256": "1ecd40cdd3c694a43ea0737a808b8ba7a635e80c7c28c60c87d414d8b6ba72ee"
+      },
+      "normal": {
+        "type": "Float32Array",
+        "count": 17080,
+        "itemSize": 3,
+        "sha256": "2bd3d67a3030baa99792881ef10ae25d403d758a87ec736014777d5969db73ca"
+      }
+    },
+    "phases": [
+      {
+        "bloom": 0,
+        "influence": 1,
+        "maxRadius": 0.1919071554901387,
+        "sha256": "1ecd40cdd3c694a43ea0737a808b8ba7a635e80c7c28c60c87d414d8b6ba72ee"
+      },
+      {
+        "bloom": 0.5,
+        "influence": 0.5254244929952161,
+        "maxRadius": 0.549381748678367,
+        "sha256": "2a85a44ef6a47bc9483dcd95017f73479409462db79d0553f2bff9285fa25079"
+      },
+      {
+        "bloom": 1,
+        "influence": 0,
+        "maxRadius": 1.1633319719478803,
+        "sha256": "28785f8287068d00f5e1c14d674cd9fbb7667b1078de9a025edad53431152dbe"
+      }
+    ]
+  },
+  "reproductiveOrgans": {
+    "position": {
+      "type": "Float32Array",
+      "count": 6040,
+      "itemSize": 3,
+      "sha256": "1ee9e8024b6544f1df4af2373c756337762974f4f27f8c24db4802a5d012161e"
+    },
+    "normal": {
+      "type": "Float32Array",
+      "count": 6040,
+      "itemSize": 3,
+      "sha256": "a77094dfe1fbba16e6a02d30c860ccd08ee3db2394bb43f32e0ca16095fcd1c6"
+    },
+    "index": {
+      "type": "Uint16Array",
+      "count": 36000,
+      "itemSize": 1,
+      "sha256": "e9b98221b02dba3410afda16370336f3e18eb19123164c61fc64470ffbb62c6f"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "pending",
+  "gate": "#56 / M0",
+  "draftChecks": [
+    "unique synthetic IDs and resolvable carrier references",
+    "stable ordinal order under permutation",
+    "inverse head translation within 1e-12 m",
+    "JSON round trip"
+  ],
+  "implementationTests": "not-run",
+  "independentReview": "pending",
+  "adapterParity": "not-run",
+  "importBoundary": "not-run",
+  "gpu": "not-run",
+  "playwright": "not-run",
+  "acceptance": "not assessed"
+}

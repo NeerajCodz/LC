@@ -1,0 +1,41 @@
+// SHA-256 of unchanged Git objects at frozen 6c3604f; never generated at test time.
+export const hashes: Record<string, string> = {
+  "components/flowers/rose/Rose.tsx":
+    "e6c371530f023b02d9e8a42793a806522e20b11c4e264dcd7bead7cc1cb89054",
+  "components/flowers/rose/roseStructure.ts":
+    "b0bebc188406f563933379420922d70a239135805c186786751221a273164e02",
+  "components/flowers/FlowerPlant.tsx":
+    "4ad32b088aaf18b7302281d7bf41bfd6e545b3527e8822e42ab74b168459b83f",
+  "components/flowers/FlowerInteraction.tsx":
+    "6578b5064dd0b718d34df3619b35e263f3d7a926ffa1929ac1531dbd32cb2977",
+  "components/flowers/PetalWhorl.tsx":
+    "f13a3891d320d1ddd0d737ce07460dfad248a152394c20d14c229c6bf1492626",
+  "components/flowers/Stem.tsx":
+    "cb080825e249de7f4b366d5a1424134a074c3621b5e61f096c83d866df10353f",
+  "components/flowers/LeafSprig.tsx":
+    "d90ac06f5731a2ff3007d7ae4d728475a771f0b2b63277ff57514d4b35c1ce02",
+  "components/flowers/Calyx.tsx":
+    "5101b6be745e195a0392ee7b7a208508dacd136789de8f56332d1476802e8aaa",
+  "components/flowers/FlowerCore.tsx":
+    "c23b793779281c21be4b26a43171f8a51e3eddfbc5614d25481d6e1eee98a7a0",
+  "lib/three/geometry.ts":
+    "7a2f746e46b76fc9e53fcb8d8d89b965255452370018cfa611dd48b0ecb191e6",
+  "lib/three/coreGeometry.ts":
+    "e99ce5232c2c76b5a9bffb0a70669207956eb11d2238fe16062730d2cd9750b4",
+  "lib/three/organicTube.ts":
+    "cf79787a538a3fa220316417dc60c7ee6cb8afa1ad6ea0b4bcf0d535a080ffa8",
+  "lib/three/noise.ts":
+    "d5ace314791867e7f82b1cf489d1fad7708a0f7cf8bae09594cdc7d831e92b14",
+  "lib/three/easing.ts":
+    "7c3b6a185c560c526727d8edd8c92f5793fd4c91bf4bca736b55bd9a783028a8",
+  "lib/flowers/wind.ts":
+    "9bdb7211c382ca629a1c035777ee4058c1b4f68403b5b182254c93e7a285fcb1",
+  "lib/flowers/foliage.ts":
+    "8388f049c9af7ec3b9665902fa3ad9b99951bec6b4044d6e81b3a7451a83a45d",
+  "lib/three/pubescence.ts":
+    "b0fd584027b145293c67471693d56b254131b8a4ef4ec99a71389275fcfd14bc",
+  "lib/three/floralOrgans.ts":
+    "c8bcad6807c61163fd23a272884774cac1d28b74c257da49ff3a2f5104414ccd",
+  "lib/three/spadixGeometry.ts":
+    "5bf49a5e58e31cf372aa45ac6b13fdbf7a1355b6927fbcdd49fbf98d1921da0f",
+};

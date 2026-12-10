@@ -1,0 +1,74 @@
+{
+  "schema": "lc-core002-draft-mesh/1",
+  "representation": "synthetic-evaluated-snapshot",
+  "definitionId": "synthetic-example",
+  "organId": "o-21",
+  "instanceId": "fixture-instance-1",
+  "sourceContract": {
+    "pr": 581,
+    "sha": "e65e89348d022281d7c821a9030f7ca08f14e9ef"
+  },
+  "coordinates": {
+    "handedness": "right",
+    "up": "+Y",
+    "front": "+Z",
+    "units": "m",
+    "unitBasis": "synthetic-test-input-not-measured",
+    "matrixStorage": "column-major",
+    "sourceToLocal": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+  },
+  "algorithm": {
+    "id": "synthetic-triangle",
+    "version": 1,
+    "dependencies": []
+  },
+  "buffer": {
+    "byteLength": 102,
+    "byteOrder": "little",
+    "sha256": "5bd03472b38f8fa72287c39aa8b53852acc9bf223f63d5420008c44858bc6503"
+  },
+  "vertexCount": 3,
+  "attributes": {
+    "position": {
+      "type": "float32",
+      "components": 3,
+      "byteOffset": 0,
+      "byteStride": 32,
+      "count": 3
+    },
+    "normal": {
+      "type": "float32",
+      "components": 3,
+      "byteOffset": 12,
+      "byteStride": 32,
+      "count": 3
+    },
+    "uv": {
+      "type": "float32",
+      "components": 2,
+      "byteOffset": 24,
+      "byteStride": 32,
+      "count": 3
+    }
+  },
+  "indices": {
+    "type": "uint16",
+    "components": 1,
+    "byteOffset": 96,
+    "byteStride": 2,
+    "count": 3
+  },
+  "topology": {
+    "primitive": "triangles",
+    "winding": "CCW",
+    "degeneratePolicy": "reject"
+  },
+  "lifecycle": {
+    "kind": "static",
+    "topologyStable": true
+  },
+  "bounds": {
+    "min": [0, 0, 0],
+    "max": [1, 1, 0]
+  }
+}

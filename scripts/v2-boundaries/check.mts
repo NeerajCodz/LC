@@ -16,11 +16,19 @@ export interface Edge {
   specifier: string;
   typeOnly: boolean;
 }
+export interface DeclarationReference {
+  from: string;
+  to: string;
+  symbol: string;
+  line: number;
+  classification: "host" | "standard-library" | "owned" | "opaque";
+}
 export interface Result {
   status: Status;
   resolution: "complete" | "incomplete";
   compilerVersion: string;
   edges: Edge[];
+  declarations: DeclarationReference[];
   violations: Finding[];
   problems: Finding[];
 }
@@ -330,6 +338,7 @@ export function audit(
     resolution: "incomplete",
     compilerVersion: ts.version,
     edges: [],
+    declarations: [],
     violations: [],
     problems: [],
   };
@@ -450,6 +459,11 @@ export function audit(
       host,
     });
     const checker = program.getTypeChecker();
+    // Only this compiler's real default-library files are a portable baseline.
+    // A package with a lib-like filename or a replacement library is not trusted.
+    const libraryDirectory = realpathSync(
+      path.dirname(ts.getDefaultLibFilePath(config.options)),
+    );
     const diagnostics = [
       ...program.getOptionsDiagnostics(),
       ...program.getSyntacticDiagnostics(),
@@ -476,6 +490,16 @@ export function audit(
     >();
     const ambient = new Map<string, { file: string; line: number }[]>();
     const jsxFiles = new Map<string, number>();
+    const declarationGraph = new Map<
+      string,
+      {
+        target: string;
+        symbol: string;
+        line: number;
+        classification: DeclarationReference["classification"];
+        isGlobal: boolean;
+      }[]
+    >();
     function aliased(spec: string): boolean {
       return Object.keys(config.options.paths ?? {}).some((pattern) => {
         const star = pattern.indexOf("*");
@@ -563,7 +587,14 @@ export function audit(
       const globals: { file: string; line: number }[] = [];
       graph.set(file, edges);
       ambient.set(file, globals);
+      const declarationLinks: NonNullable<
+        ReturnType<typeof declarationGraph.get>
+      > = [];
+      const declarationKeys = new Set<string>();
+      const moduleSpecifiers = new Set<ts.Node>();
+      declarationGraph.set(file, declarationLinks);
       function reference(spec: ts.StringLiteralLike, typeOnly: boolean) {
+        moduleSpecifiers.add(spec);
         const line =
           source!.getLineAndCharacterOfPosition(spec.getStart(source)).line + 1;
         const resolved = ts.resolveModuleName(
@@ -719,16 +750,54 @@ export function audit(
             );
         }
         if (ts.isIdentifier(node) || ts.isStringLiteralLike(node)) {
-          const symbol = checker.getSymbolAtLocation(node);
+          const rawSymbol = checker.getSymbolAtLocation(node);
+          const symbol =
+            rawSymbol && rawSymbol.flags & ts.SymbolFlags.Alias
+              ? checker.getAliasedSymbol(rawSymbol)
+              : rawSymbol;
           for (const decl of symbol?.declarations ?? []) {
-            const declarationFile = decl.getSourceFile().fileName;
-            if (hostFile(declarationFile))
-              globals.push({
-                file: declarationFile,
-                line:
-                  source!.getLineAndCharacterOfPosition(node.getStart(source))
-                    .line + 1,
-              });
+            const declarationSource = decl.getSourceFile();
+            const declarationFile = realpathSync(declarationSource.fileName);
+            if (declarationFile === file) continue; // Local names are not ambient dependencies.
+            const line =
+              source!.getLineAndCharacterOfPosition(node.getStart(source))
+                .line + 1;
+            let classification: DeclarationReference["classification"];
+            if (hostFile(declarationFile)) {
+              classification = "host";
+              globals.push({ file: declarationFile, line });
+            } else {
+              // The import graph already accounts for module specifiers. Symbols
+              // used through those imports still retain their declaration provenance.
+              if (moduleSpecifiers.has(node)) continue;
+              if (
+                program.isSourceFileDefaultLibrary(declarationSource) &&
+                inside(libraryDirectory, declarationFile)
+              )
+                classification = "standard-library";
+              else if (owner(declarationFile)) {
+                classification = "owned";
+                queued.push(declarationFile);
+              } else classification = "opaque";
+            }
+            const name = symbol!.getName();
+            const key = JSON.stringify([declarationFile, name, line]);
+            if (declarationKeys.has(key)) continue;
+            declarationKeys.add(key);
+            declarationLinks.push({
+              target: declarationFile,
+              symbol: name,
+              line,
+              classification,
+              isGlobal: !ts.isExternalModule(declarationSource),
+            });
+            result.declarations.push({
+              from: relative(file),
+              to: relative(declarationFile),
+              symbol: name,
+              line,
+              classification,
+            });
           }
         }
         ts.forEachChild(node, visit);
@@ -738,6 +807,23 @@ export function audit(
     if (mode === "policy")
       for (const origin of config.units)
         for (const entry of origin.entries) {
+          // Declaration provenance is not a new public export. Only real import
+          // paths can justify a cross-unit package boundary for a referenced type.
+          const importUnits = new Set([origin.id]);
+          const imports = [entry],
+            importedFiles = new Set<string>();
+          while (imports.length) {
+            const file = imports.shift()!;
+            if (importedFiles.has(file)) continue;
+            importedFiles.add(file);
+            for (const edge of graph.get(file) ?? []) {
+              const unit = owner(edge.target);
+              if (unit) {
+                importUnits.add(unit.id);
+                imports.push(edge.target);
+              }
+            }
+          }
           const pending = [entry],
             seen = new Set<string>();
           while (pending.length) {
@@ -779,6 +865,61 @@ export function audit(
                   `Resolved host declaration reached from taxonomy: ${relative(global.file)}.`,
                   global.line,
                 );
+            for (const declaration of declarationGraph.get(file) ?? []) {
+              if (declaration.classification === "opaque") {
+                finding(
+                  problems,
+                  "opaque-declaration",
+                  file,
+                  `Referenced declaration ${JSON.stringify(declaration.symbol)} in ${relative(declaration.target)} is outside the owned graph and standard libraries; no portability inference.`,
+                  declaration.line,
+                );
+              } else if (declaration.classification === "owned") {
+                const to = owner(declaration.target)!;
+                if (
+                  to.id !== from.id &&
+                  (declaration.isGlobal || !importUnits.has(to.id))
+                )
+                  finding(
+                    problems,
+                    "unproven-declaration-boundary",
+                    file,
+                    "A cross-unit ambient/global declaration is not proven by a public import path.",
+                    declaration.line,
+                  );
+                if (from.role !== "web" && to.role === "web")
+                  finding(
+                    violations,
+                    "package-app-cycle",
+                    file,
+                    "A package/pipeline must not depend back on application declarations.",
+                    declaration.line,
+                  );
+                if (
+                  ["core", "math"].includes(origin.role) &&
+                  ["web", "react", "three", "gpu", "blender"].includes(to.role)
+                )
+                  finding(
+                    violations,
+                    "nonportable-core",
+                    file,
+                    `Host declaration ownership reached from ${origin.id}: ${to.id}.`,
+                    declaration.line,
+                  );
+                if (
+                  origin.role === "taxonomy" &&
+                  ["web", "react", "three", "gpu"].includes(to.role)
+                )
+                  finding(
+                    violations,
+                    "renderer-in-taxonomy",
+                    file,
+                    "Renderer declaration ownership reached from taxonomy.",
+                    declaration.line,
+                  );
+                pending.push(declaration.target);
+              }
+            }
             for (const edge of graph.get(file) ?? []) {
               const to = owner(edge.target),
                 name = packageName(edge.target) ?? "";
@@ -866,7 +1007,13 @@ export function audit(
         }
   }
   result.resolution = problems.some(
-    (p) => !["opaque-dependency", "unproven-public-export"].includes(p.code),
+    (p) =>
+      ![
+        "opaque-dependency",
+        "unproven-public-export",
+        "opaque-declaration",
+        "unproven-declaration-boundary",
+      ].includes(p.code),
   )
     ? "incomplete"
     : "complete";

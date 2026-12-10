@@ -62,10 +62,42 @@ try {
       }
     }
   }
+  const { legacySupportShell } = await import("./support-oracle.ts");
+  let supportComparisons = 0;
+  assert.equal(typeof exports.createLegacyRoseSupportShellPreview, "function");
+  for (const kind of ["sepal", "leaf-blade"]) {
+    for (const quality of ["overview", "low", "medium", "high", "ultra"]) {
+      const actual = exports.createLegacyRoseSupportShellPreview(kind, quality);
+      const expected = legacySupportShell[kind](quality);
+      try {
+        for (const [name, reference] of [
+          ["positions", expected.getAttribute("position").array],
+          ["normals", expected.getAttribute("normal").array],
+          ["uvs", expected.getAttribute("uv").array],
+          ["colors", expected.getAttribute("color").array],
+          ["indices", expected.getIndex().array],
+          ["closedPositions", expected.morphAttributes.position[0].array],
+          ["closedNormals", expected.morphAttributes.normal[0].array],
+        ]) {
+          assert.deepEqual(
+            Buffer.from(actual[name].buffer), Buffer.from(reference.buffer),
+            `${kind}/${quality}/${name}`,
+          );
+        }
+        supportComparisons++;
+      } finally {
+        expected.dispose();
+      }
+    }
+  }
   writeFileSync(
     join(output, "consumer.ts"),
     `
-import { createLegacyRoseShellPreview, type LegacyRoseShellBuffers } from "./index.js";
+import { createLegacyRoseShellPreview, type LegacyRoseShellBuffers,
+  createLegacyRoseSupportShellPreview, type LegacyRoseSupportShellBuffers,
+  type LegacyRoseSupportShellKind } from "./index.js";
+// @ts-expect-error numerical kernel stays private, not an arbitrary-profile API
+import { generateShell } from "./index.js";
 const shell: LegacyRoseShellBuffers = createLegacyRoseShellPreview(0, 1607, "ultra");
 const position: number = shell.positions[0];
 const normal: Float32Array = shell.closedNormals;
@@ -77,7 +109,23 @@ createLegacyRoseShellPreview(0, 1607, "maximum");
 createLegacyRoseShellPreview(0, "1607");
 // @ts-expect-error source layer selectors must be numeric
 createLegacyRoseShellPreview("rose", 1607);
-void [position, normal, indices, units];
+const kind: LegacyRoseSupportShellKind = "leaf-blade";
+const support: LegacyRoseSupportShellBuffers = createLegacyRoseSupportShellPreview(kind, "ultra");
+const supportSeed: 32 | 73 = support.sourceSeed;
+const supportKind: LegacyRoseSupportShellKind = support.supportKind;
+const supportPositions: Float32Array = support.positions;
+const supportIndices: Uint16Array = support.indices;
+// @ts-expect-error no arbitrary source profile or unsupported kind
+createLegacyRoseSupportShellPreview({ length: 1 });
+// @ts-expect-error seeds are fixed, not a numeric second argument
+createLegacyRoseSupportShellPreview("sepal", 32);
+// @ts-expect-error no override seed argument
+createLegacyRoseSupportShellPreview("sepal", "high", 32);
+// @ts-expect-error only legacy quality values are accepted
+createLegacyRoseSupportShellPreview("leaf-blade", "maximum");
+// @ts-expect-error support shells are not additional source layers
+support.sourceLayerIndex;
+void [position, normal, indices, units, supportSeed, supportKind, supportPositions, supportIndices];
 `,
   );
   writeFileSync(
@@ -108,7 +156,7 @@ void [position, normal, indices, units];
     { stdio: "inherit" },
   );
   console.log(
-    `Emitted ES2022-only runtime: ${comparisons} frozen-oracle comparisons; 7 buffers each, byte-exact; zero runtime imports.`,
+    `Emitted ES2022-only runtime: ${comparisons} petal + ${supportComparisons} support frozen-oracle comparisons; 7 buffers each, byte-exact; zero runtime imports.`,
   );
 } finally {
   rmSync(output, { recursive: true, force: true });

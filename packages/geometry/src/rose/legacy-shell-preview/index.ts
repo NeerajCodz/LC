@@ -1,6 +1,6 @@
 /**
- * Isolated GEO-001 shell-kernel preview, derived from LC 6c3604f (MIT).
- * Six authored source profiles, NOT a Rose graph, evaluator, plant or 42 placements.
+ * Isolated GEO-001 shell-kernel preview, derived from LC 6c3604f.
+ * Six petal and two support profiles, NOT a Rose graph, evaluator or placed plant.
  * Coordinates retain unknown legacy units. No renderer/DOM or accepted core-ID binding.
  */
 export type LegacyRoseShellQuality =
@@ -24,7 +24,19 @@ export interface LegacyRoseShellBuffers {
   readonly closedNormals: Float32Array;
 }
 
-// Internal only: supported inputs are the six exact authored profiles, not arbitrary shapes.
+/** Closed set of reusable support bodies, not placement or organ identities. */
+export type LegacyRoseSupportShellKind = "sepal" | "leaf-blade";
+
+export interface LegacyRoseSupportShellBuffers
+  extends Omit<LegacyRoseShellBuffers, "sourceLayerIndex"> {
+  readonly supportKind: LegacyRoseSupportShellKind;
+  /** Fixed seed from the original Calyx/LeafSprig geometry call. */
+  readonly sourceSeed: 32 | 73;
+}
+
+type ShellGeometryBuffers = Omit<LegacyRoseShellBuffers, "sourceLayerIndex">;
+
+// Internal only: exact authored profiles, never an arbitrary-shape API.
 interface PetalProfile {
   length: number;
   width: number;
@@ -115,6 +127,31 @@ const PROFILES: readonly PetalProfile[] = [
     edge: 0.04,
   },
 ];
+// Resolved Calyx.tsx and LeafSprig.tsx + FOLIAGE.rose inputs at the frozen revision.
+// These are pointed support blades, not resized rounded petal-layer profiles.
+const SEPAL_PROFILE: PetalProfile = {
+  ...DEFAULTS,
+  length: 0.27,
+  width: 0.11,
+  cup: 0.08,
+  curl: 0.18,
+  edge: 0.02,
+  taper: 1.25,
+  thickness: 0.006,
+};
+const LEAF_PROFILE: PetalProfile = {
+  ...DEFAULTS,
+  length: 0.43,
+  width: 0.26,
+  taper: 0.72,
+  cup: 0.12,
+  curl: 0.12,
+  edge: 0.05,
+  thickness: 0.005,
+  ripple: 0.006,
+  marginTeeth: 15,
+  marginDepth: 0.09,
+};
 const RESOLUTION: Record<LegacyRoseShellQuality, [number, number]> = {
   overview: [6, 8],
   low: [20, 28],
@@ -151,7 +188,47 @@ export function createLegacyRoseShellPreview(
       "quality must be overview, low, medium, high or ultra",
     );
   }
-  const profile = PROFILES[sourceLayerIndex];
+  const { sourceRevision, ...buffers } = generateShell(
+    PROFILES[sourceLayerIndex], seed, quality,
+  );
+  return { sourceRevision, sourceLayerIndex, ...buffers };
+}
+
+/**
+ * Generate a reusable authored sepal or Rose leaf-blade body, with its fixed seed.
+ * No placement or material is generated. The original callers use open bodies;
+ * dormant absolute closed targets are retained only for faithful buffer parity.
+ */
+export function createLegacyRoseSupportShellPreview(
+  supportKind: LegacyRoseSupportShellKind,
+  quality: LegacyRoseShellQuality = "high",
+): LegacyRoseSupportShellBuffers {
+  if (supportKind !== "sepal" && supportKind !== "leaf-blade") {
+    throw new RangeError("supportKind must be sepal or leaf-blade");
+  }
+  if (typeof quality !== "string" || !Object.hasOwn(RESOLUTION, quality)) {
+    throw new RangeError(
+      "quality must be overview, low, medium, high or ultra",
+    );
+  }
+  const sourceSeed = supportKind === "sepal" ? 32 : 73;
+  return {
+    ...generateShell(
+      supportKind === "sepal" ? SEPAL_PROFILE : LEAF_PROFILE,
+      sourceSeed,
+      quality,
+    ),
+    supportKind,
+    sourceSeed,
+  };
+}
+
+// Shared numerical implementation stays in this import-free module and private.
+function generateShell(
+  profile: PetalProfile,
+  seed: number,
+  quality: LegacyRoseShellQuality,
+): ShellGeometryBuffers {
   const [maximumColumns, baseRows] = RESOLUTION[quality];
   const rows = Math.max(
     baseRows,
@@ -297,7 +374,6 @@ export function createLegacyRoseShellPreview(
   closedNormals = vertexNormals(closedPositions, typedIndices);
   return {
     sourceRevision: "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
-    sourceLayerIndex,
     coordinateSpace: "legacy-unmeasured",
     columns,
     rows,

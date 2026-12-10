@@ -62,3 +62,6 @@ export const legacyShell = geometry.createPetalGeometry as (
   seed: number,
   quality: string,
 ) => BufferGeometry;
+
+// Original frozen defaults for the separately evaluated support call expressions.
+export const legacyPetalDefaults = geometry.PETAL as object;

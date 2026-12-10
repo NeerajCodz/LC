@@ -6,14 +6,37 @@ Every artifact path is relative to that child's root; open it at its evidenceMai
 
 This partial index does not verify later changes, clear asset rights, authorize publication, close child issues, or sign off M0. GPU and Playwright were not run here. QA-M0 and the two specialist lanes retain their own verdicts. To reconcile subsequent receipts, advance the pinned main commit, add a reader that checks each new child's actual provenance and limitations, regenerate with `python -B index.py --emit > baseline-index.json`, then review the changes and rerun both checks.
 
-At snapshot `46a4c754bfa790acc3bb4dbc8d5f7c598f6e43ce`, the historical
-reconciliation has 84 local-geometry, 3 distinct per-head mesh-hash, 15
-organ-morphology and 73 pose/morph witnesses. Three subsequent motion cohorts
-bring scoped timed-solver coverage to 61 of 87 catalog specimens. These are
-counts of distinct kinds of evidence, not equivalent quality or fully validated
-flowers. Fresh visual coverage remains zero. BAS-005 now includes the original
-hosted commands passing, without erasing original-host failures. Issue closures
-are tracked independently on GitHub and are not inferred by this reader.
+The index pins main commit `5334a3d40f11d7391186a3b6de82b4c2f92ddcbe`.
+Its frozen workload is still `6c3604f3b660f96d1cb708fa9261b44c0e8a78d5`.
+The previously indexed geometry and motion counts did not change: 84
+local-geometry, 3 distinct per-head mesh-hash, 15 organ-morphology, 73 pose/morph,
+and 61 timed-solver witnesses across 87 catalog specimens. Each is a distinct
+kind of evidence, not a count of fully validated flowers.
+
+## BAS-003 display and hosted CPU receipts
+
+- [Final capture (#600)](../BAS-003/final-capture/manifest.json) contains
+  the source-bound Rose and Borage pilot images and the archived frozen
+  [GitHub Actions run](https://github.com/NeerajCodz/LC/actions/runs/48424882607).
+  Its literal `pnpm test` command ran 134 test files and recorded 906 passed,
+  zero failed/skipped/cancelled/todo and exit 0. The index points to its
+  original logs, which are distinct from BAS-005's benchmark and behavior
+  commands. BAS-002's original failed `pnpm test` and blocked
+  `pnpm flowers:check` both still show exit 1; their retry and supplement
+  records remain separate.
+- [Visual addendum (#602)](../BAS-003/visual-addendum/manifest.json) records
+  visible rendered Lotus, Orchid, Sunflower and Lily boards, plus the first
+  clipped Lotus and blank Lily and Hoya attempts. The combined accounting
+  is **6 with a visible render, 1 attempted blank-only (Hoya), and 80
+  unattempted**. The operator-reported Hoya retry supplied no new image
+  and does not diagnose a cause. The two pilots and seven recovered PNGs
+  remain in their respective BAS-003 roots; no images are copied here.
+- These static display receipts do not cover all requested angles, anatomy,
+  bloom stages, raw-linear data, or live motion. The addendum reports its
+  frozen source; it does not independently attest a clean worktree at capture
+  or matched runtime settings. A blank attempt does not establish that a
+  species is unrenderable. No scientific realism, BAS-003 or QA-M0 acceptance,
+  GPU, or Playwright pass is inferred.
 
 ## Reconciliation reader update
 
@@ -33,4 +56,4 @@ No browser, GPU, physical-device or performance comparison is inferred.
 
 Issue states are not inferred from artifacts. This file and the JSON are an
 immutable evidence snapshot, not a live tracker, acceptance verdict or release
-clearance. BAS-003's visual gap and the separate specialist lanes remain open.
+clearance. BAS-003 still has visual gaps; the separate specialist lanes are not run here.

@@ -31,9 +31,15 @@ They demonstrate placement arithmetic only; production rooted/head framing is
 not yet integrated. Rotation checks +Z to +X. Identity and input immutability
 are separate controls.
 
-The evaluator is test-only. It uses double precision and rejects determinant
-magnitude below 1e-12; this is a bounded fixture restriction, not future SDK
-numerical policy. General topology/tangent generation, unit/handedness adapter
+The evaluator is test-only. Its determinant is evaluated exactly for the finite
+binary64 linear inputs: bit decoding gives signed integer coefficients and powers
+of two, a common binary grid permits a six-term BigInt determinant, and magnitude
+comparisons are exact against the binary64 values `1e-12` and `Number.MAX_VALUE`.
+Zero determinants, magnitudes below the former, and magnitudes above the latter
+are rejected. These are bounded fixture restrictions, not future SDK numerical
+policy or a condition-number guarantee. Point, cofactor/vector and normalization
+arithmetic still uses binary64; exact determinant classification does not certify
+those outputs' numerical accuracy on arbitrary ill-conditioned matrices. General topology/tangent generation, unit/handedness adapter
 conversion, hierarchy, binary layouts, malformed buffers, RNG, package imports,
 production scenes and visual validation remain unimplemented here. Triangle
 indices here are distinct nonnegative labels, not a buffer range validator.
@@ -53,3 +59,34 @@ index checks, before `every` can skip holes. Regressions cover matrix, point,
 normal, tangent and indices. An affine matrix with a zero Y scale and bottom-right
 entry 1 separately reaches determinant rejection, rather than the projective
 check. Before correction, three of 25 checks failed; all 25 pass after correction.
+
+## Cancellation correction from runtime review
+
+[Review #597](https://github.com/NeerajCodz/LC/pull/597#discussion_r4864985729)
+identified a shared failure in this reference at
+`1a0eb4d75e31cfe26774cef90f5c807ec8dcce96`. For linear rows
+`[490668,685055,678029]`, `[323573,536547,396304]`, and
+`[814241,1221602,1074333]`, row 3 is exactly row 1 plus row 2. Its mathematical
+determinant is zero, although the former floating cofactor expansion returned
+`-4` and the evaluator produced a bogus inverse-transpose normal/parity.
+
+The reference now uses exact dyadic/BigInt arithmetic solely for determinant
+classification and sign, independently of the runtime's outward-rounded interval
+guard. There are no runtime imports or production changes. Unit normal direction
+uses `sign(det(A)) * unit(cofactor(A) * n)`: dividing by determinant magnitude
+would cancel again during normalization, so no rounded determinant conversion is
+needed. Cofactor and vector arithmetic remain approximate, as noted above.
+
+The literal review matrix and eight exact power-of-two scaling/reflection
+variants must reject. A separate analytic `N*N-(N-1)*(N+1)=1`, `N=2^27` control
+checks both positive and reflected nonsingular parity despite floating
+cancellation. Fractional scale and absolute determinant boundary controls retain
+the existing fixture intent. With the five new cancellation/fractional/lower-limit
+tests added but the original evaluator still present, the scoped run reported
+27 pass / 3 fail; an additional finite-upper-boundary test was then added.
+The corrected scoped run passes all 31 tests.
+
+This does not equate reference acceptance with production acceptance: the
+runtime may conservatively reject a nonsingular case whose interval cannot
+establish its sign. No full-suite, production import, GPU, Playwright, integration
+acceptance, migration completion, or release claim is made by this correction.

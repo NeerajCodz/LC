@@ -22,6 +22,57 @@ const norm = (a, name) => {
   if (!Number.isFinite(n) || n === 0) fail(name);
   return a.map((v) => v / n);
 };
+// A finite binary64 input is exactly coefficient * 2**exponent. Decode its
+// bits, then evaluate the six Leibniz terms with BigInt on a common grid.
+// This reference does not import or reproduce the runtime interval guard.
+const dyadic = (value) => {
+  const bits = new DataView(new ArrayBuffer(8));
+  bits.setFloat64(0, value);
+  const word = bits.getBigUint64(0);
+  const encodedExponent = Number((word >> 52n) & 0x7ffn);
+  const fraction = word & ((1n << 52n) - 1n);
+  const magnitude = encodedExponent === 0 ? fraction : (1n << 52n) | fraction;
+  return {
+    coefficient: word >> 63n ? -magnitude : magnitude,
+    exponent: encodedExponent === 0 ? -1074 : encodedExponent - 1075,
+  };
+};
+const exactDeterminant = (values) => {
+  const parts = values.map(dyadic);
+  const nonzero = parts.filter(({ coefficient }) => coefficient !== 0n);
+  const exponent = nonzero.length
+    ? Math.min(...nonzero.map((part) => part.exponent))
+    : 0;
+  const [a, b, c, d, e, f, g, h, i] = parts.map((part) =>
+    part.coefficient === 0n
+      ? 0n
+      : part.coefficient << BigInt(part.exponent - exponent),
+  );
+  return {
+    coefficient:
+      a * e * i + b * f * g + c * d * h - c * e * g - b * d * i - a * f * h,
+    exponent: 3 * exponent,
+  };
+};
+const compareMagnitude = (value, limit) => {
+  const exponent = Math.min(value.exponent, limit.exponent);
+  const magnitude =
+    value.coefficient < 0n ? -value.coefficient : value.coefficient;
+  const a = magnitude << BigInt(value.exponent - exponent);
+  const b = limit.coefficient << BigInt(limit.exponent - exponent);
+  return a < b ? -1 : a > b ? 1 : 0;
+};
+const determinantSign = (values) => {
+  const exact = exactDeterminant(values);
+  // The original bounded fixture domain is retained. Compare before any
+  // rounding, against the exact binary64 values of these two limits.
+  if (
+    compareMagnitude(exact, dyadic(1e-12)) < 0 ||
+    compareMagnitude(exact, dyadic(Number.MAX_VALUE)) > 0
+  )
+    fail("singular or unsupported near-singular transform");
+  return exact.coefficient < 0n ? -1 : 1;
+};
 export function convert(v) {
   const f = v.frame;
   if (
@@ -70,27 +121,25 @@ export function convert(v) {
     c * d - a * f0,
     a * e - b * d,
   ];
-  const determinant = a * co[0] + b * co[1] + c * co[2];
-  // Narrow fixture domain: reject singular/ill-scaled rather than guess.
-  if (!Number.isFinite(determinant) || Math.abs(determinant) < 1e-12)
-    fail("singular or unsupported near-singular transform");
+  const sign = determinantSign([a, b, c, d, e, f0, g, h, i]);
   const linear = (q) => [
     a * q[0] + b * q[1] + c * q[2],
     d * q[0] + e * q[1] + f0 * q[2],
     g * q[0] + h * q[1] + i * q[2],
   ];
   const point = linear(p).map((x, j) => x + m[12 + j]);
+  // Unit(A^-T n) = sign(det(A)) * Unit(cofactor(A) n). The magnitude
+  // cancels during normalization; no rounded determinant is needed here.
   const normal = norm(
     [0, 1, 2].map(
       (r) =>
-        (co[r * 3] * n[0] + co[r * 3 + 1] * n[1] + co[r * 3 + 2] * n[2]) /
-        determinant,
+        (co[r * 3] * n[0] + co[r * 3 + 1] * n[1] + co[r * 3 + 2] * n[2]) / sign,
     ),
     "normal output",
   );
   const tangent = norm(linear(t), "tangent output");
   vec(point, 3, "point output");
-  const reflected = determinant < 0;
+  const reflected = sign < 0;
   return {
     point,
     normal,

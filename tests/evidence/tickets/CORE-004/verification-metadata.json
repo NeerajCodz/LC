@@ -3,7 +3,7 @@
   "base": "8986891451e0cafac8133a6c61358ca99e14b226",
   "node": "v24.22.3",
   "fixtureCommand": "node --test tests/evidence/tickets/CORE-004/test_transforms.mjs",
-  "fixtureTestsPassed": 25,
+  "fixtureTestsPassed": 31,
   "rootTest": {
     "command": "npm test",
     "result": "blocked: sh: tsx: not found; dependencies not installed in isolated checkout"
@@ -14,15 +14,33 @@
   "playwright": "not-run",
   "acceptance": "not assessed",
   "sha256": {
-    "README.md": "5c610c8bfa8e3ad40bb74b5d408747ff2454196ca16cc5f82e326e20b5781047",
-    "test_transforms.mjs": "6e22f57c5fd38e479489b5457abf50ce34ee997f05bb4cbd32891765ecfbbc14",
-    "transforms.mjs": "f9a0cbb0ac37a9a1796f161289d40eca2d2f726b4fdd17a3100c115234d0a19f",
-    "verification.txt": "9ad42cdb769419f6425fa9000353a15925036870ca196c4cb76ed8030620dd33"
+    "README.md": "72439707735306c0215ae66cf063801632724a47f76244233b9722d87c532414",
+    "test_transforms.mjs": "d30f78c79437154be1d80a8d84c8d9f6e533b3c004178b7d3457f139712379ed",
+    "transforms.mjs": "4e912743422e1e283476ccbcd47bb21f2b39b91ca799782d9be572928817fdc4",
+    "verification.txt": "0ad1722e6dcfe00d964bae428e5496ddde5dbd456c77b7d73c1d634eafe4bfa9"
   },
   "reviewCorrection": {
     "review": 6270215625,
     "parent": "89ec6c7f57a5c09b7312eefb269e1499cdbaeb5a",
     "before": "22 pass, 3 fail",
     "after": "25 pass, 0 fail"
+  },
+  "cancellationCorrection": {
+    "parent": "1a0eb4d75e31cfe26774cef90f5c807ec8dcce96",
+    "sourceReview": "https://github.com/NeerajCodz/LC/pull/597#discussion_r4864985729",
+    "before": "27 pass, 3 fail (30 tests, original evaluator; upper-boundary control added afterward)",
+    "after": "31 pass, 0 fail",
+    "referenceMethod": "exact binary64 dyadic decoding and six-term BigInt determinant; no runtime imports or interval guard",
+    "independentSpotCheck": {
+      "method": "Python Fraction Gaussian elimination, deterministic seed 591",
+      "nonsingularParityControls": 256,
+      "exactDependentRejections": 128,
+      "result": "pass"
+    },
+    "nodeSyntax": "both changed mjs files pass node --check",
+    "scopedLint": "ESLint 9.39.5, exit 0; React autodetection warning in isolated checkout without installed React",
+    "format": "Prettier 3.9.6 check passes",
+    "diffWhitespace": "git diff --check passes",
+    "scope": "evidence-only; no production imports, workspace changes, broad full-suite, GPU or Playwright runs"
   }
 }

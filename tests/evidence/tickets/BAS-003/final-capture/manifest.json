@@ -1,0 +1,1289 @@
+{
+  "schemaVersion": 1,
+  "frozenSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "purpose": "Source-bound normal-lane BAS-003 evidence integration for independent acceptance review; not an acceptance or scientific-quality verdict.",
+  "existingEvidence": {
+    "path": "existing-evidence.json",
+    "sha256": "45e1c5262d105fb9ed1c6c46ee18817641b6a00d2fb4ae80adc91066ad198451"
+  },
+  "sourceDefinitions": {
+    "app/dev/inspection/page.tsx": "406859782dea5504b800b190f2180f38311000f8e835f86fe57c73c2848d1b23",
+    "components/Inspection.tsx": "7fe15b0d1f6f0fa49169786bded889e484519be27b37a067d323269849d296d0",
+    "components/InspectionLoader.tsx": "da5754f01f1bd5117af68c9983bdf56e3f88166a609ed6d56d4e0a1993428a53",
+    "components/scene/Lighting.tsx": "2ad6d9dd7fb3029b80c96dbb2fdf0ba9966a74080dcc6913a9c007401a633af8",
+    "components/scene/RenderBudget.tsx": "d14fe7e315a7a7ef1660ececbc7b09defccc535decf948f93434a99fb0af2222",
+    "components/scene/SafeCanvas.tsx": "2064b5d8721f35fd49aa996becf119a3eff2885dae2b819bde8c9a5fb8c31bf9",
+    "lib/three/botanicalColor.ts": "a54654b31034b19a9fbf1d96386418e3de113ea124b43d7b3eef1df8c7f5473e",
+    "lib/three/inspectionFraming.ts": "11aa19db6a7486b31869add0bd523ab1c6f355f48cd7a8c58633eda47e6843d9",
+    "lib/flowers/framing.ts": "da3ee9a67fca2dc27f6d60cacfe0b48e711a346211abe7e87b35f3da2f9e61fe",
+    "lib/flowers/structures.ts": "2c83e495ffc68af2d309608cf0d0015ba8c73e6a0672cc691846fd482a2b10dc",
+    "lib/three/noise.ts": "d5ace314791867e7f82b1cf489d1fad7708a0f7cf8bae09594cdc7d831e92b14",
+    "components/flowers/FlowerPlant.tsx": "4ad32b088aaf18b7302281d7bf41bfd6e545b3527e8822e42ab74b168459b83f",
+    "components/flowers/rose/Rose.tsx": "e6c371530f023b02d9e8a42793a806522e20b11c4e264dcd7bead7cc1cb89054",
+    "components/flowers/rose/roseStructure.ts": "b0bebc188406f563933379420922d70a239135805c186786751221a273164e02",
+    "components/flowers/borage/Borage.tsx": "cebba2bf1aeaa35f666c19ad7082ea994269d8cf28c53063e733614c7b068e4a",
+    "components/flowers/borage/borageGeometry.ts": "7a2b4f1568d275622f459989323d2e20cf9efde510fa60df15d47eded8e86842"
+  },
+  "captureSession": {
+    "method": "Assistant-operated existing development inspection page; native DevTools Capture screenshot saved original viewport PNGs. No isolated Playwright/browser matrix run.",
+    "route": "http://localhost:1607/dev/inspection/",
+    "sourceAttestation": "Capture operator verified a clean checkout at frozenSource before the local dev server. This integrator did not rerun the LOQ server or instrument its renderer.",
+    "toolchainAttestation": {
+      "node": "24.22.3",
+      "pnpm": "10.28.2",
+      "next": "16.3.4",
+      "mode": "development"
+    },
+    "observedSettings": {
+      "species": [
+        "rose",
+        "borage"
+      ],
+      "detail": "Specimen detail",
+      "deviceTierOverride": "Standard detail",
+      "palette": "Botanical palette",
+      "windStudy": false,
+      "windEvidence": "Operator-observed control state, not inferable from the unlabeled button styling in PNG alone.",
+      "viewportCss": [
+        1920,
+        1100
+      ],
+      "devicePixelRatio": 1,
+      "browserZoomPercent": 100,
+      "devToolsDevicePresentation": "Responsive, Fit-to-window",
+      "throttling": "No throttling"
+    },
+    "browser": {
+      "product": "Brave",
+      "installedExecutableProductVersion": "159.1.101.63",
+      "runtimeEngineVersion": null,
+      "runtimeEngineStatus": "not independently attested",
+      "platform": "Windows desktop",
+      "gpuRenderer": null,
+      "gpuRendererStatus": "unverified; installed hardware is not inferred"
+    },
+    "sourceDerivedSettings": {
+      "scale": 1,
+      "position": [
+        0,
+        0.25,
+        0
+      ],
+      "rooted": false,
+      "animateEntrance": false,
+      "reducedMotion": true,
+      "windStrength": 0,
+      "interactive": false,
+      "toneMapping": "NeutralToneMapping",
+      "cameraFovDegrees": 36,
+      "cameraFit": "Per-tile/species authored bounds fitted after initial drawn frames by fitInspectionBounds; source pointers above. Actual fitted camera matrices/distances not recorded.",
+      "lightRig": "Lighting(shadows=false, followCursor=false): fixed ambient and directional lights plus still-mounted static CursorLight spotlight. See hashed Lighting.tsx.",
+      "quality": "high for nonmacro, ultra for macro; not uniform high quality",
+      "renderBudgetDprCap": 1,
+      "exactRuntimeExposureAndOutputColorSpace": "not instrumented"
+    },
+    "pngInspection": {
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": "RGBA",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "ancillaryMetadata": [],
+      "displayEncoding": "Browser display-converted bytes; no embedded ICC/sRGB/gamma metadata and no independent colorimetric validation.",
+      "rawLinear": "not captured; no raw-linear export in the used fixture/UI"
+    },
+    "comparability": {
+      "sameViewportAndPreset": true,
+      "identicalCameraDistance": false,
+      "physicalScaleCalibrated": false,
+      "matchedSolverFrame": false,
+      "sourceVersusMeasured": "UI settings and image dimensions observed; camera/light/default seed values source-derived. No runtime renderer/pose readback."
+    }
+  },
+  "views": [
+    {
+      "label": "Front \u00b7 full",
+      "angleRadians": 0,
+      "bloomInput": 1,
+      "macro": false,
+      "quality": "high"
+    },
+    {
+      "label": "Side \u00b7 full",
+      "angleRadians": 1.5707963267948966,
+      "bloomInput": 1,
+      "macro": false,
+      "quality": "high"
+    },
+    {
+      "label": "45\u00b0 \u00b7 full",
+      "angleRadians": 0.7853981633974483,
+      "bloomInput": 1,
+      "macro": false,
+      "quality": "high"
+    },
+    {
+      "label": "Macro \u00b7 full",
+      "angleRadians": 0,
+      "bloomInput": 1,
+      "macro": true,
+      "quality": "ultra"
+    },
+    {
+      "label": "Front \u00b7 bud",
+      "angleRadians": 0,
+      "bloomInput": 0,
+      "macro": false,
+      "quality": "high"
+    },
+    {
+      "label": "Front \u00b7 half",
+      "angleRadians": 0,
+      "bloomInput": 0.5,
+      "macro": false,
+      "quality": "high"
+    },
+    {
+      "label": "Side \u00b7 bud",
+      "angleRadians": 1.5707963267948966,
+      "bloomInput": 0,
+      "macro": false,
+      "quality": "high"
+    }
+  ],
+  "images": [
+    {
+      "id": "rose-inspection",
+      "slug": "rose",
+      "path": "images/rose-inspection-1920x1100-dpr1.png",
+      "sha256": "700e9f1a2ff640321d1aedb4007f6a60ccb8e8e35c3544f503cbe103370fe2ff",
+      "bytes": 329580,
+      "mime": "image/png",
+      "pixels": [
+        1920,
+        1100
+      ],
+      "savedAtUTC": "2026-12-09T22:53:56.3298000Z",
+      "sourceRevision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+      "fixture": "/dev/inspection/",
+      "viewPreset": "seven-view-standard-specimen",
+      "displayOnly": true,
+      "retouched": false,
+      "sourceDerivedFlowerPlantSeed": 272766982,
+      "seedScope": "hashString(type), source-derived default; no runtime seed instrumentation, dedicated model internals keep their authored constants",
+      "visibleCoverage": [
+        "Front \u00b7 full",
+        "Side \u00b7 full",
+        "45\u00b0 \u00b7 full",
+        "Macro \u00b7 full",
+        "Front \u00b7 bud",
+        "Front \u00b7 half",
+        "Side \u00b7 bud"
+      ],
+      "limitations": [
+        "Static display receipt, not a matched simulation checkpoint or a measured material/biology result.",
+        "Cursor/glow overlay and Next development indicator retained.",
+        "Macro is a flower-head closeup, not a whole-plant framing claim."
+      ]
+    },
+    {
+      "id": "borage-inspection",
+      "slug": "borage",
+      "path": "images/borage-inspection-1920x1100-dpr1.png",
+      "sha256": "41efffce53fe78679cb70b0c5eaadcba94314963c0ab31566e50c9977f587636",
+      "bytes": 376900,
+      "mime": "image/png",
+      "pixels": [
+        1920,
+        1100
+      ],
+      "savedAtUTC": "2026-12-09T22:54:38.0584964Z",
+      "sourceRevision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+      "fixture": "/dev/inspection/",
+      "viewPreset": "seven-view-standard-specimen",
+      "displayOnly": true,
+      "retouched": false,
+      "sourceDerivedFlowerPlantSeed": 703759607,
+      "seedScope": "hashString(type), source-derived default; no runtime seed instrumentation, dedicated model internals keep their authored constants",
+      "visibleCoverage": [
+        "Front \u00b7 full",
+        "Side \u00b7 full",
+        "45\u00b0 \u00b7 full",
+        "Macro \u00b7 full",
+        "Front \u00b7 bud",
+        "Front \u00b7 half",
+        "Side \u00b7 bud"
+      ],
+      "limitations": [
+        "Static display receipt, not a matched simulation checkpoint or a measured material/biology result.",
+        "Cursor/glow overlay and Next development indicator retained.",
+        "Macro is a flower-head closeup, not a whole-plant framing claim."
+      ]
+    }
+  ],
+  "catalog": {
+    "african-violet": {
+      "cpuPointer": "/catalog/african-violet",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "agapanthus": {
+      "cpuPointer": "/catalog/agapanthus",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "alstroemeria": {
+      "cpuPointer": "/catalog/alstroemeria",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "amaryllis": {
+      "cpuPointer": "/catalog/amaryllis",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "anemone": {
+      "cpuPointer": "/catalog/anemone",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "anthurium": {
+      "cpuPointer": "/catalog/anthurium",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "bat-flower": {
+      "cpuPointer": "/catalog/bat-flower",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "bird-of-paradise": {
+      "cpuPointer": "/catalog/bird-of-paradise",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "bleeding-heart": {
+      "cpuPointer": "/catalog/bleeding-heart",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "bluebell": {
+      "cpuPointer": "/catalog/bluebell",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "borage": {
+      "cpuPointer": "/catalog/borage",
+      "display": {
+        "status": "captured-partial",
+        "imageIds": [
+          "borage-inspection"
+        ],
+        "omissionCodes": [
+          "pilot-view-gaps",
+          "raw-linear-unavailable",
+          "motion-display-unattempted"
+        ]
+      }
+    },
+    "bottlebrush": {
+      "cpuPointer": "/catalog/bottlebrush",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "bougainvillea": {
+      "cpuPointer": "/catalog/bougainvillea",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "calla-lily": {
+      "cpuPointer": "/catalog/calla-lily",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "camellia": {
+      "cpuPointer": "/catalog/camellia",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "canna": {
+      "cpuPointer": "/catalog/canna",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "carnation": {
+      "cpuPointer": "/catalog/carnation",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "cherry-blossom": {
+      "cpuPointer": "/catalog/cherry-blossom",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "chrysanthemum": {
+      "cpuPointer": "/catalog/chrysanthemum",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "columbine": {
+      "cpuPointer": "/catalog/columbine",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "cosmos": {
+      "cpuPointer": "/catalog/cosmos",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "crocus": {
+      "cpuPointer": "/catalog/crocus",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "cyclamen": {
+      "cpuPointer": "/catalog/cyclamen",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "daffodil": {
+      "cpuPointer": "/catalog/daffodil",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "dahlia": {
+      "cpuPointer": "/catalog/dahlia",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "daisy": {
+      "cpuPointer": "/catalog/daisy",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "delphinium": {
+      "cpuPointer": "/catalog/delphinium",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "echinacea": {
+      "cpuPointer": "/catalog/echinacea",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "foxglove": {
+      "cpuPointer": "/catalog/foxglove",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "freesia": {
+      "cpuPointer": "/catalog/freesia",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "fritillaria": {
+      "cpuPointer": "/catalog/fritillaria",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "fuchsia": {
+      "cpuPointer": "/catalog/fuchsia",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "gardenia": {
+      "cpuPointer": "/catalog/gardenia",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "gazania": {
+      "cpuPointer": "/catalog/gazania",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "gerbera": {
+      "cpuPointer": "/catalog/gerbera",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "gladiolus": {
+      "cpuPointer": "/catalog/gladiolus",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "gloriosa": {
+      "cpuPointer": "/catalog/gloriosa",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "hardy-begonia": {
+      "cpuPointer": "/catalog/hardy-begonia",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "hellebore": {
+      "cpuPointer": "/catalog/hellebore",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "hibiscus": {
+      "cpuPointer": "/catalog/hibiscus",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "hollyhock": {
+      "cpuPointer": "/catalog/hollyhock",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "hoya": {
+      "cpuPointer": "/catalog/hoya",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "hyacinth": {
+      "cpuPointer": "/catalog/hyacinth",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "hydrangea": {
+      "cpuPointer": "/catalog/hydrangea",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "impatiens": {
+      "cpuPointer": "/catalog/impatiens",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "iris": {
+      "cpuPointer": "/catalog/iris",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "ixora": {
+      "cpuPointer": "/catalog/ixora",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "jade-vine": {
+      "cpuPointer": "/catalog/jade-vine",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "jasmine": {
+      "cpuPointer": "/catalog/jasmine",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "kangaroo-paw": {
+      "cpuPointer": "/catalog/kangaroo-paw",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "king-protea": {
+      "cpuPointer": "/catalog/king-protea",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "lantana": {
+      "cpuPointer": "/catalog/lantana",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "lavender": {
+      "cpuPointer": "/catalog/lavender",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "lily": {
+      "cpuPointer": "/catalog/lily",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "lily-of-the-valley": {
+      "cpuPointer": "/catalog/lily-of-the-valley",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "lisianthus": {
+      "cpuPointer": "/catalog/lisianthus",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "lobelia": {
+      "cpuPointer": "/catalog/lobelia",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "lotus": {
+      "cpuPointer": "/catalog/lotus",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "lupine": {
+      "cpuPointer": "/catalog/lupine",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "magnolia": {
+      "cpuPointer": "/catalog/magnolia",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "marigold": {
+      "cpuPointer": "/catalog/marigold",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "morning-glory": {
+      "cpuPointer": "/catalog/morning-glory",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "nasturtium": {
+      "cpuPointer": "/catalog/nasturtium",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "nicotiana": {
+      "cpuPointer": "/catalog/nicotiana",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "nigella": {
+      "cpuPointer": "/catalog/nigella",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "orchid": {
+      "cpuPointer": "/catalog/orchid",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "pansy": {
+      "cpuPointer": "/catalog/pansy",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "passionflower": {
+      "cpuPointer": "/catalog/passionflower",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "pentas": {
+      "cpuPointer": "/catalog/pentas",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "peony": {
+      "cpuPointer": "/catalog/peony",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "petunia": {
+      "cpuPointer": "/catalog/petunia",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "plumeria": {
+      "cpuPointer": "/catalog/plumeria",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "poppy": {
+      "cpuPointer": "/catalog/poppy",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "primrose": {
+      "cpuPointer": "/catalog/primrose",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "ranunculus": {
+      "cpuPointer": "/catalog/ranunculus",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "rose": {
+      "cpuPointer": "/catalog/rose",
+      "display": {
+        "status": "captured-partial",
+        "imageIds": [
+          "rose-inspection"
+        ],
+        "omissionCodes": [
+          "pilot-view-gaps",
+          "raw-linear-unavailable",
+          "motion-display-unattempted"
+        ]
+      }
+    },
+    "salvia": {
+      "cpuPointer": "/catalog/salvia",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "scabiosa": {
+      "cpuPointer": "/catalog/scabiosa",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "snapdragon": {
+      "cpuPointer": "/catalog/snapdragon",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "snowdrop": {
+      "cpuPointer": "/catalog/snowdrop",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "sunflower": {
+      "cpuPointer": "/catalog/sunflower",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "sweet-pea": {
+      "cpuPointer": "/catalog/sweet-pea",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "torenia": {
+      "cpuPointer": "/catalog/torenia",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "tuberose": {
+      "cpuPointer": "/catalog/tuberose",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "tulip": {
+      "cpuPointer": "/catalog/tulip",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "wisteria": {
+      "cpuPointer": "/catalog/wisteria",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    },
+    "zinnia": {
+      "cpuPointer": "/catalog/zinnia",
+      "display": {
+        "status": "unattempted",
+        "imageIds": [],
+        "omissionCodes": [
+          "not-attempted-this-session",
+          "raw-linear-unavailable"
+        ]
+      }
+    }
+  },
+  "omissions": {
+    "not-attempted-this-session": {
+      "status": "unattempted",
+      "reason": "No per-species visual capture was attempted for this slug in the documented manual session. LOQ had a working renderer for the two pilots; no missing-browser/device excuse or species-specific render failure is asserted. This remains a coverage gap for acceptance review.",
+      "withheld": "No fresh display image, view/stage inspection, or visual pass for this slug."
+    },
+    "pilot-view-gaps": {
+      "status": "omitted",
+      "reason": "The used frozen inspection preset provides seven views only. No alternate image is substituted for requested views outside that preset.",
+      "missing": [
+        "back",
+        "overhead",
+        "underside",
+        "dedicated reproductive-organ closeup",
+        "leaf-upper-surface closeup",
+        "leaf-lower-surface closeup",
+        "stem-attachment closeup",
+        "25-percent-stage",
+        "75-percent-stage"
+      ],
+      "withheld": "No all-angle, all-stage, dedicated anatomy or full fidelity assessment."
+    },
+    "raw-linear-unavailable": {
+      "status": "unavailable-in-used-capture-path",
+      "reason": "Native viewport PNG is display-only; no raw-linear or scene-linear export is exposed by the used fixture/capture operation.",
+      "withheld": "No raw/display pairing or colorimetric comparison."
+    },
+    "motion-display-unattempted": {
+      "status": "unattempted",
+      "reason": "The saved pilot boards use wind off/reduced motion. No persisted wind/contact sequence, matched clock/pose export, rooted/head-origin pair, or continuous bloom motion was captured. CPU fixture pointers remain separate.",
+      "withheld": "No rendered motion, live-articulation or runtime parity claim."
+    }
+  },
+  "excludedObservations": [
+    {
+      "item": "Initial 1600x1100 trial",
+      "reason": "Cropped layout; excluded, not counted or copied."
+    },
+    {
+      "item": "Earlier full-page/scroll captures",
+      "reason": "Off-viewport canvas compositing could clip Borage lower anatomy. The comparable viewport originals here supersede them; no alternate clipped image included."
+    },
+    {
+      "item": "Normal /flower/ pilot 25%/75% observations",
+      "reason": "Different fixture and no comparable persisted originals; not included or counted. Earlier Rose transitional slider state was not reliable25% evidence."
+    },
+    {
+      "item": "Transient blank Borage after confounded species switch",
+      "reason": "Observed before recovery, not a reproducible diagnosis or screenshot in this bundle; direct reload rendered. No claimed root cause."
+    }
+  ],
+  "hostedSuite": {
+    "directory": "hosted",
+    "sourceCommit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "workflowHead": "7b6325b5ff5a86f7b0a41f38f250b38d78ab481e",
+    "workflowMerge": "2deb4c09b88ee9c0a5d0ad09db1efe895c010c5c",
+    "pullRequest": 596,
+    "runURL": "https://github.com/NeerajCodz/LC/actions/runs/48424882607",
+    "attempt": 1,
+    "job": 148735687681,
+    "artifact": 16343099344,
+    "artifactZipBytes": 37237,
+    "artifactZipSHA256": "ae52797f2dadc4a1638431a5a9ed338c72367ec6942446388b0b0381d14fd711",
+    "archivalFormat": "Original13 extracted text files unchanged; original ZIP hash retained for upstream traceability, archive itself not duplicated.",
+    "command": "pnpm test",
+    "testFiles": 134,
+    "tests": 906,
+    "pass": 906,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "exit": 0,
+    "startedAtUTC": "2026-12-09T22:53:24.793301493Z",
+    "endedAtUTC": "2026-12-09T22:56:04.341514056Z",
+    "stdoutSHA256": "c39933f9201966e2b52ffa7f1a4a791bb378f3c7de0019e4205482a4e2ea21e9",
+    "independentReview": "https://github.com/NeerajCodz/LC/pull/596#pullrequestreview-6270795536",
+    "notices": [
+      "Install log preserves ignored dependency-build-script warning; no approval or code change was made to suppress it.",
+      "Hosted Actions Node20-to24 runtime warning is nonfailure context; the test process reports Node24.22.3."
+    ],
+    "scope": "Frozen root CPU unit/geometry command only, not browser/GPU/visual/migration acceptance. Prior original-host failures remain historical records."
+  },
+  "claims": {
+    "normalLaneDisplayReceipts": 2,
+    "playwrightPass": false,
+    "gpuPass": false,
+    "fullCatalogVisualCoverage": false,
+    "scientificRealismPass": false,
+    "assetLicenseClearance": false,
+    "issueAcceptance": false,
+    "qaM0Signoff": false
+  }
+}

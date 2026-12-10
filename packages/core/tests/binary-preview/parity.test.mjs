@@ -56,6 +56,7 @@ const snapshotShape = (snapshot) => {
   };
 };
 
+// Exact #588 c22d89a9b544c5156c1bd2f69ae0b5e9a5f00a3c files, no local oracle edits.
 test("reference files exactly match reviewed #588 pins; original synthetic payload remains unchanged", () => {
   for (const [file, expected] of [
     [
@@ -64,7 +65,7 @@ test("reference files exactly match reviewed #588 pins; original synthetic paylo
     ],
     [
       "oracles/reader.py",
-      "12e935ce96cfcacf1cdd39b678ef1bcd6a35b0e0225791dbdd8bf00a0c431e20",
+      "956bb39a1af9d71602cbd30236ce5fbd49405453843091023edcf4ffdac58f1a",
     ],
     [
       "triangle.json",
@@ -198,3 +199,109 @@ for (const [name, mutate] of [
     assert.throws(() => nodeReference(descriptor, payload));
     await assert.rejects(read(text, payload), BinarySnapshotValidationError);
   });
+
+// At each exactly representable power of two, binary64 spacing is asymmetric:
+// the lower half-ULP is half the upper half-ULP. Literal limits below are
+// independent of the readers, and BigInt preserves the raw integer tokens.
+for (const [exponent, lowerHalfUlp, upperHalfUlp] of [
+  [54, 1n, 2n],
+  [60, 64n, 128n],
+  [100, 70368744177664n, 140737488355328n],
+]) {
+  for (const sign of [1n, -1n]) {
+    const exact = 2n ** BigInt(exponent);
+    const value = Number(sign * exact);
+    for (const [label, offset, accept] of [
+      ["below lower midpoint", -lowerHalfUlp - 1n, false],
+      ["lower midpoint rounds to even", -lowerHalfUlp, true],
+      ["exact integer", 0n, true],
+      ["integer one above exact", 1n, true],
+      ["upper midpoint rounds to even", upperHalfUlp, true],
+      ["above upper midpoint", upperHalfUlp + 1n, false],
+    ]) {
+      test(`binary64 bounds threshold ${sign} * 2^${exponent}: ${label}`, async () => {
+        const payload = Buffer.from(bytes);
+        payload.writeFloatLE(value, 32); // Vertex 1 x coordinate.
+        if (sign < 0n) {
+          // Reversing x flips winding; keep all incident normals consistent.
+          for (const offset of [20, 52, 84]) payload.writeFloatLE(-1, offset);
+        }
+        const descriptor = JSON.parse(raw);
+        descriptor.bounds.min[0] = Math.min(0, value);
+        descriptor.bounds.max[0] = Math.max(0, value);
+        descriptor.buffer.sha256 = hash(payload);
+        const side = sign > 0n ? "max" : "min";
+        descriptor.bounds[side][0] = "RAW_BOUND_TOKEN";
+        const token = String(sign * (exact + offset));
+        const text = JSON.stringify(descriptor).replace(
+          '"RAW_BOUND_TOKEN"',
+          token,
+        );
+        assert.ok(text.includes(`"${side}":[${token},`));
+        const p = python(text, payload);
+        if (accept) {
+          // Assert runtime behavior independently before differential parity.
+          const snapshot = await read(text, payload);
+          assert.equal(snapshot.getVertex(1).position[0], value);
+          assert.equal(snapshot.descriptor.bounds[side][0], value);
+          const actual = snapshotShape(snapshot);
+          assert.deepEqual(actual, nodeReference(JSON.parse(text), payload));
+          assert.equal(p.status, 0, p.output.error);
+          assert.deepEqual(actual, p.output.snapshot);
+        } else {
+          await assert.rejects(read(text, payload), { code: "bounds" });
+          assert.throws(
+            () => nodeReference(JSON.parse(text), payload),
+            /invalid bounds/,
+          );
+          assert.equal(p.status, 1);
+          assert.match(p.output.error, /invalid bounds/);
+        }
+      });
+    }
+  }
+}
+
+for (const token of ["-0", "-0e0", "-1e-999"]) {
+  test(`raw signed-zero identity metadata preserves its sign: ${token}`, async () => {
+    const text = raw.replace(
+      '"sourceToLocal": [1, 0,',
+      `"sourceToLocal": [1, ${token},`,
+    );
+    assert.notEqual(text, raw);
+    const snapshot = await read(text, bytes);
+    const n = nodeReference(JSON.parse(text), bytes);
+    const p = python(text);
+    assert.equal(p.status, 0, p.output.error);
+    for (const coordinates of [
+      snapshot.descriptor.coordinates,
+      n.coordinates,
+      p.output.snapshot.coordinates,
+    ]) {
+      assert.ok(Object.is(coordinates.sourceToLocal[1], -0));
+    }
+    assert.deepEqual(snapshotShape(snapshot), n);
+    assert.deepEqual(n, p.output.snapshot);
+  });
+}
+
+for (const [label, token] of [
+  ["positive exponent overflow", "1e999"],
+  ["negative exponent overflow", "-1e999"],
+  ["4500-digit integer overflow", "9".repeat(4500)],
+  ["smallest positive nonzero", "5e-324"],
+  ["smallest negative nonzero", "-5e-324"],
+  ["boolean is not a bound", "false"],
+]) {
+  test(`raw invalid bound remains rejected across all readers: ${label}`, async () => {
+    const text = raw.replace('"min": [0, 0, 0]', `"min": [${token}, 0, 0]`);
+    assert.notEqual(text, raw);
+    await assert.rejects(read(text, bytes), BinarySnapshotValidationError);
+    assert.throws(
+      () => nodeReference(JSON.parse(text), bytes),
+      /invalid bounds/,
+    );
+    const p = python(text);
+    assert.equal(p.status, 1);
+  });
+}

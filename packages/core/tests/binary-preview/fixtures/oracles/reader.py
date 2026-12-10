@@ -107,7 +107,10 @@ def read_snapshot(d, payload):
 
 if __name__ == '__main__':
     try:
-        data = json.load(sys.stdin)
+        # Match JSON.parse for every numeric token, including large integer
+        # bounds and signed zero. Field validators still reject booleans,
+        # overflow and unsafe layout/count values before indexing.
+        data = json.load(sys.stdin, parse_int=float, parse_float=float)
         result = read_snapshot(data['descriptor'], bytes.fromhex(data['payload']))
         print(json.dumps({'snapshot': result}, allow_nan=False))
     except (ValueError, KeyError, TypeError, OverflowError) as error:

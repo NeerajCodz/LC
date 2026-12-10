@@ -2,10 +2,12 @@
 
 Refs #52. This is an **opt-in, provisional implementation** of the synthetic
 subset reviewed in [#588](https://github.com/NeerajCodz/LC/pull/588), pinned to
-`30b15c8dec81d0e66ad235ef8f84891fd41cd277`. It is not the complete CORE-002
+`c22d89a9b544c5156c1bd2f69ae0b5e9a5f00a3c`. It is not the complete CORE-002
 scene/material/motion IR, a serializer, a migration, a public ABI or an approved
 workspace package. No existing application import or root package configuration
-changes. The broader issue and its dependency gates remain open.
+changes. The broader issue and its dependency gates remain open. The exact
+reference correction was independently reviewed in
+[review 6274209768](https://github.com/NeerajCodz/LC/pull/588#pullrequestreview-6274209768).
 
 The reviewed graph preview [#598](https://github.com/NeerajCodz/LC/pull/598) at
 `030620a04677d6ab292a7e27448a9ab51fccad8c` is a **provisional reference**, not a
@@ -60,8 +62,10 @@ callbacks or object getters are evaluated from the JSON input.
   consistency, not authenticity or trust in the producer.
 
 Numeric validation uses the **parsed binary64 value**, matching the corrected
-#588 Node/Python contract. `3`, `3.0`, `3e0` and a token that rounds to `3` mean the
-same value; decimal lexical precision is not promised. Booleans/strings/null,
+#588 Node/Python stdin contract. Python parses **all** numeric tokens as
+binary64 at that boundary, including large integer bounds and signed zero; no
+parity for arbitrary Python host objects is asserted. `3`, `3.0`, `3e0` and a token
+that rounds to `3` mean the same value; decimal lexical precision is not promised. Booleans/strings/null,
 fractional layout values and unsafe or out-of-budget counts fail. Raw-text parity
 tests pass the same original JSON to all three readers without numeric
 reserialization. Standard JSON parsing semantics apply, including last-value
@@ -92,15 +96,23 @@ directory. It removes only its own temporary output.
 Tests are intentionally opt-in until workspace integration is approved; the
 existing root test glob does not run these package tests.
 
-Fresh implementation evidence: **122 source tests and 122 emitted-JS tests passed**,
+Reference-refresh evidence: **167 source tests and 167 emitted-JS tests passed**,
 with zero failures, skips or cancellations. This includes 92 API/negative tests
-and 30 pin/parity checks using the unmodified #588 Node/Python readers vendored
-under `tests/binary-preview/fixtures/oracles/`. Fixtures and reference-reader
-SHA-256 values are checked before parity; their Git blobs match the pinned PR.
-The interrupted checkout contained only a placeholder reader and test draft.
-After recovery, all 92 API checks failed against that placeholder before the
-implementation made them pass. Standalone build/types, root typecheck and scoped
-ESLint passed.
+and 75 pin/parity checks using the unmodified #588 Node/Python readers vendored
+under `tests/binary-preview/fixtures/oracles/`. All four fixtures/reference-reader
+Git blobs match the exact pin; SHA-256 values are checked before parity. Only the
+Python oracle bytes changed; the runtime and original synthetic fixtures did not.
+
+The 45 added raw-text controls include positive/negative float32 coordinates at
+`2^54`, `2^60` and `2^100`, both midpoint ties and immediately adjacent out-of-range
+tokens, signed zero, overflow and tiny nonzero bounds. They send the same exact
+JSON token text to the source/emitted runtime and Node/Python readers. Against
+the old Python pin, **19 of 75 parity tests failed** (18 accepted large-bound
+cases and integer negative zero). All 75 pass with the corrected pin. The 4,500-digit
+overflow control still requires rejection, not matching error wording.
+Standalone build/types, isolated declaration consumption, scoped ESLint and
+formatting passed. The root typecheck passed for the original implementation;
+this reference-only refresh does not rerun or extend that result.
 
 Exact `corepack pnpm@10.28.2 test` was attempted and failed **before test execution**
 at the tsx IPC listener (`listen EPERM`). This is not a passing root suite. No

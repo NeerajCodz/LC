@@ -1,0 +1,13 @@
+$ python -B evidence.py
+Immutable CPU evidence pointers verified; no new capture or acceptance claim.
+
+$ python -B verify.py
+{"catalog": 87, "cpuTests": 906, "images": 2}
+Integrity and accounting verified. Independent acceptance review remains separate.
+
+$ python -B -m unittest discover -s . -p test_*.py
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 2.888s
+
+OK

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import type { BufferGeometry, Matrix4 } from "three";
-import { runFrozenStem, three } from "./frozen-oracle.ts";
+import { runFrozenStem, three } from "./frozen-oracle.js";
 
 const oracle = runFrozenStem();
 after(() => oracle.dispose());
@@ -68,7 +68,7 @@ test("the real Stem frame changes all three mounted sprigs", () => {
 });
 
 test("the indexed mature Rose stem preserves all vertices, normals, UVs and uncapped triangles", async () => {
-  const { createLegacyRoseStemPreview } = await import("../index.ts");
+  const { createLegacyRoseStemPreview } = await import("../index.js");
   const { stem, units } = createLegacyRoseStemPreview();
   assert.equal(units, "legacy-unmeasured");
   assert.equal(stem.positions.length / 3, 319);
@@ -97,7 +97,7 @@ test("the indexed mature Rose stem preserves all vertices, normals, UVs and unca
 });
 
 test("the single shared Rose rachis preserves profiles, both caps and linear vertex colors", async () => {
-  const { createLegacyRoseStemPreview } = await import("../index.ts");
+  const { createLegacyRoseStemPreview } = await import("../index.js");
   const { rachis } = createLegacyRoseStemPreview();
   assert.equal(rachis.positions.length / 3, 212);
   assert.equal(rachis.indices.length / 3, 420);
@@ -126,7 +126,7 @@ test("the single shared Rose rachis preserves profiles, both caps and linear ver
 });
 
 test("all 3 evaluated sprigs and 15 leaflet mounts preserve real hierarchy and stem-space landmarks", async () => {
-  const { createLegacyRoseStemPreview } = await import("../index.ts");
+  const { createLegacyRoseStemPreview } = await import("../index.js");
   const { sprigs } = createLegacyRoseStemPreview();
   assert.equal(sprigs.length, 3);
   for (const [i, sprig] of sprigs.entries()) {
@@ -167,7 +167,7 @@ test("all 3 evaluated sprigs and 15 leaflet mounts preserve real hierarchy and s
 });
 
 test("the preview returns caller-owned buffers without sharing across builds", async () => {
-  const { createLegacyRoseStemPreview } = await import("../index.ts");
+  const { createLegacyRoseStemPreview } = await import("../index.js");
   const first = createLegacyRoseStemPreview();
   const second = createLegacyRoseStemPreview();
   first.stem.positions[0] = 444;

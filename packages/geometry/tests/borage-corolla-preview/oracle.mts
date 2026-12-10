@@ -30,13 +30,13 @@ assert.equal(
 // Dynamic imports follow the hash/version guards: this is the real frozen evaluator,
 // not a second transcription of the new buffer sampler.
 const { BORAGE_MODEL } =
-  await import("../../../../components/flowers/borage/borageGeometry.ts");
+  await import("../../../../components/flowers/borage/borageGeometry.js");
 const { specimenGeometry } =
-  await import("../../../../lib/three/specimenModel.ts");
+  await import("../../../../lib/three/specimenModel.js");
 const { createSurfaceBatch } =
-  await import("../../../../lib/three/surfaceBatch.ts");
+  await import("../../../../lib/three/surfaceBatch.js");
 const { surfaceBatchVertex, surfaceBatchNormal } =
-  await import("../../../../lib/three/surfaceBatchPose.ts");
+  await import("../../../../lib/three/surfaceBatchPose.js");
 const { Vector3, Matrix3, Matrix4 } = await import("three");
 
 export const sourceOrdinals = [0, 1, 4, 7, 10, 13] as const;

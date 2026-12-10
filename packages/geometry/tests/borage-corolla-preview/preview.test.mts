@@ -5,13 +5,13 @@ import {
   type Quality,
   sourceOrdinals,
   analyticLobePoint,
-} from "./oracle.mts";
+} from "./oracle.mjs";
 
 const moduleUrl =
   process.env.BORAGE_PREVIEW_MODULE ??
   new URL("../../src/borage/legacy-corolla-preview/index.mts", import.meta.url)
     .href;
-const runtime: typeof import("../../src/borage/legacy-corolla-preview/index.mts") =
+const runtime: typeof import("../../src/borage/legacy-corolla-preview/index.mjs") =
   await import(moduleUrl);
 test("provides an executable renderer-free corolla preview", () => {
   assert.equal(typeof runtime.evaluateBorageCorollaPreview, "function");

@@ -42,6 +42,9 @@ Toolchain: Node `24.22.3`, pnpm `10.28.2`, TypeScript `7.0.2` via the existing
 - Emitted smoke test passed with all external runtime module imports denied.
 - Focused runtime/test typechecks and lint passed. Initial test-typecheck lacked
   explicit Node types; adding them to the **test-local** config fixed it.
+  A later root-options compatibility check exposed five TS5097 import-extension
+  errors; using `.js`/`.mjs` module specifiers fixed them without changing root
+  settings. The final harness passes with `allowImportingTsExtensions=false`.
 - Existing `borage-specimen.test.ts` and `specimen-geometry.test.ts`: **24 passed**
   using `node --import tsx`. These are legacy regression checks, not completion
   of the full-plant extraction.

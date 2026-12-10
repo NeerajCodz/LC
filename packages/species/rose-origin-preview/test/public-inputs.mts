@@ -26,9 +26,9 @@ export const publicInputs = Object.freeze([
     tree: "8a61b9961fbcf922ff720a80fbe0e3fd3711c0d9",
   }),
   Object.freeze({
-    commit: "aea51f20553b07e8124c55fa96b2ae2fa66a09d0",
+    commit: "9b2d0cf736823638fbdde56f858f511928ec69ce",
     path: "packages/species/rose-stem-preview",
-    tree: "5924f4036088983baae3347c04fd834718e2a93a",
+    tree: "10236b4f0ef98c48592063ab2ffd5ba090f91c81",
   }),
   Object.freeze({
     commit: "99ded23db97254ce07a0bc1f7d800f035794682a",

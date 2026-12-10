@@ -9,7 +9,7 @@ import {
   publicBase,
   verifyPublicBase,
   verifyPublicInputs,
-} from "./public-inputs.mts";
+} from "./public-inputs.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const require = createRequire(import.meta.url);
 test("exact public #612 base, #604 ancestry and committed runtime are intact", () => {

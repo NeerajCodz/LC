@@ -1,68 +1,67 @@
-# Public-input reproduction verification, 2026-12-10
+# Corrected-public-input reproduction verification
 
-## Clean public baseline
+## Exact public baseline and correction
 
-This origin-only, local candidate starts directly at public #612
-`b4fe287079f7e68c0b46d20aff09350c1c73fee9`, whose sole parent is unchanged #604
-`160cad2096777bc6b31041a3693b259814c11b2e`. A fresh Git repository fetched that
-exact public head and the three public input heads using ordinary read-only Git
-transport. No remote was configured, implementation history was imported or
-other PR history was merged. Only this directory is part of the tracked delta.
+This private follow-up starts directly at public #615
+`6318b412f251cb03dbf44e125f209c7ad4385aa1`, whose parent is exact #612
+`b4fe287079f7e68c0b46d20aff09350c1c73fee9`. The #612 verification base and
+unchanged #604 ancestor remain pinned. A fresh Git repository fetched only
+public #615, #609, corrected #610 and #611 objects using read-only transport.
+No private implementation history or other PR history was imported or merged.
+Only origin test specifiers, public-input pins and these documents changed.
 
-The exact public #609, #610 and #611 commit/subtree IDs, #612 module tree and
-runtime blob, and full calyx notice blob are listed in `README.md` and enforced
-by `test/public-inputs.mts`. The three dependency directories are restored from
-immutable public objects as untracked inputs. No sibling checkout or external
-filesystem path is needed. The committed #612 geometry remains unchanged.
+Corrected public #610 `9b2d0cf736823638fbdde56f858f511928ec69ce` is a direct child
+of `aea51f20553b07e8124c55fa96b2ae2fa66a09d0`. Its complete delta is exactly five
+emitted-specifier imports in its parity test. The verified stem subtree is
+`10236b4f0ef98c48592063ab2ffd5ba090f91c81`; corrected parity-test blob is
+`8d9588f57a6c4a4364a62ab0fc9efc3f04105c7a`. No stem runtime or oracle changed.
 
-The toolchain was installed into this checkout with
-`corepack pnpm install --frozen-lockfile --ignore-scripts`: 423 locked packages,
-Node 24.22.3, pnpm 10.28.2, Three 0.185.0, TypeScript 6.0.2, native TypeScript
-7.0.2 and tsx 4.23.13. No lifecycle scripts ran; package manifests and lockfile
-remain byte-exact to #612. Dependency installation is explicit setup, never a
-side effect of tests or the materializer.
+Public #609 and #611 pins/subtrees and the complete #611 notice are unchanged.
+The mandatory notice blob remains `6dd97fadc440de27e53d71ee02924678a79b650d`.
+The materializer reads and verifies every regular mode/path/blob and byte from
+these exact trees. All three directories remain untracked inputs; none is part
+of this correction. Exact input IDs and setup commands are in `README.md`.
 
-## Semantic metadata only; numerical code unchanged
+The fresh checkout installed its own existing frozen dependencies with scripts
+disabled (423 packages; pnpm 10.28.2, Three 0.185.0, tsx 4.23.13). Root manifest,
+lockfile and compiler configuration are byte-identical to #615. The original
+`.mts` setup CLI still works directly; only its two test import specifiers use
+`.mjs`. Materializer logic is byte-identical after normalizing the two updated
+stem-pin strings. No guard, test assertion or runtime code was weakened.
 
-Assembly metadata is `assemblyRevision:'mature-support-bodies-v1'` and
-`supersedesAssemblyRevision:'mature-transform-only-preview'`. Source identity
-remains frozen V1 `6c3604f3b660f96d1cb708fa9261b44c0e8a78d5`.
+Origin `index.ts` remains byte-exact to #615, blob
+`222cc55957aee6e2a607b35a9dbbabeb2dd94acd`. Frozen source callbacks and hashes,
+assembly revision, numerical arithmetic and finite-output guards are unchanged.
 
-An external comparison with the previously verified support-body implementation
-transpiled both runtime files to CommonJS ES2022 with comments removed. Replacing
-only the superseded metadata property/value yielded identical executable text,
-SHA-256 `669017630bad5ffdd22e9c44f1bdbf15ab2db265570d7b60d3a610ef9d913c28`.
-No geometry, pose, morph, bounds, flag or finite-output arithmetic changed.
-The frozen-source oracle callbacks and hashes remain unchanged; its Git reader
-now explicitly disables replacement objects and lazy network fetches.
+## Fresh focused results and typecheck boundary
 
-## Fresh bounded results
+| Check                                                                     | Result                                                                       |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Original #615 with its old exact inputs                                   | Seven TS5097 errors reproduced                                               |
+| Corrected pin against old materialized stem                               | Rejected parity-test blob drift                                              |
+| Corrected candidate without input setup                                   | Three TS2307 missing-module errors and eight consequent TS7006 errors        |
+| `corepack pnpm typecheck --incremental false` after exact corrected setup | Passed, unchanged compiler configuration                                     |
+| Origin source tests, including provenance/security                        | **115/115 passed**                                                           |
+| Corrected public stem parity tests                                        | **5/5 passed**                                                               |
+| Combined focused source checks                                            | **120/120 passed**, zero skipped                                             |
+| Emitted assembly                                                          | **40/40** actual-source cases, six neutral modules and declarations verified |
+| Scoped origin/stem TypeScript                                             | Passed                                                                       |
+| Scoped ESLint, Prettier and `git diff --check`                            | Passed                                                                       |
+| Exact immutable public input verification                                 | Passed                                                                       |
 
-| Check                                                  | Result                                                                               |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| Initial offline setup TDD cases against a stub         | **7/7 failed** before implementation                                                 |
-| Assembly source tests, including setup                 | **115/115 passed**                                                                   |
-| Combined bounded source regression                     | **269/269 passed**, zero skipped                                                     |
-| Special-file-mode negative before guard correction     | **1/1 failed** with missing expected exception                                       |
-| Public setup negative/positive cases                   | **10/10 passed**                                                                     |
-| Public provenance and full-notice checks               | **4/4 passed**                                                                       |
-| Emitted assembly                                       | **40/40** actual-source parity cases; six neutral modules and declarations verified  |
-| Emitted unchanged shell/support kernel                 | **90 petal + 10 support** comparisons, seven arrays byte-exact, zero runtime imports |
-| Scoped TypeScript, ESLint and Prettier                 | Passed                                                                               |
-| Exact public input verification and `git diff --check` | Passed                                                                               |
+The 115 origin tests comprise availability 1, contracts 34, public-input checks
+4, offline setup 10, actual-source oracle/controls 60 and body integration 6.
+The setup cases retain missing/wrong/stripped-notice, byte-drift, extra-file,
+executable/special-mode, symlink, existing-destination and missing-object
+negatives. Notice verification retains the complete installed Three r185 license
+verbatim. Tests/materializer perform no fetch/install, including lazy Git fetch.
 
-The combined count is shell/support kernel 108, head layout 32, stem 5, calyx 9
-and assembly 115. Assembly includes availability 1, contracts 34, public-input
-checks 4, offline setup 10, actual-source oracle/controls 60 and body integration
-contracts 6. Tests are restricted to these preview modules, not root suites.
-
-Setup tests use disposable detached worktrees at the public base. They verify
-only three exact untracked subtrees are created, refuse existing destinations,
-reject each missing/wrong/stripped notice, byte drift, extra files, executable
-and special mode drift, symlink destinations and symlink contents, and fail before writing
-when exact public objects are unavailable. Every regular mode/path/blob and byte
-is checked. Notice bytes additionally include the entire installed Three r185
-license verbatim. Setup performs no fetch/install, including lazy Git fetching.
+The passing root check is conditional on the documented explicit setup. A clean
+checkout without these untracked dependencies still fails as shown above. This
+is not a standalone hosted-build, Vercel, packaging or deployment fix. No runtime
+input is automatically generated or committed, and no root configuration was
+relaxed to hide the missing modules. This run does not repeat the earlier full
+shell/head/calyx regression suites or claim new results for those suites.
 
 ## Preserved CPU evidence and limits
 
@@ -95,37 +94,33 @@ The asymmetric finite `8.25e307` control passes with all 67 bodies, and the
 48-case finite-extreme-input invariant requires rejection or entirely finite
 derived output. No arbitrary scale cap is added.
 
-## Commands after explicit public setup
+## Commands after explicit corrected public setup
 
 ```sh
+corepack pnpm typecheck --incremental false
 GIT_NO_LAZY_FETCH=1 TSX_DISABLE_CACHE=1 node --import tsx --test \
-  packages/geometry/tests/rose-shell-preview/shell.test.ts \
-  packages/geometry/tests/rose-shell-preview/support.test.ts \
-  packages/species/rose-head-layout-preview/test/*.test.ts \
-  packages/species/rose-stem-preview/test/*.test.ts \
-  packages/species/rose-calyx-preview/test/*.test.ts \
-  packages/species/rose-origin-preview/test/*.test.ts
+  packages/species/rose-origin-preview/test/*.test.ts \
+  packages/species/rose-stem-preview/test/parity.test.ts
 node node_modules/@typescript/native/bin/tsc -p packages/species/rose-origin-preview/tsconfig.test.json
+node node_modules/@typescript/native/bin/tsc -p packages/species/rose-stem-preview/tsconfig.test.json
 node node_modules/eslint/bin/eslint.js packages/species/rose-origin-preview
 node node_modules/prettier/bin/prettier.cjs --check packages/species/rose-origin-preview
 GIT_NO_LAZY_FETCH=1 node --import tsx packages/species/rose-origin-preview/test/verify-emitted.mjs
-GIT_NO_LAZY_FETCH=1 node --import tsx packages/geometry/tests/rose-shell-preview/verify-emitted.mjs
 node --experimental-strip-types packages/species/rose-origin-preview/test/public-inputs.mts verify
 git diff --check
 ```
 
-The emitted assembly compiles with ES2022 only and runs six allowlisted neutral
-modules without Node, DOM, React or Three in the runtime context. The host oracle
-provides CPU comparisons. The unchanged kernel check needs `--import tsx` for
-its existing TypeScript oracle imports; dependency files are not modified.
+The emitted assembly uses ES2022 only and runs six allowlisted neutral modules
+without Node, DOM, React or Three in its runtime context. The host oracle supplies
+the CPU comparison. All dependency directory bytes are retained unchanged.
 
 ## Outstanding gates
 
-The complete #611 notice covers only its stated Three-derived portions, not
-all LC or frozen V1 content. No top-level LICENSE exists in pinned #612. Broader
-rights, independent review and explicit publication authorization remain
-unresolved. This is reproducibility preparation, not a license clearance.
+The complete #611 notice covers only its stated Three-derived portions, not all
+LC or frozen V1 content. No top-level LICENSE exists in pinned #612. Broader
+rights, independent review and publication authorization remain separate gates.
+This correction does not override #147/#148 or establish #78 acceptance.
 
-No broad root suite, production build, browser, GPU, Playwright, material,
-shading, dynamic/visual/full #78 or release validation was performed. No push,
-PR, post, merge, issue closure or publication. #78 and related work remain open.
+No unrelated full suite, build, browser, GPU, Playwright, Vercel/configuration
+write, deployment, material/shading, dynamic/visual/full #78 or release validation
+was performed. No push, PR, post, merge, force update, closure or publication.

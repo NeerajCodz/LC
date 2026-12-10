@@ -1,7 +1,7 @@
 # Rose mature assembly: public-input reproduction candidate
 
-**Local-only preparation, not publication.** This origin-only candidate is stacked
-on public #612. It is not accepted V2 migration, an app/package cutover, a renderer
+**Local-only preparation, not publication.** This origin-only candidate builds on
+public #615, whose geometry base remains exact public #612. It is not accepted V2 migration, an app/package cutover, a renderer
 adapter, whole-Rose parity, release approval or completion of #78.
 
 The mature geometry/pose/morph/bounds arithmetic is unchanged. Implementation
@@ -31,8 +31,15 @@ merged PR histories or files included in this origin-only commit:
 | Public head                                     | Canonical subtree                           | Exact tree                                 |
 | ----------------------------------------------- | ------------------------------------------- | ------------------------------------------ |
 | #609 `80ebe6ab172f152fc0486e2028834d9051b38ac1` | `packages/species/rose-head-layout-preview` | `8a61b9961fbcf922ff720a80fbe0e3fd3711c0d9` |
-| #610 `aea51f20553b07e8124c55fa96b2ae2fa66a09d0` | `packages/species/rose-stem-preview`        | `5924f4036088983baae3347c04fd834718e2a93a` |
+| #610 `9b2d0cf736823638fbdde56f858f511928ec69ce` | `packages/species/rose-stem-preview`        | `10236b4f0ef98c48592063ab2ffd5ba090f91c81` |
 | #611 `99ded23db97254ce07a0bc1f7d800f035794682a` | `packages/species/rose-calyx-preview`       | `682f62723e72b34ef5f8486690cd2af7aab7d86f` |
+
+The corrected #610 head is a direct child of
+`aea51f20553b07e8124c55fa96b2ae2fa66a09d0`. Its only change is five emitted
+`.js` test specifiers; runtime bytes are unchanged. The exact corrected
+`test/parity.test.ts` blob is `8d9588f57a6c4a4364a62ab0fc9efc3f04105c7a`.
+The full regular-file inventory is verified from the pinned subtree, not copied
+from an older materialized input.
 
 The complete calyx `THIRD_PARTY_NOTICES.md` is mandatory, blob
 `6dd97fadc440de27e53d71ee02924678a79b650d`. Its full Three.js r185 notice is
@@ -41,8 +48,9 @@ license. Copying only the calyx runtime files is not the documented setup.
 
 ### Explicit setup in a disposable worktree
 
-Start from a local checkout containing this origin-only candidate on #612. Its
-net tracked diff from that exact public base must contain only this directory.
+Start from a local checkout containing this correction to public #615
+`6318b412f251cb03dbf44e125f209c7ad4385aa1`. #612 remains the immutable geometry
+and verification base; the net tracked diff from #612 contains only this directory.
 Do not merge/cherry-pick the three dependency histories to make tests pass.
 The fetch/install commands below are explicit operator setup; **tests and the
 materializer never fetch or install**, including Git lazy-object fetching.
@@ -53,7 +61,7 @@ git worktree add --detach "$scratch" HEAD
 cd "$scratch"
 for pin in \
   80ebe6ab172f152fc0486e2028834d9051b38ac1 \
-  aea51f20553b07e8124c55fa96b2ae2fa66a09d0 \
+  9b2d0cf736823638fbdde56f858f511928ec69ce \
   99ded23db97254ce07a0bc1f7d800f035794682a
 do
   git fetch --no-tags https://github.com/NeerajCodz/LC.git "$pin"
@@ -76,6 +84,20 @@ during creation removes only destinations newly created by that invocation.
 worktrees and prove missing/wrong/stripped notices, byte drift, extra files,
 executable/special-mode drift, symlink destinations/contents and missing Git objects are
 rejected. No source pin or filesystem path outside these public inputs is needed.
+
+### Root typecheck boundary
+
+After the exact explicit setup above, run
+`corepack pnpm typecheck --incremental false`. It passes with the unchanged root
+compiler configuration and corrected public stem input. Without setup, the three
+untracked inputs are absent: root typecheck still reports three missing modules
+and eight consequent implicit-any errors. This is **not a standalone hosted-build
+or deployment fix**. No input is committed or automatically materialized.
+
+The two origin tests use `.mjs` specifiers resolved by TypeScript/tsx to the
+existing `public-inputs.mts` file. Its direct Node CLI path above is unchanged.
+An older materialized stem is rejected by blob drift; use a fresh disposable
+worktree rather than bypassing verification or overwriting inputs.
 
 ### Rights and other gates
 
@@ -215,11 +237,13 @@ stale bounds, wrong flags and initial rather than evaluated sprig pose.
 ## Running bounded checks
 
 ```sh
-GIT_NO_LAZY_FETCH=1 TSX_DISABLE_CACHE=1 node --import tsx --test packages/species/rose-origin-preview/test/*.test.ts
+corepack pnpm typecheck --incremental false
+GIT_NO_LAZY_FETCH=1 TSX_DISABLE_CACHE=1 node --import tsx --test packages/species/rose-origin-preview/test/*.test.ts packages/species/rose-stem-preview/test/parity.test.ts
 node node_modules/@typescript/native/bin/tsc -p packages/species/rose-origin-preview/tsconfig.test.json
+node node_modules/@typescript/native/bin/tsc -p packages/species/rose-stem-preview/tsconfig.test.json
 node node_modules/eslint/bin/eslint.js packages/species/rose-origin-preview
 node node_modules/prettier/bin/prettier.cjs --check packages/species/rose-origin-preview
-node --import tsx packages/species/rose-origin-preview/test/verify-emitted.mjs
+GIT_NO_LAZY_FETCH=1 node --import tsx packages/species/rose-origin-preview/test/verify-emitted.mjs
 ```
 
 Emitted runtime compiles with `lib:['ES2022']`, `types:[]`, checks declaration

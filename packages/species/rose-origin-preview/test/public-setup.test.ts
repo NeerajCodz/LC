@@ -20,7 +20,7 @@ import {
   materializePublicInputs,
   verifyPublicInputs,
   publicInputs,
-} from "./public-inputs.mts";
+} from "./public-inputs.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const base = "b4fe287079f7e68c0b46d20aff09350c1c73fee9";
 function disposable(run: (worktree: string) => void) {

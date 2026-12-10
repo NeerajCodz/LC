@@ -297,3 +297,185 @@ for (const [key, original, tokens, accepted] of rawNumberCases) {
       }
     });
 }
+
+// Geometry bounds are finite numbers, not safe-integer layout fields. Raw integer
+// spellings must round to binary64 just like decimal/exponent spellings.
+const largeBoundCases = [
+  ["exact integer", "18014398509481984", true],
+  ["exact decimal", "18014398509481984.0", true],
+  ["exact exponent", "1.8014398509481984e16", true],
+  ["lower midpoint rounds to bound", "18014398509481983", true],
+  ["upper neighbor rounds to bound", "18014398509481985", true],
+  ["upper midpoint rounds to bound", "18014398509481986", true],
+  ["exact lower binary64 neighbor", "18014398509481982", false],
+  ["rounds to upper binary64 neighbor", "18014398509481987", false],
+  ["exact upper binary64 neighbor", "18014398509481988", false],
+  ["exponent overflow", "1e309", false],
+  ["integer overflow", "9".repeat(400), false],
+];
+for (const sign of [1, -1]) {
+  const side = sign > 0 ? "max" : "min";
+  for (const [name, magnitude, accepted] of largeBoundCases)
+    test(`raw JSON ${side} large bound: ${name}`, () => {
+      const d = structuredClone(fixture),
+        b = Buffer.from(payload);
+      const coordinate = sign * 2 ** 54;
+      b.writeFloatLE(coordinate, 32);
+      d.bounds[side][0] = coordinate;
+      if (sign < 0) {
+        d.bounds.max[0] = 0;
+        // Reflection of one coordinate flips winding; keep the synthetic
+        // triangle's original +Z normals and CCW policy valid.
+        b.writeUInt16LE(2, 98);
+        b.writeUInt16LE(1, 100);
+      }
+      d.buffer.sha256 = sha(b);
+      const original = JSON.stringify({
+        descriptor: d,
+        payload: b.toString("hex"),
+      });
+      const needle = `"${side}":[${coordinate},`;
+      assert.ok(original.includes(needle));
+      const raw = original.replace(
+        needle,
+        `"${side}":[${sign < 0 ? "-" : ""}${magnitude},`,
+      );
+      const decoded = JSON.parse(raw);
+      const p = spawnSync(
+        "python",
+        [fileURLToPath(new URL("./reader.py", import.meta.url))],
+        { input: raw, encoding: "utf8" },
+      );
+      assert.equal(p.error, undefined);
+      const py = JSON.parse(p.stdout);
+      if (accepted) {
+        const node = readSnapshot(decoded.descriptor, b);
+        assert.equal(node.positions[1][0], coordinate);
+        assert.equal(p.status, 0, py.error);
+        assert.deepEqual(node, py.snapshot);
+      } else {
+        assert.throws(
+          () => readSnapshot(decoded.descriptor, b),
+          /invalid bounds/,
+        );
+        assert.equal(p.status, 1);
+        assert.match(py.error, /invalid bounds/);
+      }
+    });
+}
+
+// Values in these fields must still be bounded safe integers after parsing.
+// Large bounds being valid must not allow large counts/offsets/strides.
+for (const [key, original, tokens] of [
+  [
+    "byteOffset",
+    "0",
+    [
+      "false",
+      "0.5",
+      "9007199254740991",
+      "9007199254740992",
+      "9007199254740993",
+      "1e309",
+      "-1e309",
+    ],
+  ],
+  [
+    "byteStride",
+    "32",
+    [
+      "true",
+      "32.5",
+      "9007199254740991",
+      "9007199254740992",
+      "9007199254740993",
+      "1e309",
+      "-1e309",
+    ],
+  ],
+  ["pr", "581", ["true", "1e309"]],
+  ["version", "1", ["true", "1e309"]],
+  ["byteLength", "102", ["true", "1e309"]],
+]) {
+  for (const token of tokens)
+    test(`raw JSON ${key}=${token} remains invalid after numeric normalization`, () => {
+      const originalText = JSON.stringify({
+        descriptor: fixture,
+        payload: payload.toString("hex"),
+      });
+      const needle = `"${key}":${original}`;
+      assert.ok(originalText.includes(needle));
+      const raw = originalText.replace(needle, `"${key}":${token}`);
+      const decoded = JSON.parse(raw);
+      assert.throws(
+        () => readSnapshot(decoded.descriptor, payload),
+        /invalid /,
+      );
+      const p = spawnSync(
+        "python",
+        [fileURLToPath(new URL("./reader.py", import.meta.url))],
+        { input: raw, encoding: "utf8" },
+      );
+      assert.equal(p.error, undefined);
+      assert.equal(p.status, 1);
+      assert.match(JSON.parse(p.stdout).error, /invalid /);
+    });
+}
+
+for (const [name, needle, replacement, accepted] of [
+  [
+    "matrix integer negative zero",
+    '"sourceToLocal":[1,0,',
+    '"sourceToLocal":[1,-0,',
+    true,
+  ],
+  [
+    "matrix underflow",
+    '"sourceToLocal":[1,0,',
+    '"sourceToLocal":[1,-1e-999,',
+    true,
+  ],
+  [
+    "matrix boolean one",
+    '"sourceToLocal":[1,0,',
+    '"sourceToLocal":[true,0,',
+    false,
+  ],
+  [
+    "matrix boolean zero",
+    '"sourceToLocal":[1,0,',
+    '"sourceToLocal":[1,false,',
+    false,
+  ],
+  ["bound boolean one", '"max":[1,1,0]', '"max":[true,1,0]', false],
+  ["bound boolean zero", '"min":[0,0,0]', '"min":[false,0,0]', false],
+]) {
+  test(`raw JSON ${name}`, () => {
+    const original = JSON.stringify({
+      descriptor: fixture,
+      payload: payload.toString("hex"),
+    });
+    assert.ok(original.includes(needle));
+    const raw = original.replace(needle, replacement);
+    const decoded = JSON.parse(raw);
+    const p = spawnSync(
+      "python",
+      [fileURLToPath(new URL("./reader.py", import.meta.url))],
+      { input: raw, encoding: "utf8" },
+    );
+    assert.equal(p.error, undefined);
+    const py = JSON.parse(p.stdout);
+    if (accepted) {
+      const node = readSnapshot(decoded.descriptor, payload);
+      assert.equal(p.status, 0, py.error);
+      assert.deepEqual(node, py.snapshot);
+    } else {
+      assert.throws(
+        () => readSnapshot(decoded.descriptor, payload),
+        /invalid /,
+      );
+      assert.equal(p.status, 1);
+      assert.match(py.error, /invalid /);
+    }
+  });
+}

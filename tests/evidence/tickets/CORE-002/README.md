@@ -3,7 +3,7 @@
 **Draft-only preparation for #52.** Depends on the unapproved CORE-001 draft in
 #581 at `e65e89348d022281d7c821a9030f7ca08f14e9ef`; #51, #56 and M0 are not
 accepted. This is not a public schema, production reader, migrated flower,
-master asset, final scene contract or reason to close #52.
+master asset or final scene contract. Issue #52 remains open.
 
 ## Scope and design
 
@@ -61,16 +61,21 @@ parser. A test-first stub demonstrably failed rejection before implementation.
 
 These gaps are #52 work after the upstream contract is approved, not an implicit
 completion claim. Independent draft review is required; do not merge/promote until
-prerequisites are satisfied. `Refs #52`, never `Closes #52`.
+prerequisites are satisfied. References use `Refs #52`; issue acceptance remains pending.
 
 ## Verification in this checkout
 
-Node 24.22.3 / Python 3.12.16: 71 fixture checks passed, including both
-readers. Scoped JavaScript ESLint and root TypeScript checking passed. The exact
-root `npm test` command was attempted but failed before executing tests: the tsx
-CLI cannot create its IPC pipe (`listen EPERM`) in this environment. This is not
-a passing root test run. A separate `node --import tsx --test tests/*.test.ts`
-CPU run is reported separately; no GPU or Playwright commands were run.
+Node 24.22.3 / Python 3.12.16: 119 fixture checks passed, including both
+readers. This correction adds 48 raw-token checks; 7 failed before the parsing
+change and all 119 pass after it. Scoped JavaScript ESLint, syntax checks,
+format checks and evidence receipt verification passed. No root suite,
+production/package integration, GPU or Playwright checks were run for this
+correction.
+
+Historical only: the earlier 71-case correction passed root TypeScript checking,
+but its exact root `npm test` failed before executing tests because the tsx CLI
+could not create its IPC pipe (`listen EPERM`). An older alternate 906-case CPU
+run is not fresh verification of the current correction.
 
 ## JSON numeric semantics (review correction)
 
@@ -78,20 +83,40 @@ Validation concerns the parsed numeric value, not whether a JSON token contains 
 decimal point or exponent. In integer fields, finite integral numeric values with
 absolute value at most 9007199254740991 are accepted subject to the field's much
 smaller range or exact-value constraints. Booleans and strings are not numbers.
-Python validates both `int` and `float`, then converts validated layout values to
-integers for indexing. Node uses `Number.isSafeInteger` for layout/count values.
-Numeric spellings such as `3`, `3.0` and `3e0` therefore mean the same thing.
+At the JSON transport boundary Python parses **all numeric tokens**, including
+integer spellings, as binary64 (`parse_int=float`, `parse_float=float`). It then
+converts validated layout values to integers for indexing. Node uses
+`Number.isSafeInteger` for layout/count values. Numeric spellings such as `3`,
+`3.0` and `3e0` therefore mean the same thing; integer `-0` retains its sign in
+snapshot values just like decimal `-0.0`.
 
-This fixture uses standard JSON parsers and binary64 numeric interpretation for
-decimal/exponent tokens, not decimal lexical precision. For example, the valid
-JSON token `3.0000000000000001` rounds to `3` in both readers and is accepted;
-`3.5` is fractional and rejected. Large integral tokens, including values at and
-around the JavaScript safe-integer boundary, remain rejected by the declared
-count/component limits; unsafe numeric values cannot become usable offsets.
-There is no change to binary float32 geometry, payload bytes or schema version.
+This fixture's JSON transport has binary64 numeric interpretation, not decimal
+lexical precision. For example, `3.0000000000000001` rounds to `3` in both readers
+and is accepted; `3.5` is fractional and rejected. Large integral tokens,
+including values around the JavaScript safe-integer boundary, remain rejected by
+the declared count/component limits; unsafe numeric values cannot become usable
+offsets or strides. Numeric overflow to infinity cannot satisfy a numeric field;
+booleans remain booleans and cannot substitute for zero or one.
+
+Bounds are finite coordinate values, **not safe-integer counts**. For a float32
+coordinate `2**54`, the raw JSON bound `18014398509481985` rounds to
+`18014398509481984` and is valid, as are the ties `18014398509481983` and
+`18014398509481986`. The exact neighboring binary64 values `18014398509481982`
+and `18014398509481988` are not that coordinate and fail exact bounds validation.
+The corresponding negative values obey the same rule. The previous Python
+transport kept arbitrary-precision integer tokens, so it incorrectly rejected
+rounded bounds even though its decimal/exponent inputs agreed with Node.
+
+This is a correction to the stdin JSON **reference harness**, not a new public
+Python host-object API, production runtime or ABI claim. There is no change to
+binary float32 geometry, committed payload bytes or schema version.
 
 The raw-text controls deliver **identical, unnormalized JSON text** to both parser
 paths. They cover counts, components, metadata integers, offsets, strides,
 decimal/exponent equivalents, rounding, booleans, strings, null, overflow and
-safe-integer boundaries. The old harness's object-to-JSON normalization could not
-catch this bug. Before the correction, 22 of 71 tests failed; after it, 71 passed.
+safe-integer boundaries. The original harness's object-to-JSON normalization could not
+catch the first numeric-spelling bug: 22 of 71 tests failed before that earlier
+correction. The current large-bounds extension also checks positive/negative
+rounding boundaries, exact decimal/exponent controls, integer/exponent overflow,
+signed zero and boolean rejection. It keeps the altered JSON text intact; no
+numeric reserialization occurs between the Node and Python parser inputs.

@@ -594,6 +594,7 @@
         "test_markers.py": "3aa26d246611e9bdcfb6fab3a7827d953d7e7337e8e58e8300aa65bc2d417183"
       },
       "privateArchiveDigestAsReported": "ccac9bb4e87ffb81e16cb590c258e8a6d3b4e1b979c3ad22f2b1f037d8e155ea",
+      "publicAuditSummary": "https://github.com/NeerajCodz/LC/blob/4a136680de2451bcb3a043b9ccb6924dcb216b9a/tests/evidence/tickets/BAS-004/README.md",
       "limitation": "Public audit receipt only; private bytes not revalidated. No redistribution clearance.",
       "captureSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
     },
@@ -669,6 +670,7 @@
           "stderr": "loader-behavior.stderr"
         }
       ],
+      "workloadCoverage": "https://github.com/NeerajCodz/LC/blob/5cac1c0dd630837a4a16dae8b92820b515f5b29e/tests/evidence/tickets/BAS-005/README.md#L13-L22",
       "unavailable": [
         "exclusive CPU scheduling",
         "thermal/frequency telemetry",
@@ -699,8 +701,63 @@
       "captureSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
     }
   ],
+  "normalGate": {
+    "id": "QA-M0",
+    "issue": 147,
+    "url": "https://github.com/NeerajCodz/LC/issues/147"
+  },
   "specialistLanes": {
-    "GPU": "not-run",
-    "Playwright": "not-run"
+    "GPU": {
+      "owners": [
+        {
+          "id": "GPU-001",
+          "issue": 84,
+          "url": "https://github.com/NeerajCodz/LC/issues/84"
+        },
+        {
+          "id": "GPU-002",
+          "issue": 85,
+          "url": "https://github.com/NeerajCodz/LC/issues/85"
+        },
+        {
+          "id": "GPU-003",
+          "issue": 86,
+          "url": "https://github.com/NeerajCodz/LC/issues/86"
+        }
+      ],
+      "gate": {
+        "id": "GPU-G0",
+        "issue": 100,
+        "url": "https://github.com/NeerajCodz/LC/issues/100"
+      },
+      "status": "not-run",
+      "statusScope": "indexed evidence only"
+    },
+    "Playwright": {
+      "owners": [
+        {
+          "id": "PW-001",
+          "issue": 119,
+          "url": "https://github.com/NeerajCodz/LC/issues/119"
+        },
+        {
+          "id": "PW-002",
+          "issue": 120,
+          "url": "https://github.com/NeerajCodz/LC/issues/120"
+        },
+        {
+          "id": "PW-003",
+          "issue": 121,
+          "url": "https://github.com/NeerajCodz/LC/issues/121"
+        }
+      ],
+      "gate": {
+        "id": "PW-G0",
+        "issue": 138,
+        "url": "https://github.com/NeerajCodz/LC/issues/138"
+      },
+      "status": "not-run",
+      "statusScope": "indexed evidence only"
+    }
   }
 }

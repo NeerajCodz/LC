@@ -4,7 +4,7 @@ This normal-lane index pins the merged receipts for all five children without as
 
 Every artifact path is relative to that child's root; open it at its evidenceMainCommit. The captureSource is instead the revision the child examined. BAS-001's source map and capture describe ownership, port, toolchain, and package fingerprints. BAS-002's original commands, retries, and diagnostic supplements stay separate: a passing supplement does not replace a failed original. “missing-at-snapshot” means no evidence root was merged at that snapshot, not a verdict or live GitHub issue state.
 
-This partial index does not verify later changes, clear asset rights, authorize publication, close child issues, or sign off M0. GPU and Playwright were not run here. QA-M0 and the two specialist lanes retain their own verdicts. To reconcile subsequent receipts, advance the pinned main commit, add a reader that checks each new child's actual provenance and limitations, regenerate with `python -B index.py --emit > baseline-index.json`, then review the changes and rerun both checks.
+This partial index does not verify later changes, clear asset rights, authorize publication, close child issues, or sign off M0. To reconcile subsequent receipts, advance the pinned main commit, add a reader that checks each new child's actual provenance and limitations, regenerate with `python -B index.py --emit > baseline-index.json`, then review the changes and rerun both checks.
 
 The index pins main commit `5334a3d40f11d7391186a3b6de82b4c2f92ddcbe`.
 Its frozen workload is still `6c3604f3b660f96d1cb708fa9261b44c0e8a78d5`.
@@ -12,6 +12,23 @@ The previously indexed geometry and motion counts did not change: 84
 local-geometry, 3 distinct per-head mesh-hash, 15 organ-morphology, 73 pose/morph,
 and 61 timed-solver witnesses across 87 catalog specimens. Each is a distinct
 kind of evidence, not a count of fully validated flowers.
+
+## Lane owners and historical scope
+
+| Lane | Evidence owners | Gate | Indexed scope |
+|---|---|---|---|
+| Normal | BAS-001 through BAS-005 (the five child roots in the index) | [QA-M0 #147](https://github.com/NeerajCodz/LC/issues/147) | Separate child receipts only; no normal gate verdict. |
+| GPU | [GPU-001 #84](https://github.com/NeerajCodz/LC/issues/84), [GPU-002 #85](https://github.com/NeerajCodz/LC/issues/85), [GPU-003 #86](https://github.com/NeerajCodz/LC/issues/86) | [GPU-G0 #100](https://github.com/NeerajCodz/LC/issues/100) | `not-run` in indexed evidence. |
+| Playwright | [PW-001 #119](https://github.com/NeerajCodz/LC/issues/119), [PW-002 #120](https://github.com/NeerajCodz/LC/issues/120), [PW-003 #121](https://github.com/NeerajCodz/LC/issues/121) | [PW-G0 #138](https://github.com/NeerajCodz/LC/issues/138) | `not-run` in indexed evidence. |
+
+The specialist links identify owners and gates, not evidence of execution or
+the live state of those issues, tools or devices. No specialist result blocks or
+passes QA-M0, and BAS-EPIC adds no prerequisite, combined result or signoff.
+
+The [BAS-005 §21.4 workload table](https://github.com/NeerajCodz/LC/blob/5cac1c0dd630837a4a16dae8b92820b515f5b29e/tests/evidence/tickets/BAS-005/README.md#L13-L22)
+separates the isolated CPU step measurement from unmeasured workloads.
+The [public BAS-004 audit summary](https://github.com/NeerajCodz/LC/blob/4a136680de2451bcb3a043b9ccb6924dcb216b9a/tests/evidence/tickets/BAS-004/README.md)
+records unresolved rights without exposing the private archive or granting clearance.
 
 ## BAS-003 display and hosted CPU receipts
 
@@ -56,4 +73,4 @@ No browser, GPU, physical-device or performance comparison is inferred.
 
 Issue states are not inferred from artifacts. This file and the JSON are an
 immutable evidence snapshot, not a live tracker, acceptance verdict or release
-clearance. BAS-003 still has visual gaps; the separate specialist lanes are not run here.
+clearance. BAS-003 still has visual gaps.

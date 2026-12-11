@@ -1,6 +1,6 @@
 # DEC-002 · Identity and evidence in LC V2
 
-**Proposed, not approved.** Refs #57; decision 26.4#03 / ADR-010. The gate is [QA-M0 #147](https://github.com/NeerajCodz/LC/issues/147). This is a decision candidate for the owner, not a schema, a taxonomic revision, a publication permission, or a claim that any asset was captured or released. TAX-001 may encode the rules only after acceptance.
+**Owner-approved policy.** NeerajCodz approved the [original decision record](https://github.com/NeerajCodz/LC/blob/735e106c0383d36c0fe98ae2ae90a6f6f2b0a922/tests/evidence/tickets/DEC-002/identity-and-evidence-decision.md) as written on 2026-12-11 (IST). Refs [#57](https://github.com/NeerajCodz/LC/issues/57); decision 26.4#03 / ADR-010. [QA-M0 #147](https://github.com/NeerajCodz/LC/issues/147) is complete; its [immutable signoff receipt](https://github.com/NeerajCodz/LC/blob/a84f5960d7a64414edf7478a1e7d09a24d7b1bf8/tests/evidence/gates/QA-M0/signoff.json) accepts baseline-evidence sufficiency only. This decision is not a schema, a taxonomic revision, a publication permission, or a claim that any asset was captured or released. TAX-001 may encode the rules only after acceptance.
 
 ## What a record identifies
 
@@ -47,4 +47,4 @@ Source baseline: [Tuberose dossier, frozen revision](https://github.com/NeerajCo
 | Uncalibrated photo or authored mesh | The source, its conditions if known, visible feature, and explicit limits. A preview can still be rendered. | Millimetres, colorimetry or tissue parameters absent the appropriate calibration. |
 | Source absent or conflicting | Record unresolved status per trait/link, candidate sources, competing interpretations and the evidence needed for the owner to revisit it. | Only the affected assertion; no invented fallback ID, zero value, citation or automatic promotion to complete. |
 
-**Review handoff:** Verify that an unresolved Rose or Lily still resolves by its old slug; that both Tuberose treatments remain queryable as separate dated assertions; and that an uncalibrated image cannot promote authored thickness to measured. These are proposed downstream checks, not runtime checks performed by this document. Keep the owner decision pending and #57 open until QA-M0, independent review and explicit decision acceptance.
+**Review handoff:** Verify that an unresolved Rose or Lily still resolves by its old slug; that both Tuberose treatments remain queryable as separate dated assertions; and that an uncalibrated image cannot promote authored thickness to measured. These are proposed downstream checks, not runtime checks performed by this document. Keep #57 open until independent review accepts the decision record and it is merged.

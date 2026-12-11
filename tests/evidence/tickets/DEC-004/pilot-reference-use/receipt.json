@@ -1,0 +1,878 @@
+{
+  "schema": "lc-dec004-pilot-reference-use-v1",
+  "sourceRevision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "scope": "selected-pilot-documents-and-direct-import-declarations",
+  "sources": [
+    {
+      "path": "components/flowers/BotanicalBlade.tsx",
+      "gitBlob": "6314a9cbe0bfe6823e042aef0978dbcce3530881",
+      "sha256": "66a185055874148a1307707ca8c8b2ef0214dc8492192dd0397bae03c64f92f0",
+      "bytes": 1540
+    },
+    {
+      "path": "components/flowers/BotanicalStem.tsx",
+      "gitBlob": "f6c0d4431d2a1a4be6e15572cfc423abb7004cc7",
+      "sha256": "8a22b65c843ebb0a157e00eb8fd88a649a5e6d17fa4c7bf56fca88ce9d4bc32a",
+      "bytes": 11773
+    },
+    {
+      "path": "components/flowers/FloralParts.tsx",
+      "gitBlob": "866180d1d295f2440bf9be8a35bac7ecd55c3b68",
+      "sha256": "1f0a78bc34cf79edf262fbf9e82abedd464578e2703cdf67d90105f334fc3502",
+      "bytes": 6464
+    },
+    {
+      "path": "components/flowers/FlowerPlant.tsx",
+      "gitBlob": "12d1144c18a9f711b4d2f58e63d5eba7ba347fac",
+      "sha256": "4ad32b088aaf18b7302281d7bf41bfd6e545b3527e8822e42ab74b168459b83f",
+      "bytes": 12203
+    },
+    {
+      "path": "components/flowers/SpecimenAssembly.tsx",
+      "gitBlob": "ea81b9d52d03d26ca73c253e2cff5c095229b43a",
+      "sha256": "a3d92f3e1bd0a6b19062732a456e33e438da951e1a3c5234263fa9c7e9fd6f7d",
+      "bytes": 15073
+    },
+    {
+      "path": "components/flowers/Stem.tsx",
+      "gitBlob": "9b697148fea8d66f6b25510b07ec138eb85505d3",
+      "sha256": "cb080825e249de7f4b366d5a1424134a074c3621b5e61f096c83d866df10353f",
+      "bytes": 5945
+    },
+    {
+      "path": "components/flowers/borage/Borage.tsx",
+      "gitBlob": "917db1b6e105a6da2a2f810d98ca5a820371f799",
+      "sha256": "cebba2bf1aeaa35f666c19ad7082ea994269d8cf28c53063e733614c7b068e4a",
+      "bytes": 2031
+    },
+    {
+      "path": "components/flowers/borage/BorageFoliage.tsx",
+      "gitBlob": "9a686a601cb9fe2f68f12180c68acc02beb04b56",
+      "sha256": "4a73828a1c0495b3906916bad8c82d86caffcfad44f1799b9593c38eae21e1c0",
+      "bytes": 1691
+    },
+    {
+      "path": "components/flowers/borage/borageGeometry.ts",
+      "gitBlob": "f902d7e5d68eb26951b857bc380a074e09bcc508",
+      "sha256": "7a2b4f1568d275622f459989323d2e20cf9efde510fa60df15d47eded8e86842",
+      "bytes": 15459
+    },
+    {
+      "path": "components/flowers/borage/borageLeaf.ts",
+      "gitBlob": "6f3471a62c1c43de0dcbd147d4775a1ce68fd953",
+      "sha256": "5eee5b7c61503a1f43da0e92b34e6e3147191b6a8aecaf1ca57bbc61a1e15321",
+      "bytes": 4208
+    },
+    {
+      "path": "components/flowers/rose/Rose.tsx",
+      "gitBlob": "977595e6321291e96325026c29d1fb0517c9c980",
+      "sha256": "e6c371530f023b02d9e8a42793a806522e20b11c4e264dcd7bead7cc1cb89054",
+      "bytes": 285
+    },
+    {
+      "path": "components/flowers/rose/roseStructure.ts",
+      "gitBlob": "0e03098fbae0c5e665c89893b5696974992063c2",
+      "sha256": "b0bebc188406f563933379420922d70a239135805c186786751221a273164e02",
+      "bytes": 2245
+    },
+    {
+      "path": "docs/botanical-references.md",
+      "gitBlob": "d81cbd149c96f801758806bdd8e0b0090b1b5625",
+      "sha256": "7046dd4cab2021b0d8b7e7ab2a8fab8fd526ab9171b558804147929da6243c60",
+      "bytes": 17660
+    },
+    {
+      "path": "docs/research/borage.md",
+      "gitBlob": "4d04d4736deb3189d23e62d55dd98ff413c87f4e",
+      "sha256": "aeb617b27d359906b6d95724e204d696124786ad7a66127f7e5d608195ed199a",
+      "bytes": 5600
+    },
+    {
+      "path": "lib/flowers/catalog.ts",
+      "gitBlob": "a8a2a8de3b6a3641eb74bdc9782f176b0c450608",
+      "sha256": "fa218dc7d9dc892948f4f0538102d2ac4009c1048b61f71abfb7a956c4ecacc2",
+      "bytes": 33652
+    },
+    {
+      "path": "lib/flowers/structure.ts",
+      "gitBlob": "dd94c25feda63e1c35701fccbd72a369b70905b8",
+      "sha256": "35ff0b52f20c5175d803e43954c0b6a9954531ff3a292d97fbddbaf5a648d50e",
+      "bytes": 736
+    },
+    {
+      "path": "lib/flowers/types.ts",
+      "gitBlob": "8e29a5e61c8464cd5ce1cb569683a075f59cc3d0",
+      "sha256": "88130e94d311e6dc77c1491966ec635df6c975014b1c81bbd78d2a6754689c81",
+      "bytes": 4412
+    },
+    {
+      "path": "lib/three/floralOrgans.ts",
+      "gitBlob": "71da0cd3c3326a23d2903ba2d73b7ecabc76c4a0",
+      "sha256": "c8bcad6807c61163fd23a272884774cac1d28b74c257da49ff3a2f5104414ccd",
+      "bytes": 2818
+    },
+    {
+      "path": "lib/three/geometry.ts",
+      "gitBlob": "3c5f5e025d025f3849ba6fd7b576021d531ec509",
+      "sha256": "7a2f746e46b76fc9e53fcb8d8d89b965255452370018cfa611dd48b0ecb191e6",
+      "bytes": 7638
+    },
+    {
+      "path": "lib/three/noise.ts",
+      "gitBlob": "d32d74871b10f615d3bc66e566e78fb58989af19",
+      "sha256": "d5ace314791867e7f82b1cf489d1fad7708a0f7cf8bae09594cdc7d831e92b14",
+      "bytes": 882
+    },
+    {
+      "path": "lib/three/organicTube.ts",
+      "gitBlob": "cdad3aa8504c6b13a5a12cfc787fb769e57c326b",
+      "sha256": "cf79787a538a3fa220316417dc60c7ee6cb8afa1ad6ea0b4bcf0d535a080ffa8",
+      "bytes": 3190
+    },
+    {
+      "path": "lib/three/specimenModel.ts",
+      "gitBlob": "8d7c1b2576d5b8246753cdf196d00f9ddcde4323",
+      "sha256": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+      "bytes": 13308
+    }
+  ],
+  "uses": [
+    {
+      "id": "rose-reference",
+      "pilot": "rose",
+      "kind": "external-botanical-citation",
+      "determination": "repository-cites-genus-level-description",
+      "anchors": [
+        {
+          "path": "docs/botanical-references.md",
+          "startLine": 21,
+          "endLine": 21,
+          "sha256": "caf440f3c461b8ccb21d427c8acb4f6209874a3dc4333b003ad73973ef6c67b6",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/botanical-references.md#L21-L21"
+        }
+      ],
+      "citedExternalLocators": [
+        "https://plants.ces.ncsu.edu/plants/rosa/"
+      ],
+      "ownership": "unverified",
+      "redistribution": "unresolved-not-granted",
+      "limits": [
+        "citation-not-a-redistribution-grant",
+        "external-content-not-fetched"
+      ]
+    },
+    {
+      "id": "rose-identity",
+      "pilot": "rose",
+      "kind": "taxonomy-identifier",
+      "determination": "ornamental-concept-taxonomic-identity-unresolved",
+      "anchors": [
+        {
+          "path": "docs/botanical-references.md",
+          "startLine": 13,
+          "endLine": 13,
+          "sha256": "c5566db3c4bf6adb4b7e9469bfa8c020d99dea72f740a13887aefd6b51f09576",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/botanical-references.md#L13-L13"
+        },
+        {
+          "path": "lib/flowers/catalog.ts",
+          "startLine": 432,
+          "endLine": 432,
+          "sha256": "1897664d5ed06d877de5da5175bad25dbe225fbffce994533ff28fc5852f648e",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/lib/flowers/catalog.ts#L432-L432"
+        }
+      ],
+      "citedExternalLocators": [
+        "https://zenodo.org/records/20782718"
+      ],
+      "ownership": "unverified",
+      "redistribution": "unresolved-not-granted",
+      "limits": [
+        "display-label-not-an-exact-taxon-resolution"
+      ]
+    },
+    {
+      "id": "rose-parameters",
+      "pilot": "rose",
+      "kind": "authored-procedural-parameter",
+      "determination": "procedural-structure-values-not-measurement-or-ownership-evidence",
+      "anchors": [
+        {
+          "path": "docs/botanical-references.md",
+          "startLine": 15,
+          "endLine": 15,
+          "sha256": "4e5bcf6a7b1d9657efa8ad771651edb4a157665cf360e04c91338f2ad6104815",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/botanical-references.md#L15-L15"
+        },
+        {
+          "path": "components/flowers/rose/roseStructure.ts",
+          "startLine": 4,
+          "endLine": 4,
+          "sha256": "6b3bf66beb43240e7b630d99bdd300d0efce193116b7be3c1ddc60e405220b49",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/rose/roseStructure.ts#L4-L4"
+        },
+        {
+          "path": "components/flowers/rose/roseStructure.ts",
+          "startLine": 117,
+          "endLine": 117,
+          "sha256": "224faac6108ff858ee9939b09f620e27959e7f78f6a63d0524789ea5dbfa56d8",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/rose/roseStructure.ts#L117-L117"
+        }
+      ],
+      "citedExternalLocators": [],
+      "ownership": "unverified",
+      "redistribution": "unresolved-not-granted",
+      "limits": [
+        "repository-authorship-description-not-contributor-grant",
+        "no-physical-calibration-established"
+      ]
+    },
+    {
+      "id": "borage-reference",
+      "pilot": "borage",
+      "kind": "external-botanical-citation",
+      "determination": "dossier-cites-traits-and-external-taxonomic-sources",
+      "anchors": [
+        {
+          "path": "docs/research/borage.md",
+          "startLine": 7,
+          "endLine": 7,
+          "sha256": "038900d2eee52c14eef99657f4f844f11231c8ac786107206415a68c2b7e76f8",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/research/borage.md#L7-L7"
+        },
+        {
+          "path": "docs/research/borage.md",
+          "startLine": 8,
+          "endLine": 8,
+          "sha256": "ad2263725678c4dbdcfa504497604d1417f4659d953903d45d016e0c66ab6644",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/research/borage.md#L8-L8"
+        }
+      ],
+      "citedExternalLocators": [
+        "https://list.worldfloraonline.org/wfo-0000568964",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:113618-1",
+        "https://www.ipni.org/n/113618-1"
+      ],
+      "ownership": "unverified",
+      "redistribution": "unresolved-not-granted",
+      "limits": [
+        "citation-not-a-redistribution-grant",
+        "external-content-not-fetched",
+        "named-floras-without-direct-links-retained-as-attribution-gap"
+      ]
+    },
+    {
+      "id": "borage-identity",
+      "pilot": "borage",
+      "kind": "taxonomy-identifier",
+      "determination": "repository-recorded-wfo-and-ipni-identifiers",
+      "anchors": [
+        {
+          "path": "docs/research/borage.md",
+          "startLine": 3,
+          "endLine": 3,
+          "sha256": "b08c605325551ed25f627a1292e72a33a939c395a4b0ae077bf571fede4201c5",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/research/borage.md#L3-L3"
+        },
+        {
+          "path": "docs/research/borage.md",
+          "startLine": 7,
+          "endLine": 7,
+          "sha256": "038900d2eee52c14eef99657f4f844f11231c8ac786107206415a68c2b7e76f8",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/research/borage.md#L7-L7"
+        },
+        {
+          "path": "lib/flowers/catalog.ts",
+          "startLine": 29,
+          "endLine": 29,
+          "sha256": "76451fbb2e8fb82ae9ae37c0dc42d52f8ff4c06609ec8fc00a6dfe9c5193ca1f",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/lib/flowers/catalog.ts#L29-L29"
+        }
+      ],
+      "citedExternalLocators": [
+        "https://list.worldfloraonline.org/wfo-0000568964",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:113618-1",
+        "https://www.ipni.org/n/113618-1"
+      ],
+      "ownership": "unverified",
+      "redistribution": "unresolved-not-granted",
+      "limits": [
+        "not-independent-taxonomic-validation",
+        "dataset-license-not-established-by-identifier"
+      ]
+    },
+    {
+      "id": "borage-parameters",
+      "pilot": "borage",
+      "kind": "authored-procedural-parameter",
+      "determination": "dossier-explicitly-separates-construction-from-measurements",
+      "anchors": [
+        {
+          "path": "docs/research/borage.md",
+          "startLine": 16,
+          "endLine": 16,
+          "sha256": "878fb401211873fc3facc2e3b41a732cf0a0505c415cad715f61c8602009c13c",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/research/borage.md#L16-L16"
+        },
+        {
+          "path": "docs/research/borage.md",
+          "startLine": 26,
+          "endLine": 26,
+          "sha256": "4a99de737c71b66b9077b2e3b3f761a4379a6d5e3bdd4effcd443ea6140cc147",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/research/borage.md#L26-L26"
+        },
+        {
+          "path": "components/flowers/borage/Borage.tsx",
+          "startLine": 25,
+          "endLine": 25,
+          "sha256": "86a54fcc0bd2cb813a06358b479a2e31b0cbee525b1c2332e0bc752a2628dbf1",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/Borage.tsx#L25-L25"
+        },
+        {
+          "path": "components/flowers/borage/borageGeometry.ts",
+          "startLine": 21,
+          "endLine": 21,
+          "sha256": "8ca701b39233ca940149a3cc95485c7b99da1dbcc0fd0ff1bd65dbdbf031f137",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/borageGeometry.ts#L21-L21"
+        },
+        {
+          "path": "components/flowers/borage/borageLeaf.ts",
+          "startLine": 15,
+          "endLine": 15,
+          "sha256": "3969b6fd0d870d3310a5b9d3853bdcb4dc5316efab8d59d46890fbc2808bd99b",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/borageLeaf.ts#L15-L15"
+        },
+        {
+          "path": "components/flowers/borage/BorageFoliage.tsx",
+          "startLine": 14,
+          "endLine": 14,
+          "sha256": "bf8a05b9fa18dba0f79a020332dd63c1652c1549bad7df485d28bb78a930fe0b",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/BorageFoliage.tsx#L14-L14"
+        }
+      ],
+      "citedExternalLocators": [],
+      "ownership": "unverified",
+      "redistribution": "unresolved-not-granted",
+      "limits": [
+        "parameter-not-a-measured-constant",
+        "procedural-description-not-proof-of-originality"
+      ]
+    },
+    {
+      "id": "rose-attribution",
+      "pilot": "rose",
+      "kind": "unknown-attribution-or-permission",
+      "determination": "contributor-authorization-and-downstream-definition-terms-not-determined-here",
+      "anchors": [
+        {
+          "path": "components/flowers/rose/Rose.tsx",
+          "startLine": 4,
+          "endLine": 4,
+          "sha256": "64faf94b333d09ded84aee9a6bcf784fe4eb8ee389083a7a4572f259674eec17",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/rose/Rose.tsx#L4-L4"
+        },
+        {
+          "path": "components/flowers/rose/roseStructure.ts",
+          "startLine": 4,
+          "endLine": 4,
+          "sha256": "6b3bf66beb43240e7b630d99bdd300d0efce193116b7be3c1ddc60e405220b49",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/rose/roseStructure.ts#L4-L4"
+        }
+      ],
+      "citedExternalLocators": [],
+      "ownership": "unverified",
+      "redistribution": "unresolved-not-granted",
+      "limits": [
+        "git-presence-not-ownership",
+        "no-downstream-grant-in-this-receipt"
+      ]
+    },
+    {
+      "id": "borage-attribution",
+      "pilot": "borage",
+      "kind": "unknown-attribution-or-permission",
+      "determination": "contributor-authorization-and-downstream-definition-terms-not-determined-here",
+      "anchors": [
+        {
+          "path": "components/flowers/borage/Borage.tsx",
+          "startLine": 72,
+          "endLine": 72,
+          "sha256": "9ea450799d59e7b7b4d5ae4cfa20b40b8e8af404fa2e72fe0f430f71d43e1420",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/Borage.tsx#L72-L72"
+        },
+        {
+          "path": "components/flowers/borage/borageGeometry.ts",
+          "startLine": 21,
+          "endLine": 21,
+          "sha256": "8ca701b39233ca940149a3cc95485c7b99da1dbcc0fd0ff1bd65dbdbf031f137",
+          "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/borageGeometry.ts#L21-L21"
+        }
+      ],
+      "citedExternalLocators": [],
+      "ownership": "unverified",
+      "redistribution": "unresolved-not-granted",
+      "limits": [
+        "git-presence-not-ownership",
+        "no-downstream-grant-in-this-receipt"
+      ]
+    }
+  ],
+  "declaredImports": [
+    {
+      "from": "components/flowers/rose/Rose.tsx",
+      "specifier": "@/lib/flowers/types",
+      "target": "lib/flowers/types.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": true,
+      "anchor": {
+        "path": "components/flowers/rose/Rose.tsx",
+        "startLine": 1,
+        "endLine": 1,
+        "sha256": "9ede0245db00556e2b85f2d6d7255812b802586fdd1846ec7a6ea21301d3e422",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/rose/Rose.tsx#L1-L1"
+      }
+    },
+    {
+      "from": "components/flowers/rose/Rose.tsx",
+      "specifier": "../FlowerPlant",
+      "target": "components/flowers/FlowerPlant.tsx",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/rose/Rose.tsx",
+        "startLine": 2,
+        "endLine": 2,
+        "sha256": "e4bc0b69bfe0a6481075461b97bd211d890de2e1e84d288ab4d866dfc0067163",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/rose/Rose.tsx#L2-L2"
+      }
+    },
+    {
+      "from": "components/flowers/rose/Rose.tsx",
+      "specifier": "./roseStructure",
+      "target": "components/flowers/rose/roseStructure.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/rose/Rose.tsx",
+        "startLine": 3,
+        "endLine": 3,
+        "sha256": "1c8d466eaf7333fa9bc7fdf08aeeabb5e68049fc836becd020ab89182a7edc82",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/rose/Rose.tsx#L3-L3"
+      }
+    },
+    {
+      "from": "components/flowers/rose/roseStructure.ts",
+      "specifier": "@/lib/flowers/types",
+      "target": "lib/flowers/types.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": true,
+      "anchor": {
+        "path": "components/flowers/rose/roseStructure.ts",
+        "startLine": 1,
+        "endLine": 1,
+        "sha256": "ca8da3d4cd352a65addb6ffdbfa9d534377e9b2897c6802cb90ff1b44262223d",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/rose/roseStructure.ts#L1-L1"
+      }
+    },
+    {
+      "from": "components/flowers/rose/roseStructure.ts",
+      "specifier": "@/lib/three/geometry",
+      "target": "lib/three/geometry.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/rose/roseStructure.ts",
+        "startLine": 2,
+        "endLine": 2,
+        "sha256": "e9b1de45fafc6a0d38ba57a08343418661dc73ce9eaebcedaeef9360821f06ff",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/rose/roseStructure.ts#L2-L2"
+      }
+    },
+    {
+      "from": "components/flowers/borage/Borage.tsx",
+      "specifier": "react",
+      "target": null,
+      "kind": "external-package-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/Borage.tsx",
+        "startLine": 1,
+        "endLine": 1,
+        "sha256": "f257b466e56552d2cb482846064bdba7317f293fb06df4cc3999de634022a3ef",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/Borage.tsx#L1-L1"
+      }
+    },
+    {
+      "from": "components/flowers/borage/Borage.tsx",
+      "specifier": "@/lib/flowers/types",
+      "target": "lib/flowers/types.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": true,
+      "anchor": {
+        "path": "components/flowers/borage/Borage.tsx",
+        "startLine": 2,
+        "endLine": 2,
+        "sha256": "4ecd4636fa1237005986aa8e0a6ed0d5247b6656a99a773c660dab56276dfb2a",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/Borage.tsx#L2-L2"
+      }
+    },
+    {
+      "from": "components/flowers/borage/Borage.tsx",
+      "specifier": "@/lib/flowers/structure",
+      "target": "lib/flowers/structure.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/Borage.tsx",
+        "startLine": 3,
+        "endLine": 3,
+        "sha256": "b5e6a879fe4c480c1b75f8287ecf61e1e36e763b7061357524ee8446ad28f0d5",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/Borage.tsx#L3-L3"
+      }
+    },
+    {
+      "from": "components/flowers/borage/Borage.tsx",
+      "specifier": "../FlowerPlant",
+      "target": "components/flowers/FlowerPlant.tsx",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/Borage.tsx",
+        "startLine": 4,
+        "endLine": 4,
+        "sha256": "e4bc0b69bfe0a6481075461b97bd211d890de2e1e84d288ab4d866dfc0067163",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/Borage.tsx#L4-L4"
+      }
+    },
+    {
+      "from": "components/flowers/borage/Borage.tsx",
+      "specifier": "../SpecimenAssembly",
+      "target": "components/flowers/SpecimenAssembly.tsx",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/Borage.tsx",
+        "startLine": 5,
+        "endLine": 5,
+        "sha256": "768bafc661c9d36a9a79be9838b350e923a234b38e15faf9d026b2fc4feeddfc",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/Borage.tsx#L5-L5"
+      }
+    },
+    {
+      "from": "components/flowers/borage/Borage.tsx",
+      "specifier": "../BotanicalStem",
+      "target": "components/flowers/BotanicalStem.tsx",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/Borage.tsx",
+        "startLine": 6,
+        "endLine": 6,
+        "sha256": "3f893783be105f94ece3843cfc214a61c0ff2d5f1da1b396d39e6f412b3a4072",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/Borage.tsx#L6-L6"
+      }
+    },
+    {
+      "from": "components/flowers/borage/Borage.tsx",
+      "specifier": "../Stem",
+      "target": "components/flowers/Stem.tsx",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": true,
+      "anchor": {
+        "path": "components/flowers/borage/Borage.tsx",
+        "startLine": 7,
+        "endLine": 7,
+        "sha256": "18f32dca9d3649046774d5c65de8f67c2655d6bffb58a02f341f7f80526f3255",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/Borage.tsx#L7-L7"
+      }
+    },
+    {
+      "from": "components/flowers/borage/Borage.tsx",
+      "specifier": "../FloralParts",
+      "target": "components/flowers/FloralParts.tsx",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": true,
+      "anchor": {
+        "path": "components/flowers/borage/Borage.tsx",
+        "startLine": 8,
+        "endLine": 8,
+        "sha256": "eba6782ecaab12384a96c830b9892007f4a80805e7c068402eba784f25ba6a80",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/Borage.tsx#L8-L8"
+      }
+    },
+    {
+      "from": "components/flowers/borage/Borage.tsx",
+      "specifier": "./borageGeometry",
+      "target": "components/flowers/borage/borageGeometry.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/Borage.tsx",
+        "startLine": 9,
+        "endLine": 13,
+        "sha256": "eceb2a858a54042943c94c44c5bb993b0e863db9379f8bff38542c638a9e50dd",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/Borage.tsx#L9-L13"
+      }
+    },
+    {
+      "from": "components/flowers/borage/Borage.tsx",
+      "specifier": "./borageLeaf",
+      "target": "components/flowers/borage/borageLeaf.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/Borage.tsx",
+        "startLine": 14,
+        "endLine": 14,
+        "sha256": "e2823a98205e8726300eefcfd3f38e78966024a9eb9b3b91c25e8622995f21f0",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/Borage.tsx#L14-L14"
+      }
+    },
+    {
+      "from": "components/flowers/borage/Borage.tsx",
+      "specifier": "./BorageFoliage",
+      "target": "components/flowers/borage/BorageFoliage.tsx",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/Borage.tsx",
+        "startLine": 15,
+        "endLine": 15,
+        "sha256": "3aa2f51fd7f86c7a9d73e89b9bebecf411f422d56741b882c4a1cc8476cc0ca4",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/Borage.tsx#L15-L15"
+      }
+    },
+    {
+      "from": "components/flowers/borage/borageGeometry.ts",
+      "specifier": "three",
+      "target": null,
+      "kind": "external-package-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/borageGeometry.ts",
+        "startLine": 1,
+        "endLine": 1,
+        "sha256": "bf4fe9c1538afd2d67c6f16eabdff7d7d27683c2d173949b54479908243d08ea",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/borageGeometry.ts#L1-L1"
+      }
+    },
+    {
+      "from": "components/flowers/borage/borageGeometry.ts",
+      "specifier": "@/lib/flowers/types",
+      "target": "lib/flowers/types.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": true,
+      "anchor": {
+        "path": "components/flowers/borage/borageGeometry.ts",
+        "startLine": 2,
+        "endLine": 2,
+        "sha256": "b8bd2037606501e6733982e05bb3c6553924904b5c08a90e80438df48148b76c",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/borageGeometry.ts#L2-L2"
+      }
+    },
+    {
+      "from": "components/flowers/borage/borageGeometry.ts",
+      "specifier": "@/lib/three/organicTube",
+      "target": "lib/three/organicTube.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/borageGeometry.ts",
+        "startLine": 3,
+        "endLine": 3,
+        "sha256": "30398773fabfa74823ed82ca7d359167c6672efe2e0b4fb8b6f4be5bd79a5050",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/borageGeometry.ts#L3-L3"
+      }
+    },
+    {
+      "from": "components/flowers/borage/borageGeometry.ts",
+      "specifier": "@/lib/three/noise",
+      "target": "lib/three/noise.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/borageGeometry.ts",
+        "startLine": 4,
+        "endLine": 4,
+        "sha256": "4a5092c28f3d63ecd73a2f78ab27f3949e3ef84a552c500961c108edbe163826",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/borageGeometry.ts#L4-L4"
+      }
+    },
+    {
+      "from": "components/flowers/borage/borageGeometry.ts",
+      "specifier": "@/lib/three/specimenModel",
+      "target": "lib/three/specimenModel.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": true,
+      "anchor": {
+        "path": "components/flowers/borage/borageGeometry.ts",
+        "startLine": 5,
+        "endLine": 9,
+        "sha256": "db73e43ffc6a9a8899598b46461b68b22ddc36faceb478d11d2814e921316c42",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/borageGeometry.ts#L5-L9"
+      }
+    },
+    {
+      "from": "components/flowers/borage/borageLeaf.ts",
+      "specifier": "three",
+      "target": null,
+      "kind": "external-package-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/borageLeaf.ts",
+        "startLine": 1,
+        "endLine": 1,
+        "sha256": "528bde203e787aa1ac7048aeb46636792e47b10be66c06f98c00fe190ff3e1b8",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/borageLeaf.ts#L1-L1"
+      }
+    },
+    {
+      "from": "components/flowers/borage/borageLeaf.ts",
+      "specifier": "@/lib/flowers/types",
+      "target": "lib/flowers/types.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": true,
+      "anchor": {
+        "path": "components/flowers/borage/borageLeaf.ts",
+        "startLine": 2,
+        "endLine": 2,
+        "sha256": "b8bd2037606501e6733982e05bb3c6553924904b5c08a90e80438df48148b76c",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/borageLeaf.ts#L2-L2"
+      }
+    },
+    {
+      "from": "components/flowers/borage/borageLeaf.ts",
+      "specifier": "@/lib/three/noise",
+      "target": "lib/three/noise.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/borageLeaf.ts",
+        "startLine": 3,
+        "endLine": 3,
+        "sha256": "4a5092c28f3d63ecd73a2f78ab27f3949e3ef84a552c500961c108edbe163826",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/borageLeaf.ts#L3-L3"
+      }
+    },
+    {
+      "from": "components/flowers/borage/borageLeaf.ts",
+      "specifier": "@/lib/three/specimenModel",
+      "target": "lib/three/specimenModel.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/borageLeaf.ts",
+        "startLine": 4,
+        "endLine": 8,
+        "sha256": "3a884d50862d36557a4dda265a4d2bff7801b4dfedc7651faf485fc9069b94d5",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/borageLeaf.ts#L4-L8"
+      }
+    },
+    {
+      "from": "components/flowers/borage/BorageFoliage.tsx",
+      "specifier": "react",
+      "target": null,
+      "kind": "external-package-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/BorageFoliage.tsx",
+        "startLine": 1,
+        "endLine": 1,
+        "sha256": "00941defe86876ab5d70ab14b4706859dbd44217baf06d41731dd4e4c33d8cd4",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/BorageFoliage.tsx#L1-L1"
+      }
+    },
+    {
+      "from": "components/flowers/borage/BorageFoliage.tsx",
+      "specifier": "@/lib/flowers/types",
+      "target": "lib/flowers/types.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": true,
+      "anchor": {
+        "path": "components/flowers/borage/BorageFoliage.tsx",
+        "startLine": 2,
+        "endLine": 2,
+        "sha256": "aa71b056e8f496cb4653b79072de454dbe4688ed86345460e5f820aa79bbcaba",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/BorageFoliage.tsx#L2-L2"
+      }
+    },
+    {
+      "from": "components/flowers/borage/BorageFoliage.tsx",
+      "specifier": "@/lib/three/specimenModel",
+      "target": "lib/three/specimenModel.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/BorageFoliage.tsx",
+        "startLine": 3,
+        "endLine": 3,
+        "sha256": "14d67dbe2ae7e7aea06309e01a3ec73ea49e43f08f20197e5116af33d1d1444c",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/BorageFoliage.tsx#L3-L3"
+      }
+    },
+    {
+      "from": "components/flowers/borage/BorageFoliage.tsx",
+      "specifier": "@/lib/three/floralOrgans",
+      "target": "lib/three/floralOrgans.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/BorageFoliage.tsx",
+        "startLine": 4,
+        "endLine": 4,
+        "sha256": "14c332ea42437d7bf4fc068e12ffb768e51ff05770d9126b5c940841653acde7",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/BorageFoliage.tsx#L4-L4"
+      }
+    },
+    {
+      "from": "components/flowers/borage/BorageFoliage.tsx",
+      "specifier": "../BotanicalBlade",
+      "target": "components/flowers/BotanicalBlade.tsx",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/BorageFoliage.tsx",
+        "startLine": 5,
+        "endLine": 5,
+        "sha256": "673421714d30ed1fcd8ff3653960a42b1bf5f860269a8ee962b61daf24420a84",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/BorageFoliage.tsx#L5-L5"
+      }
+    },
+    {
+      "from": "components/flowers/borage/BorageFoliage.tsx",
+      "specifier": "../FloralParts",
+      "target": "components/flowers/FloralParts.tsx",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/BorageFoliage.tsx",
+        "startLine": 6,
+        "endLine": 6,
+        "sha256": "efd1856700961b0f8b2cff6ddafb2fec15a898227617e197e3809bad40376065",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/BorageFoliage.tsx#L6-L6"
+      }
+    },
+    {
+      "from": "components/flowers/borage/BorageFoliage.tsx",
+      "specifier": "./borageLeaf",
+      "target": "components/flowers/borage/borageLeaf.ts",
+      "kind": "local-declaration",
+      "typeOnlyDeclaration": false,
+      "anchor": {
+        "path": "components/flowers/borage/BorageFoliage.tsx",
+        "startLine": 7,
+        "endLine": 12,
+        "sha256": "7850cac2b42651f6e293e0c6a728297a28c0466ce28ae79fc4c2515b48dec31d",
+        "url": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/BorageFoliage.tsx#L7-L12"
+      }
+    }
+  ],
+  "limitations": [
+    "Selected declarations include type imports; this is not a runtime or transitive dependency graph.",
+    "No external botanical page, image, license or permission was fetched or validated.",
+    "No copied or embedded material determination is made by this limited inspection.",
+    "No measured anatomy, calibrated mechanics, visual evidence, originality or ownership is established.",
+    "Existing MIT choice applies only where LC-owned code is independently supported; no asset grant is added.",
+    "Unresolved rights remain unresolved; this receipt does not close DEC-004 or authorize distribution."
+  ]
+}

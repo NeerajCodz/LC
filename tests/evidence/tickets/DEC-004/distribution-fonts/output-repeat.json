@@ -1,0 +1,1148 @@
+{
+  "build_exit": 0,
+  "input_receipt_sha256": "cbc1d7bf9231a8ba158d86c4992a90d4b522dcb25c67da87c54b1c8c365e3d99",
+  "limits": [
+    "Static build boundary only, not deployed or whole distributable.",
+    "Exact-file notice matches are not a legal sufficiency test; embedded or external terms not excluded.",
+    "No code, font or asset redistribution clearance; no binaries copied into this receipt."
+  ],
+  "lock_sha256": "27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b",
+  "output": {
+    "boundary": ".next/static (not server/public/deployment)",
+    "css_font_references": [
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-cyrillic-ext-300-normal.2tdbaylakn56_.woff2",
+        "sha256": "b53d6bd5290a7ea963caff6102f36f88ab069e29399abc998f295609eb0ab38d",
+        "url": "../media/cormorant-garamond-cyrillic-ext-300-normal.2tdbaylakn56_.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-cyrillic-ext-300-normal.0sc47jbxj92dd.woff",
+        "sha256": "cd0be1e75089fff915f49f5885f2269ac112c1c1bfa6266650c9867ea8367a0a",
+        "url": "../media/cormorant-garamond-cyrillic-ext-300-normal.0sc47jbxj92dd.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-cyrillic-300-normal.31d3t9ncgortv.woff2",
+        "sha256": "f892c7e0f8d9953af1119b6db5542b01860d467b3377b3859a4c477ad0e90353",
+        "url": "../media/cormorant-garamond-cyrillic-300-normal.31d3t9ncgortv.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-cyrillic-300-normal.3wc214yobtu37.woff",
+        "sha256": "3c26d7447c04f0da3e27fcf34ae90ecd5091f7d1a40c68d0e15374d9cca181c2",
+        "url": "../media/cormorant-garamond-cyrillic-300-normal.3wc214yobtu37.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-vietnamese-300-normal.2gqpsn8uatraa.woff2",
+        "sha256": "69385da0768a18063115f170ca9dc2eb088894131ed3d22f641301b48b1c2319",
+        "url": "../media/cormorant-garamond-vietnamese-300-normal.2gqpsn8uatraa.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-vietnamese-300-normal.3d9_6hi34_b2y.woff",
+        "sha256": "96549681fc96c92449c400cc509b74b3a6aa1fbb4f7881587d3fbc236ffb9453",
+        "url": "../media/cormorant-garamond-vietnamese-300-normal.3d9_6hi34_b2y.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-latin-ext-300-normal.3xo--j5-c1f5c.woff2",
+        "sha256": "7e86fb56e35ccb1ecc5d71110d9097ef9132bce69b6a296528f05f25aa1657d2",
+        "url": "../media/cormorant-garamond-latin-ext-300-normal.3xo--j5-c1f5c.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-latin-ext-300-normal.3smte8qdbvj2m.woff",
+        "sha256": "239ac4df9a06b302e6dd4fd7512b3e067d3ca002b27d136b66c95d5d5be5d2ba",
+        "url": "../media/cormorant-garamond-latin-ext-300-normal.3smte8qdbvj2m.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-latin-300-normal.075cfscyyepu7.woff2",
+        "sha256": "8973d65ce70fb03cee5788acbcc36bc9e74bda2227bbef99f26c826514cc79f7",
+        "url": "../media/cormorant-garamond-latin-300-normal.075cfscyyepu7.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-latin-300-normal.38yw8d6f55elc.woff",
+        "sha256": "7e0ceef064d516c531f4634b93ccd035bfefec833f7c03c500c284f12c777d77",
+        "url": "../media/cormorant-garamond-latin-300-normal.38yw8d6f55elc.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-cyrillic-ext-400-italic.2hvvmmxcbibnt.woff2",
+        "sha256": "91b622f3d9d90c295a5667852858e85493586e5950a3b6c052dc275e6ea49f77",
+        "url": "../media/cormorant-garamond-cyrillic-ext-400-italic.2hvvmmxcbibnt.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-cyrillic-ext-400-italic.37_stmxg-hbfa.woff",
+        "sha256": "c144b6b4715551b519a4fa74e9010c212b3891d07778e5ccc462dcea780b2bb9",
+        "url": "../media/cormorant-garamond-cyrillic-ext-400-italic.37_stmxg-hbfa.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-cyrillic-400-italic.0px4qoz9egig_.woff2",
+        "sha256": "109ce34012f204b9794f2fa2e8e6fdff52b156636cd5da86d86ae7142b48aa03",
+        "url": "../media/cormorant-garamond-cyrillic-400-italic.0px4qoz9egig_.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-cyrillic-400-italic.44q2zfn8guwbv.woff",
+        "sha256": "0fbe68f0ae86850291607fed0654535ca0e4e59774f2083be8e6a2b0838330fe",
+        "url": "../media/cormorant-garamond-cyrillic-400-italic.44q2zfn8guwbv.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-vietnamese-400-italic.31b_eihkav8qt.woff2",
+        "sha256": "4a82e13d26b06c46839898021bb511623f9b73779b4ded1ef60e11df2b136426",
+        "url": "../media/cormorant-garamond-vietnamese-400-italic.31b_eihkav8qt.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-vietnamese-400-italic.0p0t1-ufjc6gk.woff",
+        "sha256": "b6c8a02deaec45a9e558be98b4666732041665cccf4779e791d075a8a1992412",
+        "url": "../media/cormorant-garamond-vietnamese-400-italic.0p0t1-ufjc6gk.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-latin-ext-400-italic.1cpj25_nc9h0x.woff2",
+        "sha256": "96ec6109d044a8f2b279937499923fc0435db3e6bd91ce4cb1fd806d566378b9",
+        "url": "../media/cormorant-garamond-latin-ext-400-italic.1cpj25_nc9h0x.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-latin-ext-400-italic.179asuki6ytsv.woff",
+        "sha256": "2697e1ecd11cd30adf57e52f7571bf821c92719fd7c471cea1d7a178cf39d3a1",
+        "url": "../media/cormorant-garamond-latin-ext-400-italic.179asuki6ytsv.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-latin-400-italic.1zhb_kb4w2oq1.woff2",
+        "sha256": "e48e58027030df56869b795ca6f19b7012158275f7ad7cde1900b4a0b68d02e2",
+        "url": "../media/cormorant-garamond-latin-400-italic.1zhb_kb4w2oq1.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/cormorant-garamond-latin-400-italic.3qhckdzyyfe93.woff",
+        "sha256": "337d07118277acbf5a0eb19c602aaf917b2485585360f2c7139ce42d9d4e6cc1",
+        "url": "../media/cormorant-garamond-latin-400-italic.3qhckdzyyfe93.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-cyrillic-ext-400-normal.3jvet3qmpe_np.woff2",
+        "sha256": "2888616ddce6d7a011b083bc27527df3313f1df71dc54fd752a83f347f4e8e29",
+        "url": "../media/manrope-cyrillic-ext-400-normal.3jvet3qmpe_np.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-cyrillic-ext-400-normal.3h3676at96nns.woff",
+        "sha256": "2ba8c74e257f85e4462880a1bf39ca3db270b11923d14a674080ef8f6289a7da",
+        "url": "../media/manrope-cyrillic-ext-400-normal.3h3676at96nns.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-cyrillic-400-normal.1kar6y_w7xc92.woff2",
+        "sha256": "5a987d1484070f1ea54de7c10ebfa4057a18e379361dbe5fd5c4fa4c2d95ef39",
+        "url": "../media/manrope-cyrillic-400-normal.1kar6y_w7xc92.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-cyrillic-400-normal.2ow5pljymqch1.woff",
+        "sha256": "377eaffaf00d2fe381870f08f098e3ad266618253c9d4197647b89816784e49c",
+        "url": "../media/manrope-cyrillic-400-normal.2ow5pljymqch1.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-greek-400-normal.3ndh7452icn1t.woff2",
+        "sha256": "47f1b5621859a25df69ec1f1c7ed0ca3aadc3eccd1770c6e89cd5af06f1a0bf8",
+        "url": "../media/manrope-greek-400-normal.3ndh7452icn1t.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-greek-400-normal.010saykxxeioc.woff",
+        "sha256": "b1ef144fe025cbadcfb7880bc611535586d7f45461e7add7305ea2ea9ccad6ed",
+        "url": "../media/manrope-greek-400-normal.010saykxxeioc.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-vietnamese-400-normal.3twqkh3lr93h-.woff2",
+        "sha256": "dcb0ae6367203b04f930051188cbe02e8096c42db99d5ab6b77f16287fb4fa1b",
+        "url": "../media/manrope-vietnamese-400-normal.3twqkh3lr93h-.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-vietnamese-400-normal.3o_jvyozxy7do.woff",
+        "sha256": "1d4631ba5036c35a61c5e342f06d4ffffab85ac0e800fda9e0ceff8ef19aebea",
+        "url": "../media/manrope-vietnamese-400-normal.3o_jvyozxy7do.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-latin-ext-400-normal.3kpz2pq12o9y7.woff2",
+        "sha256": "72c5354a6f814f3bd38dc3d8caee774f7557b301e69d8428e677b7b73d58d9ee",
+        "url": "../media/manrope-latin-ext-400-normal.3kpz2pq12o9y7.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-latin-ext-400-normal.3dacdzxdo3dh1.woff",
+        "sha256": "143798f65cc631e6af5a77f0d34a2597bbef1ff1b24b73f6e6b12c2a79ebeb14",
+        "url": "../media/manrope-latin-ext-400-normal.3dacdzxdo3dh1.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+        "sha256": "849290ef12a2eeb9af5c11924120d11aa4ae8b435ed3347d7fc8bc240c293ca3",
+        "url": "../media/manrope-latin-400-normal.2xa18tgv2np2i.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-latin-400-normal.16uzrbq5-8z5v.woff",
+        "sha256": "1bf66c29a29f1b71d507cb97fc138cd130b856ed05b55decd3a2944b413cb636",
+        "url": "../media/manrope-latin-400-normal.16uzrbq5-8z5v.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-cyrillic-ext-500-normal.2kuwqy2x2_kvx.woff2",
+        "sha256": "982fbeabb101d46163cb1db8898559cca01871076f9518601ffc86d06a896801",
+        "url": "../media/manrope-cyrillic-ext-500-normal.2kuwqy2x2_kvx.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-cyrillic-ext-500-normal.0xr2oo9ws-j-l.woff",
+        "sha256": "9a428f1c2013cc26132f6b6de109721626683c0fe67178961de1877b5bb439cc",
+        "url": "../media/manrope-cyrillic-ext-500-normal.0xr2oo9ws-j-l.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-cyrillic-500-normal.2j2me72v6wy09.woff2",
+        "sha256": "ab67a6d3a3fc134b74e966f10de67b1ae07c1c29fd7ebb6cb0705488f1128e22",
+        "url": "../media/manrope-cyrillic-500-normal.2j2me72v6wy09.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-cyrillic-500-normal.1snb6zl_nhipa.woff",
+        "sha256": "5e86bae45417edeebd782a31adccfaa811e938fe93099cbe4b7991e7d74e0847",
+        "url": "../media/manrope-cyrillic-500-normal.1snb6zl_nhipa.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-greek-500-normal.3fllgi463pg36.woff2",
+        "sha256": "68c1619731941dd395b6b2c1ac05d2588815758eabcd5785cf579b10e9a94d27",
+        "url": "../media/manrope-greek-500-normal.3fllgi463pg36.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-greek-500-normal.44ok24c-hm52c.woff",
+        "sha256": "5bb4928d86ca19d24b2b2fd9f2cb5e8080acad32ef5d6b2f9bf1abc1d65afa38",
+        "url": "../media/manrope-greek-500-normal.44ok24c-hm52c.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-vietnamese-500-normal.2rmwx81er-1wg.woff2",
+        "sha256": "33f057ea61fa597818617de3b9f66a5a3955fc1b0047e17b0f4887a975c6c732",
+        "url": "../media/manrope-vietnamese-500-normal.2rmwx81er-1wg.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-vietnamese-500-normal.3j-azu-_-g81b.woff",
+        "sha256": "969fa71a32335bd8c326fa00391d909d01498bfa2c67d0b182e859e5c079e737",
+        "url": "../media/manrope-vietnamese-500-normal.3j-azu-_-g81b.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-latin-ext-500-normal.2m4b1kv6exkn9.woff2",
+        "sha256": "40787d0c2ff6301cb60b504b6c7a2518c5e0104e6f0f5329c14536d6ed1b884d",
+        "url": "../media/manrope-latin-ext-500-normal.2m4b1kv6exkn9.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-latin-ext-500-normal.09w2uqje_gnk0.woff",
+        "sha256": "f350e57f7de487eafb00f3dfc0ba0389670f929fe3c23d7ced337d94179291ac",
+        "url": "../media/manrope-latin-ext-500-normal.09w2uqje_gnk0.woff"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-latin-500-normal.23dhs730snm70.woff2",
+        "sha256": "19874318747181a650eda439c37955220b849d9c4797c9e0718ee67d4bf929bc",
+        "url": "../media/manrope-latin-500-normal.23dhs730snm70.woff2"
+      },
+      {
+        "css": "chunks/1ptu9_rk7khlp.css",
+        "resolved": "media/manrope-latin-500-normal.1uxcnzel4f8qj.woff",
+        "sha256": "c805ac8fd73fb95ddba74e624500c7d7d9a8ec6434d723bb6a9b76173c9e41b4",
+        "url": "../media/manrope-latin-500-normal.1uxcnzel4f8qj.woff"
+      }
+    ],
+    "files": {
+      "chunks/01bggxyyayhof.js": {
+        "bytes": 5440,
+        "sha256": "f77183319ecbb8b76c7d2ecbcd8f6e96013a74bac0e39827d26cdd55e793be96"
+      },
+      "chunks/02t0v7k7syput.js": {
+        "bytes": 63220,
+        "sha256": "6de6075ff10e7e0f04c5f5a11dc26aab1fede06db576261be6ccab12603b9e1a"
+      },
+      "chunks/0_9xha9vxf4w5.js": {
+        "bytes": 161308,
+        "sha256": "5d53f1f818276f35d9d5961521ec4c2989e2676652b1c02f0fa0aef69862577a"
+      },
+      "chunks/0b8vv6-xil-gf.js": {
+        "bytes": 33544,
+        "sha256": "aef4b713800ba49c82f2dbf7414fec8916d2413ce80e00086a7c3d2c5385fe73"
+      },
+      "chunks/0cz1d0mv5g_q7.js": {
+        "bytes": 112594,
+        "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683"
+      },
+      "chunks/0fsu1ryqdrw68.js": {
+        "bytes": 1465112,
+        "sha256": "e7f83aecae26e2a5c24b39adaf2f80b4e8f0205c9f8f709d2cec942b207ea8ff"
+      },
+      "chunks/0vdqkfkp9pg4k.js": {
+        "bytes": 53300,
+        "sha256": "d4ac1744592ea24c29f27386a1bcd517039860a946305c065dc9471730960e20"
+      },
+      "chunks/0zygfjpi22qrd.js": {
+        "bytes": 174808,
+        "sha256": "2d5d2cace86d197d55d2bb3f772a0232b413aa561161f9f888efbed6551d0ccb"
+      },
+      "chunks/11n6f35qu07_n.js": {
+        "bytes": 753,
+        "sha256": "fef59d2bfae208e5c925a495e65f78073951e9b26f0a47c71e2dd01cfdfc15cb"
+      },
+      "chunks/185j5ld-mo6xr.js": {
+        "bytes": 22444,
+        "sha256": "4141662f0785ca4100b6af3043731880f953f8705d267bf4b1fcc87bd2653e76"
+      },
+      "chunks/1ptu9_rk7khlp.css": {
+        "bytes": 32718,
+        "sha256": "9de459cc2618b2f9f48db34eb217ce7897a842886719a2c83e33b0775e5255ae"
+      },
+      "chunks/1tzgi9xnv1g8n.js": {
+        "bytes": 6592,
+        "sha256": "0434aa6699b08e0376c01baf332f406e0276ff10eecade118a80e430dd386a07"
+      },
+      "chunks/1xkhwfokcf9vf.js": {
+        "bytes": 35832,
+        "sha256": "a3520ab221546120a43edf1807723dedacd7a7fa0147179a7ea7e62061c39337"
+      },
+      "chunks/1xn2tjlrvbj90.js": {
+        "bytes": 417,
+        "sha256": "4d0c0523027b3b56b19d2aee176bb885e60cb502c10d0acdd7e5feecea363881"
+      },
+      "chunks/2a5uti0-2yqx5.js": {
+        "bytes": 1455,
+        "sha256": "f310680cf940860b9751bba192e0977d982e4f466bece6f640a1bcdca29d4de6"
+      },
+      "chunks/2i3y0ibs0aboy.js": {
+        "bytes": 479,
+        "sha256": "d75d8d37dfb8098aba58eba6b8aeffaadb822929a52c3b190ff78b6e96efede4"
+      },
+      "chunks/2m0lrin79pxhu.js": {
+        "bytes": 52976,
+        "sha256": "f736dc6871dd938d41128e07dcf2a7ea7a65f426032664bd023b9ce72473529c"
+      },
+      "chunks/2m_vn3ldu8bek.js": {
+        "bytes": 6592,
+        "sha256": "183249a9a26753c2af225520d4d50937be5c7f94666a50667fc8f41fd91585fc"
+      },
+      "chunks/2pbz7-1rzybeb.js": {
+        "bytes": 243683,
+        "sha256": "046b5cf455570f85eb2858c37be8abfd6c43cb200e84cacdf3ba0fbbca44f32c"
+      },
+      "chunks/2q34qpqb0taas.js": {
+        "bytes": 8869,
+        "sha256": "2fdba9dc8b55eb88e13abc19cd6fbb501e263d0a94e69d916bad3620c56981bf"
+      },
+      "chunks/2ue0a86lhighd.js": {
+        "bytes": 30211,
+        "sha256": "3aaa4271aa178fa6b0eaa6c772d05b60ba1662306079d2a71a777b27bd00cea3"
+      },
+      "chunks/2yyhw4f-6p62u.js": {
+        "bytes": 5364,
+        "sha256": "eb5b9e0587c8d33ab7ce900451feaf5ca85f8956e2cc4a0d34f64b3edf8ebb2f"
+      },
+      "chunks/356etqx1cxr3z.js": {
+        "bytes": 10207,
+        "sha256": "bf9193d94ceb6ca09a4c0174345e5b025eb66e774eb320e3fd5815b889f60e4b"
+      },
+      "chunks/35m8xz6ixf2qq.js": {
+        "bytes": 47910,
+        "sha256": "8a886b583a838c21ec288229956356d7330806e7befd7cab097ca176e7856bb9"
+      },
+      "chunks/3c0u2ey453wh_.js": {
+        "bytes": 455,
+        "sha256": "301ad3256f2de24c45b8db7dbdd2d89eac2d9f452ef46f5ef0508afb7e128983"
+      },
+      "chunks/3i-dmbskw2_r-.js": {
+        "bytes": 14384,
+        "sha256": "17b1a06aefe029dfda914f404679d750350fb085949c68cf5c6cfb1a6379f6b9"
+      },
+      "chunks/3n9x3ee-gie48.js": {
+        "bytes": 1053,
+        "sha256": "d0680d16a49a2fab8139c6d9e307c7b5c525eae1910506ec6bff6d89dc90516b"
+      },
+      "chunks/3tujiqyz8z8rc.js": {
+        "bytes": 229154,
+        "sha256": "b07d93d994f47b07624ffb4d0ce907a16ca6137dd8849e5fce3d548d13566caa"
+      },
+      "chunks/3ypay5jk-lk86.js": {
+        "bytes": 619,
+        "sha256": "d248d57d51897efcbd5b3f1e0a6ded3b8a2d0c8f73b9adad672b7b666a68914e"
+      },
+      "chunks/41bl5e_zd1ux1.js": {
+        "bytes": 482,
+        "sha256": "c5ca3dc00825298d91b4daeea7db513f3c3f99212d66324d7278658f16b10dce"
+      },
+      "chunks/turbopack-2c11_mh8wqnzt.js": {
+        "bytes": 9721,
+        "sha256": "cb90f0a683797329ba979fc0d65d246c4bdbea5cadacf3a5da3fb32cb59734c2"
+      },
+      "media/cormorant-garamond-cyrillic-300-normal.31d3t9ncgortv.woff2": {
+        "bytes": 12256,
+        "sha256": "f892c7e0f8d9953af1119b6db5542b01860d467b3377b3859a4c477ad0e90353"
+      },
+      "media/cormorant-garamond-cyrillic-300-normal.3wc214yobtu37.woff": {
+        "bytes": 15164,
+        "sha256": "3c26d7447c04f0da3e27fcf34ae90ecd5091f7d1a40c68d0e15374d9cca181c2"
+      },
+      "media/cormorant-garamond-cyrillic-400-italic.0px4qoz9egig_.woff2": {
+        "bytes": 12720,
+        "sha256": "109ce34012f204b9794f2fa2e8e6fdff52b156636cd5da86d86ae7142b48aa03"
+      },
+      "media/cormorant-garamond-cyrillic-400-italic.44q2zfn8guwbv.woff": {
+        "bytes": 16012,
+        "sha256": "0fbe68f0ae86850291607fed0654535ca0e4e59774f2083be8e6a2b0838330fe"
+      },
+      "media/cormorant-garamond-cyrillic-ext-300-normal.0sc47jbxj92dd.woff": {
+        "bytes": 16860,
+        "sha256": "cd0be1e75089fff915f49f5885f2269ac112c1c1bfa6266650c9867ea8367a0a"
+      },
+      "media/cormorant-garamond-cyrillic-ext-300-normal.2tdbaylakn56_.woff2": {
+        "bytes": 13284,
+        "sha256": "b53d6bd5290a7ea963caff6102f36f88ab069e29399abc998f295609eb0ab38d"
+      },
+      "media/cormorant-garamond-cyrillic-ext-400-italic.2hvvmmxcbibnt.woff2": {
+        "bytes": 14748,
+        "sha256": "91b622f3d9d90c295a5667852858e85493586e5950a3b6c052dc275e6ea49f77"
+      },
+      "media/cormorant-garamond-cyrillic-ext-400-italic.37_stmxg-hbfa.woff": {
+        "bytes": 19136,
+        "sha256": "c144b6b4715551b519a4fa74e9010c212b3891d07778e5ccc462dcea780b2bb9"
+      },
+      "media/cormorant-garamond-latin-300-normal.075cfscyyepu7.woff2": {
+        "bytes": 21908,
+        "sha256": "8973d65ce70fb03cee5788acbcc36bc9e74bda2227bbef99f26c826514cc79f7"
+      },
+      "media/cormorant-garamond-latin-300-normal.38yw8d6f55elc.woff": {
+        "bytes": 29960,
+        "sha256": "7e0ceef064d516c531f4634b93ccd035bfefec833f7c03c500c284f12c777d77"
+      },
+      "media/cormorant-garamond-latin-400-italic.1zhb_kb4w2oq1.woff2": {
+        "bytes": 23660,
+        "sha256": "e48e58027030df56869b795ca6f19b7012158275f7ad7cde1900b4a0b68d02e2"
+      },
+      "media/cormorant-garamond-latin-400-italic.3qhckdzyyfe93.woff": {
+        "bytes": 32888,
+        "sha256": "337d07118277acbf5a0eb19c602aaf917b2485585360f2c7139ce42d9d4e6cc1"
+      },
+      "media/cormorant-garamond-latin-ext-300-normal.3smte8qdbvj2m.woff": {
+        "bytes": 26992,
+        "sha256": "239ac4df9a06b302e6dd4fd7512b3e067d3ca002b27d136b66c95d5d5be5d2ba"
+      },
+      "media/cormorant-garamond-latin-ext-300-normal.3xo--j5-c1f5c.woff2": {
+        "bytes": 19080,
+        "sha256": "7e86fb56e35ccb1ecc5d71110d9097ef9132bce69b6a296528f05f25aa1657d2"
+      },
+      "media/cormorant-garamond-latin-ext-400-italic.179asuki6ytsv.woff": {
+        "bytes": 28716,
+        "sha256": "2697e1ecd11cd30adf57e52f7571bf821c92719fd7c471cea1d7a178cf39d3a1"
+      },
+      "media/cormorant-garamond-latin-ext-400-italic.1cpj25_nc9h0x.woff2": {
+        "bytes": 20284,
+        "sha256": "96ec6109d044a8f2b279937499923fc0435db3e6bd91ce4cb1fd806d566378b9"
+      },
+      "media/cormorant-garamond-vietnamese-300-normal.2gqpsn8uatraa.woff2": {
+        "bytes": 6224,
+        "sha256": "69385da0768a18063115f170ca9dc2eb088894131ed3d22f641301b48b1c2319"
+      },
+      "media/cormorant-garamond-vietnamese-300-normal.3d9_6hi34_b2y.woff": {
+        "bytes": 8744,
+        "sha256": "96549681fc96c92449c400cc509b74b3a6aa1fbb4f7881587d3fbc236ffb9453"
+      },
+      "media/cormorant-garamond-vietnamese-400-italic.0p0t1-ufjc6gk.woff": {
+        "bytes": 9408,
+        "sha256": "b6c8a02deaec45a9e558be98b4666732041665cccf4779e791d075a8a1992412"
+      },
+      "media/cormorant-garamond-vietnamese-400-italic.31b_eihkav8qt.woff2": {
+        "bytes": 6764,
+        "sha256": "4a82e13d26b06c46839898021bb511623f9b73779b4ded1ef60e11df2b136426"
+      },
+      "media/icon.31xux3k-1v3ir.svg": {
+        "bytes": 630,
+        "sha256": "dd68f1e8584437fa52853a8152936abca842de757dc2bad6633d51643aa372b2"
+      },
+      "media/manrope-cyrillic-400-normal.1kar6y_w7xc92.woff2": {
+        "bytes": 7840,
+        "sha256": "5a987d1484070f1ea54de7c10ebfa4057a18e379361dbe5fd5c4fa4c2d95ef39"
+      },
+      "media/manrope-cyrillic-400-normal.2ow5pljymqch1.woff": {
+        "bytes": 10032,
+        "sha256": "377eaffaf00d2fe381870f08f098e3ad266618253c9d4197647b89816784e49c"
+      },
+      "media/manrope-cyrillic-500-normal.1snb6zl_nhipa.woff": {
+        "bytes": 10012,
+        "sha256": "5e86bae45417edeebd782a31adccfaa811e938fe93099cbe4b7991e7d74e0847"
+      },
+      "media/manrope-cyrillic-500-normal.2j2me72v6wy09.woff2": {
+        "bytes": 7872,
+        "sha256": "ab67a6d3a3fc134b74e966f10de67b1ae07c1c29fd7ebb6cb0705488f1128e22"
+      },
+      "media/manrope-cyrillic-ext-400-normal.3h3676at96nns.woff": {
+        "bytes": 2200,
+        "sha256": "2ba8c74e257f85e4462880a1bf39ca3db270b11923d14a674080ef8f6289a7da"
+      },
+      "media/manrope-cyrillic-ext-400-normal.3jvet3qmpe_np.woff2": {
+        "bytes": 1624,
+        "sha256": "2888616ddce6d7a011b083bc27527df3313f1df71dc54fd752a83f347f4e8e29"
+      },
+      "media/manrope-cyrillic-ext-500-normal.0xr2oo9ws-j-l.woff": {
+        "bytes": 2184,
+        "sha256": "9a428f1c2013cc26132f6b6de109721626683c0fe67178961de1877b5bb439cc"
+      },
+      "media/manrope-cyrillic-ext-500-normal.2kuwqy2x2_kvx.woff2": {
+        "bytes": 1604,
+        "sha256": "982fbeabb101d46163cb1db8898559cca01871076f9518601ffc86d06a896801"
+      },
+      "media/manrope-greek-400-normal.010saykxxeioc.woff": {
+        "bytes": 6772,
+        "sha256": "b1ef144fe025cbadcfb7880bc611535586d7f45461e7add7305ea2ea9ccad6ed"
+      },
+      "media/manrope-greek-400-normal.3ndh7452icn1t.woff2": {
+        "bytes": 5280,
+        "sha256": "47f1b5621859a25df69ec1f1c7ed0ca3aadc3eccd1770c6e89cd5af06f1a0bf8"
+      },
+      "media/manrope-greek-500-normal.3fllgi463pg36.woff2": {
+        "bytes": 5252,
+        "sha256": "68c1619731941dd395b6b2c1ac05d2588815758eabcd5785cf579b10e9a94d27"
+      },
+      "media/manrope-greek-500-normal.44ok24c-hm52c.woff": {
+        "bytes": 6764,
+        "sha256": "5bb4928d86ca19d24b2b2fd9f2cb5e8080acad32ef5d6b2f9bf1abc1d65afa38"
+      },
+      "media/manrope-latin-400-normal.16uzrbq5-8z5v.woff": {
+        "bytes": 18292,
+        "sha256": "1bf66c29a29f1b71d507cb97fc138cd130b856ed05b55decd3a2944b413cb636"
+      },
+      "media/manrope-latin-400-normal.2xa18tgv2np2i.woff2": {
+        "bytes": 14108,
+        "sha256": "849290ef12a2eeb9af5c11924120d11aa4ae8b435ed3347d7fc8bc240c293ca3"
+      },
+      "media/manrope-latin-500-normal.1uxcnzel4f8qj.woff": {
+        "bytes": 18240,
+        "sha256": "c805ac8fd73fb95ddba74e624500c7d7d9a8ec6434d723bb6a9b76173c9e41b4"
+      },
+      "media/manrope-latin-500-normal.23dhs730snm70.woff2": {
+        "bytes": 14044,
+        "sha256": "19874318747181a650eda439c37955220b849d9c4797c9e0718ee67d4bf929bc"
+      },
+      "media/manrope-latin-ext-400-normal.3dacdzxdo3dh1.woff": {
+        "bytes": 11316,
+        "sha256": "143798f65cc631e6af5a77f0d34a2597bbef1ff1b24b73f6e6b12c2a79ebeb14"
+      },
+      "media/manrope-latin-ext-400-normal.3kpz2pq12o9y7.woff2": {
+        "bytes": 8292,
+        "sha256": "72c5354a6f814f3bd38dc3d8caee774f7557b301e69d8428e677b7b73d58d9ee"
+      },
+      "media/manrope-latin-ext-500-normal.09w2uqje_gnk0.woff": {
+        "bytes": 11248,
+        "sha256": "f350e57f7de487eafb00f3dfc0ba0389670f929fe3c23d7ced337d94179291ac"
+      },
+      "media/manrope-latin-ext-500-normal.2m4b1kv6exkn9.woff2": {
+        "bytes": 8192,
+        "sha256": "40787d0c2ff6301cb60b504b6c7a2518c5e0104e6f0f5329c14536d6ed1b884d"
+      },
+      "media/manrope-vietnamese-400-normal.3o_jvyozxy7do.woff": {
+        "bytes": 6108,
+        "sha256": "1d4631ba5036c35a61c5e342f06d4ffffab85ac0e800fda9e0ceff8ef19aebea"
+      },
+      "media/manrope-vietnamese-400-normal.3twqkh3lr93h-.woff2": {
+        "bytes": 4464,
+        "sha256": "dcb0ae6367203b04f930051188cbe02e8096c42db99d5ab6b77f16287fb4fa1b"
+      },
+      "media/manrope-vietnamese-500-normal.2rmwx81er-1wg.woff2": {
+        "bytes": 4320,
+        "sha256": "33f057ea61fa597818617de3b9f66a5a3955fc1b0047e17b0f4887a975c6c732"
+      },
+      "media/manrope-vietnamese-500-normal.3j-azu-_-g81b.woff": {
+        "bytes": 6060,
+        "sha256": "969fa71a32335bd8c326fa00391d909d01498bfa2c67d0b182e859e5c079e737"
+      },
+      "oj4S9mYdVoni7qb4vFUlz/_buildManifest.js": {
+        "bytes": 219,
+        "sha256": "9476e0afd3f9da68a64e6ec58631191fd3eaca62c9f5a377e7517fe9a89e59ea"
+      },
+      "oj4S9mYdVoni7qb4vFUlz/_clientMiddlewareManifest.js": {
+        "bytes": 96,
+        "sha256": "5483e3295dc35dfe29ea932efc85341c916f10ff78ff5b0e965e003710893a4a"
+      },
+      "oj4S9mYdVoni7qb4vFUlz/_ssgManifest.js": {
+        "bytes": 106,
+        "sha256": "50f40a6d551dae9760deb73ad42ebb4de2a9a64fc705cf850cb759c690ed6b4d"
+      }
+    },
+    "fonts": [
+      {
+        "bytes": 12256,
+        "input_matches": [
+          {
+            "css": "300.css",
+            "file": "files/cormorant-garamond-cyrillic-300-normal.woff2",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-cyrillic-300-normal.31d3t9ncgortv.woff2",
+        "sha256": "f892c7e0f8d9953af1119b6db5542b01860d467b3377b3859a4c477ad0e90353"
+      },
+      {
+        "bytes": 15164,
+        "input_matches": [
+          {
+            "css": "300.css",
+            "file": "files/cormorant-garamond-cyrillic-300-normal.woff",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-cyrillic-300-normal.3wc214yobtu37.woff",
+        "sha256": "3c26d7447c04f0da3e27fcf34ae90ecd5091f7d1a40c68d0e15374d9cca181c2"
+      },
+      {
+        "bytes": 12720,
+        "input_matches": [
+          {
+            "css": "400-italic.css",
+            "file": "files/cormorant-garamond-cyrillic-400-italic.woff2",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-cyrillic-400-italic.0px4qoz9egig_.woff2",
+        "sha256": "109ce34012f204b9794f2fa2e8e6fdff52b156636cd5da86d86ae7142b48aa03"
+      },
+      {
+        "bytes": 16012,
+        "input_matches": [
+          {
+            "css": "400-italic.css",
+            "file": "files/cormorant-garamond-cyrillic-400-italic.woff",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-cyrillic-400-italic.44q2zfn8guwbv.woff",
+        "sha256": "0fbe68f0ae86850291607fed0654535ca0e4e59774f2083be8e6a2b0838330fe"
+      },
+      {
+        "bytes": 16860,
+        "input_matches": [
+          {
+            "css": "300.css",
+            "file": "files/cormorant-garamond-cyrillic-ext-300-normal.woff",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-cyrillic-ext-300-normal.0sc47jbxj92dd.woff",
+        "sha256": "cd0be1e75089fff915f49f5885f2269ac112c1c1bfa6266650c9867ea8367a0a"
+      },
+      {
+        "bytes": 13284,
+        "input_matches": [
+          {
+            "css": "300.css",
+            "file": "files/cormorant-garamond-cyrillic-ext-300-normal.woff2",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-cyrillic-ext-300-normal.2tdbaylakn56_.woff2",
+        "sha256": "b53d6bd5290a7ea963caff6102f36f88ab069e29399abc998f295609eb0ab38d"
+      },
+      {
+        "bytes": 14748,
+        "input_matches": [
+          {
+            "css": "400-italic.css",
+            "file": "files/cormorant-garamond-cyrillic-ext-400-italic.woff2",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-cyrillic-ext-400-italic.2hvvmmxcbibnt.woff2",
+        "sha256": "91b622f3d9d90c295a5667852858e85493586e5950a3b6c052dc275e6ea49f77"
+      },
+      {
+        "bytes": 19136,
+        "input_matches": [
+          {
+            "css": "400-italic.css",
+            "file": "files/cormorant-garamond-cyrillic-ext-400-italic.woff",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-cyrillic-ext-400-italic.37_stmxg-hbfa.woff",
+        "sha256": "c144b6b4715551b519a4fa74e9010c212b3891d07778e5ccc462dcea780b2bb9"
+      },
+      {
+        "bytes": 21908,
+        "input_matches": [
+          {
+            "css": "300.css",
+            "file": "files/cormorant-garamond-latin-300-normal.woff2",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-latin-300-normal.075cfscyyepu7.woff2",
+        "sha256": "8973d65ce70fb03cee5788acbcc36bc9e74bda2227bbef99f26c826514cc79f7"
+      },
+      {
+        "bytes": 29960,
+        "input_matches": [
+          {
+            "css": "300.css",
+            "file": "files/cormorant-garamond-latin-300-normal.woff",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-latin-300-normal.38yw8d6f55elc.woff",
+        "sha256": "7e0ceef064d516c531f4634b93ccd035bfefec833f7c03c500c284f12c777d77"
+      },
+      {
+        "bytes": 23660,
+        "input_matches": [
+          {
+            "css": "400-italic.css",
+            "file": "files/cormorant-garamond-latin-400-italic.woff2",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-latin-400-italic.1zhb_kb4w2oq1.woff2",
+        "sha256": "e48e58027030df56869b795ca6f19b7012158275f7ad7cde1900b4a0b68d02e2"
+      },
+      {
+        "bytes": 32888,
+        "input_matches": [
+          {
+            "css": "400-italic.css",
+            "file": "files/cormorant-garamond-latin-400-italic.woff",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-latin-400-italic.3qhckdzyyfe93.woff",
+        "sha256": "337d07118277acbf5a0eb19c602aaf917b2485585360f2c7139ce42d9d4e6cc1"
+      },
+      {
+        "bytes": 26992,
+        "input_matches": [
+          {
+            "css": "300.css",
+            "file": "files/cormorant-garamond-latin-ext-300-normal.woff",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-latin-ext-300-normal.3smte8qdbvj2m.woff",
+        "sha256": "239ac4df9a06b302e6dd4fd7512b3e067d3ca002b27d136b66c95d5d5be5d2ba"
+      },
+      {
+        "bytes": 19080,
+        "input_matches": [
+          {
+            "css": "300.css",
+            "file": "files/cormorant-garamond-latin-ext-300-normal.woff2",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-latin-ext-300-normal.3xo--j5-c1f5c.woff2",
+        "sha256": "7e86fb56e35ccb1ecc5d71110d9097ef9132bce69b6a296528f05f25aa1657d2"
+      },
+      {
+        "bytes": 28716,
+        "input_matches": [
+          {
+            "css": "400-italic.css",
+            "file": "files/cormorant-garamond-latin-ext-400-italic.woff",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-latin-ext-400-italic.179asuki6ytsv.woff",
+        "sha256": "2697e1ecd11cd30adf57e52f7571bf821c92719fd7c471cea1d7a178cf39d3a1"
+      },
+      {
+        "bytes": 20284,
+        "input_matches": [
+          {
+            "css": "400-italic.css",
+            "file": "files/cormorant-garamond-latin-ext-400-italic.woff2",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-latin-ext-400-italic.1cpj25_nc9h0x.woff2",
+        "sha256": "96ec6109d044a8f2b279937499923fc0435db3e6bd91ce4cb1fd806d566378b9"
+      },
+      {
+        "bytes": 6224,
+        "input_matches": [
+          {
+            "css": "300.css",
+            "file": "files/cormorant-garamond-vietnamese-300-normal.woff2",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-vietnamese-300-normal.2gqpsn8uatraa.woff2",
+        "sha256": "69385da0768a18063115f170ca9dc2eb088894131ed3d22f641301b48b1c2319"
+      },
+      {
+        "bytes": 8744,
+        "input_matches": [
+          {
+            "css": "300.css",
+            "file": "files/cormorant-garamond-vietnamese-300-normal.woff",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-vietnamese-300-normal.3d9_6hi34_b2y.woff",
+        "sha256": "96549681fc96c92449c400cc509b74b3a6aa1fbb4f7881587d3fbc236ffb9453"
+      },
+      {
+        "bytes": 9408,
+        "input_matches": [
+          {
+            "css": "400-italic.css",
+            "file": "files/cormorant-garamond-vietnamese-400-italic.woff",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-vietnamese-400-italic.0p0t1-ufjc6gk.woff",
+        "sha256": "b6c8a02deaec45a9e558be98b4666732041665cccf4779e791d075a8a1992412"
+      },
+      {
+        "bytes": 6764,
+        "input_matches": [
+          {
+            "css": "400-italic.css",
+            "file": "files/cormorant-garamond-vietnamese-400-italic.woff2",
+            "package": "@fontsource/cormorant-garamond"
+          }
+        ],
+        "path": "media/cormorant-garamond-vietnamese-400-italic.31b_eihkav8qt.woff2",
+        "sha256": "4a82e13d26b06c46839898021bb511623f9b73779b4ded1ef60e11df2b136426"
+      },
+      {
+        "bytes": 7840,
+        "input_matches": [
+          {
+            "css": "400.css",
+            "file": "files/manrope-cyrillic-400-normal.woff2",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-cyrillic-400-normal.1kar6y_w7xc92.woff2",
+        "sha256": "5a987d1484070f1ea54de7c10ebfa4057a18e379361dbe5fd5c4fa4c2d95ef39"
+      },
+      {
+        "bytes": 10032,
+        "input_matches": [
+          {
+            "css": "400.css",
+            "file": "files/manrope-cyrillic-400-normal.woff",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-cyrillic-400-normal.2ow5pljymqch1.woff",
+        "sha256": "377eaffaf00d2fe381870f08f098e3ad266618253c9d4197647b89816784e49c"
+      },
+      {
+        "bytes": 10012,
+        "input_matches": [
+          {
+            "css": "500.css",
+            "file": "files/manrope-cyrillic-500-normal.woff",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-cyrillic-500-normal.1snb6zl_nhipa.woff",
+        "sha256": "5e86bae45417edeebd782a31adccfaa811e938fe93099cbe4b7991e7d74e0847"
+      },
+      {
+        "bytes": 7872,
+        "input_matches": [
+          {
+            "css": "500.css",
+            "file": "files/manrope-cyrillic-500-normal.woff2",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-cyrillic-500-normal.2j2me72v6wy09.woff2",
+        "sha256": "ab67a6d3a3fc134b74e966f10de67b1ae07c1c29fd7ebb6cb0705488f1128e22"
+      },
+      {
+        "bytes": 2200,
+        "input_matches": [
+          {
+            "css": "400.css",
+            "file": "files/manrope-cyrillic-ext-400-normal.woff",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-cyrillic-ext-400-normal.3h3676at96nns.woff",
+        "sha256": "2ba8c74e257f85e4462880a1bf39ca3db270b11923d14a674080ef8f6289a7da"
+      },
+      {
+        "bytes": 1624,
+        "input_matches": [
+          {
+            "css": "400.css",
+            "file": "files/manrope-cyrillic-ext-400-normal.woff2",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-cyrillic-ext-400-normal.3jvet3qmpe_np.woff2",
+        "sha256": "2888616ddce6d7a011b083bc27527df3313f1df71dc54fd752a83f347f4e8e29"
+      },
+      {
+        "bytes": 2184,
+        "input_matches": [
+          {
+            "css": "500.css",
+            "file": "files/manrope-cyrillic-ext-500-normal.woff",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-cyrillic-ext-500-normal.0xr2oo9ws-j-l.woff",
+        "sha256": "9a428f1c2013cc26132f6b6de109721626683c0fe67178961de1877b5bb439cc"
+      },
+      {
+        "bytes": 1604,
+        "input_matches": [
+          {
+            "css": "500.css",
+            "file": "files/manrope-cyrillic-ext-500-normal.woff2",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-cyrillic-ext-500-normal.2kuwqy2x2_kvx.woff2",
+        "sha256": "982fbeabb101d46163cb1db8898559cca01871076f9518601ffc86d06a896801"
+      },
+      {
+        "bytes": 6772,
+        "input_matches": [
+          {
+            "css": "400.css",
+            "file": "files/manrope-greek-400-normal.woff",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-greek-400-normal.010saykxxeioc.woff",
+        "sha256": "b1ef144fe025cbadcfb7880bc611535586d7f45461e7add7305ea2ea9ccad6ed"
+      },
+      {
+        "bytes": 5280,
+        "input_matches": [
+          {
+            "css": "400.css",
+            "file": "files/manrope-greek-400-normal.woff2",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-greek-400-normal.3ndh7452icn1t.woff2",
+        "sha256": "47f1b5621859a25df69ec1f1c7ed0ca3aadc3eccd1770c6e89cd5af06f1a0bf8"
+      },
+      {
+        "bytes": 5252,
+        "input_matches": [
+          {
+            "css": "500.css",
+            "file": "files/manrope-greek-500-normal.woff2",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-greek-500-normal.3fllgi463pg36.woff2",
+        "sha256": "68c1619731941dd395b6b2c1ac05d2588815758eabcd5785cf579b10e9a94d27"
+      },
+      {
+        "bytes": 6764,
+        "input_matches": [
+          {
+            "css": "500.css",
+            "file": "files/manrope-greek-500-normal.woff",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-greek-500-normal.44ok24c-hm52c.woff",
+        "sha256": "5bb4928d86ca19d24b2b2fd9f2cb5e8080acad32ef5d6b2f9bf1abc1d65afa38"
+      },
+      {
+        "bytes": 18292,
+        "input_matches": [
+          {
+            "css": "400.css",
+            "file": "files/manrope-latin-400-normal.woff",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-latin-400-normal.16uzrbq5-8z5v.woff",
+        "sha256": "1bf66c29a29f1b71d507cb97fc138cd130b856ed05b55decd3a2944b413cb636"
+      },
+      {
+        "bytes": 14108,
+        "input_matches": [
+          {
+            "css": "400.css",
+            "file": "files/manrope-latin-400-normal.woff2",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+        "sha256": "849290ef12a2eeb9af5c11924120d11aa4ae8b435ed3347d7fc8bc240c293ca3"
+      },
+      {
+        "bytes": 18240,
+        "input_matches": [
+          {
+            "css": "500.css",
+            "file": "files/manrope-latin-500-normal.woff",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-latin-500-normal.1uxcnzel4f8qj.woff",
+        "sha256": "c805ac8fd73fb95ddba74e624500c7d7d9a8ec6434d723bb6a9b76173c9e41b4"
+      },
+      {
+        "bytes": 14044,
+        "input_matches": [
+          {
+            "css": "500.css",
+            "file": "files/manrope-latin-500-normal.woff2",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-latin-500-normal.23dhs730snm70.woff2",
+        "sha256": "19874318747181a650eda439c37955220b849d9c4797c9e0718ee67d4bf929bc"
+      },
+      {
+        "bytes": 11316,
+        "input_matches": [
+          {
+            "css": "400.css",
+            "file": "files/manrope-latin-ext-400-normal.woff",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-latin-ext-400-normal.3dacdzxdo3dh1.woff",
+        "sha256": "143798f65cc631e6af5a77f0d34a2597bbef1ff1b24b73f6e6b12c2a79ebeb14"
+      },
+      {
+        "bytes": 8292,
+        "input_matches": [
+          {
+            "css": "400.css",
+            "file": "files/manrope-latin-ext-400-normal.woff2",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-latin-ext-400-normal.3kpz2pq12o9y7.woff2",
+        "sha256": "72c5354a6f814f3bd38dc3d8caee774f7557b301e69d8428e677b7b73d58d9ee"
+      },
+      {
+        "bytes": 11248,
+        "input_matches": [
+          {
+            "css": "500.css",
+            "file": "files/manrope-latin-ext-500-normal.woff",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-latin-ext-500-normal.09w2uqje_gnk0.woff",
+        "sha256": "f350e57f7de487eafb00f3dfc0ba0389670f929fe3c23d7ced337d94179291ac"
+      },
+      {
+        "bytes": 8192,
+        "input_matches": [
+          {
+            "css": "500.css",
+            "file": "files/manrope-latin-ext-500-normal.woff2",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-latin-ext-500-normal.2m4b1kv6exkn9.woff2",
+        "sha256": "40787d0c2ff6301cb60b504b6c7a2518c5e0104e6f0f5329c14536d6ed1b884d"
+      },
+      {
+        "bytes": 6108,
+        "input_matches": [
+          {
+            "css": "400.css",
+            "file": "files/manrope-vietnamese-400-normal.woff",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-vietnamese-400-normal.3o_jvyozxy7do.woff",
+        "sha256": "1d4631ba5036c35a61c5e342f06d4ffffab85ac0e800fda9e0ceff8ef19aebea"
+      },
+      {
+        "bytes": 4464,
+        "input_matches": [
+          {
+            "css": "400.css",
+            "file": "files/manrope-vietnamese-400-normal.woff2",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-vietnamese-400-normal.3twqkh3lr93h-.woff2",
+        "sha256": "dcb0ae6367203b04f930051188cbe02e8096c42db99d5ab6b77f16287fb4fa1b"
+      },
+      {
+        "bytes": 4320,
+        "input_matches": [
+          {
+            "css": "500.css",
+            "file": "files/manrope-vietnamese-500-normal.woff2",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-vietnamese-500-normal.2rmwx81er-1wg.woff2",
+        "sha256": "33f057ea61fa597818617de3b9f66a5a3955fc1b0047e17b0f4887a975c6c732"
+      },
+      {
+        "bytes": 6060,
+        "input_matches": [
+          {
+            "css": "500.css",
+            "file": "files/manrope-vietnamese-500-normal.woff",
+            "package": "@fontsource/manrope"
+          }
+        ],
+        "path": "media/manrope-vietnamese-500-normal.3j-azu-_-g81b.woff",
+        "sha256": "969fa71a32335bd8c326fa00391d909d01498bfa2c67d0b182e859e5c079e737"
+      }
+    ],
+    "notice_named_candidates": [],
+    "notices": [
+      {
+        "exact_file_matches": [],
+        "package": "@fontsource/manrope",
+        "path": "LICENSE",
+        "sha256": "d826ab6583b12c26807d8716a545bdbbb672df04f48608a364ba9efdbe501c30"
+      },
+      {
+        "exact_file_matches": [],
+        "package": "@fontsource/cormorant-garamond",
+        "path": "LICENSE",
+        "sha256": "732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73"
+      }
+    ],
+    "unique_font_hashes": 44
+  },
+  "source": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "toolchain": {
+    "node": "v24.22.3",
+    "package_manager_manifest": "pnpm@10.28.2"
+  }
+}

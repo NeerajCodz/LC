@@ -1,17 +1,93 @@
 {
-  "status": "pending",
-  "gate": "#56 / M0",
-  "draftChecks": [
-    "unique synthetic IDs and resolvable carrier references",
-    "stable ordinal order under permutation",
-    "inverse head translation within 1e-12 m",
-    "JSON round trip"
-  ],
-  "implementationTests": "not-run",
-  "independentReview": "pending",
-  "adapterParity": "not-run",
-  "importBoundary": "not-run",
-  "gpu": "not-run",
-  "playwright": "not-run",
-  "acceptance": "not assessed"
+  "status": "joint-contract-evidence-ready-for-independent-review",
+  "checkedAt": "2026-12-11T13:24:31+00:00",
+  "scope": "CORE-001 #51 versioned contract and bounded synthetic/reference execution; not a frozen public API, botanical evaluator, or migration signoff.",
+  "main": "cbc9626a7bf5e8e860df492ca0b47d94443342d7",
+  "draftPredecessor": "24ab9e7c7e51833804fc39600c72a9d3ca54a4a0",
+  "frozenLegacySource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "mergedCoreGraphBlob": "3821c067ab37b222409f5489092654abd8bd4f0f",
+  "identityPolicyBlob": "9cd1200dfb1a30d5b00bd1ae1eb90129a9bc24cf",
+  "predecessorDraft": {
+    "revision": "24ab9e7c7e51833804fc39600c72a9d3ca54a4a0",
+    "historicalResultsNotCurrent": {
+      "status": "pending",
+      "gate": "#56 / M0",
+      "draftChecks": [
+        "unique synthetic IDs and resolvable carrier references",
+        "stable ordinal order under permutation",
+        "inverse head translation within 1e-12 m",
+        "JSON round trip"
+      ],
+      "implementationTests": "not-run",
+      "independentReview": "pending",
+      "adapterParity": "not-run",
+      "importBoundary": "not-run",
+      "gpu": "not-run",
+      "playwright": "not-run",
+      "acceptance": "not assessed"
+    }
+  },
+  "componentPins": {
+    "evaluation": {
+      "rootIsolationReceipt": {
+        "path": "tests/evidence/tickets/CORE-001/evaluation-contract/root-isolation-receipt.json",
+        "sha256": "7dcf8c75b2618ab319618d66d65a79e7e7ff3601b74d5cb41fdd85c3d1659329"
+      },
+      "replayReceipt": {
+        "path": "tests/evidence/tickets/CORE-001/evaluation-contract/receipt.json",
+        "sha256": "a8acead384fefa899474ab608d25c17bdcea4cb9e7cf1dbbc0aee5b7e787a537"
+      },
+      "sourceLock": {
+        "path": "tests/evidence/tickets/CORE-001/evaluation-contract/source-lock.json",
+        "sha256": "6c88df845e7e686b0c6229b9904eb71fdd3a1021f71e2824db616d0369c3f4c4"
+      }
+    },
+    "remainingFields": {
+      "sourceLock": {
+        "path": "tests/evidence/tickets/CORE-001/remaining-field-accounting/source-lock.json",
+        "sha256": "815a32e8b4f7307387085c89e83d228db921782db96de501463786312af36c95"
+      }
+    },
+    "nativeReadback": {
+      "evidence": {
+        "path": "tests/evidence/tickets/CORE-001/adapter-local-mesh/README.md",
+        "sha256": "7a7dfb6996cddda7ddedf6ec08f20bb369b77f55bcfaf9864a8005d99d2e7946"
+      },
+      "generatedCanonicalRestSha256": "d01eecbbdc82b1bad902be8c31195b500bf5afe598a1afc8b1ffe53bb622c81f"
+    }
+  },
+  "legacyFixtures": {
+    "unitSha256": "57a3f20e666a27efeb56c9efbf35875b341515cb3a7d2c0286b5036cc809fd62",
+    "seedSha256": "3d9ae76884628ec98273d31d1888bc57d24a5b6f3cc8db1e71b4a7c42ac4933d",
+    "compatibility": "Both files are byte-identical to #581 predecessor. Independent original unit JSON check retained four null calibration fields, unit names, round-trip and synthetic inverse within 1e-12 m. Task A consumes the original graph/seed JSON and all three frozen numeric seed vectors. The older namespace proposal remains unadopted."
+  },
+  "criteria": {
+    "AC1": "Merged private graph runtime plus evidence-local lc-evaluation-1 definition; stable authored organ/placement IDs, typed containment and attachment, role, insertion, local frame, symmetry, lineage and LOD-independent identity are recorded and reviewed as contract semantics.",
+    "AC2": "Explicit canonical RH +Y/+Z frame, synthetic metres/radians/seconds and rooted vs head-local rules. Actual frozen anchors and representative nonidentity transforms are tested; unknown legacy calibration remains null.",
+    "AC3": "Host-owned elapsed/step time, declared complete legacy or ordinal ID order, frozen legacy-raw hash/PRNG mode, isolated mutable state, reset and replay; no invented canonical namespace or shared state.",
+    "AC4": "Original 28 surface/member rows plus 110 main, 5 nested, 7 palette and 6 mutable motion fields with explicit dispositions; exact generated canonical-local synthetic sample consumed and read back by actual Three and Blender. Unsupported legacy callbacks/references remain limitations, not fabricated portable implementations.",
+    "AC5": "Adopted DEC-001 and DEC-002 bound ownership, including Math-only portable RNG utilities and source-bound identities. Tests use the actual private core preview; renderer and host dependencies remain test/adapter-side."
+  },
+  "freshJointVerification": {
+    "node": "24.24.0",
+    "nativeTypeScript": "7.0.2",
+    "parserTypeScript": "6.0.3",
+    "three": "r185",
+    "blender": "4.3.2 background factory",
+    "frozenInstall": "pnpm 10.28.2, offline frozen exact lock/content store, import-copy and normal Fiber postinstall",
+    "runtimeChecks": {
+      "evaluation": 51,
+      "surface": 18,
+      "remainingFields": 31,
+      "nativeAdapter": 7,
+      "actualCore": 45,
+      "total": 152,
+      "failed": 0
+    },
+    "rootTypechecks": "Both TS7/TS6, no incremental state, no A dependency links; 607 TS6 selected roots (605 prior roots plus the two B1 maps), no A files selected.",
+    "dedicatedChecks": "A strict consumer passes both compilers; 15 annotated negative type controls retained. A receipt --check and fresh stdout cmp pass. B1 matrix compiler/Oracle checks run in its 31 tests; B2 synthetic sampler checkJs ES2022-only passes. Core package typecheck, B1/B2 lint and 1,172 documentation links pass.",
+    "cleanSetup": "Unmodified detached cbc9626 core worktree built with pinned compiler; A uses only documented temporary @lc/core, typescript and three links, removed after verification. Shared source was not copied into tracked evidence."
+  },
+  "independentFinalReview": "pending",
+  "limits": "No complete legacy sampler/material/physics execution, biological calibration, Blender world-axis/shading, browser/GPU/Playwright, full V1 suite, package/asset publication, release, rights clearance or approval of downstream CORE-002/TAX-001."
 }

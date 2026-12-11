@@ -14,7 +14,7 @@ import {
   makeCannaReplay,
   resolvedCannaWind,
   root,
-} from "./oracle.mts";
+} from "./oracle.mjs";
 import type * as Preview from "../../src/legacy-stem-leaf-frame-preview/index.js";
 
 const emitted = process.env.LC_STEM_LEAF_EMITTED;

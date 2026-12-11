@@ -86,11 +86,20 @@ A unit with role `blender` and no executable entry can provide:
 
 Place bundles in manifest `blenderInputs`. Snapshot version is a declaration, not schema validation; file contents are not decoded or executed. Sidecar authorization is `authorized`, `unverified` or `denied`; `authorized` requires a nonempty evidence reference. The tool does not fetch or legally evaluate that reference. Missing/escaped bytes are incomplete even when authorization is denied. All snapshots/sidecars must be regular files inside the real source root.
 
-## Verification
+## Standalone verification
+
+The root app's TypeScript project excludes only `scripts/v2-boundaries` for this checker. The app's typecheck does not validate these files. The checker runs directly on Node, so its relative imports name the actual `.mts` sources. Only the checker's own strict, no-emit NodeNext config permits those imports.
+
+Run this opt-in check from the repository root to typecheck every checker source and test file before running the native CLI and checker tests:
 
 ```sh
-node --test scripts/v2-boundaries/tests/*.test.mts
-node node_modules/typescript/lib/tsc.js --project scripts/v2-boundaries/tsconfig.json --pretty false
+node node_modules/typescript/lib/tsc.js --project scripts/v2-boundaries/tsconfig.json --pretty false &&
+  node --test scripts/v2-boundaries/tests/*.test.mts
+```
+
+For scoped lint:
+
+```sh
 node node_modules/eslint/bin/eslint.js scripts/v2-boundaries --no-cache
 ```
 

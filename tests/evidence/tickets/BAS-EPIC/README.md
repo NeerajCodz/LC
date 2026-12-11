@@ -71,6 +71,34 @@ the child root, including `hosted/../equivalence/`; escaping the root is rejecte
 Hosted command logs, exits, ten timing rows and 600 finite samples are validated.
 No browser, GPU, physical-device or performance comparison is inferred.
 
-Issue states are not inferred from artifacts. This file and the JSON are an
-immutable evidence snapshot, not a live tracker, acceptance verdict or release
-clearance. BAS-003 still has visual gaps.
+Issue states are not inferred from artifacts. The indexed receipts and
+`baseline-index.json` form an immutable evidence snapshot, not a live tracker,
+acceptance verdict or release clearance. BAS-003 still has visual gaps.
+
+## Later public reports, outside the indexed snapshot
+
+These December 11, 2026 reports describe independent reviews of privately
+retained 1920 × 1100 PNG originals. The links are report pointers, not publicly
+inspectable image receipts or inputs to `baseline-index.json`. The historical
+accounting above is unchanged.
+
+- **Crown Imperial:** [Display capture report](https://github.com/NeerajCodz/LC/issues/16#issuecomment-7616445895).
+  The report covers seven standard panels and a separate axial/oblique
+  bell-interior board. The first magnified, clipped standard attempt remains
+  recorded as failed. Macro and interior framing crops surrounding anatomy.
+- **Hoya:** [Display retry report](https://github.com/NeerajCodz/LC/issues/16#issuecomment-7616673513).
+  The report covers seven rendered standard panels, not the single-floret
+  study. The earlier blank attempt remains recorded; this retry neither
+  identifies a cause nor establishes a defect fix.
+- **Wishbone Flower (Torenia):** [Bounded display report](https://github.com/NeerajCodz/LC/issues/16#issuecomment-7616868122).
+  The seven standard panels are nonblank but underframed, including the
+  labelled macro panel. The separate full and bud single-floret studies crop
+  neighbouring anatomy. Neither board establishes settled macro framing or
+  detailed morphology parity.
+
+These are static, display-converted observations. Where reported, wind-off,
+device pixel ratio and browser zoom are operator-recorded rather than
+independently measured renderer state. The index does not revalidate the
+private originals. The reports establish no raw-linear output, reproducible
+live motion, scientific-realism validation, specialist-lane result, publication
+clearance, issue acceptance or QA-M0 signoff.

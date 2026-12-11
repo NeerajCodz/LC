@@ -2,8 +2,9 @@
 
 Refs #54. This is **working but provisional renderer-neutral library code**,
 not an evidence-only evaluator and not a stable or published LC package. The
-application does not consume it. #52, #53 and M0 remain pending; this draft does
-not establish CORE-004 acceptance, the complete core contract or V2 cutover.
+application does not consume it. QA-M0 permits scoped M1 work only; #52 and
+#53 remain prerequisites for contract acceptance. This draft does not establish
+CORE-004 acceptance, the complete core contract or V2 cutover.
 There is intentionally no package name, export map, dependency or root-workspace
 registration. No registry name has been reserved.
 
@@ -62,9 +63,30 @@ in the pinned #591 test oracle; that separately owned draft is **unchanged**, an
 agreement with it is not sufficient proof. See [determinant roundoff background](https://www.cs.cmu.edu/~quake/robust.html).
 
 Overflow and degenerate output are rejected. General basis/unit adapters,
-animated interpolation, typed binary buffers, hierarchy, seed ordering, general
-topology, tangent generation and production specimens belong to other work and
-are not implemented here.
+animated interpolation, typed binary buffers, hierarchy, general topology,
+tangent generation and production specimens are not implemented here.
+
+### Frozen V1 seed compatibility
+
+The [adopted DEC-001 boundary](https://github.com/NeerajCodz/LC/blob/74b289755e074edca845f1a950e4ec223eb886cd/tests/evidence/tickets/DEC-001/architecture-boundary-decision.md)
+assigns portable seeded randomness to Math. The separate private source module
+`src/legacy-seed.mts` is a compatibility reference, not a stable package
+entrypoint or new export-map decision.
+
+`hashLegacySeedV1(text)` returns the unsigned FNV-1a-style hash of the supplied
+primitive string's exact UTF-16 code units. It does not normalize, re-encode or
+prefix the input. `createLegacySeedStreamV1(seed)` accepts integer numbers from
+`0` to `2^32 - 1` (`-0` acts as `0`). Invalid inputs are rejected without
+coercion. Each `next()` advances Mulberry32 once and returns an unsigned 32-bit
+word divided by `2^32`. Reset rewinds only that stream to its original seed;
+callers own draw order. This does not select a V2 seed namespace or traversal,
+replace the V1 RNG, or reset a physics/evaluation system.
+
+The [frozen V1 noise source](https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/lib/three/noise.ts)
+is a read-only arithmetic oracle. Tests use synthetic strings and numeric seeds,
+not the production seed corpus or geometry. [Seed verification](./legacy-seed-verification.json)
+binds the new tests and records their limits separately from the original
+transform receipt.
 
 ## Run the code without an install
 
@@ -104,8 +126,9 @@ negative control prepends a renderer import and must fail that boundary. This
 proves **this private source module** is headless, not packaging of the future
 core or absence of Node builtins from the test harness itself.
 
-Initial identity-return stub: 27 tests failed before implementation. Current
-scoped results and exact code/fixture hashes are recorded in `verification.json`.
+Initial identity-return stub: 27 tests failed before implementation. Historical
+transform results and exact hashes at `5dc6b3f029e55ffa74f0482667624d32ab04236c`
+remain recorded in `verification.json`.
 Root `npm test`, `npm run lint` and `npm run typecheck` were attempted in this
 clean checkout but could not start because `tsx`, `eslint` and `tsc` respectively
 were not installed there. Scoped type checking uses the cached repository

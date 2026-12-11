@@ -1,0 +1,56 @@
+{
+  "status": "private-math-preview-not-contract-acceptance",
+  "baseDraftHead": "5dc6b3f029e55ffa74f0482667624d32ab04236c",
+  "scope": "#54 R3/AC3 seed primitive compatibility slice only",
+  "checkedAt": "2026-12-11T11:54:56+00:00",
+  "legacyOracle": {
+    "sourceRevision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "path": "lib/three/noise.ts",
+    "gitBlob": "d32d74871b10f615d3bc66e566e78fb58989af19",
+    "inputs": "Synthetic UTF-16 strings and numeric seeds only; no production seed corpus or geometry."
+  },
+  "architectureDecision": "https://github.com/NeerajCodz/LC/blob/74b289755e074edca845f1a950e4ec223eb886cd/tests/evidence/tickets/DEC-001/architecture-boundary-decision.md",
+  "historicalTransformReceipt": {
+    "revision": "5dc6b3f029e55ffa74f0482667624d32ab04236c",
+    "path": "packages/math/verification.json",
+    "sha256": "bc01f9f02b9c641a6941c6f831fb5f85e3da3f6ed7c174fa669f48e7959eb333"
+  },
+  "toolchain": {
+    "node": "24.24.0",
+    "typescript": "7.0.2",
+    "prettier": "3.9.6"
+  },
+  "tests": {
+    "sourceCommand": "npm test --prefix packages/math",
+    "baselinePass": 38,
+    "testFirst": "38 transform tests passed; 5 new seed tests failed before implementation because the Math exports were absent.",
+    "sourcePassed": 43,
+    "emittedPassed": 43,
+    "emittedMethod": "Compile the existing Math tsconfig with noEmit overridden into a private directory and run the same fixtures against its .mjs files there without dependencies.",
+    "scopedTypecheckLintFormatSyntax": "passed",
+    "mutationChecks": [
+      "wrong increment",
+      "skipped UTF-16 code units",
+      "no-op reset"
+    ],
+    "frozenOracleDifferentialEach": {
+      "implementations": ["source", "emitted"],
+      "hashes": 1024,
+      "seeds": 1030,
+      "passesPerSeed": 2,
+      "drawsPerPass": 128,
+      "draws": 263680,
+      "resolvedDependencies": 0
+    }
+  },
+  "limitations": [
+    "No change to the V1 app, core, transform source/tests, manifest, workspace, schema or current exports.",
+    "No V2 namespace, canonical traversal, evaluator reset, resolved future core import, browser/GPU, full repository suite or CORE-004 acceptance is asserted.",
+    "#52 and #53 remain contract prerequisites. This receipt gives no publication or release clearance."
+  ],
+  "sha256": {
+    "packages/math/README.md": "5d4c3294316c2c9639146eaae4940a3d1211dfe08452cc7ebb53b1ef308ff220",
+    "packages/math/src/legacy-seed.mts": "8a57106eb909d3412746684c2560f70f855f239081dc04b61b7b08ff73ce0fc8",
+    "packages/math/test/legacy-seed.test.mjs": "48815d8a8fa25e144520a4bf3df8a7f4d9a236d7c6bd806e13d2158115eb735c"
+  }
+}

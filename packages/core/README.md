@@ -13,12 +13,16 @@ is private and intentionally has no registry name or public export map.
 - [#581 at e65e8934](https://github.com/NeerajCodz/LC/tree/e65e89348d022281d7c821a9030f7ca08f14e9ef/tests/evidence/tickets/CORE-001)
   supplies the provisional node shape and synthetic 0.10 m axis/two-petal example.
   Those three nodes are reproduced in tests; the example is not a measured plant.
-- [DEC-001 / #56 draft at f5ce45a5](https://github.com/NeerajCodz/LC/commit/f5ce45a54723b3b783ee34bd48d595de92b77ad1)
-  proposes library ownership. It is not an approved architecture decision.
+- [DEC-001 / #56 adopted record](https://github.com/NeerajCodz/LC/blob/74b289755e074edca845f1a950e4ec223eb886cd/tests/evidence/tickets/DEC-001/architecture-boundary-decision.md)
+  records library-first ownership and migration direction, not acceptance of this
+  graph API.
+- [QA-M0 / #147 merged record](https://github.com/NeerajCodz/LC/blob/a84f5960d7a64414edf7478a1e7d09a24d7b1bf8/tests/evidence/gates/QA-M0/signoff.json)
+  records a scoped normal-lane baseline-evidence pass.
 
-Issue #51 depends on #56 before contract choices are frozen; #56 depends on the
-M0 evidence gate. This preview is available for independent review while those
-remain pending. It does not satisfy all of #51 or promote any gate. Its new
+The merged QA-M0 and DEC-001 records satisfy the prerequisites for M1
+contract/workspace work. This preview remains a bounded organ-graph
+implementation; it does not complete #51, freeze the V2 contract, or promote any
+other gate. Its new
 `core-preview-1` envelope is a local implementation proposal around the pinned
 node shape, not a claim that #581 already specified a serialized schema. CORE-002
 owns the eventual portable schema and binary format. CORE-003 owns workspace and

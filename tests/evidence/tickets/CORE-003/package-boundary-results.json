@@ -1,0 +1,61 @@
+{
+  "state": "bounded-preview-policy-check",
+  "baseMain": "f6b3d0c6ca7ffa20cd3c980a3647557451638d9b",
+  "originalDraft": "2d14bd06b3897787ab116dbd4149781dc57f2de3",
+  "checkedAt": "2026-12-11T12:14:06+00:00",
+  "commands": [
+    {
+      "command": "node scripts/v2-boundaries/cli.mts . scripts/v2-workspace/boundary-manifest.json --resolve-only",
+      "status": "resolved",
+      "exit": 0,
+      "resolution": "complete"
+    },
+    {
+      "command": "node scripts/v2-boundaries/cli.mts . scripts/v2-workspace/boundary-manifest.json",
+      "status": "allow",
+      "exit": 0,
+      "resolution": "complete"
+    }
+  ],
+  "compilerApi": "6.0.3",
+  "node": "24.24.0",
+  "manifestSha256": "7d1bcd003743f0712333cc9fbc8b9476cde1147acbe9e4928639a190bb7dc762",
+  "actualTypeScriptEdges": [
+    {
+      "from": "examples/workspace-consumer/src/index.ts",
+      "to": "packages/core/dist/index.d.ts",
+      "specifier": "@lc/core/preview",
+      "typeOnly": false
+    },
+    {
+      "from": "examples/workspace-consumer/src/index.ts",
+      "to": "packages/core/dist/index.d.ts",
+      "specifier": "@lc/core/preview",
+      "typeOnly": true
+    }
+  ],
+  "violations": [],
+  "problems": [],
+  "manifestGraph": {
+    "projects": ["living-colors", "@lc/core", "@lc/workspace-consumer-fixture"],
+    "edges": [["@lc/workspace-consumer-fixture", "@lc/core"]],
+    "coreRuntimeOrPeerDependencies": [],
+    "coreExports": ["./preview"]
+  },
+  "tests": {
+    "actualManifestControls": 10,
+    "existingAnalyzerControls": 86,
+    "failureModes": [
+      "host runtime dependency",
+      "renderer peer dependency",
+      "optional host dependency",
+      "package-to-app dependency",
+      "non-workspace registry fallback",
+      "root V1 back-edge",
+      "export escape",
+      "unintended root export",
+      "public package"
+    ]
+  },
+  "limitation": "These are the exact selected preview units and manifest constraints. The legacy analyzer test suite covers synthetic alias, host, cycle-direction and unexported-path cases; no claim is made for planned packages or arbitrary runtime behavior. Resolve-only exit 0 is not policy allow, and exit 2 is not a negative-control pass."
+}

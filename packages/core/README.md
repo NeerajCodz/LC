@@ -2,9 +2,11 @@
 
 **Provisional CORE-001 subset, not the frozen V2 API.** This is actual runnable
 TypeScript under `packages/core`, isolated from the V1 app. It has no runtime
-imports or dependencies and does not change workspace configuration, application
-routes, specimen generators, adapters, taxonomy, or release behavior. The package
-is private and intentionally has no registry name or public export map.
+imports or dependencies and does not change application routes, specimen
+generators, adapters, taxonomy, or release behavior. CORE-003 links this same
+source as the private local workspace package `@lc/core`, with only the
+provisional `@lc/core/preview` subpath. There is no package root import, registry
+publication or stable SDK export.
 
 ## Pinned inputs and dependency boundary
 
@@ -35,19 +37,22 @@ Use Node 24 (verified with 24.22.3). With the repository's pinned dependencies
 already installed, run from the repository root:
 
 ```sh
-npm --prefix packages/core test
-npm --prefix packages/core run typecheck
-npm --prefix packages/core run build
-node --input-type=module -e "import('./packages/core/dist/index.js').then(m => console.log(m.parseOrganId('petal/1')))"
+pnpm run v2:build
+pnpm run v2:typecheck
+pnpm run v2:test
+pnpm run v2:consumer
+pnpm run v2:boundaries
 ```
 
 Tests execute TS through Node's built-in type stripping, not the browser or a
 renderer. The standalone config has only `ES2022` libraries and no ambient type
-packages; the build uses the root's pinned `@typescript/native` compiler (the
-existing alias for TypeScript 7.0.2). Nothing is downloaded by these commands.
-Generated JS and declarations remain in ignored `packages/core/dist/`. The root
-application does not import this code. Source tests and type assertions are
-separate; source-test success alone is not build or application integration proof.
+packages. The workspace build uses the package-local pinned
+`@typescript/native` compiler (TypeScript 7.0.2). After the frozen workspace
+install, these commands do not download runtime inputs.
+Generated JS and declarations remain in ignored `packages/core/dist/`; only the
+private fixture imports the preview via the workspace dependency. The root V1
+application does not import it. This proves a linked synthetic graph preview,
+not a complete core contract or installed specimen geometry.
 
 ## API
 

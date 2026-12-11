@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "sources": {
+    "lib/three/specimenModel.ts": {
+      "gitBlob": "8d7c1b2576d5b8246753cdf196d00f9ddcde4323",
+      "sha256": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+      "execute": true
+    },
+    "lib/three/parametricShell.ts": {
+      "gitBlob": "3f6a6291f5e79fc3b045d11e759ea867ff408a86",
+      "sha256": "199c805e5e09747715791598ae3a49e223eee118549112101d063f4f2e0f7b2b",
+      "execute": true
+    },
+    "lib/three/organicTube.ts": {
+      "gitBlob": "cdad3aa8504c6b13a5a12cfc787fb769e57c326b",
+      "sha256": "cf79787a538a3fa220316417dc60c7ee6cb8afa1ad6ea0b4bcf0d535a080ffa8",
+      "execute": true
+    },
+    "lib/three/petalDynamics.ts": {
+      "gitBlob": "83731e3984320ab4648e4f950898fc870e7a6c54",
+      "sha256": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+      "execute": true
+    },
+    "lib/flowers/wind.ts": {
+      "gitBlob": "1ca55e6b7316c0028dae6136aae11b1f7d46a335",
+      "sha256": "9bdb7211c382ca629a1c035777ee4058c1b4f68403b5b182254c93e7a285fcb1",
+      "execute": true
+    },
+    "lib/three/petalContacts.ts": {
+      "gitBlob": "d8be8cd9b615d614f754ce4105c9b9cd760d4272",
+      "sha256": "a62901eb381e256eed156bd177489b28c9b79dc742f912400ec4c1bd0c61eb56",
+      "execute": true
+    },
+    "lib/flowers/types.ts": {
+      "gitBlob": "8e29a5e61c8464cd5ce1cb569683a075f59cc3d0",
+      "sha256": "88130e94d311e6dc77c1491966ec635df6c975014b1c81bbd78d2a6754689c81",
+      "execute": false
+    }
+  },
+  "toolchain": {
+    "node": "v24.24.0",
+    "typescript": "6.0.3",
+    "three": "185",
+    "dependencies": {
+      "threeEntry": "46b8578a4596f539fcf349a8a7b98b68be8197833d2f18da6f8ecff788f6537e",
+      "typescriptFacade": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "typescriptImplementation": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+    }
+  }
+}

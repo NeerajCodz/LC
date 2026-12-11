@@ -1,8 +1,11 @@
 # Living Colors - continuous logo animation (v2)
 
-Production location: `Codz/LC/assets/logo/animation/`.
+This directory contains the continuous L-to-C-to-leaf animation. Static logo
+exports are separate. The earlier animation is not included.
 
-The previous animation is superseded and retained in `archive-v1/` for history. The original static LC logo and the editable [Figma master](https://www.figma.com/design/PrUTzj37i6BHoql7S7usXm) are unchanged.
+The [Figma master](https://www.figma.com/design/PrUTzj37i6BHoql7S7usXm) is a
+design reference for the static outline. The bundled videos and animated SVGs
+were generated from `build.py`, not exported from Figma.
 
 ## Choreography
 
@@ -24,18 +27,25 @@ The previous animation is superseded and retained in `archive-v1/` for history. 
 | `lc-logo-continuous-transparent.svg` | Standalone vector animation with transparent background; no JavaScript or raster data |
 | `lc-logo-continuous-ivory.svg` | Standalone animated SVG with ivory background |
 | `timing.json` | Exact path-segment timings, frame rate and duration |
-| `checkpoints.png` | Rendered visual checkpoints |
-| `build.py` | Standalone Python renderer and SVG generator, with embedded original outline |
+| `checkpoints.png` | Contact sheet of 12 rendered checkpoints, 1248 × 1020 |
+| `build.py` | Standalone Python renderer and SVG generator with the static outline embedded |
 
 SVG playback is browser-refresh-driven, not locked to 30fps; use the video files when exact frame cadence is required. SVG motion and video use the same continuous paths and phase timings, with minor rasterization/easing differences. The silhouette is clipped to the unchanged master vector; small antialias differences at the outline are expected. No final-logo swap or separate C entrance. SVG respects reduced-motion preferences and holds the final state.
 
-## Validation
+## Verify the bundle
 
-FFprobe confirmed 336 decoded frames, 1248 x 1248 and 30/1 fps for both videos. VP9 alpha decoded with a 0-255 range and a transparent corner. A connected-component check at all 336 frame checkpoints found no disconnected significant components (>12 pixels at alpha >80). The SVG was visually tested at multiple timestamps in Chromium. The final raster differs from the original alpha at 37 pixels by more than 2 alpha units out of 1,557,504 pixels (subpixel mask/edge differences). Original static geometry and colors (#3C5906 / #FEF9F3) remain the source.
+The animation ZIP contains the files above, this README, and a `SHA256SUMS`
+file. After extraction, run `sha256sum -c SHA256SUMS` from the extracted
+directory to verify the contents. Both tracked videos decode to 336 frames at
+30 fps and 1248 × 1248. The VP9 stream contains an alpha channel; the final
+hold has both fully transparent and fully opaque pixels.
 
 ## Rebuild
 
-Python dependencies: `numpy`, `opencv-python`, `Pillow`, `cairosvg`. Run `python build.py` to generate SVGs and the 336 lossless RGBA frames. Then encode with FFmpeg:
+Python dependencies: `numpy`, `opencv-python`, `Pillow`, `cairosvg`. Run
+`python build.py` in a scratch copy to generate the SVGs, timing data, contact
+sheet, and 336 lossless RGBA frames. The generated `frames/` sequence is
+not included in the ZIP. Then encode with FFmpeg:
 
 ```bash
 ffmpeg -framerate 30 -i frames/%04d.png -f lavfi -i color=c=0xFEF9F3:s=1248x1248:r=30 -filter_complex "[1:v][0:v]overlay=shortest=1:format=rgb,format=yuv420p" -c:v libx264 -crf 16 -r 30 -movflags +faststart lc-logo-continuous-30fps.mp4

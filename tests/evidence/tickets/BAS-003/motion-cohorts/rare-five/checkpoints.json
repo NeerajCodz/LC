@@ -1,0 +1,1132 @@
+[
+  {
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "sha256": {
+      "components/flowers/bat-flower/batFlowerGeometry.ts": "ac6f0343f2b96d68943f89387cdec55898370b328a277d4d0cb05aa63c5152ce",
+      "lib/three/petalDynamics.ts": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+      "lib/three/specimenModel.ts": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+      "scripts/benchmark-petal-physics.ts": "e40b4bfdfb1c2fbc4fbac306221c00abaaeb1d861ca22518ee16c01385052309"
+    },
+    "slug": "bat-flower",
+    "budget": "desktop",
+    "nodes": 452,
+    "stepSeconds": 0.016666666666666666,
+    "steps": 90,
+    "time": "zero-based frame / 60",
+    "forces": {
+      "wind": 0.7,
+      "time": "frame/60",
+      "pulse": 0,
+      "x": 0,
+      "y": 0.4,
+      "z": 0.2,
+      "proximity": 0.8
+    },
+    "rest": "full bloom, authored cluster transforms and pins",
+    "stateEncoding": "all nodes in existing solver order; contiguous Float64 little-endian, SHA-256; probe is first mobile node",
+    "checkpoints": [
+      {
+        "completedSteps": 0,
+        "positionsSHA256": "65eb94946a51dbedf517fadc63d58bbc50d2aa781e9289079fc4e0b0e7492848",
+        "previousSHA256": "65eb94946a51dbedf517fadc63d58bbc50d2aa781e9289079fc4e0b0e7492848",
+        "velocitySHA256": "6d9f448f1b1ecf0061db2328195973b2a631368e89765b8de054c44360214f98",
+        "probeNode": 8,
+        "position": [
+          -0.18449417903009313,
+          -0.14880581290080303,
+          0.09544450827990535
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "completedSteps": 1,
+        "positionsSHA256": "386b843849bbec35b7257f9214171d1233c68c0a1e96019d43d1b9fa482974c1",
+        "previousSHA256": "e85056a89f108fce3e2e25a7949be447b052a2075bab6a01a33e9b1ab6d1ce04",
+        "velocitySHA256": "a1d4bb717cdcfe4ee0906f104be3e1c831ebc50b929cc1f0e8973768f50a1594",
+        "probeNode": 8,
+        "position": [
+          -0.18446632209500136,
+          -0.14881294429633848,
+          0.09547582006138314
+        ],
+        "velocity": [
+          0.0019220925006346867,
+          -0.0005435893808847236,
+          0.002263728448999025
+        ]
+      },
+      {
+        "completedSteps": 30,
+        "positionsSHA256": "37ca5ac46f0c45774a0bdcb22688f08d3a103d1f4dd91d3233c4206389aec930",
+        "previousSHA256": "f3833940c9fa26f56ca18a01d0edd46c989c4af272c526651a209f13828f98f6",
+        "velocitySHA256": "44a22301271e63a7539ef09535d745589a31022150220b17a4d1b5761cbd6870",
+        "probeNode": 8,
+        "position": [
+          -0.18444872808918833,
+          -0.14881408332791093,
+          0.09550659587530194
+        ],
+        "velocity": [
+          2.2770879515299214e-06,
+          1.7905023763642447e-06,
+          8.750631307896661e-06
+        ]
+      },
+      {
+        "completedSteps": 60,
+        "positionsSHA256": "7c94ed1d8361664a5f21fc7cdc860ed25758ad808c8a7b422c7221c9178b9f20",
+        "previousSHA256": "756c5b744a12ee18cce420248489232588e15ab406ac59d04cc8acab5e1f7add",
+        "velocitySHA256": "e3b618a8b764ba55fa1a3cde9112dae1a19662e21ba26a7c7101248492abae8a",
+        "probeNode": 8,
+        "position": [
+          -0.18445071546004754,
+          -0.14881325879596208,
+          0.09550540708863461
+        ],
+        "velocity": [
+          -8.898987869931929e-06,
+          1.1819808798385623e-06,
+          -1.2550924952670073e-05
+        ]
+      },
+      {
+        "completedSteps": 90,
+        "positionsSHA256": "ba0cba8b8f4c84047ad3b178c6f1f09a2640b1a16df0ecbd8f894146ff8be4d5",
+        "previousSHA256": "858f9a24164fb81d1e2a47107ec5c783459fb925a40403173eb572ea7db37083",
+        "velocitySHA256": "a9aefa06a72914f2f09f5ae003ffb91fa3da78aa80fb79600aac7d31b5feb460",
+        "probeNode": 8,
+        "position": [
+          -0.18445761661579743,
+          -0.1488130221015097,
+          0.09549449402840576
+        ],
+        "velocity": [
+          -1.401998807715188e-05,
+          -2.3322705766659624e-07,
+          -2.5317400496049913e-05
+        ]
+      }
+    ]
+  },
+  {
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "sha256": {
+      "components/flowers/bat-flower/batFlowerGeometry.ts": "ac6f0343f2b96d68943f89387cdec55898370b328a277d4d0cb05aa63c5152ce",
+      "lib/three/petalDynamics.ts": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+      "lib/three/specimenModel.ts": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+      "scripts/benchmark-petal-physics.ts": "e40b4bfdfb1c2fbc4fbac306221c00abaaeb1d861ca22518ee16c01385052309"
+    },
+    "slug": "bat-flower",
+    "budget": "constrained",
+    "nodes": 186,
+    "stepSeconds": 0.016666666666666666,
+    "steps": 90,
+    "time": "zero-based frame / 60",
+    "forces": {
+      "wind": 0.7,
+      "time": "frame/60",
+      "pulse": 0,
+      "x": 0,
+      "y": 0.4,
+      "z": 0.2,
+      "proximity": 0.8
+    },
+    "rest": "full bloom, authored cluster transforms and pins",
+    "stateEncoding": "all nodes in existing solver order; contiguous Float64 little-endian, SHA-256; probe is first mobile node",
+    "checkpoints": [
+      {
+        "completedSteps": 0,
+        "positionsSHA256": "9463e4ff7fd0c509f2ede390041012e6b4ae8dc82281cfcdc8a873a5c91d3c0a",
+        "previousSHA256": "9463e4ff7fd0c509f2ede390041012e6b4ae8dc82281cfcdc8a873a5c91d3c0a",
+        "velocitySHA256": "298d45b23b606d929696600c20c8df74ba91e3500473f460aa4be1bdd2cdfa13",
+        "probeNode": 5,
+        "position": [
+          -0.2845153440683631,
+          -0.14055850693795602,
+          0.14360695405899201
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "completedSteps": 1,
+        "positionsSHA256": "e4016130d74aec2a00b2cebdaa093470d5932cc991da8a04f480611f11452f75",
+        "previousSHA256": "9463e4ff7fd0c509f2ede390041012e6b4ae8dc82281cfcdc8a873a5c91d3c0a",
+        "velocitySHA256": "b13ce43e19a45e73c801ed79817a0e7f83efaec297ba053964e1910396d43bbe",
+        "probeNode": 5,
+        "position": [
+          -0.2844947022348016,
+          -0.14056125128076688,
+          0.14363946016358328
+        ],
+        "velocity": [
+          0.0012385100136891314,
+          -0.00016466056865171996,
+          0.0019503662754760676
+        ]
+      },
+      {
+        "completedSteps": 30,
+        "positionsSHA256": "0d27bca6dcb5ea48210f2407293f18f85ceed2be1332280d2e503c26f09078d5",
+        "previousSHA256": "c624efcb3518152db7ff94b1878618b4e4c25a551dadf83b5dab22a268ee728e",
+        "velocitySHA256": "a770c78705fd3780d64ea2d2aadbc0a16bebeed4abadf967a0770e6db03d0f9d",
+        "probeNode": 5,
+        "position": [
+          -0.28447630937549123,
+          -0.14055958762205584,
+          0.14367853791260615
+        ],
+        "velocity": [
+          -9.818478829970445e-07,
+          1.3505703538863045e-06,
+          1.7913417732495773e-06
+        ]
+      },
+      {
+        "completedSteps": 60,
+        "positionsSHA256": "7987d444aa89075803db7379956c900360417b48579878a5433ac377f0f96d4e",
+        "previousSHA256": "8e8a21dedd5624fedcbf92f9a72f7cddd14deec4ff4ba92c2f94dd88274243c0",
+        "velocitySHA256": "7f9ecd2b7ece1fa1a7de06780e22214bd2ef3fc5835d2e7ce459b592cfc5fb19",
+        "probeNode": 5,
+        "position": [
+          -0.28447957749575087,
+          -0.14055966649043783,
+          0.14367293189013858
+        ],
+        "velocity": [
+          -1.0984979426087449e-05,
+          -1.5572949846331952e-06,
+          -2.2112154002829065e-05
+        ]
+      },
+      {
+        "completedSteps": 90,
+        "positionsSHA256": "a90b786cc663ca95c310db10d7c7ed9fce38bb39a20ddc1185a690dc7ac24a05",
+        "previousSHA256": "041a61fd33ae428438376e0c52fc0087d8ff4548aec0f2e8f3e2c36ff54f1bbf",
+        "velocitySHA256": "707f1d6c72968931c7316555075788f570756b3f59f5f809635b26b640d40d4d",
+        "probeNode": 5,
+        "position": [
+          -0.2844861220887168,
+          -0.14056100345387937,
+          0.1436587219391662
+        ],
+        "velocity": [
+          -1.3520123727239763e-05,
+          -3.4069826826410576e-06,
+          -3.098955042246665e-05
+        ]
+      }
+    ]
+  },
+  {
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "sha256": {
+      "components/flowers/gloriosa/gloriosaGeometry.ts": "2a3a4492eb51c0e763a088aad35a204d3279090a4b10b7a0d80dac875642119c",
+      "lib/three/petalDynamics.ts": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+      "lib/three/specimenModel.ts": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+      "scripts/benchmark-petal-physics.ts": "e40b4bfdfb1c2fbc4fbac306221c00abaaeb1d861ca22518ee16c01385052309"
+    },
+    "slug": "gloriosa",
+    "budget": "desktop",
+    "nodes": 360,
+    "stepSeconds": 0.016666666666666666,
+    "steps": 90,
+    "time": "zero-based frame / 60",
+    "forces": {
+      "wind": 0.7,
+      "time": "frame/60",
+      "pulse": 0,
+      "x": 0,
+      "y": 0.4,
+      "z": 0.2,
+      "proximity": 0.8
+    },
+    "rest": "full bloom, authored cluster transforms and pins",
+    "stateEncoding": "all nodes in existing solver order; contiguous Float64 little-endian, SHA-256; probe is first mobile node",
+    "checkpoints": [
+      {
+        "completedSteps": 0,
+        "positionsSHA256": "e349644b0ba69c8f2306f7eb4a5b5e34bfc358c29e0cbef92746e25fe59f86bb",
+        "previousSHA256": "e349644b0ba69c8f2306f7eb4a5b5e34bfc358c29e0cbef92746e25fe59f86bb",
+        "velocitySHA256": "423fdfd63cdb0a3bd7cb7c798b1dc532e41d0d98234fad78e2cba05b49f97911",
+        "probeNode": 6,
+        "position": [
+          0.027022880428931504,
+          0.11022740599511596,
+          0.2441900715106895
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "completedSteps": 1,
+        "positionsSHA256": "bd2b1cdbcb228c37ff41bdd24372e3460f7665359f84174b1b846c4dba269deb",
+        "previousSHA256": "b6bbed0d059e80097d26746180681dbef0c7991cada1975e8f8ad5417fe54bc2",
+        "velocitySHA256": "957ac6945b4b9dd86db3b0d878c855250d70062776b92de8b31c2472e8c03e5a",
+        "probeNode": 6,
+        "position": [
+          0.02715275136977213,
+          0.11019943878189604,
+          0.24425094040519657
+        ],
+        "velocity": [
+          0.00946260249153355,
+          -0.0019228354734812658,
+          0.004712997550516684
+        ]
+      },
+      {
+        "completedSteps": 30,
+        "positionsSHA256": "5b547e9fb8d37749bd205e4b6244644a216e47484e99e2d40022746f8476b669",
+        "previousSHA256": "001cbeb585065f1c736715a59ce4ad0517d1f05a1154495ec3b0ffcf9c20a4c2",
+        "velocitySHA256": "374e5224a616c2acadbefc5c01b10f7bd2834530061949176b64c6969fd6f51b",
+        "probeNode": 6,
+        "position": [
+          0.027365694584801224,
+          0.1101437142413856,
+          0.24445836825186534
+        ],
+        "velocity": [
+          4.716303916740827e-05,
+          -1.242155627856345e-05,
+          5.1593546838146764e-05
+        ]
+      },
+      {
+        "completedSteps": 60,
+        "positionsSHA256": "bbb42b73f5e8f436dd4616d3add3589488fcbe05340de4edf46c497c0beda3d8",
+        "previousSHA256": "1786ea98b3aae610fa53ce50a09987049e6a9c61499e77ececa78323e37b132d",
+        "velocitySHA256": "d8e8dde7ed9872619abd251b6dcadbd9f1350042651d4efd546bfb0ce57b17ed",
+        "probeNode": 6,
+        "position": [
+          0.027383929972997857,
+          0.11013946635810817,
+          0.24447455086633266
+        ],
+        "velocity": [
+          1.726992019682183e-05,
+          -3.948217214833072e-06,
+          1.71681874883145e-05
+        ]
+      },
+      {
+        "completedSteps": 90,
+        "positionsSHA256": "c0421695353289cc1dc937e51babe1246041528b7ead33ed58f3b7eb6408cf26",
+        "previousSHA256": "f6f6bf7cc04f1e9217a6e56edf7f6d45be596e8c932919e22e298b70030f2a3e",
+        "velocitySHA256": "37fe3a96a4bff4780cc5f2c524b4696169c39617cd2c5e6d7b45eb0b75b9ca87",
+        "probeNode": 6,
+        "position": [
+          0.027382388737345418,
+          0.11013990378576063,
+          0.24447456652430757
+        ],
+        "velocity": [
+          -2.2231898605395983e-05,
+          5.424158402433932e-06,
+          -1.6402129171533275e-05
+        ]
+      }
+    ]
+  },
+  {
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "sha256": {
+      "components/flowers/gloriosa/gloriosaGeometry.ts": "2a3a4492eb51c0e763a088aad35a204d3279090a4b10b7a0d80dac875642119c",
+      "lib/three/petalDynamics.ts": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+      "lib/three/specimenModel.ts": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+      "scripts/benchmark-petal-physics.ts": "e40b4bfdfb1c2fbc4fbac306221c00abaaeb1d861ca22518ee16c01385052309"
+    },
+    "slug": "gloriosa",
+    "budget": "constrained",
+    "nodes": 144,
+    "stepSeconds": 0.016666666666666666,
+    "steps": 90,
+    "time": "zero-based frame / 60",
+    "forces": {
+      "wind": 0.7,
+      "time": "frame/60",
+      "pulse": 0,
+      "x": 0,
+      "y": 0.4,
+      "z": 0.2,
+      "proximity": 0.8
+    },
+    "rest": "full bloom, authored cluster transforms and pins",
+    "stateEncoding": "all nodes in existing solver order; contiguous Float64 little-endian, SHA-256; probe is first mobile node",
+    "checkpoints": [
+      {
+        "completedSteps": 0,
+        "positionsSHA256": "851b2f32d051635a2e5d2825c5cfa52d0335cb4ec6639704581d7f730e91c729",
+        "previousSHA256": "851b2f32d051635a2e5d2825c5cfa52d0335cb4ec6639704581d7f730e91c729",
+        "velocitySHA256": "0ee0c7ac0933cd2c9de481994bf578c44ac305c8b99c0baf4b95701bb50c9476",
+        "probeNode": 4,
+        "position": [
+          0.017250268448933598,
+          0.029993249553799728,
+          0.23250885825915274
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "completedSteps": 1,
+        "positionsSHA256": "129db40d514bf6795c1a546ae3cf12e3b017c52450f8e2635b879ba07b9e0e6d",
+        "previousSHA256": "851b2f32d051635a2e5d2825c5cfa52d0335cb4ec6639704581d7f730e91c729",
+        "velocitySHA256": "32a2bd8161c51100daf8bc64f9bf404e7cff37195fe5d9a02c1da808147f1917",
+        "probeNode": 4,
+        "position": [
+          0.01737565349681675,
+          0.0299546902029181,
+          0.23257571735061822
+        ],
+        "velocity": [
+          0.00752310287298906,
+          -0.002313561052897581,
+          0.004011545487928592
+        ]
+      },
+      {
+        "completedSteps": 30,
+        "positionsSHA256": "b269be56380f99cb9a89acb78d1558d4a8577ae419dc3855674d6521315533d3",
+        "previousSHA256": "fc73fc48205da7a9a2a7da3685851a077705e74aaa42c7e3516cc503e24bb58b",
+        "velocitySHA256": "fe742b8ae2411c08a17f70e071561d95b16325c7e55d82f393eba1c2b0f2bdff",
+        "probeNode": 4,
+        "position": [
+          0.01770563634544003,
+          0.02985999206944665,
+          0.23276710912574491
+        ],
+        "velocity": [
+          0.00010212560456281106,
+          -2.827675342501057e-05,
+          5.708774322599197e-05
+        ]
+      },
+      {
+        "completedSteps": 60,
+        "positionsSHA256": "d3f5ff39af45fdc3a64bf2e94b3631522c0f4f92468391fa747a6f83c0d7916b",
+        "previousSHA256": "846b87e5fed5a036d9cf90a5f822c2149464c7d9e6af3c9f3cc5d58e5a7f80f8",
+        "velocitySHA256": "1f53b68ff90244776563ad28875926664559b6c09f51bea40cc16e4af93f16b8",
+        "probeNode": 4,
+        "position": [
+          0.017734717349024775,
+          0.02985164435685811,
+          0.23278477032096143
+        ],
+        "velocity": [
+          2.70569103428403e-05,
+          -7.785226451631488e-06,
+          1.817959687955284e-05
+        ]
+      },
+      {
+        "completedSteps": 90,
+        "positionsSHA256": "c2eef3d0adb803f8fe52307b12f112db33512dadf81d6754db04b64ed9dfac69",
+        "previousSHA256": "8b68557859a4dc26d21a564430cac674e51e554b9e87256b7ceca0b885891146",
+        "velocitySHA256": "5964e059990b62955e1315bb986cf59c06d482cb88a4579154b2d6e4fe45a07d",
+        "probeNode": 4,
+        "position": [
+          0.017728027782638947,
+          0.029853526887208662,
+          0.23278234493331584
+        ],
+        "velocity": [
+          -4.9837398217247864e-05,
+          1.4184483839163597e-05,
+          -2.593476446932641e-05
+        ]
+      }
+    ]
+  },
+  {
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "sha256": {
+      "components/flowers/jade-vine/jadeVineGeometry.ts": "c945bbfb9267dd19c841c878d750691db29121af72d5b9d75b8d814db5b69d26",
+      "lib/three/petalDynamics.ts": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+      "lib/three/specimenModel.ts": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+      "scripts/benchmark-petal-physics.ts": "e40b4bfdfb1c2fbc4fbac306221c00abaaeb1d861ca22518ee16c01385052309"
+    },
+    "slug": "jade-vine",
+    "budget": "desktop",
+    "nodes": 1179,
+    "stepSeconds": 0.016666666666666666,
+    "steps": 90,
+    "time": "zero-based frame / 60",
+    "forces": {
+      "wind": 0.7,
+      "time": "frame/60",
+      "pulse": 0,
+      "x": 0,
+      "y": 0.4,
+      "z": 0.2,
+      "proximity": 0.8
+    },
+    "rest": "full bloom, authored cluster transforms and pins",
+    "stateEncoding": "all nodes in existing solver order; contiguous Float64 little-endian, SHA-256; probe is first mobile node",
+    "checkpoints": [
+      {
+        "completedSteps": 0,
+        "positionsSHA256": "1c8f05bd6a4ebedb595f5c4c601c1a490963f8d38828b45d23523aa086797011",
+        "previousSHA256": "1c8f05bd6a4ebedb595f5c4c601c1a490963f8d38828b45d23523aa086797011",
+        "velocitySHA256": "870dc97fed2fed671c428fc78dea39e66a5c139cca908e73a552b92506831f95",
+        "probeNode": 5,
+        "position": [
+          -0.0457408741479098,
+          -0.2040970425176666,
+          0.47283091376694697
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "completedSteps": 1,
+        "positionsSHA256": "fd12e48bd4213a36d7a57a20aa356a5116865636a832876eebcaa96fef95a80a",
+        "previousSHA256": "bb86d7cbd6ba5003cc0c3da93ad461fe166dd5d60e3c33a48817688e28c2f22b",
+        "velocitySHA256": "db71bf2fcb4a88bae7a11cf04846a5f552b9320d20de8119a61c7a86c7bda687",
+        "probeNode": 5,
+        "position": [
+          -0.04609624406516728,
+          -0.2040568621563812,
+          0.4727350832565378
+        ],
+        "velocity": [
+          -0.04350466181608004,
+          0.004797437529562298,
+          -0.012490912679892219
+        ]
+      },
+      {
+        "completedSteps": 30,
+        "positionsSHA256": "9e89e18ec72fb5b12c56447b81994f16107fcd8bf21f1bbaeb857bf8ba6d20f7",
+        "previousSHA256": "2b6f22402bcfbce0f61604d08b4fe7280073c08e236940ab7c83cfaab9ab2e94",
+        "velocitySHA256": "bf45056ec6012e1d892616d1819ff6b0165bffe003cefd34cd72645ebd384331",
+        "probeNode": 5,
+        "position": [
+          -0.04571851273147391,
+          -0.20402731042098687,
+          0.47300548031107
+        ],
+        "velocity": [
+          -0.029267482250400767,
+          -0.00048632653840696705,
+          -0.0008458271865774414
+        ]
+      },
+      {
+        "completedSteps": 60,
+        "positionsSHA256": "a40ef9b840fc1232f78261d1c056ec94f330a02b682ea82f2a17fc6bfa2e6f8e",
+        "previousSHA256": "b4e4747c0e8e708eaed75630938aad132eae11858099ab284c78dfc2c41ed4a8",
+        "velocitySHA256": "eb38bbe1ec003bc0702b83d022e20331d9f3813cf908fa3afc3440272bdd8864",
+        "probeNode": 5,
+        "position": [
+          -0.04571104252926281,
+          -0.20402618062262023,
+          0.4730160265274395
+        ],
+        "velocity": [
+          -0.02926796811055704,
+          -0.00048298488612874557,
+          -0.0008492935666737367
+        ]
+      },
+      {
+        "completedSteps": 90,
+        "positionsSHA256": "48dd98d0a5d6591423e10eeb80c1e65f9b625481c3995675bd29d971bf09e4fe",
+        "previousSHA256": "202fe5cbb197fab22d2b791029ce596aa9ac08750645d8770904a9ff58a2871c",
+        "velocitySHA256": "ec1b52755ccc79cf154cc1becaf6303f63ff0e468897fe33b6b484a283e54fe7",
+        "probeNode": 5,
+        "position": [
+          -0.045712814791731754,
+          -0.20402548665835354,
+          0.4730127449645748
+        ],
+        "velocity": [
+          -0.029286509101098257,
+          -0.00048443973800771367,
+          -0.0008786484922040927
+        ]
+      }
+    ]
+  },
+  {
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "sha256": {
+      "components/flowers/jade-vine/jadeVineGeometry.ts": "c945bbfb9267dd19c841c878d750691db29121af72d5b9d75b8d814db5b69d26",
+      "lib/three/petalDynamics.ts": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+      "lib/three/specimenModel.ts": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+      "scripts/benchmark-petal-physics.ts": "e40b4bfdfb1c2fbc4fbac306221c00abaaeb1d861ca22518ee16c01385052309"
+    },
+    "slug": "jade-vine",
+    "budget": "constrained",
+    "nodes": 432,
+    "stepSeconds": 0.016666666666666666,
+    "steps": 90,
+    "time": "zero-based frame / 60",
+    "forces": {
+      "wind": 0.7,
+      "time": "frame/60",
+      "pulse": 0,
+      "x": 0,
+      "y": 0.4,
+      "z": 0.2,
+      "proximity": 0.8
+    },
+    "rest": "full bloom, authored cluster transforms and pins",
+    "stateEncoding": "all nodes in existing solver order; contiguous Float64 little-endian, SHA-256; probe is first mobile node",
+    "checkpoints": [
+      {
+        "completedSteps": 0,
+        "positionsSHA256": "05d48ea545a2c92bc0e762e5ed7fb377ff12d8baef7963f573dc6d4bf306cb3f",
+        "previousSHA256": "05d48ea545a2c92bc0e762e5ed7fb377ff12d8baef7963f573dc6d4bf306cb3f",
+        "velocitySHA256": "3b8b40b17f089bb594741d74ef45006e9f7bdbf1e4c59306cbaceeb5a29285c3",
+        "probeNode": 3,
+        "position": [
+          -0.04874206564116993,
+          -0.1482278841138782,
+          0.4827614726779906
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "completedSteps": 1,
+        "positionsSHA256": "b42709aaab725927e7f3f6a2c3811d6e31d402d47fe2a09089b287bddce6a578",
+        "previousSHA256": "05d48ea545a2c92bc0e762e5ed7fb377ff12d8baef7963f573dc6d4bf306cb3f",
+        "velocitySHA256": "ccc8e9f4b1c5828e0382c65c8d1da9861096110497638252f9eaf03fa90d89dd",
+        "probeNode": 3,
+        "position": [
+          -0.04871292742018469,
+          -0.14821457706196361,
+          0.4827861620008156
+        ],
+        "velocity": [
+          0.0017482932591145195,
+          0.0007984231148744358,
+          0.0014813593695006677
+        ]
+      },
+      {
+        "completedSteps": 30,
+        "positionsSHA256": "fe7854ca51e8d70f121857f92cdaeb86fecdc297e0f8b64aafb04f1b992ffd29",
+        "previousSHA256": "357c8d7fbd76111f74159fcabdd9376680d1f3ec98ff26c701d6e8f8e26f3b84",
+        "velocitySHA256": "b6bdcf323e7f8694e1abe0263cdb9cbd308df832f038ff6ca5a46715736c97a2",
+        "probeNode": 3,
+        "position": [
+          -0.048646332489503355,
+          -0.14817659591175003,
+          0.48284036318330315
+        ],
+        "velocity": [
+          2.7681478790425595e-05,
+          9.642130600617804e-06,
+          3.185556555540536e-05
+        ]
+      },
+      {
+        "completedSteps": 60,
+        "positionsSHA256": "52f9436b10622edd0dc108c1a38b5764d0362028cc00cc971fe6711161d80662",
+        "previousSHA256": "03efad1c8cbb2e1da8ed0cf3ada71bd4d0ee3e2a6b737037a857c8f2621396b2",
+        "velocitySHA256": "427d10931d51b9ffc225564df842efcb93ff5c9c53b744650b23d8f5b216f587",
+        "probeNode": 3,
+        "position": [
+          -0.04863676494854741,
+          -0.1481728461354399,
+          0.48285108764211143
+        ],
+        "velocity": [
+          8.962528041389639e-06,
+          4.624582620182949e-06,
+          9.29517371406341e-06
+        ]
+      },
+      {
+        "completedSteps": 90,
+        "positionsSHA256": "150abb57bfb2fdd8be1dc3190b9b965a4d3632cb083b2115c5a773467c92c0c9",
+        "previousSHA256": "60fcfbeb302ebead899fd98b228b7f28d1bbd5f4c826734c6e18e7e6776b880d",
+        "velocitySHA256": "cf34dc58673e8ddce64c1469164fbd4d519d9cca5300b6da937afb6db3cf7954",
+        "probeNode": 3,
+        "position": [
+          -0.048638757938391515,
+          -0.14817260547756808,
+          0.48284815898182326
+        ],
+        "velocity": [
+          -1.567769898819238e-05,
+          -3.4675473009615487e-06,
+          -1.9398473803944327e-05
+        ]
+      }
+    ]
+  },
+  {
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "sha256": {
+      "components/flowers/kangaroo-paw/kangarooPawGeometry.ts": "626dfa96d1b6522c782c18acd2e661d33512bc37d84420bdfa36795fbe135091",
+      "lib/three/petalDynamics.ts": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+      "lib/three/specimenModel.ts": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+      "scripts/benchmark-petal-physics.ts": "e40b4bfdfb1c2fbc4fbac306221c00abaaeb1d861ca22518ee16c01385052309"
+    },
+    "slug": "kangaroo-paw",
+    "budget": "desktop",
+    "nodes": 637,
+    "stepSeconds": 0.016666666666666666,
+    "steps": 90,
+    "time": "zero-based frame / 60",
+    "forces": {
+      "wind": 0.7,
+      "time": "frame/60",
+      "pulse": 0,
+      "x": 0,
+      "y": 0.4,
+      "z": 0.2,
+      "proximity": 0.8
+    },
+    "rest": "full bloom, authored cluster transforms and pins",
+    "stateEncoding": "all nodes in existing solver order; contiguous Float64 little-endian, SHA-256; probe is first mobile node",
+    "checkpoints": [
+      {
+        "completedSteps": 0,
+        "positionsSHA256": "1afc699274c2f0be0fbc8110b0f627c6424a719a16a7bb7360e7fa36554c0451",
+        "previousSHA256": "1afc699274c2f0be0fbc8110b0f627c6424a719a16a7bb7360e7fa36554c0451",
+        "velocitySHA256": "3d8198906a00ef55ab88b3d18073aa51e919cc199e1150ec717c870c2d6793b0",
+        "probeNode": 13,
+        "position": [
+          0.1839354245509156,
+          0.1627480426456036,
+          0.21552025089734433
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "completedSteps": 1,
+        "positionsSHA256": "4abf6192c45f79d774823dc4b5591bd52c1ff8be815206eb5e59543b78492201",
+        "previousSHA256": "a949a6e340842d71ea4e2cd3658fc4040d13bb7aa0a45fdd79c4888f8030acfc",
+        "velocitySHA256": "bb2370405d409c8e3ea571c442e67801488c95da9df4adf801d6577712eed480",
+        "probeNode": 13,
+        "position": [
+          0.18396383779281764,
+          0.1627311000014424,
+          0.21552192257199285
+        ],
+        "velocity": [
+          0.0012581571866543406,
+          -0.000781144279586865,
+          8.001979385774405e-06
+        ]
+      },
+      {
+        "completedSteps": 30,
+        "positionsSHA256": "588b417273c3937494c68908138ddb0e577fa4fb233a22d2865a3e1215362d2f",
+        "previousSHA256": "15ced38413030f89ebd8649ba6369a033d08b872a82c01a04008307957e8292d",
+        "velocitySHA256": "8e4d152473541ea3ce7f0ba2e18b2ab3f927e20217c91efa83466d44f25e157b",
+        "probeNode": 13,
+        "position": [
+          0.18396308696445113,
+          0.16273176287338795,
+          0.2155217596229942
+        ],
+        "velocity": [
+          2.949721956690965e-06,
+          -1.3346813720893635e-06,
+          -2.3063498777453617e-07
+        ]
+      },
+      {
+        "completedSteps": 60,
+        "positionsSHA256": "d0a8edd462ed2814ab69d8a32ea845418fb997e0c48b52ed322c2ee5febb5260",
+        "previousSHA256": "6dd1c9ce956b355a2a4832443e5098d97699ab4a378152ab281fdf672dbe898a",
+        "velocitySHA256": "81bfdb3f1dfad9a54a95d2659a539dff8f8aa3668925bcb71f325950941360ac",
+        "probeNode": 13,
+        "position": [
+          0.18396513922832397,
+          0.16273086966763273,
+          0.21552175990159403
+        ],
+        "velocity": [
+          2.0839817038709185e-06,
+          -7.776979760176772e-07,
+          -6.621610593171567e-08
+        ]
+      },
+      {
+        "completedSteps": 90,
+        "positionsSHA256": "11b9759a05c3d2b287d06124983f6fe158675841e47d4e792903d6ca950f1777",
+        "previousSHA256": "b3103e0980e13a53a31b6d0711d3de843dee0a2cbe4603e52925e1bb668d25bf",
+        "velocitySHA256": "376ff3e4f870a684adfb59a737b84f49e7ddc02dbf4548e6ff1fe1c24c527ad5",
+        "probeNode": 13,
+        "position": [
+          0.18396587502737627,
+          0.16273066913402395,
+          0.21552183299166053
+        ],
+        "velocity": [
+          -1.9882346435906584e-07,
+          3.081290322892727e-07,
+          1.4325263641978836e-07
+        ]
+      }
+    ]
+  },
+  {
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "sha256": {
+      "components/flowers/kangaroo-paw/kangarooPawGeometry.ts": "626dfa96d1b6522c782c18acd2e661d33512bc37d84420bdfa36795fbe135091",
+      "lib/three/petalDynamics.ts": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+      "lib/three/specimenModel.ts": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+      "scripts/benchmark-petal-physics.ts": "e40b4bfdfb1c2fbc4fbac306221c00abaaeb1d861ca22518ee16c01385052309"
+    },
+    "slug": "kangaroo-paw",
+    "budget": "constrained",
+    "nodes": 294,
+    "stepSeconds": 0.016666666666666666,
+    "steps": 90,
+    "time": "zero-based frame / 60",
+    "forces": {
+      "wind": 0.7,
+      "time": "frame/60",
+      "pulse": 0,
+      "x": 0,
+      "y": 0.4,
+      "z": 0.2,
+      "proximity": 0.8
+    },
+    "rest": "full bloom, authored cluster transforms and pins",
+    "stateEncoding": "all nodes in existing solver order; contiguous Float64 little-endian, SHA-256; probe is first mobile node",
+    "checkpoints": [
+      {
+        "completedSteps": 0,
+        "positionsSHA256": "9fc49b101811ea8bd15d09f17948e9d353e594d42a2c03177fc88db0be91ea51",
+        "previousSHA256": "9fc49b101811ea8bd15d09f17948e9d353e594d42a2c03177fc88db0be91ea51",
+        "velocitySHA256": "2c2cbccd5d41f1ab10f0106ca8df33869145cbdd02930a498214ef5c10af503e",
+        "probeNode": 7,
+        "position": [
+          0.1889426428500532,
+          0.18293673566602822,
+          0.23435544117525575
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "completedSteps": 1,
+        "positionsSHA256": "ad2259c8980d1984b1328d88ea35ec16cb0b239020ac8bfd24139ebbb5e481a4",
+        "previousSHA256": "9fc49b101811ea8bd15d09f17948e9d353e594d42a2c03177fc88db0be91ea51",
+        "velocitySHA256": "e790cd2ea397fa704c82a75dc8fb297b130e0fc9398e06b03c1e3af3a9d39be8",
+        "probeNode": 7,
+        "position": [
+          0.18896345715164417,
+          0.18292575852292775,
+          0.2343562620472266
+        ],
+        "velocity": [
+          0.0012488580954589379,
+          -0.0006586285860282759,
+          4.925231825048115e-05
+        ]
+      },
+      {
+        "completedSteps": 30,
+        "positionsSHA256": "61fc57763914074997dfa85aa1c122ec7a94b9ad2535a5f5d37076fae6b69f92",
+        "previousSHA256": "6e7150b90d4e9ae1c945b75ac3fb8132260a4a615e15ca970d946b76653f1d0f",
+        "velocitySHA256": "5e03a9f7c1c7dd0821b44776dfe8bf53758e9eae37f928cea82520c3f04dd2f1",
+        "probeNode": 7,
+        "position": [
+          0.18896715751121468,
+          0.18292405460388655,
+          0.2343560422723433
+        ],
+        "velocity": [
+          4.7292438998258746e-06,
+          -1.6913330852519337e-06,
+          -3.7136442088137045e-07
+        ]
+      },
+      {
+        "completedSteps": 60,
+        "positionsSHA256": "3dd42851788b63597e302454fd014c0b1838e635e77805fad965e2a864ba8bd9",
+        "previousSHA256": "346e9a181f4c7e1530df7f49681ed690882707b49545765ab9b54e0f5eec6edb",
+        "velocitySHA256": "f4e42f37997131df8b5c78bd15d2bd3676ca105d742bdbeb33a571c55dfc5fb8",
+        "probeNode": 7,
+        "position": [
+          0.18896937533777655,
+          0.18292329948855904,
+          0.2343559319065255
+        ],
+        "velocity": [
+          3.6361708960486183e-06,
+          -1.161750052824928e-06,
+          -5.3162737545520145e-08
+        ]
+      },
+      {
+        "completedSteps": 90,
+        "positionsSHA256": "faf27045f73687536120bddf76f137426fb30c93bc9bc06790f53be4db4566ed",
+        "previousSHA256": "64fb4e524df0095451f3610f44e8ffd15db6bc6dd1fc96431082a394f7ec9b2a",
+        "velocitySHA256": "43c25c17ae53dd210fc5dcbf8eb64686c75fa8888f07f0e915aa231401814ba7",
+        "probeNode": 7,
+        "position": [
+          0.18897033237177577,
+          0.18292304331519244,
+          0.2343560008854175
+        ],
+        "velocity": [
+          7.055996120719499e-08,
+          1.5814501208577525e-07,
+          3.011596089175228e-07
+        ]
+      }
+    ]
+  },
+  {
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "sha256": {
+      "components/flowers/nigella/nigellaGeometry.ts": "213cd802d69ae5bc7d2bb4cbed7a05b518de8d51c674f8e6126907621f4cb5fc",
+      "lib/three/petalDynamics.ts": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+      "lib/three/specimenModel.ts": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+      "scripts/benchmark-petal-physics.ts": "e40b4bfdfb1c2fbc4fbac306221c00abaaeb1d861ca22518ee16c01385052309"
+    },
+    "slug": "nigella",
+    "budget": "desktop",
+    "nodes": 274,
+    "stepSeconds": 0.016666666666666666,
+    "steps": 90,
+    "time": "zero-based frame / 60",
+    "forces": {
+      "wind": 0.7,
+      "time": "frame/60",
+      "pulse": 0,
+      "x": 0,
+      "y": 0.4,
+      "z": 0.2,
+      "proximity": 0.8
+    },
+    "rest": "full bloom, authored cluster transforms and pins",
+    "stateEncoding": "all nodes in existing solver order; contiguous Float64 little-endian, SHA-256; probe is first mobile node",
+    "checkpoints": [
+      {
+        "completedSteps": 0,
+        "positionsSHA256": "3e25f5df64e41e0aa27fec0fa7639be39b4096918292824af26917f0f3e5f578",
+        "previousSHA256": "3e25f5df64e41e0aa27fec0fa7639be39b4096918292824af26917f0f3e5f578",
+        "velocitySHA256": "5c1d7e0c94822cd5b275fba12a06fe1b1f96e0d838569f5c9f2833a500b2bb6c",
+        "probeNode": 5,
+        "position": [
+          0.04038891972103456,
+          0.15526687236343406,
+          -0.0236604859335596
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "completedSteps": 1,
+        "positionsSHA256": "372641e96d3fa49d24cbd52bd957b846c9720de15a96c5039e7b3ac17bac6f3e",
+        "previousSHA256": "76550dfab35af29cbb1774cbf65b5809e280a79ec6055305422e133dc96b2974",
+        "velocitySHA256": "8d3ba297359d5b9f3e26b9e6c55c25c3380f4f7cafcd451c8235b165a794cdc1",
+        "probeNode": 5,
+        "position": [
+          0.0403707027086896,
+          0.15527853436262568,
+          -0.02361364607483059
+        ],
+        "velocity": [
+          -0.006152818873278454,
+          0.0019751988881222537,
+          0.0040863110762194566
+        ]
+      },
+      {
+        "completedSteps": 30,
+        "positionsSHA256": "c48170fc13a69a22f2f9a2469a04a989cf80b7e098d9d8ba15587652d3945ccd",
+        "previousSHA256": "f3296306dbe21fd9e091207f8eb8a3ee832880605391e7d5511aabc922da254e",
+        "velocitySHA256": "44c174b0c93b98bce9e208e0e3939a9cc7e3cabb86877a8083ed11580e766abc",
+        "probeNode": 5,
+        "position": [
+          0.040404732932952214,
+          0.15528413663233287,
+          -0.023622454155623775
+        ],
+        "velocity": [
+          -0.004043971393908885,
+          0.0018680203009335816,
+          0.0009355532194210703
+        ]
+      },
+      {
+        "completedSteps": 60,
+        "positionsSHA256": "81e5526e3f1b626fb9d2e33a7cf5ac0a69367b598813016e6c8a9dac6f8f644e",
+        "previousSHA256": "32cfc4a889df84e6d718056cc5b5302e031c24689dbb526c86459e14737622cf",
+        "velocitySHA256": "d44e57fa5b201da14a2a355d7855f68a5c011e650e394f334d6438fead1bf79d",
+        "probeNode": 5,
+        "position": [
+          0.04040722594877394,
+          0.15528456575288768,
+          -0.023620379012662836
+        ],
+        "velocity": [
+          -0.004050462012112621,
+          0.001867113148107391,
+          0.0009296237223731241
+        ]
+      },
+      {
+        "completedSteps": 90,
+        "positionsSHA256": "6f785052e5bdebbf7417e7d4f6c9e58ac0f8c858d3be1aabd0860bf677c82e76",
+        "previousSHA256": "60da78dc0bcab3601ce1e8181ccb16ce9abbdc6b44b68a203723681ccbbbbb32",
+        "velocitySHA256": "277f18cce3c3dbfa7e9722f1b7e2bb2ec60b06c77c4d77d0c0fbc3f44fefbeed",
+        "probeNode": 5,
+        "position": [
+          0.04040553320077106,
+          0.15528433647539738,
+          -0.023621839617190207
+        ],
+        "velocity": [
+          -0.004056568814082562,
+          0.0018656717904907971,
+          0.00092413280898207
+        ]
+      }
+    ]
+  },
+  {
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "sha256": {
+      "components/flowers/nigella/nigellaGeometry.ts": "213cd802d69ae5bc7d2bb4cbed7a05b518de8d51c674f8e6126907621f4cb5fc",
+      "lib/three/petalDynamics.ts": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+      "lib/three/specimenModel.ts": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+      "scripts/benchmark-petal-physics.ts": "e40b4bfdfb1c2fbc4fbac306221c00abaaeb1d861ca22518ee16c01385052309"
+    },
+    "slug": "nigella",
+    "budget": "constrained",
+    "nodes": 102,
+    "stepSeconds": 0.016666666666666666,
+    "steps": 90,
+    "time": "zero-based frame / 60",
+    "forces": {
+      "wind": 0.7,
+      "time": "frame/60",
+      "pulse": 0,
+      "x": 0,
+      "y": 0.4,
+      "z": 0.2,
+      "proximity": 0.8
+    },
+    "rest": "full bloom, authored cluster transforms and pins",
+    "stateEncoding": "all nodes in existing solver order; contiguous Float64 little-endian, SHA-256; probe is first mobile node",
+    "checkpoints": [
+      {
+        "completedSteps": 0,
+        "positionsSHA256": "d086fba979c8dddf47b5e491875dc31a96137cb95a266432851667cd247a4418",
+        "previousSHA256": "d086fba979c8dddf47b5e491875dc31a96137cb95a266432851667cd247a4418",
+        "velocitySHA256": "b950d7a5a24da82ff7cbb5fc041dccee7bf6e22c70b4d0ae2b8889b9a96f92a9",
+        "probeNode": 3,
+        "position": [
+          0.10404106208468415,
+          0.2355403187524194,
+          -0.060284013274051806
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "completedSteps": 1,
+        "positionsSHA256": "c80ddc5f3bc8a9d811ea310be753c036292e5765bf4db3067e514a40ad08d5af",
+        "previousSHA256": "d086fba979c8dddf47b5e491875dc31a96137cb95a266432851667cd247a4418",
+        "velocitySHA256": "873017fe084995218fa5043f6485747ce3a5d72f780e574ca0964e71626f1241",
+        "probeNode": 3,
+        "position": [
+          0.10407890370258557,
+          0.23552952166875818,
+          -0.060277279293612505
+        ],
+        "velocity": [
+          0.002270497074085276,
+          -0.0006478250196734203,
+          0.00040403882635806077
+        ]
+      },
+      {
+        "completedSteps": 30,
+        "positionsSHA256": "e5b5fb6909367c767f64434d80f3cb2b005fc9e08f0b8b2b2ad9d84d7e5fd542",
+        "previousSHA256": "7c1a0e48f269dfc827633d5896a0f1c849a02b4b5c7653014f74db5a0d29f026",
+        "velocitySHA256": "433a9090772d8641ece774fe5a063019a6585706e0fa32313ffe6edc8c10f21b",
+        "probeNode": 3,
+        "position": [
+          0.10409020781408418,
+          0.23552599163421253,
+          -0.06027546017995957
+        ],
+        "velocity": [
+          4.9138681706972775e-06,
+          -3.6709177364535606e-08,
+          3.6351860134564706e-06
+        ]
+      },
+      {
+        "completedSteps": 60,
+        "positionsSHA256": "e2a26e62704f069425d252b3cf45efba39a9fc1a2466d72040a9086f0a820f4e",
+        "previousSHA256": "de48575836147b65ba00e0f47ada9466791b2a39a111edc0693d85db82ac2833",
+        "velocitySHA256": "1c4a76851634534bd3b155aa9455a057d16c10ef52a1eafc5ca74d183a7f38d9",
+        "probeNode": 3,
+        "position": [
+          0.10409153100537542,
+          0.23552611314722383,
+          -0.060274264989091504
+        ],
+        "velocity": [
+          2.0413630369420233e-07,
+          4.771375178291848e-07,
+          9.389846758467435e-07
+        ]
+      },
+      {
+        "completedSteps": 90,
+        "positionsSHA256": "bee9b83cf561c6689ad2e05d6ea5a8fb089049e0ee80cc68675377a1e38e26c7",
+        "previousSHA256": "ccf665aedba9dd6fac52002a2789e75a7af8166440cefd589a06e0cbbe277612",
+        "velocitySHA256": "228d69dc812cb680a8a63a4e920d0f63424c8d5736ed7937abfc22a659c51a20",
+        "probeNode": 3,
+        "position": [
+          0.10409030860650118,
+          0.23552641920753603,
+          -0.060274680523403276
+        ],
+        "velocity": [
+          -4.6442691251091794e-06,
+          6.666097823737616e-07,
+          -2.3955587455382066e-06
+        ]
+      }
+    ]
+  }
+]

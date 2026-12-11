@@ -1,5 +1,5 @@
 {
-  "snapshotMainCommit": "afd5924a0e5b44490845f89ffa264cd8c23da8ce",
+  "snapshotMainCommit": "5334a3d40f11d7391186a3b6de82b4c2f92ddcbe",
   "children": [
     {
       "issue": 14,
@@ -64,6 +64,7 @@
               "typecheck"
             ],
             "status": "pass",
+            "exit": 0,
             "log": "logs/typecheck.txt"
           },
           {
@@ -72,6 +73,7 @@
               "lint"
             ],
             "status": "pass",
+            "exit": 0,
             "log": "logs/lint.txt"
           },
           {
@@ -80,6 +82,7 @@
               "test"
             ],
             "status": "fail",
+            "exit": 1,
             "log": "logs/test.txt"
           },
           {
@@ -88,6 +91,7 @@
               "docs:check"
             ],
             "status": "pass",
+            "exit": 0,
             "log": "logs/docs-check.txt"
           },
           {
@@ -96,6 +100,7 @@
               "flowers:check"
             ],
             "status": "blocked",
+            "exit": 1,
             "log": "logs/flowers-check.txt"
           },
           {
@@ -104,6 +109,7 @@
               "test:taxonomy"
             ],
             "status": "pass",
+            "exit": 0,
             "log": "logs/test-taxonomy.txt"
           },
           {
@@ -112,6 +118,7 @@
               "build"
             ],
             "status": "pass",
+            "exit": 0,
             "log": "logs/build.txt"
           }
         ],
@@ -122,6 +129,7 @@
               "test"
             ],
             "status": "blocked",
+            "exit": 1,
             "log": "retry/logs/test.txt"
           },
           {
@@ -130,6 +138,7 @@
               "flowers:check"
             ],
             "status": "blocked",
+            "exit": 1,
             "log": "retry/logs/flowers-check.txt"
           }
         ],
@@ -137,11 +146,13 @@
           {
             "command": "node --import tsx --test tests/*.test.ts",
             "status": "pass",
+            "exit": 0,
             "log": "logs/supplement-unit.txt"
           },
           {
             "command": "node --import tsx scripts/export-flower-catalog.ts && python scripts/flower_inventory.py --check",
             "status": "pass",
+            "exit": 0,
             "log": "logs/supplement-taxonomy.txt"
           }
         ]
@@ -152,19 +163,86 @@
       "issue": 16,
       "root": "tests/evidence/tickets/BAS-003/",
       "evidence": "partial-merged-receipt",
-      "evidenceMainCommit": "afd5924a0e5b44490845f89ffa264cd8c23da8ce",
+      "evidenceMainCommit": "5334a3d40f11d7391186a3b6de82b4c2f92ddcbe",
       "artifactsSHA256": {
         "README.md": "f2b381b876ad45fce328b90632a7d6f954260fee5d71cae832c2e9833fe0f0f8",
         "capture.ts": "f8d085c71d70bf760d9cd3ade4fc7d370701c92fffca3849a5416bf4c74b050d",
+        "cohorts/cymes-and-spikes/README.md": "06843597de29e9b003f580bd7d4eeedd99f80efa85ff2e58facc0fcfadcd668e",
+        "cohorts/cymes-and-spikes/baseline.json": "0634b1527f311c2f0d60c3f71dd7266cd6af09b3d23f3d87bba29adc1d9d661f",
+        "cohorts/cymes-and-spikes/capture.ts": "3c18ec992f1e3cba1e8ef685ea63280d66c598d27723bcfbd6d8a4d007cef7d8",
+        "cohorts/floral-forms/README.md": "47457a460f72098969d5fecd3c4de019e9f75d3b660d3f7cc1e3db736fe2260b",
+        "cohorts/floral-forms/capture.cjs": "c78037fc50045dc98f25699cf6ac365eb4b6f3b63494e20b42241983c2136127",
+        "cohorts/floral-forms/measurements.json": "d89e2e96ddd0a43a2200047e2c733a1525e5653327db941515dd2df5ead0da2e",
+        "cohorts/legacy-bilateral-and-radial/README.md": "92a2dc6e504545e24ac1546f1a849b594e257ec16b51e5fa96bed490ae4ad5b6",
+        "cohorts/legacy-bilateral-and-radial/capture.cjs": "8aa809a84439e5b0bc6f8eb5e7ff1dd1ba4e348f844af12588894bdb09d6bbe6",
+        "cohorts/legacy-bilateral-and-radial/receipt.json": "748afd11c9a3cd4f493cf5cb98f07c09d45311592a998981c182d4d775ac8b3a",
+        "cohorts/legacy-corona-spathe/README.md": "605e96839e8e179c63c9a8da8b09131787b5af66fbe136e8c14315d86ea7d1f4",
+        "cohorts/legacy-corona-spathe/capture.cjs": "ede5dde070be9fbf2eedc960b99a24f7e8d0b687b32be9046e20f97b20da7fe4",
+        "cohorts/legacy-corona-spathe/receipt.json": "d524173659948b4cbfadf3795e02e0e61cfa318df1e4c0bc55441c9860ef5c7d",
+        "cohorts/legacy-iris-poppy-columbine/README.md": "08894b3d408e3eb7474d970447933bd30a3f57ac65919d1bf0d65b06a5357e21",
+        "cohorts/legacy-iris-poppy-columbine/capture.cjs": "ba7484eeb69e450eef95ff099555e8eb6ba370547be77dfbb29c90bd4325db07",
+        "cohorts/legacy-iris-poppy-columbine/receipt.json": "94c27321ef6ddc6fff89368a6af9ebb639a0f725070d1855e713914f651c986f",
+        "cohorts/legacy-lotus-tulip/README.md": "25d8a5fb928828c7f5202fbe7bbf93992eec68537fc251aaa17559b979fde3d8",
+        "cohorts/legacy-lotus-tulip/capture.cjs": "3162e07b128486b7d71a54e5861d4e7a92ce98ae736170f87ad198b30182782d",
+        "cohorts/legacy-lotus-tulip/receipt.json": "599381407d29cedcbab820bee522a0c9fea98e07f85052a00e986c7baea974e0",
+        "cohorts/legacy-morning-glory/README.md": "5654fe9a24b48e49a232e3fca47d9a1afa42a7adafe613088d6e3341bc516dec",
+        "cohorts/legacy-morning-glory/capture.cjs": "a2c72305f5f2ae8e9d02d3ac4ececcd94995364e98ed0291fe41277a08451282",
+        "cohorts/legacy-morning-glory/capture.json": "416958e29a4e43281abab43b186eb1f1eba3d70806dfb9338db7a131dd3acb91",
+        "cohorts/legacy-multi-head/README.md": "fb3e6fa76a70983b91241653edf58d3b68944d13a106d5d1bcfa76ececde5f99",
+        "cohorts/legacy-multi-head/capture.cjs": "b05c54257b557baa1be3d8f52e68a91e19000f9e0cb20d2b2007d13bb0175a51",
+        "cohorts/legacy-multi-head/receipt.json": "310077b4cbe21fa71254ff6738b8a0a6514354434b56e701b74b4bc899adbf24",
+        "cohorts/legacy-passionflower/README.md": "129b130e2ad4b293686d8b3b7478be426379223395c10679632f07911a2f8b21",
+        "cohorts/legacy-passionflower/baseline.json": "58ccb057cddf8623bb02b6c4082e75aa701b1a41114ea1ac65a478147ac18523",
+        "cohorts/legacy-passionflower/capture.cjs": "3864943f1c4aed23e2a413132227165ec8a3326a2cf16f2e4a6b130f43dd87a9",
+        "cohorts/legacy-pendants/README.md": "1ca244137723537ff8ec618ae58951397efc4b05860acf3de3044246a824f2f2",
+        "cohorts/legacy-pendants/capture.cjs": "1aee6c7727931cae6e5034e61a1a1276de4b679a80f9619acb772e0e0db1fb3e",
+        "cohorts/legacy-pendants/receipt.json": "3d0c52cc29d9226b8fc71f9afd09083e9a8b5e1e15720e8856b0ba05fab85e10",
+        "cohorts/legacy-ray-and-double/README.md": "376eb42768740b88d4aba4573de8d5ad8496341425adb3a801fe8bf06a5bb756",
+        "cohorts/legacy-ray-and-double/capture.cjs": "244ca903a795396d3742cf8b9ec385665e24d2c3c84f53edfeec2f6e1f82ce91",
+        "cohorts/legacy-ray-and-double/receipt.json": "958ef71de916f0f27018f57301ce499a00e2bac58da90771e5a53d35ff0bab3f",
+        "cohorts/legacy-spathes-and-boat/README.md": "96f37edc45c0fa2b4d117a9efeeffe1b6bf9841d1058b72697968d769e4bb02a",
+        "cohorts/legacy-spathes-and-boat/capture.cjs": "4abc8ab949e4b150b909234fbe922aab16c8a1921010e0fe28e736ea353d0884",
+        "cohorts/legacy-spathes-and-boat/receipt.json": "b7c2e0f22af85240cabbe622b698dbff6637c100752d95a796f94f3538fa3477",
         "cohorts/next-specimen/README.md": "7e17f30f53cb7404049dda3248a0a866d2b7177ef61972f40df16f71cee44dff",
         "cohorts/next-specimen/capture.json": "331b117a5637213dd30ac696ed4c74883836db6768aff73c0d801c17b5b2e00c",
         "cohorts/next-specimen/capture.ts": "1ea5c1267812637115ba0b77e21b7323912a626146a4049a0aaf0dc8a4b80838",
+        "cohorts/next-ten/README.md": "5fc2dfb3beb048585a5e71668dece7d75317600c02afa1e6d554afaafa366561",
+        "cohorts/next-ten/capture.ts": "68400d1c15eb566df7d482299a9cc5fe47b5882b6fde9b7412a206d94a704f49",
+        "cohorts/next-ten/measurements.json": "e3249b0d36c47530584aac91598c697f62a4a6a78602ab00b93d36450f38fcec",
+        "cohorts/rare-five/README.md": "442caede4dff5b6d73475e1e63ff53a5c1193cd072f83123e9b0de1a31efc3f7",
+        "cohorts/rare-five/capture.cjs": "c4fad0ebd9bb35bd247df1c8a4ef0628acd8111c47afd3211630c29677ad3967",
+        "cohorts/rare-five/check-joined-organs.cjs": "b0f03768a1728caa9a40a69bea2832e4217a9d5480978df6a085cab1339829f8",
+        "cohorts/rare-five/measurements.json": "9f0cc76b9018bdeca5911248c11a447e44b807d5167a3facaa0f06e79a8c3f9c",
         "cohorts/specimen-geometry/README.md": "5e6166336c308e06652f27d1bbafa1da1f95fc1e54c16d8618b6f85a9c876eb5",
         "cohorts/specimen-geometry/capture.ts": "4d5553d447b5ce54661edacda2ecfd51eafe397c758a4c3615be31ff5cb17d09",
         "cohorts/specimen-geometry/measurements.json": "3aeb75daf679ef6564c213dec6bd1502b084e98b196d0d3bb2afb8eab43fc16b",
         "cohorts/ten-specimen/README.md": "5fd9e542af08480fe8f378b3f94b4ffc388d608ede181993fe0b34cc16063d45",
         "cohorts/ten-specimen/capture.ts": "9f042aef488736eef1d6bcc02aa0b4435ea9d7d9a9096a900ca40d3aeba2793e",
         "cohorts/ten-specimen/measurements.json": "31a31b554ece03c31bba90e7b1fc001f36060e8b3ef0264ace147cdd722425cc",
+        "final-capture/README.md": "3cbcc40751b7a0c9c0efd9b90f240f901b2da00d1fc1c4c56d25121640ed87d4",
+        "final-capture/SHA256SUMS": "e48be43cd3cc0be0ffce02b38e674d479ea2353c8adbff2b35afed768ad2ee52",
+        "final-capture/evidence.py": "8bef53c50daacc65b49007e473e0b4178b0ea4aa406ba7518af333a273c07d13",
+        "final-capture/existing-evidence.json": "45e1c5262d105fb9ed1c6c46ee18817641b6a00d2fb4ae80adc91066ad198451",
+        "final-capture/hosted/SHA256SUMS": "532dd4e1920545015a1cb6074073004a179b6daa0e3dbbf963037f4ac5d606c6",
+        "final-capture/hosted/bootstrap.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "final-capture/hosted/bootstrap.log": "da13ab9d025b19c91553bc7d4c450975d3e4e36dd7c5fef6f223f8008ba39547",
+        "final-capture/hosted/install.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "final-capture/hosted/install.log": "14ca9f64873d1489d1d8b39eb3a1be7a1c52f1ccb314adb40794fb505a7ca693",
+        "final-capture/hosted/run.json": "5063dce18f7658f3a3617716e85946c63f52fd0c26c34210cea37c2911ef62c1",
+        "final-capture/hosted/source-integrity.log": "ef5d7e1fd9dff8e6790389e35d0b6798c1968176d68cc4435db9fbdac4331933",
+        "final-capture/hosted/source.SHA256SUMS": "b95d5183b4c9c08226c24135cc74f0f29b38b16937c8e42fac7ccfd980860a4a",
+        "final-capture/hosted/test.end": "c3e82c0c9df0c42b4688e0326bffa3718d52fab39489a2e9fe347965f8ac8fca",
+        "final-capture/hosted/test.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "final-capture/hosted/test.start": "5ab3b81f12561d2b8aec57658d95b5a554ff67b0692706a39fd66627f03e0150",
+        "final-capture/hosted/test.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "final-capture/hosted/test.stdout": "c39933f9201966e2b52ffa7f1a4a791bb378f3c7de0019e4205482a4e2ea21e9",
+        "final-capture/images/borage-inspection-1920x1100-dpr1.png": "41efffce53fe78679cb70b0c5eaadcba94314963c0ab31566e50c9977f587636",
+        "final-capture/images/rose-inspection-1920x1100-dpr1.png": "700e9f1a2ff640321d1aedb4007f6a60ccb8e8e35c3544f503cbe103370fe2ff",
+        "final-capture/manifest.json": "911a1a030abe5dc8f0658eedaa02c1b94e67f89c70eebcd73703fd4ce1634f5d",
+        "final-capture/test_evidence.py": "025d27af0ee1b2a982126da9e5b354b34d79b0cfde375f1eaf7edcbe7e4bc7df",
+        "final-capture/test_manifest.py": "aa27cbfd016cdbadf12feaaed795cb7b1f454a86831b8c674b8842272e1cac90",
+        "final-capture/verification.txt": "cc154f004189e28267387ceb792d61634ed2388d64f6855cc49970ad503c1352",
+        "final-capture/verify.py": "5a558e6c2d7ef76cf2d67255a2d9ace16f52b311294931df58b67c757c91041d",
         "five-floral-forms/README.md": "18fd6c700b4b62969d4e15e78fe1d246009612753bb59e184a28bfe1e19c5f9b",
         "five-floral-forms/SHA256SUMS": "ddfdb0d7efe44646c07cc6c8470102c8fb35690e4eb0ebedf5a25faa5935e087",
         "five-floral-forms/capture.ts": "e1b2d3d54bce57de9f42f646703c66ea1ed9397f9372dd7728ff3c5d9d7170ca",
@@ -173,28 +251,59 @@
         "five-floral-forms/lantana.json": "d863021f62af5e0d35b722f70a9db1c6bb4be6a02b4cec615885bc8980c42e2f",
         "five-floral-forms/nicotiana.json": "ce9b50f6d19aa9a772f83fe7ebf80f680ab51ed489db1386dd0a6372aee70c09",
         "five-floral-forms/salvia.json": "80adf46406e6582c21d20263526a40cd0ab396ee7c8f01d85c98364073fee243",
-        "receipt.json": "80f4c1f60cca63f7e071b0273f2c3c457d9297754380fe6ea947f6641330f7bb"
+        "motion-cohorts/rare-five/README.md": "7d807bebadb9ab9aa4260763b7d33462ae1c2de751549b6fef6c65c8e33ec2c3",
+        "motion-cohorts/rare-five/checkpoints.json": "408f912c86ea0bc513e3b4ed0cbd144dc5e964667e08e026f3ab31271ba6cb37",
+        "motion-cohorts/rare-five/replay.py": "da10ae88e23ae22d1de582ec7e5b53799fd4e93ebe38bc58d089a1a3bd3637d3",
+        "motion-cohorts/specimen-geometry/README.md": "beefb1fa81b72139b6b0b1cf306e58aa4e777865f5f7c6575dcbf133ef836ead",
+        "motion-cohorts/specimen-geometry/checkpoints.json": "047ba74356206375203e4e6a866bc3b7abf03bae8d9b0987f03c5e109e1aa160",
+        "motion-cohorts/specimen-geometry/replay.mjs": "722ecfdd4b0146912ec880a8321b06f0d7d59e5dfe174bf4ab828e65943e42be",
+        "motion-cohorts/ten-specimen/README.md": "bd58cf151952f32c8dea4beb2d468a0b91a39394e4206293a4ba765b70ed4140",
+        "motion-cohorts/ten-specimen/checkpoints.json": "32272a44d15a85dad948ebc00526ad94c2cf7eb2338a5530b85e04bde4781423",
+        "motion-cohorts/ten-specimen/replay.mjs": "26303fe49469015ae5ba19df33accecdbd9ad15308fcf5e5708e15d3f89294c6",
+        "receipt.json": "80f4c1f60cca63f7e071b0273f2c3c457d9297754380fe6ea947f6641330f7bb",
+        "reconciliation/README.md": "48469ab4a8f6878e2f98d06453d243501457f4a125d372fd0ebee859d6f7d4cd",
+        "reconciliation/coverage.json": "5e39f4ad169766d34c6a6e6b51ca15f832e8ca88b48f0dac64e23e0f9b641548",
+        "reconciliation/reconcile.py": "a65e4291fffa0e07c70a66eb3a7711a3c17b8614aeffc2cf20c25d7ac398ce02",
+        "reconciliation/test_reconcile.py": "67579eae1ba24f65534a57bf7e244fdf9037a4be1de833ef38ac1d8de08f630c",
+        "visual-addendum/README.md": "b861c195cb40fb36e70d12d17f2cbaf39c413dd307de2dc3b857335095cccabb",
+        "visual-addendum/SHA256SUMS": "9434c34e5d378da5138b8b14ef377270b57f84329789ee53ea459d5138cb5559",
+        "visual-addendum/check.py": "41cbbe71eeda6aa7e210f36d084390c604130e3cc197e1dd8fbc739125267118",
+        "visual-addendum/images/hoya-inspection-1920x1100-dpr1-blank.png": "6cf3c960a195272046d97cebf8881ecb2fb7683105a93bb570d1f4c5d9e28f70",
+        "visual-addendum/images/lily-inspection-1920x1100-dpr1-blank.png": "741d99ec0868e55ebe9c735153dcbace13324e0a20b339ed13022ffd60dfbbe3",
+        "visual-addendum/images/lily-inspection-1920x1100-dpr1-reloaded.png": "8f344b59aa8b7a341d0aa511c9b20f487072e2ae4be17716d613318650762667",
+        "visual-addendum/images/lotus-inspection-1920x1100-dpr1-reloaded.png": "f19dd314ab6f30af6b5b1c502a5dd3c6dbf9be16aaa33758a3989d9b101e7b1b",
+        "visual-addendum/images/lotus-inspection-1920x1100-dpr1.png": "f84d762c015f77a351cc813c33cee1e66e8e013b0c5c515d8c5b6be66a878dc5",
+        "visual-addendum/images/orchid-inspection-1920x1100-dpr1.png": "6803f2484cd058578e7838daa369fa414d9e945f2af71aa5969e517c078d39c7",
+        "visual-addendum/images/sunflower-inspection-1920x1100-dpr1.png": "367db377aed287ff774d68390a0dc510973f601a6afb0f86bad0efcd8e27e1ea",
+        "visual-addendum/manifest.json": "7dcb90e03ea36f79e6e6bdaf70ccf248f6ff27ea00b43380671f42586ff9b297",
+        "visual-addendum/test_check.py": "9af1538b16dfe272ac1767cb255f900b2fabc34a501f62a2c84f9d0d08cec80c",
+        "visual-addendum/verification.txt": "04826d87a06fd2b0bebfebbecaeeebdedb7e3dc1496894e3e03119c62641efc1"
       },
-      "cpuSpecimensByArtifact": {
-        "receipt.json": [
-          "borage",
-          "rose"
+      "historicalReconciliation": "reconciliation/coverage.json",
+      "coverageCounts": {
+        "localGeometry": 84,
+        "perHeadMeshHashes": 3,
+        "organMorphology": 15,
+        "poseOrMorph": 73,
+        "timedSolver": 61,
+        "visual": 6
+      },
+      "supplementalMotion": {
+        "motion-cohorts/rare-five/checkpoints.json": [
+          "bat-flower",
+          "gloriosa",
+          "jade-vine",
+          "kangaroo-paw",
+          "nigella"
         ],
-        "cohorts/next-specimen/capture.json": [
-          "cyclamen",
-          "hardy-begonia",
-          "hydrangea",
-          "king-protea",
-          "snapdragon"
-        ],
-        "cohorts/specimen-geometry/measurements.json": [
+        "motion-cohorts/specimen-geometry/checkpoints.json": [
           "bougainvillea",
           "carnation",
           "foxglove",
           "plumeria",
           "sweet-pea"
         ],
-        "cohorts/ten-specimen/measurements.json": [
+        "motion-cohorts/ten-specimen/checkpoints.json": [
           "alstroemeria",
           "delphinium",
           "gerbera",
@@ -205,86 +314,273 @@
           "primrose",
           "snowdrop",
           "zinnia"
-        ],
-        "five-floral-forms/echinacea.json": [
-          "echinacea"
-        ],
-        "five-floral-forms/gazania.json": [
-          "gazania"
-        ],
-        "five-floral-forms/lantana.json": [
-          "lantana"
-        ],
-        "five-floral-forms/nicotiana.json": [
-          "nicotiana"
-        ],
-        "five-floral-forms/salvia.json": [
-          "salvia"
         ]
       },
-      "withoutMergedCpuSample": [
-        "african-violet",
-        "agapanthus",
-        "amaryllis",
-        "anemone",
+      "withoutMergedCpuSample": [],
+      "withoutTimedSolver": [
         "anthurium",
-        "bat-flower",
         "bird-of-paradise",
         "bleeding-heart",
-        "bluebell",
-        "bottlebrush",
         "calla-lily",
-        "camellia",
-        "canna",
         "cherry-blossom",
         "chrysanthemum",
         "columbine",
-        "cosmos",
-        "crocus",
         "daffodil",
         "dahlia",
         "daisy",
-        "freesia",
-        "fritillaria",
         "fuchsia",
-        "gardenia",
-        "gloriosa",
         "hibiscus",
-        "hollyhock",
-        "hoya",
-        "hyacinth",
-        "impatiens",
         "iris",
-        "ixora",
-        "jade-vine",
         "jasmine",
-        "kangaroo-paw",
         "lavender",
         "lily",
-        "lisianthus",
-        "lobelia",
         "lotus",
-        "lupine",
-        "magnolia",
         "marigold",
         "morning-glory",
-        "nasturtium",
-        "nigella",
         "orchid",
-        "pansy",
         "passionflower",
-        "pentas",
         "peony",
         "poppy",
-        "ranunculus",
-        "scabiosa",
+        "rose",
         "sunflower",
-        "torenia",
-        "tuberose",
-        "tulip",
-        "wisteria"
+        "tulip"
       ],
-      "limitation": "CPU samples differ by cohort; visual boards not run here.",
+      "limitation": "Partial static display receipts and separate scoped CPU results; no visual acceptance or milestone verdict.",
+      "visualCoverage": {
+        "manifests": [
+          "final-capture/manifest.json",
+          "visual-addendum/manifest.json"
+        ],
+        "rendered": [
+          "borage",
+          "lily",
+          "lotus",
+          "orchid",
+          "rose",
+          "sunflower"
+        ],
+        "attemptedBlankOnly": [
+          "hoya"
+        ],
+        "unattempted": [
+          "african-violet",
+          "agapanthus",
+          "alstroemeria",
+          "amaryllis",
+          "anemone",
+          "anthurium",
+          "bat-flower",
+          "bird-of-paradise",
+          "bleeding-heart",
+          "bluebell",
+          "bottlebrush",
+          "bougainvillea",
+          "calla-lily",
+          "camellia",
+          "canna",
+          "carnation",
+          "cherry-blossom",
+          "chrysanthemum",
+          "columbine",
+          "cosmos",
+          "crocus",
+          "cyclamen",
+          "daffodil",
+          "dahlia",
+          "daisy",
+          "delphinium",
+          "echinacea",
+          "foxglove",
+          "freesia",
+          "fritillaria",
+          "fuchsia",
+          "gardenia",
+          "gazania",
+          "gerbera",
+          "gladiolus",
+          "gloriosa",
+          "hardy-begonia",
+          "hellebore",
+          "hibiscus",
+          "hollyhock",
+          "hyacinth",
+          "hydrangea",
+          "impatiens",
+          "iris",
+          "ixora",
+          "jade-vine",
+          "jasmine",
+          "kangaroo-paw",
+          "king-protea",
+          "lantana",
+          "lavender",
+          "lily-of-the-valley",
+          "lisianthus",
+          "lobelia",
+          "lupine",
+          "magnolia",
+          "marigold",
+          "morning-glory",
+          "nasturtium",
+          "nicotiana",
+          "nigella",
+          "pansy",
+          "passionflower",
+          "pentas",
+          "peony",
+          "petunia",
+          "plumeria",
+          "poppy",
+          "primrose",
+          "ranunculus",
+          "salvia",
+          "scabiosa",
+          "snapdragon",
+          "snowdrop",
+          "sweet-pea",
+          "torenia",
+          "tuberose",
+          "tulip",
+          "wisteria",
+          "zinnia"
+        ],
+        "imageAttempts": [
+          {
+            "id": "rose-inspection",
+            "slug": "rose",
+            "path": "final-capture/images/rose-inspection-1920x1100-dpr1.png",
+            "outcome": "captured-partial",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "borage-inspection",
+            "slug": "borage",
+            "path": "final-capture/images/borage-inspection-1920x1100-dpr1.png",
+            "outcome": "captured-partial",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "lotus-initial",
+            "slug": "lotus",
+            "path": "visual-addendum/images/lotus-inspection-1920x1100-dpr1.png",
+            "outcome": "partial-framing",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "lotus-reloaded",
+            "slug": "lotus",
+            "path": "visual-addendum/images/lotus-inspection-1920x1100-dpr1-reloaded.png",
+            "outcome": "rendered-board",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "orchid-board",
+            "slug": "orchid",
+            "path": "visual-addendum/images/orchid-inspection-1920x1100-dpr1.png",
+            "outcome": "rendered-board",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "sunflower-board",
+            "slug": "sunflower",
+            "path": "visual-addendum/images/sunflower-inspection-1920x1100-dpr1.png",
+            "outcome": "rendered-board",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "hoya-blank",
+            "slug": "hoya",
+            "path": "visual-addendum/images/hoya-inspection-1920x1100-dpr1-blank.png",
+            "outcome": "attempted-blank",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "lily-blank",
+            "slug": "lily",
+            "path": "visual-addendum/images/lily-inspection-1920x1100-dpr1-blank.png",
+            "outcome": "attempted-blank",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "lily-reloaded",
+            "slug": "lily",
+            "path": "visual-addendum/images/lily-inspection-1920x1100-dpr1-reloaded.png",
+            "outcome": "rendered-board",
+            "pixels": [
+              1920,
+              1100
+            ]
+          }
+        ],
+        "laterHoyaRetry": {
+          "dateUTC": "2026-12-10",
+          "kind": "operator-report-only",
+          "outcome": "An isolated browser tab reported Interactive 3D is unavailable. One reload reset controls; after reselecting Hoya/Standard and one explicit retry, unavailable remained. Native screenshot capture was unavailable; no new PNG produced.",
+          "newImage": null,
+          "newSpeciesCounted": 0,
+          "causeVerified": false
+        }
+      },
+      "hostedFrozenCpuSuite": {
+        "sourceCommit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+        "workflowHead": "7b6325b5ff5a86f7b0a41f38f250b38d78ab481e",
+        "workflowMerge": "2deb4c09b88ee9c0a5d0ad09db1efe895c010c5c",
+        "pullRequest": 596,
+        "runURL": "https://github.com/NeerajCodz/LC/actions/runs/48424882607",
+        "attempt": 1,
+        "job": 148735687681,
+        "artifact": 16343099344,
+        "command": "pnpm test",
+        "testFiles": 134,
+        "tests": 906,
+        "pass": 906,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "exit": 0,
+        "stdoutSHA256": "c39933f9201966e2b52ffa7f1a4a791bb378f3c7de0019e4205482a4e2ea21e9",
+        "scope": "Frozen root CPU unit/geometry command only, not browser/GPU/visual/migration acceptance. Prior original-host failures remain historical records.",
+        "artifacts": {
+          "run.json": "final-capture/hosted/run.json",
+          "source.SHA256SUMS": "final-capture/hosted/source.SHA256SUMS",
+          "source-integrity.log": "final-capture/hosted/source-integrity.log",
+          "bootstrap.log": "final-capture/hosted/bootstrap.log",
+          "bootstrap.exit": "final-capture/hosted/bootstrap.exit",
+          "install.log": "final-capture/hosted/install.log",
+          "install.exit": "final-capture/hosted/install.exit",
+          "test.stdout": "final-capture/hosted/test.stdout",
+          "test.stderr": "final-capture/hosted/test.stderr",
+          "test.exit": "final-capture/hosted/test.exit",
+          "test.start": "final-capture/hosted/test.start",
+          "test.end": "final-capture/hosted/test.end",
+          "SHA256SUMS": "final-capture/hosted/SHA256SUMS"
+        }
+      },
       "captureSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
     },
     {
@@ -298,14 +594,15 @@
         "test_markers.py": "3aa26d246611e9bdcfb6fab3a7827d953d7e7337e8e58e8300aa65bc2d417183"
       },
       "privateArchiveDigestAsReported": "ccac9bb4e87ffb81e16cb590c258e8a6d3b4e1b979c3ad22f2b1f037d8e155ea",
+      "publicAuditSummary": "https://github.com/NeerajCodz/LC/blob/4a136680de2451bcb3a043b9ccb6924dcb216b9a/tests/evidence/tickets/BAS-004/README.md",
       "limitation": "Public audit receipt only; private bytes not revalidated. No redistribution clearance.",
       "captureSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
     },
     {
       "issue": 18,
       "root": "tests/evidence/tickets/BAS-005/",
-      "evidence": "partial-merged-receipt",
-      "evidenceMainCommit": "17a3132fefb3750348dfc6de10182a99227e08b7",
+      "evidence": "merged-receipt",
+      "evidenceMainCommit": "5cac1c0dd630837a4a16dae8b92820b515f5b29e",
       "artifactsSHA256": {
         "README.md": "02d3ed41dd116942f363307661990f2fcd583d63068c84212f71b23d80c0d802",
         "behavior.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
@@ -326,6 +623,19 @@
         "equivalence/nicotiana-desktop.json": "ecc2f4bbca3f8c422ae29045f156b724bd3b4d68558a381bac52b57bfbbe111e",
         "equivalence/salvia-constrained.json": "0c2184b585b182c9a1dae18a6a831a19b9a486ba63f2ddfba820193c511ba9f9",
         "equivalence/salvia-desktop.json": "e267152ae2c10a1a9daecc32956763c33799c8ea83a33d6dded25730a6d53bf9",
+        "hosted-run.md": "c21d983746b90fd2861f77393c4e3e7dead5fedf24502869d5b33d0880e80686",
+        "hosted/README.md": "40e4422573b3a2f336285c7efbae2aef81c73624cd7d765614c2f0741ba67146",
+        "hosted/SHA256SUMS": "386576659ed1f7e4099d6096dd0c6c5ab09c7b2397fc7317f96cca4d7bd2597c",
+        "hosted/behavior.end": "a70360a5f6f0bd4d79f0eddf4ff51dc8716ad948ab7cf73eb6de692f2e3d348d",
+        "hosted/behavior.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "hosted/behavior.start": "fba0c06135a0cf88ff59651d9649dcc4f7ca3a3513044fb9b06e59d7a581bba2",
+        "hosted/behavior.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hosted/behavior.stdout": "44b59fc6c43205f0347dcb6fd86111bb09a00e4eb5f1435b07f0c5d322e38bb1",
+        "hosted/benchmark.end": "44ad5bf94420a81ec5606af89ba67e9a93aef43cd6592d7d31fddc4e785a0858",
+        "hosted/benchmark.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "hosted/benchmark.start": "6568998d20ffe29b06c0e5dd3527df8763f44e74fce714d5f52be608efb59631",
+        "hosted/benchmark.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hosted/benchmark.stdout": "69ee791482b557530af651fe9385b003c6bcbe872f64fcffe02c87c0f983c3ca",
         "loader-behavior.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
         "loader-behavior.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "loader-behavior.stdout": "96fa487eab57bc4454000cbc9c57fb77096717c135e235c6e4438c989f48f49f",
@@ -360,6 +670,7 @@
           "stderr": "loader-behavior.stderr"
         }
       ],
+      "workloadCoverage": "https://github.com/NeerajCodz/LC/blob/5cac1c0dd630837a4a16dae8b92820b515f5b29e/tests/evidence/tickets/BAS-005/README.md#L13-L22",
       "unavailable": [
         "exclusive CPU scheduling",
         "thermal/frequency telemetry",
@@ -368,12 +679,85 @@
         "physical device",
         "browser/GPU"
       ],
-      "limitation": "Alternate loader evidence does not satisfy the failed preferred CLI.",
+      "limitation": "Hosted original commands passed; historical failures preserved. CPU only, no browser/GPU/physical phone claim.",
+      "hostedCommands": {
+        "benchmark": {
+          "stdout": "hosted/benchmark.stdout",
+          "stderr": "hosted/benchmark.stderr",
+          "exit": 0,
+          "start": "hosted/benchmark.start",
+          "end": "hosted/benchmark.end",
+          "exitArtifact": "hosted/benchmark.exit"
+        },
+        "behavior": {
+          "stdout": "hosted/behavior.stdout",
+          "stderr": "hosted/behavior.stderr",
+          "exit": 0,
+          "start": "hosted/behavior.start",
+          "end": "hosted/behavior.end",
+          "exitArtifact": "hosted/behavior.exit"
+        }
+      },
       "captureSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
     }
   ],
+  "normalGate": {
+    "id": "QA-M0",
+    "issue": 147,
+    "url": "https://github.com/NeerajCodz/LC/issues/147"
+  },
   "specialistLanes": {
-    "GPU": "not-run",
-    "Playwright": "not-run"
+    "GPU": {
+      "owners": [
+        {
+          "id": "GPU-001",
+          "issue": 84,
+          "url": "https://github.com/NeerajCodz/LC/issues/84"
+        },
+        {
+          "id": "GPU-002",
+          "issue": 85,
+          "url": "https://github.com/NeerajCodz/LC/issues/85"
+        },
+        {
+          "id": "GPU-003",
+          "issue": 86,
+          "url": "https://github.com/NeerajCodz/LC/issues/86"
+        }
+      ],
+      "gate": {
+        "id": "GPU-G0",
+        "issue": 100,
+        "url": "https://github.com/NeerajCodz/LC/issues/100"
+      },
+      "status": "not-run",
+      "statusScope": "indexed evidence only"
+    },
+    "Playwright": {
+      "owners": [
+        {
+          "id": "PW-001",
+          "issue": 119,
+          "url": "https://github.com/NeerajCodz/LC/issues/119"
+        },
+        {
+          "id": "PW-002",
+          "issue": 120,
+          "url": "https://github.com/NeerajCodz/LC/issues/120"
+        },
+        {
+          "id": "PW-003",
+          "issue": 121,
+          "url": "https://github.com/NeerajCodz/LC/issues/121"
+        }
+      ],
+      "gate": {
+        "id": "PW-G0",
+        "issue": 138,
+        "url": "https://github.com/NeerajCodz/LC/issues/138"
+      },
+      "status": "not-run",
+      "statusScope": "indexed evidence only"
+    }
   }
 }

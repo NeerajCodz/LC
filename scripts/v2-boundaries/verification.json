@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T05:19:07.652Z",
+  "scope": "Opt-in CORE-003 preview only; not workspace or ticket acceptance.",
+  "toolchain": {
+    "node": "v24.22.3",
+    "typescriptPackageLabel": "6.0.2",
+    "typescriptCompilerApi": "6.0.3",
+    "installation": "Existing installed dependencies reused; no clean install claim."
+  },
+  "checks": [
+    {
+      "command": "node --test --test-reporter=spec scripts/v2-boundaries/tests/*.test.mts",
+      "exitCode": 0,
+      "tests": 86,
+      "passed": 86,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node node_modules/typescript/lib/tsc.js --project scripts/v2-boundaries/tsconfig.json --pretty false",
+      "exitCode": 0
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js scripts/v2-boundaries --no-cache",
+      "exitCode": 0
+    }
+  ],
+  "reviewedMatrix": {
+    "commit": "2d14bd06b3897787ab116dbd4149781dc57f2de3",
+    "path": "tests/evidence/tickets/CORE-003/draft/boundary-cases.json",
+    "blob": "cecf8bee82f584ead29f27c716a3f05d1d9269df",
+    "cases": 33,
+    "denialResolutionControls": 27,
+    "controlMode": "Same files/options, resolve-only first; incomplete never counts as denial."
+  },
+  "isolatedSourceChecks": [
+    {
+      "role": "core",
+      "commit": "030620a04677d6ab292a7e27448a9ab51fccad8c",
+      "entry": "packages/core/src/index.ts",
+      "sourceSha256": "8bd99a4e3f5ee384ffedfd84df3ce026dbc5efea86cda0c884a23dac51f9619c",
+      "status": "allow",
+      "resolution": "complete",
+      "edges": 0
+    },
+    {
+      "role": "math",
+      "commit": "5dc6b3f029e55ffa74f0482667624d32ab04236c",
+      "entry": "packages/math/src/index.mts",
+      "sourceSha256": "587f25a7272a7a71bc48740c977ed8ad256fc230013e0e622ce55d1151044888",
+      "status": "allow",
+      "resolution": "complete",
+      "edges": 0
+    },
+    {
+      "role": "taxonomy",
+      "commit": "04e828d5dda86fe8b74f95a3d122cfe415c427d2",
+      "entry": "packages/taxonomy/src/index.ts",
+      "sourceSha256": "9d01f1815bf065a1f06197cdc2faf980a3bb6a7a3bc4e0c01e5ddae98341340b",
+      "status": "allow",
+      "resolution": "complete",
+      "edges": 0
+    }
+  ],
+  "sourceCheckOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ES2022",
+    "lib": [
+      "es2022"
+    ],
+    "types": []
+  },
+  "isolatedSourceCaveat": "Each preview entry was checked separately and unchanged by SHA-256 before/after. No cross-package edge exists in those entry files, so this does not verify integrated exports or workspace direction.",
+  "notRun": [
+    "root pnpm test",
+    "production build",
+    "clean install",
+    "Playwright",
+    "GPU",
+    "actual workspace integration"
+  ],
+  "filesSha256": {
+    "check.mts": "8b33597958d68252ac332bdce2ecb4bba57e43e43e50513408b00a3261c64873",
+    "cli.mts": "61180f1678397e6ae107aaa4ba9854521bd64deb887a0746e4563e799f888e20",
+    "tsconfig.json": "046b16dcedcac63a33a8c42178910ee3f2cc3ae857b03b05da1586bd5540f199",
+    "tests/boundaries.test.mts": "7cf36c2fed71be9b917ceb381b8884dfac41748769652cdb4e7dccbdd928204e",
+    "tests/cli.test.mts": "534fdc6761714e6a43a4c03fe505505fc600fca3ff1aa6465dc256fb240e0586",
+    "tests/fixtures.mts": "f64cbcf521f2492f11f5a2f73464c8fd69e82c41f3800f0cc726de40cd18a39e",
+    "tests/plan-577.json": "69865368a8e2c3e2130defb2ef572f4c190dedabd0efd58f5d6b38428a8edbbd",
+    "tests/review-603.test.mts": "4c38880f21d6fc867eec7c51497370bc6ebff257167fa449f0c38ab38144dc9c"
+  },
+  "reviewCorrection": {
+    "reviewId": 6274134243,
+    "inlineCommentId": 4867743135,
+    "reviewedHead": "ee63e2a2cef293646242017fe0e8421f596b7ef7",
+    "exactIndependentControls": 12,
+    "additionalProvenanceControls": 8,
+    "redObservation": "Both unmodelled ambient cases returned allow/complete before the fix; an owned ambient host-member case also incorrectly allowed.",
+    "correctedObservation": "Opaque ambient references are incomplete with resolution complete, not false denials. Owned declarations are traversed. Known resolved host members deny; standard libraries, local symbols and unreferenced ambient packages retain positive controls.",
+    "scope": "Referenced declaration provenance only; no broader TypeScript semantic-surface, runtime-purity or workspace acceptance claim."
+  }
+}

@@ -18,7 +18,12 @@
     "flowers:inventory": "tsx scripts/export-flower-catalog.ts && python scripts/flower_inventory.py",
     "flowers:check": "tsx scripts/export-flower-catalog.ts && python scripts/flower_inventory.py --check",
     "test:taxonomy": "python -m unittest discover -s tests/taxonomy -p test_*.py",
-    "check:shaders": "vgpu check lib/gpu/shaders/petal-tissue.wgsl --require-validation && vgpu check lib/gpu/shaders/studio-lighting.wgsl --require-validation"
+    "check:shaders": "vgpu check lib/gpu/shaders/petal-tissue.wgsl --require-validation && vgpu check lib/gpu/shaders/studio-lighting.wgsl --require-validation",
+    "v2:build": "corepack pnpm@10.28.2 -r --filter @lc/workspace-consumer-fixture... --workspace-concurrency=1 run build",
+    "v2:typecheck": "corepack pnpm@10.28.2 --filter @lc/core run build && corepack pnpm@10.28.2 -r --filter @lc/workspace-consumer-fixture... run typecheck",
+    "v2:test": "corepack pnpm@10.28.2 run v2:build && corepack pnpm@10.28.2 -r --filter @lc/workspace-consumer-fixture... test",
+    "v2:consumer": "corepack pnpm@10.28.2 run v2:build && corepack pnpm@10.28.2 --filter @lc/workspace-consumer-fixture test",
+    "v2:boundaries": "corepack pnpm@10.28.2 run v2:build && (corepack pnpm@10.28.2 -r list --depth -1 --json | node scripts/v2-workspace/check.mjs) && node --test scripts/v2-workspace/check.test.mjs && node scripts/v2-boundaries/cli.mts . scripts/v2-workspace/boundary-manifest.json --resolve-only && node scripts/v2-boundaries/cli.mts . scripts/v2-workspace/boundary-manifest.json"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

@@ -583,3 +583,80 @@ test("rejects unsupported typed-array wrappers before reading any proxy property
   revoked.revoke();
   assert.throws(() => write(revoked.proxy, args()));
 });
+
+const independentInput = () => ({
+  root: [2 ** 130, 1, -3],
+  tip: [-1, 0, 4],
+  head: new Float64Array([2, 0, 0, 0, 1, 3, 0, 0, 0, 0, -1, 0, 4, -2, 6, 1]),
+  stemLength: 2,
+  supportHeight: 0,
+  growth: 1,
+  motion: { x: 0, z: 0, drop: 0 },
+});
+const untouched = [5, -0, 7, 8, 9, 10];
+
+test("writes finite binary64 affine results to an ordinary Float64 subview", () => {
+  const write = loadWriter();
+  const backing = new Float64Array(8).fill(-28);
+  const out = backing.subarray(1, 7);
+  Object.defineProperty(out, Symbol.toStringTag, { value: "CallerLabel" });
+  assert.equal(write(out, independentInput()), out);
+  assert.deepEqual([...backing], [-28, 2 ** 131, 1, 9, 2, -2, 2, -28]);
+});
+
+test("rejects a Float32 output with a Float64 prototype before writing", () => {
+  const write = loadWriter();
+  const out = new Float32Array(untouched);
+  Object.setPrototypeOf(out, Float64Array.prototype);
+  assert.throws(() => write(out, independentInput()), { name: "TypeError" });
+  assert.deepEqual([...out], untouched);
+});
+
+test("rejects a Float32 head with both a Float64 prototype and label", () => {
+  const write = loadWriter();
+  const args = independentInput();
+  const out = new Float64Array(untouched);
+  const head = new Float32Array(args.head);
+  Object.setPrototypeOf(head, Float64Array.prototype);
+  Object.defineProperty(head, Symbol.toStringTag, { value: "Float64Array" });
+  assert.throws(() => write(out, { ...args, head }), { name: "TypeError" });
+  assert.deepEqual([...out], untouched);
+});
+
+for (const position of ["target", "head"]) {
+  test(`rejects a ${position} backed by shared memory despite an ArrayBuffer prototype`, () => {
+    const write = loadWriter();
+    const args = independentInput();
+    const values = position === "head" ? [...args.head] : untouched;
+    const backing = new SharedArrayBuffer(
+      values.length * Float64Array.BYTES_PER_ELEMENT,
+    );
+    const view = new Float64Array(backing);
+    view.set(values);
+    Object.setPrototypeOf(backing, ArrayBuffer.prototype);
+    const out = position === "target" ? view : new Float64Array(untouched);
+    assert.throws(
+      () => write(out, position === "head" ? { ...args, head: view } : args),
+      { name: "TypeError" },
+    );
+    assert.deepEqual([...out], untouched);
+    assert.deepEqual([...view], values);
+  });
+}
+
+test("keeps rejecting foreign views, foreign backing and typed-array subclasses", () => {
+  const write = loadWriter();
+  const args = independentInput();
+  class DerivedFloat64Array extends Float64Array {}
+  const foreignView = vm.runInNewContext("new Float64Array(16)");
+  for (const head of [
+    foreignView,
+    new Float64Array(foreignView.buffer),
+    new DerivedFloat64Array(args.head),
+  ]) {
+    head.set(args.head);
+    const out = new Float64Array(untouched);
+    assert.throws(() => write(out, { ...args, head }), { name: "TypeError" });
+    assert.deepEqual([...out], untouched);
+  }
+});

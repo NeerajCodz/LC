@@ -32,20 +32,47 @@ function finite(value: number, name: string): number {
   return value;
 }
 
+const typedArrayPrototype = Object.getPrototypeOf(Float64Array.prototype);
+const getTypedArrayName = Object.getOwnPropertyDescriptor(
+  typedArrayPrototype,
+  Symbol.toStringTag,
+)!.get!;
+const getTypedArrayBuffer = Object.getOwnPropertyDescriptor(
+  typedArrayPrototype,
+  "buffer",
+)!.get!;
+const getTypedArrayLength = Object.getOwnPropertyDescriptor(
+  typedArrayPrototype,
+  "length",
+)!.get!;
+const getArrayBufferByteLength = Object.getOwnPropertyDescriptor(
+  ArrayBuffer.prototype,
+  "byteLength",
+)!.get!;
+
+function isLocalArrayBuffer(value: unknown): boolean {
+  try {
+    // Unlike a prototype check, this rejects even a relabeled SharedArrayBuffer.
+    getArrayBufferByteLength.call(value);
+  } catch {
+    return false;
+  }
+  return value instanceof ArrayBuffer;
+}
+
 function requireBuffer(
   value: Float64Array,
   length: number,
   name: string,
 ): void {
-  // This intrinsic slot check rejects proxies without invoking their traps.
+  // Read the real element kind before property/prototype checks or proxy traps.
   if (
-    !ArrayBuffer.isView(value) ||
-    !(value instanceof Float64Array) ||
+    getTypedArrayName.call(value) !== "Float64Array" ||
     Object.getPrototypeOf(value) !== Float64Array.prototype ||
     Object.hasOwn(value, "length") ||
     Object.hasOwn(value, "buffer") ||
-    value.length !== length ||
-    !(value.buffer instanceof ArrayBuffer)
+    !isLocalArrayBuffer(getTypedArrayBuffer.call(value)) ||
+    getTypedArrayLength.call(value) !== length
   ) {
     throw new TypeError(
       `${name} must be an ordinary, non-shared Float64Array of length ${length}`,

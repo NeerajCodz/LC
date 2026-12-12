@@ -29,9 +29,20 @@ of guessing. Legacy display units do not become measured SI through this API.
 
 The three-position helper is not a mesh/buffer schema. It rejects repeated,
 noninteger/out-of-range indices and geometric degeneracy before returning any
-result. Every numeric input must be a dense finite array. Results do not alias
-inputs; matrix and frame input mutation cannot change a created transform.
-Normals and tangents must have nonzero length and be mutually perpendicular.
+result. The positions list, each vertex and every other numeric array must
+have their expected length and own data elements at every index. The preview
+snapshots those elements without invoking index accessors or user-supplied
+array methods and rejects nonfinite numbers. Results do not alias inputs;
+matrix and frame input mutation cannot change a created transform. Normals
+and tangents must have nonzero length and be mutually perpendicular.
+
+Triangle checks apply to both the input coordinates and the actual rounded
+output coordinates. The existing finite, nonzero rounded cross-length check
+still determines the supported arithmetic domain (including overflow and
+underflow rejection). An exact integer cross-product check additionally
+rejects collinearity of the binary64 vertices, even when rounded edge
+subtraction produced a spurious nonzero area. It adds no area epsilon and
+does not recover triangles outside the existing rounded-area domain.
 
 This preview uses JS numbers and a source normal/tangent orthogonality tolerance
 of `1e-12`. It retains the initial rounded-cofactor `abs(det(A)) >= 1e-12` domain,
@@ -116,8 +127,10 @@ Analytic expectations are handwritten: nonuniform scale, shear to catch a
 transpose mistake, negative scale/winding/parity, a rotated/translated front
 axis, distinct head/root points and three explicit time-sample matrices. There
 is no self-generated expected-value roundtrip. Sparse arrays are rejected at all
-matrix/vector/tangent/index positions. These are CPU mathematical checks, not
-visual or physical validation.
+matrix/vector/tangent/index positions. Triangle regressions cover source and
+output collinearity independently, nearby noncollinear controls, and array
+accessors or overridden methods. These are CPU mathematical checks, not visual
+or physical validation.
 
 A fresh temporary Node consumer copies the actual source, runs real point/vector
 operations, verifies window/document are absent, and records its resolution

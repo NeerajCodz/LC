@@ -34,21 +34,36 @@ export interface SyntheticTransform {
 function fail(field: string, reason: string): never {
   throw new RangeError(`${field}: ${reason}`);
 }
-function denseArray(value: unknown, length: number, field: string): unknown[] {
-  if (!Array.isArray(value) || value.length !== length)
+function snapshotArray(
+  value: unknown,
+  length: number,
+  field: string,
+): unknown[] {
+  if (
+    !Array.isArray(value) ||
+    Object.getOwnPropertyDescriptor(value, "length")?.value !== length
+  )
     fail(field, `expected an array of length ${length}`);
-  for (let i = 0; i < length; i++)
-    if (!Object.hasOwn(value, i)) fail(field, `missing own element ${i}`);
-  return value;
+  // Capture descriptors, not reads: an accessor could mutate later slots.
+  const values: unknown[] = [];
+  for (let i = 0; i < length; i++) {
+    const element = Object.getOwnPropertyDescriptor(value, i);
+    if (!element || !Object.hasOwn(element, "value"))
+      fail(field, `expected own data element ${i}`);
+    values.push(element.value);
+  }
+  return values;
 }
 function numbers(value: unknown, length: number, field: string): number[] {
-  const values = denseArray(value, length, field);
-  // Copy now: operations never retain a caller's mutable array.
-  return values.map((x, i) => {
+  const values = snapshotArray(value, length, field);
+  const result: number[] = [];
+  for (let i = 0; i < length; i++) {
+    const x = values[i];
     if (typeof x !== "number" || !Number.isFinite(x))
       fail(field, `element ${i} must be finite`);
-    return x;
-  });
+    result.push(x);
+  }
+  return result;
 }
 function vec3(value: unknown, field: string): Vec3 {
   const a = numbers(value, 3, field);
@@ -63,6 +78,37 @@ function unit(value: Vec3, field: string): Vec3 {
 function dot(a: Vec3, b: Vec3): number {
   return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
+const floatBits = new DataView(new ArrayBuffer(8));
+function bitsOf(value: number): bigint {
+  floatBits.setFloat64(0, value, false);
+  return floatBits.getBigUint64(0, false);
+}
+function exactCoordinate(value: number): bigint {
+  // Every finite binary64 is an integer multiple of 2^-1074. Scale onto
+  // that common grid without rounding, including subnormals and signed zero.
+  const bits = bitsOf(value);
+  const exponent = (bits >> 52n) & 0x7ffn;
+  const fraction = bits & ((1n << 52n) - 1n);
+  const magnitude =
+    exponent === 0n ? fraction : ((1n << 52n) | fraction) << (exponent - 1n);
+  return bits >> 63n ? -magnitude : magnitude;
+}
+function exactPoint(p: Vec3): readonly [bigint, bigint, bigint] {
+  return [exactCoordinate(p[0]), exactCoordinate(p[1]), exactCoordinate(p[2])];
+}
+function exactlyCollinear(a: Vec3, b: Vec3, c: Vec3): boolean {
+  const [ax, ay, az] = exactPoint(a);
+  const [bx, by, bz] = exactPoint(b);
+  const [cx, cy, cz] = exactPoint(c);
+  const ux = bx - ax,
+    uy = by - ay,
+    uz = bz - az;
+  const vx = cx - ax,
+    vy = cy - ay,
+    vz = cz - az;
+  // A zero 3D cross product is equivalent to all three projected minors vanishing.
+  return uy * vz === uz * vy && uz * vx === ux * vz && ux * vy === uy * vx;
+}
 function requireTriangle(positions: [Vec3, Vec3, Vec3], field: string): void {
   const [a, b, c] = positions;
   const u: Vec3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
@@ -74,20 +120,21 @@ function requireTriangle(positions: [Vec3, Vec3, Vec3], field: string): void {
   ];
   const area = Math.hypot(...cross);
   if (!Number.isFinite(area)) fail(field, "triangle area must be finite");
-  if (area === 0) fail(field, "degenerate triangle");
+  // Keep the existing finite/nonzero rounded-area domain, but rounded
+  // subtraction and multiplication alone cannot rule out exact collinearity.
+  if (area === 0 || exactlyCollinear(a, b, c))
+    fail(field, "degenerate triangle");
 }
 
 // Internal outward-rounded intervals enclose the determinant of the exact input
 // doubles. They are a conservative acceptance filter, not an exact-value API or
 // a condition-number estimate. Operations that overflow are unsupported.
 type Interval = readonly [number, number];
-const adjacentBits = new DataView(new ArrayBuffer(8));
 function nextUp(value: number): number {
   if (value === 0) return Number.MIN_VALUE;
-  adjacentBits.setFloat64(0, value, false);
-  const bits = adjacentBits.getBigUint64(0, false);
-  adjacentBits.setBigUint64(0, value > 0 ? bits + 1n : bits - 1n, false);
-  return adjacentBits.getFloat64(0, false);
+  const bits = bitsOf(value);
+  floatBits.setBigUint64(0, value > 0 ? bits + 1n : bits - 1n, false);
+  return floatBits.getFloat64(0, false);
 }
 function outward(low: number, high: number): Interval {
   if (!Number.isFinite(low) || !Number.isFinite(high))
@@ -238,7 +285,7 @@ export function createSyntheticTransform(
     positionsValue: unknown,
     indicesValue: unknown,
   ): Triangle => {
-    const raw = denseArray(positionsValue, 3, "positions");
+    const raw = snapshotArray(positionsValue, 3, "positions");
     const source: [Vec3, Vec3, Vec3] = [
       vec3(raw[0], "positions[0]"),
       vec3(raw[1], "positions[1]"),

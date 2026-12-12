@@ -218,7 +218,7 @@ Frame rate depends on the browser, GPU, display resolution, active effects and s
 
 ## Validation
 
-The optional taxonomy tooling requires Python 3.10+ in addition to the normal Node.js setup. `npm run flowers:inventory` downloads the pinned CC0 source once to ignored `dist/taxonomy/`, checks its publisher checksum and generates the complete searchable `docs/FLOWERS.md` plus provenance metadata. `npm run flowers:check` audits reproducibility against the current catalog; `npm run test:taxonomy` checks classification boundaries and failure handling. The large inventory is not imported into the site or browser bundle.
+The optional taxonomy tooling requires Python 3.10+ in addition to the normal Node.js setup. [Stage the exact pinned CC0 source](docs/development.md#maintenance) in ignored `dist/taxonomy/` first; the generator never downloads it. `npm run flowers:inventory` verifies the known source and archive checksums and generates the searchable `docs/FLOWERS.md` plus provenance metadata. `npm run flowers:check` audits reproducibility against the current catalog; `npm run test:taxonomy` checks classification boundaries and failure handling. The large inventory is not imported into the site or browser bundle.
 
 ```bash
 npm run typecheck

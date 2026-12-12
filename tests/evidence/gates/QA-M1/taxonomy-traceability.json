@@ -1,0 +1,566 @@
+{
+  "schema": "lc-qa-m1-taxonomy-traceability/1",
+  "gateId": "QA-M1",
+  "issue": 148,
+  "criterion": "AC3",
+  "sourceCommit": "544f31bc97dabff39a127798f67f2729b9d36775",
+  "scope": "Bounded internal evidence only; candidate pending independent gate signoff.",
+  "commands": [
+    {
+      "id": "wfo-size",
+      "command": "stat -c %s dist/taxonomy/wfo_plantlist_2026-06.zip",
+      "startedUtc": "2026-12-12T12:54:01Z",
+      "finishedUtc": "2026-12-12T12:54:01Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 10,
+        "sha256": "fd748ff015125d7fe907856054fd571b47dc3dfabf79cf8a7c5e58ad57e42fe2",
+        "text": "132643291\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "result": 132643291
+    },
+    {
+      "id": "wfo-sha",
+      "command": "sha256sum dist/taxonomy/wfo_plantlist_2026-06.zip",
+      "startedUtc": "2026-12-12T12:54:01Z",
+      "finishedUtc": "2026-12-12T12:54:01Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 106,
+        "sha256": "14f075f711c31448b9d19d07fe200e46ad12cbdd99fb07e7028e282a1c961683",
+        "text": "75f1ad1f371978c9e46f3044152c07ed276fe57be9fb9a15b3621b19cf231987  dist/taxonomy/wfo_plantlist_2026-06.zip\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "result": "75f1ad1f371978c9e46f3044152c07ed276fe57be9fb9a15b3621b19cf231987"
+    },
+    {
+      "id": "wfo-md5",
+      "command": "md5sum dist/taxonomy/wfo_plantlist_2026-06.zip",
+      "startedUtc": "2026-12-12T12:54:01Z",
+      "finishedUtc": "2026-12-12T12:54:01Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 74,
+        "sha256": "aa5a5242ec054bef1be886680d1deefd781466898a42c47da6489af5e367bc8c",
+        "text": "02f989b01b8eb142ec5934bd634b3876  dist/taxonomy/wfo_plantlist_2026-06.zip\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "result": "02f989b01b8eb142ec5934bd634b3876"
+    },
+    {
+      "id": "taxonomy-build",
+      "command": "npm --prefix packages/taxonomy run build",
+      "startedUtc": "2026-12-12T12:54:01Z",
+      "finishedUtc": "2026-12-12T12:54:01Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 33,
+        "sha256": "34fc8f532e8455212c5eeba2f44af8dd0d5a13e2138025e81ecd8272dd2f48fa"
+      },
+      "stderr": {
+        "bytes": 150,
+        "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829"
+      },
+      "result": "Private compiled metadata output produced."
+    },
+    {
+      "id": "taxonomy-tests",
+      "command": "node --test packages/taxonomy/tests/*.test.mjs tests/evidence/tickets/TAX-002/wfo-history-bridge.test.mjs scripts/taxonomy/tests/catalog-source.test.mjs scripts/v2-boundaries/tests/taxonomy-metadata.test.mts",
+      "startedUtc": "2026-12-12T12:54:01Z",
+      "finishedUtc": "2026-12-12T12:54:38Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 48326,
+        "sha256": "5513a451bbed4e2dcb8f63e1613f81d889033005881ee36020562a2352c28e7f"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "passed": 729,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "id": "taxonomy-metadata",
+      "command": "node scripts/v2-boundaries/taxonomy-metadata.mts",
+      "startedUtc": "2026-12-12T12:54:38Z",
+      "finishedUtc": "2026-12-12T12:54:39Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 221442,
+        "sha256": "8e76d5ef3073daad00688ca03d7840c23e7216a25a6bc24645fb4fe29ecddb57"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": "Resolved approved metadata graph with no renderer/geometry or app edges."
+    },
+    {
+      "id": "taxonomy-python",
+      "command": "python3 -B -m unittest discover -s tests/taxonomy -p 'test_*.py'",
+      "startedUtc": "2026-12-12T12:54:39Z",
+      "finishedUtc": "2026-12-12T12:54:40Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "stderr": {
+        "bytes": 133,
+        "sha256": "f5cf371dce4769ea720c953b9190a0f3112f550f8c28f24ca786d61b87149f8b",
+        "text": "..................................\n----------------------------------------------------------------------\nRan 34 tests in 0.159s\n\nOK\n"
+      },
+      "result": {
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "taxonomy-acceptance",
+      "command": "node --test tests/evidence/tickets/TAX-001/acceptance.test.mjs",
+      "startedUtc": "2026-12-12T12:54:53Z",
+      "finishedUtc": "2026-12-12T12:54:56Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 688,
+        "sha256": "e1deb3bf43353228090fe6b0d5817baf8be1396a87cdb65e32859f5c219c2238"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "passed": 5,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "id": "catalog-export",
+      "command": "node --import tsx scripts/export-flower-catalog.ts",
+      "startedUtc": "2026-12-12T12:54:40Z",
+      "finishedUtc": "2026-12-12T12:54:40Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": "Ignored legacy input derived from public V1 metadata."
+    },
+    {
+      "id": "catalog-authored",
+      "command": "node --import tsx scripts/export-flower-catalog.ts --authored-entrypoints",
+      "startedUtc": "2026-12-12T12:54:40Z",
+      "finishedUtc": "2026-12-12T12:54:41Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": "87 unique authored paths, not specimen IDs."
+    },
+    {
+      "id": "catalog-check-authored",
+      "command": "node --import tsx scripts/export-flower-catalog.ts --check-authored-module",
+      "startedUtc": "2026-12-12T12:54:41Z",
+      "finishedUtc": "2026-12-12T12:54:42Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": "Checked canonical authored module bytes unchanged."
+    },
+    {
+      "id": "wfo-map",
+      "command": "python3 -B scripts/flower_inventory.py --mapping-report",
+      "startedUtc": "2026-12-12T12:54:42Z",
+      "finishedUtc": "2026-12-12T12:55:10Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 204,
+        "sha256": "b688204dcb5c2f6a6ec8c9e979c208f9734d5bc8cfd59831abb9d10b070d6551",
+        "text": "{\"inventoryTaxa\": 396788, \"ranks\": {\"form\": 679, \"prole\": 1, \"species\": 347476, \"subform\": 1, \"subspecies\": 25475, \"subvariety\": 9, \"variety\": 23147}, \"familyHeadings\": 430, \"matchedAuthoredStudies\": 83}\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "result": "Exact canonical Markdown and audit bytes verified; ignored mapping report generated."
+    },
+    {
+      "id": "wfo-target",
+      "command": "python3 -B scripts/flower_inventory.py --target-index",
+      "startedUtc": "2026-12-12T12:55:10Z",
+      "finishedUtc": "2026-12-12T12:55:38Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 204,
+        "sha256": "b688204dcb5c2f6a6ec8c9e979c208f9734d5bc8cfd59831abb9d10b070d6551",
+        "text": "{\"inventoryTaxa\": 396788, \"ranks\": {\"form\": 679, \"prole\": 1, \"species\": 347476, \"subform\": 1, \"subspecies\": 25475, \"subvariety\": 9, \"variety\": 23147}, \"familyHeadings\": 430, \"matchedAuthoredStudies\": 83}\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "result": "Exact canonical Markdown and audit bytes verified; ignored target-only index generated."
+    },
+    {
+      "id": "wfo-parity",
+      "command": "LC_TAX003_TARGET_INDEX=dist/taxonomy/wfo-target-index.json LC_TAX003_WFO_CANDIDATES=dist/taxonomy/wfo-mapping-candidates.json node --test tests/evidence/tickets/TAX-003/real-target-parity.test.mjs",
+      "startedUtc": "2026-12-12T12:55:38Z",
+      "finishedUtc": "2026-12-12T12:55:41Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 248,
+        "sha256": "ac7f20bebee644f09a8b7746d30bdbeaa4620be3a80be3b2765597789004430e",
+        "text": "✔ actual WFO target membership agrees row-for-row with canonical Markdown and does not imply authorship or release (2313.183235ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2437.89121\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "result": {
+        "reader": "source",
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "id": "wfo-parity-emitted",
+      "command": "LC_TAXONOMY_EMITTED=1 LC_TAX003_TARGET_INDEX=dist/taxonomy/wfo-target-index.json LC_TAX003_WFO_CANDIDATES=dist/taxonomy/wfo-mapping-candidates.json node --test tests/evidence/tickets/TAX-003/real-target-parity.test.mjs",
+      "startedUtc": "2026-12-12T12:55:41Z",
+      "finishedUtc": "2026-12-12T12:55:43Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 249,
+        "sha256": "1dc656f144dfc05a10d1fa9bf80e78e685182808469616e06a346b5ab16985c5",
+        "text": "✔ actual WFO target membership agrees row-for-row with canonical Markdown and does not imply authorship or release (2370.712493ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2665.711238\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "result": {
+        "reader": "compiled",
+        "passed": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "id": "tracked-taxonomy-no-mutations",
+      "command": "git diff --exit-code -- docs/FLOWERS.md data/taxonomy packages/taxonomy scripts/export-flower-catalog.ts scripts/flower_inventory.py tests/taxonomy tests/evidence/tickets/TAX-001 tests/evidence/tickets/TAX-002 tests/evidence/tickets/TAX-003",
+      "startedUtc": "2026-12-12T12:55:43Z",
+      "finishedUtc": "2026-12-12T12:55:43Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": "Pinned tracked taxonomy outputs and inputs unchanged."
+    }
+  ],
+  "sourceDataset": {
+    "authority": "World Flora Online Consortium",
+    "publisher": "Zenodo",
+    "attribution": "World Flora Online Consortium. World Flora Online Plant List June 2026. Zenodo. DOI 10.5281/zenodo.20782718 (CC0-1.0 for the pinned WFO dataset only). Attribution is from the existing TAX-002 publisher record, not a grant for other inputs.",
+    "title": "World Flora Online Plant List June 2026",
+    "version": "2026-06",
+    "record": "https://zenodo.org/records/20782718",
+    "doi": "10.5281/zenodo.20782718",
+    "license": "CC0-1.0",
+    "archive": "wfo_plantlist_2026-06.zip",
+    "url": "https://zenodo.org/api/records/20782718/files/wfo_plantlist_2026-06.zip/content",
+    "bytes": 132643291,
+    "md5": "02f989b01b8eb142ec5934bd634b3876",
+    "angiospermRoot": "wfo-9949999999",
+    "externalRoots": {
+      "wfo-9971000003": "wfo-4100001250"
+    },
+    "externalRootEvidence": "https://www.worldfloraonline.org/taxon/wfo-9971000003",
+    "externalRootNote": "The archive omits the nomenclatural Code record above kingdom Plantae. Only this explicitly verified boundary is permitted.",
+    "archiveSha256": "75f1ad1f371978c9e46f3044152c07ed276fe57be9fb9a15b3621b19cf231987",
+    "localDisposition": "Exact public archive found in the existing authorized TAX-002 cache and replayed. No download required, no source tables or derived ignored outputs committed.",
+    "provenanceLimit": "Archive-level attribution checked against the pinned public source and archive fingerprint. Completeness of attribution and rights for other inputs, artwork, definitions, references and derivatives is unresolved."
+  },
+  "metadataImportAudit": {
+    "status": "allow",
+    "resolution": "complete",
+    "compilerApiVersion": "6.0.3",
+    "importEdges": [
+      {
+        "from": "packages/taxonomy/src/catalog.ts",
+        "to": "packages/taxonomy/src/generated/authored-catalog.ts",
+        "specifier": "./generated/authored-catalog.js",
+        "typeOnly": false
+      },
+      {
+        "from": "packages/taxonomy/src/catalog.ts",
+        "to": "packages/taxonomy/src/generated/authored-catalog.ts",
+        "specifier": "./generated/authored-catalog.js",
+        "typeOnly": true
+      },
+      {
+        "from": "packages/taxonomy/src/catalog-views.ts",
+        "to": "packages/taxonomy/src/catalog.ts",
+        "specifier": "./catalog.js",
+        "typeOnly": false
+      },
+      {
+        "from": "packages/taxonomy/src/catalog-views.ts",
+        "to": "packages/taxonomy/src/index.ts",
+        "specifier": "./index.js",
+        "typeOnly": false
+      }
+    ],
+    "resolvedDeclarationReferences": 1112,
+    "violations": [],
+    "problems": []
+  },
+  "recomputedInventory": {
+    "inventoryTaxa": 396788,
+    "ranks": {
+      "form": 679,
+      "prole": 1,
+      "species": 347476,
+      "subform": 1,
+      "subspecies": 25475,
+      "subvariety": 9,
+      "variety": 23147
+    },
+    "familyHeadings": 430,
+    "matchedAuthoredStudies": 83
+  },
+  "status": {
+    "targetMembershipCount": 396788,
+    "membershipSha256": "4bf5cf610a2f94b6dca3d0a6ef7ee22d5cfcedd281e849d406aa710f2f69c728",
+    "authoredV1MetadataLocatorCount": 87,
+    "verifiedLcIdentityBindingCount": 0,
+    "verifiedReleasedArtifactsInThisCatalog": 0,
+    "distinction": "A source-qualified target, an authored V1 study locator and an approved released artifact are different. Both unskipped real-parity tests assert all accepted rows, zero identity bindings and an empty real release projection. No V2 flower migration or coverage count follows."
+  },
+  "historicalMappings": {
+    "candidateStatusCounts": {
+      "accepted-name-candidate": 71,
+      "conflicting-candidates": 11,
+      "mixed-name-candidate": 3,
+      "unresolved": 2
+    },
+    "candidateEdges": 102,
+    "distinctCandidateTaxonIdsInTargets": 97,
+    "historicalCatalogAnnotationMatches": 83,
+    "annotationLimit": "Legacy exact-name Markdown annotations are not reviewed identity bindings.",
+    "examplesFromReplay": {
+      "lily": {
+        "status": "unresolved",
+        "candidateTaxonIds": [],
+        "identityAssertion": null
+      },
+      "rose": {
+        "status": "unresolved",
+        "candidateTaxonIds": [],
+        "identityAssertion": null
+      },
+      "tuberose": {
+        "status": "accepted-name-candidate",
+        "candidateTaxonIds": ["wfo-0001425429"],
+        "identityAssertion": null
+      },
+      "zinnia": {
+        "status": "conflicting-candidates",
+        "candidateTaxonIds": ["wfo-0000058494", "wfo-0000114531"],
+        "identityAssertion": null
+      }
+    },
+    "crossAuthorityLimit": "Preserve the Tuberose treatments: WFO 2026-06 Agave amica including the archived Polianthes tuberosa synonym relation; the dated POWO and Catalogue of Life records treat the names differently. TAX-002 retains separate GBIF Backbone and CoL-displayed evidence. No new external treatment lookup or selection, universal synonymy or slug-derived identity was asserted."
+  },
+  "ignoredOutputDigests": {
+    "dist/taxonomy/catalog.json": {
+      "bytes": 11404,
+      "sha256": "cd114a063420608ebbd891a912b61982b6e23f464cde97f64fb22ea0ba539cbb"
+    },
+    "dist/taxonomy/authored-entrypoints.json": {
+      "bytes": 23043,
+      "sha256": "699c9e7b84536b5cf975cb2009f5aa2913ddcc837ff101b523564477ce28805e"
+    },
+    "dist/taxonomy/wfo-mapping-candidates.json": {
+      "bytes": 60940,
+      "sha256": "470e8ab2713a3f6964d7ef7085b8a589f7d553aa2f5f2062e31508bdd6e50457"
+    },
+    "dist/taxonomy/wfo-target-index.json": {
+      "bytes": 18327028,
+      "sha256": "fb101fd966d921021b654abfdf464ce1d191bbbc8041139191c706af92dec33f"
+    }
+  },
+  "references": [
+    {
+      "path": "data/taxonomy/source.json",
+      "gitBlob": "405120e1d1394bed80a02c44cf5227e13cea3d84",
+      "sha256": "52109d9d5fce352652fce1a12ab2ce7cd7dd35fd7844511285c1c14722a56776"
+    },
+    {
+      "path": "data/taxonomy/inventory.json",
+      "gitBlob": "63f22290513e5460330f4f7474e0d5056abb8a79",
+      "sha256": "a2570f4f73560e6eb400a759815091af13235a9cc141c349917fd3b987991e9c"
+    },
+    {
+      "path": "docs/FLOWERS.md",
+      "gitBlob": "f85105b5bf315332d8689d78aae21305a5243109",
+      "sha256": "bc6de815e0f3e4c30e78dbccd400ece0b6259528b04a10c69997ee82b94ec9be"
+    },
+    {
+      "path": "lib/flowers/catalog.ts",
+      "gitBlob": "a8a2a8de3b6a3641eb74bdc9782f176b0c450608",
+      "sha256": "fa218dc7d9dc892948f4f0538102d2ac4009c1048b61f71abfb7a956c4ecacc2"
+    },
+    {
+      "path": "scripts/export-flower-catalog.ts",
+      "gitBlob": "f4e261ea0fe3c71ba7c67c27dfd8b736e4870190",
+      "sha256": "a8ed853ed5e5124caa07fa7d29f3df5d9c6ee0aed50b00c55d0e1b885dd2d4cd"
+    },
+    {
+      "path": "scripts/flower_inventory.py",
+      "gitBlob": "1309ab815f067326e473c251248a3905b062fb87",
+      "sha256": "7e100f8e0a76e69986c1afaf9163ac641df21f36e986cc9319e90cecb6f32b95"
+    },
+    {
+      "path": "packages/taxonomy/package.json",
+      "gitBlob": "ad6b86ef33c73b635533b60a8bd45aa7d2871fd4",
+      "sha256": "2d9014f6b54962de66155578c9a071bce50b05669affa42bde4f25f5bb350d14"
+    },
+    {
+      "path": "packages/taxonomy/src/index.ts",
+      "gitBlob": "9f253375d5a05c6e1ecd0b42fcbfd9cee9609021",
+      "sha256": "c9e8b130d111a98c8ce16b4c63d059bf1c6c0a6f25cc79a98b0db6a45e1e44a2"
+    },
+    {
+      "path": "packages/taxonomy/src/catalog.ts",
+      "gitBlob": "923d11521cd12a3d73270dd7d8f970502be70f28",
+      "sha256": "e872cfe6dc3c1ca248674b6057f6076591748714244b6c1a93a71f8a3e523405"
+    },
+    {
+      "path": "packages/taxonomy/src/catalog-views.ts",
+      "gitBlob": "55bd0838e624c43f63dc847b9f46d0cc9f5d6245",
+      "sha256": "ffb882d8886598ef8d7a9114c49801819c37c7bfcd3312553770b9e391b1dda2"
+    },
+    {
+      "path": "packages/taxonomy/src/generated/authored-catalog.ts",
+      "gitBlob": "acce5b83602d05d98bfd55cac8f081a5618ca3c4",
+      "sha256": "97636a9ae36bdc317578fa5ac3f7a6f7d42dc638ab767612cd4e3b8db755a9f1"
+    },
+    {
+      "path": "scripts/v2-boundaries/taxonomy-metadata.mts",
+      "gitBlob": "32664ea619d9d5f24192b38b21c7f66ad73e37c2",
+      "sha256": "b3f356fcbdf7f06d0209b639e03173ad1b66ebd9be9f3a917246a5e399c0c6a3"
+    },
+    {
+      "path": "scripts/v2-boundaries/tests/taxonomy-metadata.test.mts",
+      "gitBlob": "829a13261ec59e045a4123891c8165246781c843",
+      "sha256": "3bf968c946a81e609b3147c1ed814c816eac3715c952b2767e46d3e41264b532"
+    },
+    {
+      "path": "tests/evidence/tickets/TAX-001/acceptance.test.mjs",
+      "gitBlob": "a81d3df3fe042710d4638078e6093be622cc5db8",
+      "sha256": "3fe89b5bf1b5ce2a2bf90d085f4d39e255181dffbbfce666208a16d9eaab56df"
+    },
+    {
+      "path": "tests/evidence/tickets/TAX-001/identity-schema-check.json",
+      "gitBlob": "fe6c508138092fe08d132e7f228da26897d087ce",
+      "sha256": "4545a5080159630a2964c3f8254585320e221466caa6d5e5f6387a8ef647c8c1"
+    },
+    {
+      "path": "tests/evidence/tickets/TAX-001/provenance-review.json",
+      "gitBlob": "b542591973e8a734c815263027558ed810d83d83",
+      "sha256": "f41caf1ec31bb08bb82c518d59bf0dd431853e004df8ecd56f443cca3f3fb1c0"
+    },
+    {
+      "path": "tests/evidence/tickets/TAX-002/wfo-source-verification.json",
+      "gitBlob": "bca86d14d7be302df34d9402fd7bdc495d43e411",
+      "sha256": "e87ad902f1fda663e4bc22f177b3b36cc1f241dd597eae71577ba681ee292785"
+    },
+    {
+      "path": "tests/evidence/tickets/TAX-002/inventory-reproduction.json",
+      "gitBlob": "61d8f824edbc00e377c25f0872fd5d3d9458f3d1",
+      "sha256": "9f6a3e91b34b1504df894dc273c2013f7c8df36e97d33b06e5e40b2b86c98dd1"
+    },
+    {
+      "path": "tests/evidence/tickets/TAX-002/mapping-conflicts.json",
+      "gitBlob": "84382a8042b5d2ff2270a5c4691ec8d7ccab2f36",
+      "sha256": "ae52ce4f42aed5ff642521b978c4276d4ba737792a1ef77510282d8a9bb63f98"
+    },
+    {
+      "path": "tests/evidence/tickets/TAX-002/identity-bridge-verification.json",
+      "gitBlob": "d3a7a2da15aa88cf5cd0ef687aef1faa04675b6d",
+      "sha256": "0701c9be76f4d7acced59f483a00a4f76adf9446ff2037fb259779d045daa52b"
+    },
+    {
+      "path": "tests/evidence/tickets/TAX-003/slug-reconciliation.json",
+      "gitBlob": "76411b48750dd937ae63fa3ba641b09889dcbdf3",
+      "sha256": "70553c220e45cc8422f0670add963f09bf7a9d0c46aa23e54bec56624614d2a9"
+    },
+    {
+      "path": "tests/evidence/tickets/TAX-003/catalog-status-matrix.json",
+      "gitBlob": "4930ad007fe786faff76240e18e77ee5fb4ee553",
+      "sha256": "f52dbae712101b35f9c9538b689ba695f2ecf1a9a6e3903092f78f643d1ff3bb"
+    },
+    {
+      "path": "tests/evidence/tickets/TAX-003/import-boundary-report.json",
+      "gitBlob": "d186ea06dc19bb05d00d38d1ec6e60986cdd886d",
+      "sha256": "247f849bec202c0b7e29e3b92b280bf69de09d8758947987baa18f8a93d7bd9e"
+    },
+    {
+      "path": "tests/evidence/tickets/TAX-003/real-target-parity.test.mjs",
+      "gitBlob": "49aeb8cfc1cf1ae9ad978ae94525fd2aa616bbbb",
+      "sha256": "abbaa2e44e450fe2e32c7d3c9f1e4b43c638a72b83e39cc66340460dec8d9736"
+    }
+  ]
+}

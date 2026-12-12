@@ -18,6 +18,7 @@ const compiler =
   join(root, "packages/core/node_modules/@typescript/native/bin/tsc");
 const off = mkdtempSync(join(tmpdir(), "lc-nominal-proof-"));
 const node = process.execPath;
+const pythonExecutable = process.env.LC_BUNDLED_SYNTHETIC_PYTHON ?? "python3";
 
 function run(program, args, env) {
   const r = spawnSync(program, args, {
@@ -101,7 +102,7 @@ try {
     );
   }
   const python = JSON.parse(
-    run("python3", [
+    run(pythonExecutable, [
       "-B",
       join(here, "oracle.py"),
       join(a.dest, "fixture.scene.json"),

@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const moduleUrl = process.env.LC_BUNDLED_SYNTHETIC_MODULE;
+const pythonExecutable = process.env.LC_BUNDLED_SYNTHETIC_PYTHON ?? "python3";
 assert.ok(moduleUrl, "Pass the fresh strict compiler's absolute module URL");
 const preview = await import(moduleUrl);
 const fixtureFile = new URL("fresh-wedge.json", import.meta.url);
@@ -348,7 +349,7 @@ test("canonical descriptor length uses the same escaped UTF-16 limit for writers
       error("schema"),
     );
     const witness = spawnSync(
-      "python3",
+      pythonExecutable,
       [
         "-B",
         "-c",
@@ -364,6 +365,7 @@ test("canonical descriptor length uses the same escaped UTF-16 limit for writers
       ],
       { input: valid.descriptorJson, encoding: "utf8" },
     );
+    if (witness.error) throw witness.error;
     assert.equal(witness.status, 0, witness.stderr);
     assert.deepEqual(JSON.parse(witness.stdout), {
       codeUnits: 16_384,
@@ -388,11 +390,13 @@ test("independent Python fixture rejects rehashed negative zero and wrong JSON p
     const run = (json, bytes) => {
       writeFileSync(jsonPath, json);
       writeFileSync(bytesPath, bytes);
-      return spawnSync(
-        "python3",
+      const witness = spawnSync(
+        pythonExecutable,
         ["-B", oracle, jsonPath, bytesPath, authorPath],
         { encoding: "utf8" },
       );
+      if (witness.error) throw witness.error;
+      return witness;
     };
     writeFileSync(authorPath, fixture);
     const original = await write();

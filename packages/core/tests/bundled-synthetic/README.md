@@ -46,6 +46,18 @@ After the pinned workspace is installed:
 node packages/core/tests/bundled-synthetic/verify.mjs
 ```
 
+The verifier and its nested tests use `python3` by default. If it resolves to
+the Microsoft Store alias on Windows, set `LC_BUNDLED_SYNTHETIC_PYTHON` to the
+path of an installed Python 3 executable in your current PowerShell session:
+
+```powershell
+$env:LC_BUNDLED_SYNTHETIC_PYTHON = 'C:\path to Python\python.exe'
+node packages/core/tests/bundled-synthetic/verify.mjs
+```
+
+Supply only the executable path, not a command line or extra arguments. The
+Python witness is required; a launch or verification error fails the run.
+
 The verifier uses the actual private core TypeScript 7.0.2 configurations with
 no browser, renderer or Node ambient types, runs the emitted module in Node
 and a fresh strict emitted declaration consumer, then checks the definition against landed CORE-001 `defineEvaluation` in tests

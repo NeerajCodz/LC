@@ -1,0 +1,220 @@
+{
+  "status": "verified-on-the-pinned-synthetic-fixture",
+  "mode": "live-emitted-node-python",
+  "combinedReplaySha256": "a75e365d5dfcd27d4cd8b0389fd6d4aa6129c9aaf94e2a1c44ebc7ca309649fd",
+  "replayInputFiles": [
+    {
+      "path": "tests/evidence/tickets/CORE-002/fixtures/build_fan.py",
+      "sha256": "355b146c6a54685ad40bf2a7afaa9465af181f7b4e077e1976bc98b92c17f44c"
+    },
+    {
+      "path": "tests/evidence/tickets/CORE-002/invalid-cases.json",
+      "sha256": "daae7ad03f26b454f68651cd75a1747b772286e399daca00b0f37b872016b2db"
+    },
+    {
+      "path": "tests/evidence/tickets/CORE-002/verify.mjs",
+      "sha256": "c8a0c44382afe23cc3b6088538596772086105474e2a4ec057b7ac28933ec935"
+    }
+  ],
+  "sources": {
+    "node": "v24.24.0",
+    "python": "3.12.16",
+    "files": [
+      {
+        "path": "packages/core/src/index.ts",
+        "sha256": "8bd99a4e3f5ee384ffedfd84df3ce026dbc5efea86cda0c884a23dac51f9619c"
+      },
+      {
+        "path": "packages/core/src/authored-scene/index.ts",
+        "sha256": "ed9ccf1797ca6c857ef4d514ae3f4a591610b14f5d86e255ad0ddda231c4daf4"
+      },
+      {
+        "path": "packages/core/test/authored-scene.test.mjs",
+        "sha256": "af6ec3f63eaf61dc29fbb14cf6eab7c7a860bf897bf1f474c5cf20c4a11c8ff7"
+      },
+      {
+        "path": "packages/core/tests/authored_scene/reader.py",
+        "sha256": "d031bb83dcc4b1190999a5a51a685184133b36b935dbbdabb19046a4115107f7"
+      },
+      {
+        "path": "packages/core/tests/authored_scene/test_reader.py",
+        "sha256": "c2ade752c1573f0f1e302ccd422280c7a6372d201434670d5b616a4f8876f48b"
+      }
+    ]
+  },
+  "commands": {
+    "fixture": "python3 -IB tests/evidence/tickets/CORE-002/fixtures/build_fan.py",
+    "typecheck": "tsc -p packages/core/tsconfig.test.json",
+    "build": "tsc -p packages/core/tsconfig.json",
+    "node": "node --test packages/core/test/*.test.mjs",
+    "python": "python3 -IB -m unittest discover -s packages/core/tests/authored_scene -p 'test_*.py'",
+    "crossLanguage": "node tests/evidence/tickets/CORE-002/verify.mjs",
+    "consumer": "node --test examples/workspace-consumer/test/*.test.mjs",
+    "boundaries": "node scripts/v2-boundaries/cli.mts . scripts/v2-workspace/boundary-manifest.json with resolve-only and policy modes"
+  },
+  "builds": [
+    {
+      "tool": "TypeScript 7.0.2",
+      "typecheck": "pass",
+      "emission": "pass",
+      "nodePassed": 119,
+      "nodeFailed": 0,
+      "nodeSkipped": 0,
+      "consumerPassed": 3,
+      "consumerFailed": 0,
+      "consumerSkipped": 0
+    },
+    {
+      "tool": "TypeScript 6.0.3",
+      "typecheck": "pass",
+      "emission": "pass",
+      "nodePassed": 119,
+      "nodeFailed": 0,
+      "nodeSkipped": 0,
+      "consumerPassed": 3,
+      "consumerFailed": 0,
+      "consumerSkipped": 0
+    }
+  ],
+  "pythonPassed": 45,
+  "reproducibility": {
+    "independentlyGeneratedGoldenFiles": 4,
+    "byteIdenticalLiveReplays": 3,
+    "typescript6And7JavaScriptByteIdentical": true,
+    "typescriptDeclarationDifference": "Optional getVertex deltaPosition field order only",
+    "missingPythonFailsClosed": true
+  },
+  "fixtures": [
+    {
+      "schemaVersion": 1,
+      "definitionId": "study/fan",
+      "organIds": ["fan", "stem"],
+      "instanceIds": ["left", "right"],
+      "meshIds": ["blade", "stalk"],
+      "materialIds": ["coral", "green"],
+      "vertexCount": 9,
+      "indexCount": 15,
+      "lengthUnit": "m",
+      "coordinateFrame": "RH_Y_UP_Z_FRONT",
+      "bufferSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9"
+    },
+    {
+      "schemaVersion": 2,
+      "definitionId": "study/fan",
+      "organIds": ["fan", "stem"],
+      "instanceIds": ["left", "right"],
+      "meshIds": ["blade", "stalk"],
+      "materialIds": ["coral", "green"],
+      "vertexCount": 9,
+      "indexCount": 15,
+      "lengthUnit": "m",
+      "coordinateFrame": "RH_Y_UP_Z_FRONT",
+      "bufferSha256": "95bc7291b7e63438ab1f2908603256f75f64346a2854e9a39d2448037e8b3b22"
+    }
+  ],
+  "representativeTransform": {
+    "sourceFace": [0, 1, 2],
+    "localFace": [0, 2, 1],
+    "localNormal": [0, 0, 1],
+    "localTangent": [-1, 0, 0, -1],
+    "selectedShapeWeights": [0.25, 0.75],
+    "selectedWorldPositions": [
+      [-0.31640625, 0.3125, 0],
+      [0.32421875, 0.3125, 0]
+    ],
+    "nodeDecodedAccessorAgrees": true
+  },
+  "migration": {
+    "from": 1,
+    "to": 2,
+    "supportedOutputMatchesIndependentGolden": true,
+    "sourceBytes": 666,
+    "targetBytes": 696,
+    "retainedAttributeBytes": 636,
+    "pythonReadActualNodeOutput": true,
+    "unsupportedWithoutOutput": [
+      {
+        "path": "$.legacyFields.phaseCoefficient",
+        "code": "ambiguous-time"
+      },
+      {
+        "path": "$.instances[0].timeMs",
+        "code": "lossy-time"
+      }
+    ]
+  },
+  "scope": "New original authored-scene profiles only. No historical source reconstruction, production engine, QA-M1 or release claim.",
+  "boundaries": {
+    "resolve": "resolved",
+    "policy": "allow"
+  },
+  "acceptedGenericSemantics": {
+    "namespace": "study/alternate-declarative-namespace",
+    "extraDependency": {
+      "id": "study/supplemental-grid",
+      "version": "2.1"
+    },
+    "headAnchorX": 1e-12,
+    "bothMigratedAndReadBack": true
+  },
+  "outputBudget": {
+    "units": "UTF-16 code units",
+    "declaredLimit": 65536,
+    "validSourceAboveTargetBudget": {
+      "sourceUnits": 64583,
+      "targetUnits": 66199
+    },
+    "exactLimit": {
+      "sourceUnits": 63976,
+      "targetUnits": 65536,
+      "targetUtf8Bytes": 67080,
+      "bothReadBack": true
+    },
+    "oneUnitOver": {
+      "sourceUnits": 63977,
+      "targetUnits": 65537
+    },
+    "refusedWithoutOutput": [
+      {
+        "path": "$",
+        "code": "output-budget"
+      }
+    ]
+  },
+  "localEndpointControl": {
+    "acceptedScale": -0.2,
+    "rejectedScale": -0.1,
+    "directCross": 0,
+    "decodedCross": 8.673617379884035e-19,
+    "decodedV1AndV2Endpoints": [
+      [0.1, 0, 1],
+      [0.08750000000000001, 0.0625, 1],
+      [0.075, 0.125, 1]
+    ],
+    "actualMigratedOutputReadInPython": true
+  },
+  "recordBounds": [
+    {
+      "collection": "instanceIds",
+      "maxAccepted": 256
+    },
+    {
+      "collection": "materialIds",
+      "maxAccepted": 256
+    },
+    {
+      "collection": "organIds",
+      "maxAccepted": 256
+    }
+  ],
+  "tangentControl": {
+    "toleratedSourceDot": 9.999999974752427e-7,
+    "rejectedLocalDot": 9.999999924752427e-5,
+    "tolerance": 1e-5
+  },
+  "binarySpanControl": {
+    "cap": 16777216,
+    "shortActualPayload": 666,
+    "excessDeclaredBytes": 6
+  }
+}

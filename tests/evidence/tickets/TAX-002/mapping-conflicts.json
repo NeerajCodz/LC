@@ -1,0 +1,305 @@
+{
+  "actualCandidateExamples": {
+    "lily": "Unresolved; no exact accepted-name or synonym candidate was emitted.",
+    "rose": "Unresolved; no exact accepted-name or synonym candidate was emitted.",
+    "tuberose": "The WFO 2026-06 exact accepted-name candidate is wfo-0001425429; no specimen identity or external treatment selection follows."
+  },
+  "baseRevision": "6fc85e7c68ed5a3bfacbd8080b21083e46cb3e43",
+  "candidateEdges": 102,
+  "candidateReportSha256": "470e8ab2713a3f6964d7ef7085b8a589f7d553aa2f5f2062e31508bdd6e50457",
+  "counts": {
+    "accepted-name-candidate": 71,
+    "conflicting-candidates": 11,
+    "mixed-name-candidate": 3,
+    "unresolved": 2
+  },
+  "datedCrossAuthorityComparison": {
+    "cases": [
+      {
+        "additionalVerifiedWfoArchiveRelations": [
+          {
+            "acceptedNameId": "wfo-0001425429",
+            "acceptedScientificName": "Agave amica",
+            "acceptedTaxonId": "wfo-0001425429",
+            "accordingToId": null,
+            "kind": "synonym table relation",
+            "scope": "Independently checked exact archive relation, separate from the current catalog-string candidate list. The earlier frozen dossier witness did not inspect these archive synonym rows.",
+            "sourceAuthorship": "L.",
+            "sourceNameId": "wfo-0000727127",
+            "sourceReferenceId": "4232524",
+            "sourceScientificName": "Polianthes tuberosa",
+            "synonymRowId": "wfo-0000727127-2026-06",
+            "version": "2026-06"
+          }
+        ],
+        "freshSources": [
+          {
+            "acceptedName": "Polianthes tuberosa L.",
+            "authority": "Plants of the World Online, Royal Botanic Gardens, Kew",
+            "citationYear": 2026,
+            "listedSynonym": "Agave amica (Medik.) Thiede & Govaerts",
+            "servingRelease": null,
+            "sourceRecordId": "urn:lsid:ipni.org:names:318009-2",
+            "sourceSynonymKind": "homotypic",
+            "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:318009-2",
+            "versionMeaning": "2026 is IPNI/WCVP citation year, not a verified serving release."
+          },
+          {
+            "acceptedName": "Agave amica (Medik.) Thiede & Govaerts",
+            "acceptedRecordLastInterpreted": "2023-08-22T23:17:56.056+00:00",
+            "acceptedRecordStatus": "ACCEPTED",
+            "acceptedRecordUrl": "https://api.gbif.org/v1/species/10868891",
+            "acceptedUsageKey": 10868891,
+            "accessSurface": "GBIF legacy v1 species API",
+            "authority": "GBIF Backbone Taxonomy, GBIF Secretariat (2023)",
+            "datasetDoi": "10.15468/39omei",
+            "datasetKey": "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+            "datasetUrl": "https://api.gbif.org/v1/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+            "matchName": "Polianthes tuberosa L.",
+            "matchStatus": "SYNONYM",
+            "matchUrl": "https://api.gbif.org/v1/species/match?name=Polianthes+tuberosa",
+            "matchUsageKey": 2775487,
+            "versionMeaning": "The interpretation timestamp is metadata for the served numeric record, not a release timestamp."
+          },
+          {
+            "acceptedName": "Polianthes tuberosa L.",
+            "authority": "Catalogue of Life",
+            "gbifDisplaySource": "Catalogue of Life",
+            "gbifDisplayUrl": "https://www.gbif.org/taxon/4KXR4",
+            "gbifDisplayedRelease": null,
+            "listedSynonym": "Agave amica (Medik.) Thiede & Govaerts",
+            "publisherChecklistBankId": 317037,
+            "publisherDoi": "10.48580/dgzzc",
+            "publisherEdition": "2026-11-20 XR",
+            "publisherIssued": "2026-11-20",
+            "publisherRecordUrl": "https://www.catalogueoflife.org/data/taxon/4KXR4",
+            "sourceRecordId": "4KXR4",
+            "versionMeaning": "Version is from the separately observed Catalogue of Life publisher page; the exact GBIF-displayed build is not established."
+          }
+        ],
+        "history": {
+          "dossier": "docs/research/tuberose.md",
+          "gitBlob": "49e2379fce6dbc15419ea1d577e25c5df001d09d",
+          "reviewDate": "2026-10-13",
+          "reviewDateMeaning": "The historical dossier calendar date is unzoned.",
+          "scope": "Repository dossier review date, not a POWO release or a new source lookup."
+        },
+        "pinnedWfoCandidateSummary": {
+          "candidates": [
+            {
+              "acceptedName": "Agave amica",
+              "acceptedNameId": "wfo-0001425429",
+              "kind": "accepted-name",
+              "matchedNameId": "wfo-0001425429",
+              "synonym": null,
+              "taxonId": "wfo-0001425429"
+            }
+          ],
+          "status": "accepted-name-candidate",
+          "version": "2026-06"
+        },
+        "reviewLimit": "Retain the source-local records and different accepted-name treatments. Do not merge identifiers, transpose synonym direction, count the CoL display as a second backbone, or choose a specimen identity.",
+        "slug": "tuberose",
+        "stableLcSpecimenId": null,
+        "stableLcSpecimenIdStatus": "not-verified-in-canonical-inputs"
+      },
+      {
+        "additionalVerifiedWfoArchiveRelations": [
+          {
+            "acceptedTaxonId": "wfo-0000131085",
+            "kind": "separately accepted taxon table usage",
+            "scope": "Not either of the two Zinnia elegans exact catalog-string candidates. No choice among authority treatments or specimen identity mapping follows.",
+            "sourceAuthorship": "Cav.",
+            "sourceNameId": "wfo-0000131085",
+            "sourceScientificName": "Zinnia violacea",
+            "version": "2026-06"
+          }
+        ],
+        "freshSources": [
+          {
+            "authority": "Flora of North America",
+            "listedSynonym": "Zinnia elegans Jacq.",
+            "printedPage": 73,
+            "printedVolume": 21,
+            "printedYear": 2006,
+            "publisherCreditsUrl": "https://floranorthamerica.org/w/images/e/ee/Vol_21_credits.pdf#page=3",
+            "publisherTreatmentUrl": "https://floranorthamerica.org/Zinnia_violacea",
+            "sourceRecordId": "efloras:flora_id=1;taxon_id=250067848",
+            "treatmentHeading": "Zinnia violacea Cav.",
+            "url": "https://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=250067848",
+            "versionMeaning": "Printed volume year and page, not a newly released web treatment."
+          },
+          {
+            "acceptedName": "Zinnia elegans Jacq.",
+            "authority": "Plants of the World Online, Royal Botanic Gardens, Kew",
+            "citationYear": 2026,
+            "listedSynonym": "Zinnia violacea Cav.",
+            "servingRelease": null,
+            "sourceNomenclaturalNote": "nom. rej.",
+            "sourceRecordId": "urn:lsid:ipni.org:names:261331-1",
+            "sourceSynonymKind": "heterotypic",
+            "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:261331-1",
+            "versionMeaning": "The cited backbone year is not evidence of the exact serving release."
+          }
+        ],
+        "history": {
+          "dossier": "docs/research/zinnia.md",
+          "gitBlob": "da4e766331c6251518803b5dbf842e4aae366162",
+          "reviewDate": "2026-10-07",
+          "reviewDateMeaning": "The historical dossier calendar date is unzoned.",
+          "scope": "The frozen dossier recorded an index witness and a timed-out full FNA lookup. It remains unchanged."
+        },
+        "pinnedWfoCandidateSummary": {
+          "candidates": [
+            {
+              "acceptedName": "Zinnia elegans",
+              "acceptedNameId": "wfo-0000058494",
+              "kind": "accepted-name",
+              "matchedNameId": "wfo-0000058494",
+              "synonym": null,
+              "taxonId": "wfo-0000058494"
+            },
+            {
+              "acceptedName": "Zinnia elegans",
+              "acceptedNameId": "wfo-0000114531",
+              "kind": "accepted-name",
+              "matchedNameId": "wfo-0000114531",
+              "synonym": null,
+              "taxonId": "wfo-0000114531"
+            }
+          ],
+          "status": "conflicting-candidates",
+          "version": "2026-06"
+        },
+        "reviewLimit": "Historical flora and current Kew presentation name their treatments differently; do not treat either name as identifying the authored specimen or discard one of the two WFO targets.",
+        "slug": "zinnia",
+        "stableLcSpecimenId": null,
+        "stableLcSpecimenIdStatus": "not-verified-in-canonical-inputs"
+      },
+      {
+        "freshSources": [],
+        "history": {
+          "dossier": "docs/research/gerbera.md",
+          "gitBlob": "c765f17e5e883d693201d9bdbee80d38f42a3fef",
+          "historicalReferences": [
+            {
+              "authority": "SANBI",
+              "locator": "https://biodiversityadvisor.sanbi.org/search/detail/afac1092-f841-4455-af69-17853471ee13",
+              "scope": "species description recorded by the dossier"
+            },
+            {
+              "authority": "Flora of China",
+              "locator": "https://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=113481",
+              "scope": "genus-level treatment recorded by the dossier"
+            }
+          ],
+          "reviewDate": "2026-10-07",
+          "reviewDateMeaning": "The historical dossier calendar date is unzoned.",
+          "scope": "Existing historical reference context only; no fresh SANBI or Flora of China lookup in this overlay."
+        },
+        "pinnedWfoCandidateSummary": {
+          "candidates": [
+            {
+              "acceptedName": "Gerbera jamesonii",
+              "acceptedNameId": "wfo-0000007595",
+              "kind": "accepted-name",
+              "matchedNameId": "wfo-0000007595",
+              "synonym": null,
+              "taxonId": "wfo-0000007595"
+            },
+            {
+              "acceptedName": "Gerbera jamesonii",
+              "acceptedNameId": "wfo-0000132042",
+              "kind": "accepted-name",
+              "matchedNameId": "wfo-0000132042",
+              "synonym": null,
+              "taxonId": "wfo-0000132042"
+            }
+          ],
+          "status": "conflicting-candidates",
+          "version": "2026-06"
+        },
+        "reviewLimit": "Retain both exact WFO accepted-name candidates. A genus-level reference is not a species-level adjudication.",
+        "slug": "gerbera",
+        "stableLcSpecimenId": null,
+        "stableLcSpecimenIdStatus": "not-verified-in-canonical-inputs"
+      }
+    ],
+    "identityAudit": {
+      "auditScope": "Examined public pinned source metadata and inventory, current catalog and type list, and tracked TAX-001 code and fixture layout.",
+      "limit": "No persisted authoritative LC identity binding for these cases was verified in the inspected canonical inputs. This is an evidence gap, not proof no ID exists elsewhere. A reviewed stable real-ID bridge and persisted historical WFO migration/reconciliation remain separate acceptance work.",
+      "sources": [
+        {
+          "gitBlob": "405120e1d1394bed80a02c44cf5227e13cea3d84",
+          "path": "data/taxonomy/source.json",
+          "scope": "Dataset metadata, not LC specimen IDs."
+        },
+        {
+          "gitBlob": "63f22290513e5460330f4f7474e0d5056abb8a79",
+          "path": "data/taxonomy/inventory.json",
+          "scope": "Inventory and generated coverage receipt, not an authoritative LC identity register."
+        },
+        {
+          "gitBlob": "a8a2a8de3b6a3641eb74bdc9782f176b0c450608",
+          "path": "lib/flowers/catalog.ts",
+          "scope": "Authored route/catalog slugs and display labels; no verified persisted stable authored ID for these cases."
+        },
+        {
+          "gitBlob": "8e29a5e61c8464cd5ce1cb569683a075f59cc3d0",
+          "path": "lib/flowers/types.ts",
+          "scope": "Route/catalog slug union, not proof of an enduring cross-edition identity."
+        },
+        {
+          "gitBlob": "9f253375d5a05c6e1ecd0b42fcbfd9cee9609021",
+          "path": "packages/taxonomy/src/index.ts",
+          "scope": "Generic identity and history schemas require supplied IDs; implementation does not assign them."
+        },
+        {
+          "gitBlob": "2ddf5fa4c4a111b6aa8825506015753efe9332d3",
+          "path": "packages/taxonomy/tests/fixtures/identity-register.json",
+          "scope": "Test fixture only; not an identity ledger for real specimens."
+        },
+        {
+          "gitBlob": "c8192e27610fa585b57b074001d36d4468547a7f",
+          "path": "packages/taxonomy/tests/fixtures/source-qualified-records.json",
+          "scope": "Explicitly synthetic local IDs; cannot clear an authored identity or be used as one."
+        }
+      ],
+      "status": "not-verified-in-canonical-inputs"
+    },
+    "independentSourceMeaning": [
+      "WFO candidate identifiers and names come from the exact verified June 2026 archive and staged local candidate report.",
+      "Fresh web dates are access dates unless a particular publisher source explicitly displays an edition or issue date.",
+      "Separately presented services and upstream checklist records are not independent corroboration just because multiple URLs display them."
+    ],
+    "kind": "reviewed-source-observations-not-an-identity-migration",
+    "observedDateUtc": "2026-12-12",
+    "releaseBoundary": "Comparison of public source facts only. No third-party records, reference media, upstream license grant, assignment, conflict adjudication, release approval, or rights-hold change follows."
+  },
+  "existingCrossAuthorityWitness": {
+    "dossierGitBlob": "49e2379fce6dbc15419ea1d577e25c5df001d09d",
+    "gitBlob": "c8192e27610fa585b57b074001d36d4468547a7f",
+    "path": "packages/taxonomy/tests/fixtures/source-qualified-records.json",
+    "scope": "Frozen TAX-001 source-qualified test fixture and dossier preserve separately dated WFO and POWO treatments for Tuberose. Model IDs in the fixture are synthetic; no live external lookup, treatment rewrite, authority choice, correction to published taxonomy or new LC ID is asserted."
+  },
+  "negativeControls": [
+    "Short/extra TSV rows and duplicate/unexpected headers fail. Bad accepted flags, missing accepted parents, cycles and wrong root fail.",
+    "Synonym records require unique record IDs, names present in the exact source, and targets present in accepted usages. All source chains are checked even outside the current catalog shortlist.",
+    "Identical accepted strings return complete candidate sets; different target sets stay conflicting. Multiple studies for one target are retained without a winner in the sidecar.",
+    "Missing/corrupt/bad-checksum archive, broken parent or stale tracked output prevents replacement; an ambiguous review report does not alter existing verified canonical files.",
+    "Frozen source-specific facts and identity disagreement remain separate from the current report. No private evidence is copied.",
+    "The importer rejects a local source-manifest or archive checksum mismatch, missing archive without attempting network, and unverified source authority or license.",
+    "Default generation, canonical check and sidecar mode all enforce duplicate catalog/name and full synonym-membership validation before replacement.",
+    "A CRLF-only difference is stale bytes. On shared targets, the legacy output keeps both studies in review and never selects the last one.",
+    "Injected second-file rename failure recovers the first changed file or removes it if newly created; no process-crash atomicity is claimed."
+  ],
+  "newIdentityAssertions": 0,
+  "remaining": [
+    "The candidate report does not migrate or modify persisted LC identity records or replace historical annotations. A future reviewed dataset migration or authoritative LC mapping needs separate explicit evidence.",
+    "The candidate generator and frozen test did not look up or merge external sources. The separate dated comparisons below record bounded public observations, not complete cross-provider review or adoption.",
+    "The sidecar and source archive remain local/ignored. No asset, capture, scientific, legal or release claims follow."
+  ],
+  "reportedStudies": 87,
+  "schema": "lc-tax002-mapping-review-summary/1",
+  "sharedTargetGroups": 0
+}

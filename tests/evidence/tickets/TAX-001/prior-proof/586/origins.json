@@ -1,0 +1,36 @@
+{
+  "status": "draft-only",
+  "biologicalClaims": "none; schema examples are synthetic",
+  "inputs": [
+    {
+      "path": "lib/flowers/catalog.ts",
+      "commit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+      "sha256": "fa218dc7d9dc892948f4f0538102d2ac4009c1048b61f71abfb7a956c4ecacc2"
+    },
+    {
+      "path": "data/taxonomy/source.json",
+      "commit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+      "sha256": "52109d9d5fce352652fce1a12ab2ce7cd7dd35fd7844511285c1c14722a56776"
+    },
+    {
+      "path": "data/taxonomy/inventory.json",
+      "commit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+      "sha256": "a2570f4f73560e6eb400a759815091af13235a9cc141c349917fd3b987991e9c"
+    },
+    {
+      "path": "docs/botanical-references.md",
+      "commit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+      "sha256": "7046dd4cab2021b0d8b7e7ab2a8fab8fd526ab9171b558804147929da6243c60"
+    }
+  ],
+  "observations": [
+    "catalog preserves rose slug; botanical references explicitly require ornamental Rose identity clarification",
+    "inventory source records WFO June 2026; inventory presence does not establish an LC specimen mapping"
+  ],
+  "unresolved": [
+    "No Rose taxon ID or cultivar asserted",
+    "No actual plant measurement or source permission certified",
+    "Synthetic fixture references resolve within fixtures.py, not external observations",
+    "Correction correspondence, organ-frame reconstruction and non-damaging variation remain unimplemented"
+  ]
+}

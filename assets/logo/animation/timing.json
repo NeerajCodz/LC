@@ -1,0 +1,45 @@
+{
+  "fps": 30,
+  "frames": 336,
+  "duration": 11.2,
+  "write_end": 8.299999999999999,
+  "leaf_end": 9.85,
+  "path_continuous": true,
+  "stages": [
+    {
+      "name": "L_flourish",
+      "start": 0.2,
+      "duration": 1.716757484472391
+    },
+    {
+      "name": "L_down",
+      "start": 1.916757484472391,
+      "duration": 1.5775573753349423
+    },
+    {
+      "name": "L_lower_loop",
+      "start": 3.4943148598073335,
+      "duration": 1.3248458799423621
+    },
+    {
+      "name": "C_up",
+      "start": 4.819160739749695,
+      "duration": 1.4795289870665638
+    },
+    {
+      "name": "C_hook_return",
+      "start": 6.298689726816259,
+      "duration": 0.3776896189370824
+    },
+    {
+      "name": "C_down",
+      "start": 6.676379345753341,
+      "duration": 1.0499723725749992
+    },
+    {
+      "name": "C_tail",
+      "start": 7.72635171832834,
+      "duration": 0.5736482816716599
+    }
+  ]
+}

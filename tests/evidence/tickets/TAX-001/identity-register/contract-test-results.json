@@ -1,0 +1,47 @@
+{
+  "scope": "Scoped private register implementation on the cumulative identity, role, trait and correction changes. Counts overlap.",
+  "startingPoint": {
+    "main": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+    "draft": "04e828d5dda86fe8b74f95a3d122cfe415c427d2"
+  },
+  "prerequisites": "Node 24.24.0, TS CLI 7.0.2 and compiler API 6.0.3, pnpm 10.28.2, installed dependencies, historical Git objects, Python, exact LF bytes. Build core before the full emitted witness.",
+  "checks": [
+    {
+      "command": "node --test packages/taxonomy/tests/identity-register.test.mjs",
+      "exit": 0,
+      "passed": 138
+    },
+    {
+      "command": "npm --prefix packages/taxonomy run build",
+      "exit": 0
+    },
+    {
+      "command": "npm run v2:build",
+      "exit": 0
+    },
+    {
+      "command": "LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/identity-register.test.mjs",
+      "exit": 0,
+      "passed": 138
+    },
+    {
+      "command": "node --test packages/taxonomy/tests/*.test.mjs packages/taxonomy/tests/plan/*.test.mjs",
+      "exit": 0,
+      "passed": 689
+    },
+    {
+      "command": "LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/identity-records.test.mjs packages/taxonomy/tests/specimen-roles.test.mjs packages/taxonomy/tests/trait-evidence.test.mjs packages/taxonomy/tests/organ-corrections.test.mjs packages/taxonomy/tests/organ-witness.test.mjs packages/taxonomy/tests/identity-register.test.mjs",
+      "exit": 0,
+      "passed": 623
+    },
+    {
+      "command": "npm run test:taxonomy",
+      "exit": 0,
+      "passed": 6
+    }
+  ],
+  "rankAgreement": "A known rank cannot contradict a botanical variety on the identical owner and treatment. All three attachment shapes rejected five conflicting ranks each on both read and write and both transition directions. Absent, unknown and unmapped ranks stay unchanged. Separate treatments with independent authorities and unresolved disagreement remain representable. Cultivars and individuals do not impose a formal rank.",
+  "declarations": "Source and emitted declaration consumers compile with five expected negative type probes. Without directives both report exactly the five intended diagnostics.",
+  "replay": "Two fresh source and two fresh emitted processes reproduced the same two serialized registers: four untouched historical records, then the enriched synthetic evidence attachment with signed zero. Both round-trip exactly. Static legacy imports are excluded from the direct emitted count.",
+  "limits": "No hosted, publish, biological, permission or complete issue result."
+}

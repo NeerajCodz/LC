@@ -1,0 +1,52 @@
+{
+  "scope": "TAX-001 R4/AC4 structural checks and one synthetic organ-local rectangle only",
+  "schema": "lc-taxonomy-correction-evidence/1",
+  "startingPoint": {
+    "main": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+    "draft": "04e828d5dda86fe8b74f95a3d122cfe415c427d2",
+    "composition": "Integrated identity history, envelope, roles, trait ledger and correction records; not the unchanged draft."
+  },
+  "runtime": {
+    "node": "24.24.0",
+    "typescriptCli": "7.0.2",
+    "typescriptApi": "6.0.3",
+    "pnpm": "10.28.2",
+    "prerequisites": "Installed dependencies, linked private workspace consumer and exact LF fixture bytes. The broader suites require Python and historical Git objects."
+  },
+  "checks": [
+    {
+      "command": "node --test packages/taxonomy/tests/organ-corrections.test.mjs packages/taxonomy/tests/organ-witness.test.mjs",
+      "passed": 149,
+      "includes": "123 descriptor and consumer checks plus 26 direct core graph and geometry witness cases"
+    },
+    {
+      "command": "npm --prefix packages/taxonomy run build",
+      "exit": 0
+    },
+    {
+      "command": "npm run v2:build",
+      "exit": 0
+    },
+    {
+      "command": "LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/organ-corrections.test.mjs packages/taxonomy/tests/organ-witness.test.mjs",
+      "passed": 149,
+      "includes": "Emitted core and taxonomy ESM, plus taxonomy declaration consumer"
+    },
+    {
+      "command": "node --test packages/taxonomy/tests/*.test.mjs packages/taxonomy/tests/plan/*.test.mjs",
+      "passed": 551,
+      "includes": "402 earlier cases plus 149 focused"
+    },
+    {
+      "command": "LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/identity-records.test.mjs packages/taxonomy/tests/specimen-roles.test.mjs packages/taxonomy/tests/trait-evidence.test.mjs packages/taxonomy/tests/organ-corrections.test.mjs packages/taxonomy/tests/organ-witness.test.mjs",
+      "passed": 485,
+      "includes": "Direct emitted suites only. Static history imports are not counted here."
+    },
+    {
+      "command": "npm run test:taxonomy",
+      "passed": 6
+    }
+  ],
+  "observations": "Overlapping runs. Thirteen history controls, including noncanonical signed zero. Seven new signed-zero checks cover declarations, later revisions, overrides, UV boundaries and byte restoration; 27 three-level gain combinations at 17 by 17 points; shared UV positions and positive projected orientation at 4, 8 and 16 subdivisions. Center at maximum gains: local (0.01, 0.025, 0.002) m; parent (-0.01, 0.125, -0.002) m; rotated displacement (0, 0, -0.002) m.",
+  "limits": "No claim of biological evidence, production mesh correction, arbitrary remeshing, verified consent, reuse rights, validation of interval endpoints or whole-issue acceptance."
+}

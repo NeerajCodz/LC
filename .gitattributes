@@ -1,3 +1,14 @@
 # Keep generated inventory fingerprints identical on Windows and Unix checkouts.
 docs/FLOWERS.md text eol=lf
 data/taxonomy/*.json text eol=lf
+
+# Keep the pinned text inputs of the deterministic logo bundles byte-identical.
+assets/logo/README.md text eol=lf
+assets/logo/lc-logo-ivory.svg text eol=lf
+assets/logo/lc-logo-mark.svg text eol=lf
+assets/logo/lc-logo-transparent.svg text eol=lf
+assets/logo/animation/README.md text eol=lf
+assets/logo/animation/build.py text eol=lf
+assets/logo/animation/lc-logo-continuous-ivory.svg text eol=lf
+assets/logo/animation/lc-logo-continuous-transparent.svg text eol=lf
+assets/logo/animation/timing.json text eol=lf

@@ -1,0 +1,43 @@
+Evidence integration verification (2026-12-10 UTC)
+No application/browser/GPU runtime was started by this task.
+
+$ python3 -B tests/evidence/tickets/BAS-003/visual-addendum/check.py
+{"attemptedBlankOnly": 1, "catalog": 87, "pngFiles": 7, "renderedDistinct": 6, "unattempted": 80}
+Integrity/accounting only. R2 coverage and independent acceptance remain incomplete.
+
+$ python3 -B -m unittest discover -s tests/evidence/tickets/BAS-003/visual-addendum -p test_*.py
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.115s
+
+OK
+
+$ (cd tests/evidence/tickets/BAS-003/final-capture && sha256sum -c SHA256SUMS)
+README.md: OK
+evidence.py: OK
+existing-evidence.json: OK
+hosted/SHA256SUMS: OK
+hosted/bootstrap.exit: OK
+hosted/bootstrap.log: OK
+hosted/install.exit: OK
+hosted/install.log: OK
+hosted/run.json: OK
+hosted/source-integrity.log: OK
+hosted/source.SHA256SUMS: OK
+hosted/test.end: OK
+hosted/test.exit: OK
+hosted/test.start: OK
+hosted/test.stderr: OK
+hosted/test.stdout: OK
+images/borage-inspection-1920x1100-dpr1.png: OK
+images/rose-inspection-1920x1100-dpr1.png: OK
+manifest.json: OK
+test_evidence.py: OK
+test_manifest.py: OK
+verification.txt: OK
+verify.py: OK
+
+Independent audit: all seven PNGs decoded as 1920x1100 RGBA; alpha 255..255; no metadata.
+Originals visually reviewed: LC app only; blank/partial attempts and development indicators retained.
+Negative-test check: initial placeholder validator failed 8 tests / 20 assertions; implemented checks pass.
+No new full-project, production, Playwright or GPU pass is claimed.

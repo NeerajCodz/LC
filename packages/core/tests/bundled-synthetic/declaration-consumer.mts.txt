@@ -1,0 +1,24 @@
+import {
+  readBundledSyntheticScene,
+  writeBundledSyntheticScene,
+  type BundledSyntheticScene,
+} from "./bundled-synthetic.js";
+
+// Compile-only: checks the fresh emitted strict declaration, not this fixture at runtime.
+async function verify(input: string) {
+  const written = await writeBundledSyntheticScene(input);
+  const scene: BundledSyntheticScene = await readBundledSyntheticScene(
+    written.descriptorJson,
+    written.bytes,
+  );
+  const [x, y, z] = scene.getPosition(0);
+  const sum = x + y + z;
+  void sum;
+  // @ts-expect-error Position tuples are readonly.
+  scene.getPosition(0)[0] = 1;
+  // @ts-expect-error The snapshot never exposes writable backing storage.
+  scene.bytes.fill(1);
+  // @ts-expect-error A raw descriptor string, not arbitrary objects, is required.
+  await readBundledSyntheticScene({}, written.bytes);
+}
+void verify;

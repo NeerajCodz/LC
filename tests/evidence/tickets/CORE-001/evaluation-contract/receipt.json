@@ -1,0 +1,506 @@
+{
+  "schemaVersion": "core001-evaluation-receipt-1",
+  "scope": "Evidence-local CORE-001 Task A; not a production evaluator or full issue-51 acceptance",
+  "frozenSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "actualPrivateCore": "cbc9626a7bf5e8e860df492ca0b47d94443342d7",
+  "sourceLockSha256": "6c88df845e7e686b0c6229b9904eb71fdd3a1021f71e2824db616d0369c3f4c4",
+  "toolchain": {
+    "node": "v24.24.0",
+    "typescript": "6.0.3",
+    "three": "185",
+    "executedFrozenModules": 7
+  },
+  "definitions": {
+    "synthetic": {
+      "contractVersion": "lc-evaluation-1",
+      "definitionId": "synthetic/axis-two-petals",
+      "definitionVersion": "1",
+      "source": null,
+      "graph": {
+        "schemaVersion": "core-preview-1",
+        "coordinateFrame": "RH_Y_UP_Z_FRONT",
+        "origin": "rooted",
+        "units": {
+          "length": "m",
+          "angle": "rad",
+          "time": "s"
+        },
+        "calibration": {
+          "status": "synthetic",
+          "reference": "Constructed 0.10 m axis with two petals; not observed"
+        },
+        "nodes": [
+          {
+            "id": "o-10",
+            "role": "axis",
+            "parent": null,
+            "lineage": "axis/prototype",
+            "attachment": null,
+            "frame": {
+              "translation": [
+                0,
+                0,
+                0
+              ],
+              "rotationXYZW": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "id": "o-21",
+            "role": "petal",
+            "name": "petal",
+            "parent": "o-10",
+            "lineage": "whorl/1",
+            "symmetry": {
+              "group": "corolla",
+              "member": 1
+            },
+            "attachment": {
+              "kind": "inserts-on",
+              "carrier": "o-10",
+              "axialFraction": 1,
+              "azimuthRad": 0
+            },
+            "frame": {
+              "translation": [
+                0,
+                0.1,
+                0
+              ],
+              "rotationXYZW": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "id": "o-22",
+            "role": "petal",
+            "name": "petal",
+            "parent": "o-10",
+            "lineage": "whorl/2",
+            "symmetry": {
+              "group": "corolla",
+              "member": 2
+            },
+            "attachment": {
+              "kind": "inserts-on",
+              "carrier": "o-10",
+              "axialFraction": 1,
+              "azimuthRad": 3.141592653589793
+            },
+            "frame": {
+              "translation": [
+                0,
+                0.1,
+                0
+              ],
+              "rotationXYZW": [
+                0,
+                1,
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "sourceBoundProbe": {
+      "contractVersion": "lc-evaluation-1",
+      "definitionId": "synthetic/axis-two-petals",
+      "definitionVersion": "1",
+      "source": {
+        "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+        "path": "lib/three/specimenModel.ts",
+        "sha256": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061"
+      },
+      "graph": {
+        "schemaVersion": "core-preview-1",
+        "coordinateFrame": "RH_Y_UP_Z_FRONT",
+        "origin": "legacy-head",
+        "units": {
+          "length": "source-unit",
+          "angle": "rad",
+          "time": "s"
+        },
+        "calibration": {
+          "status": "unknown",
+          "sourceReference": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5:lib/three/specimenModel.ts",
+          "metersPerSourceUnit": null,
+          "dimensionalReference": null,
+          "uncertaintyMeters": null,
+          "legacyToSI": null
+        },
+        "nodes": [
+          {
+            "id": "o-10",
+            "role": "axis",
+            "parent": null,
+            "lineage": "axis/prototype",
+            "attachment": null,
+            "frame": {
+              "translation": [
+                0,
+                0,
+                0
+              ],
+              "rotationXYZW": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "id": "o-21",
+            "role": "petal",
+            "name": "petal",
+            "parent": "o-10",
+            "lineage": "whorl/1",
+            "symmetry": {
+              "group": "corolla",
+              "member": 1
+            },
+            "attachment": {
+              "kind": "inserts-on",
+              "carrier": "o-10",
+              "axialFraction": 1,
+              "azimuthRad": 0
+            },
+            "frame": {
+              "translation": [
+                0,
+                0.1,
+                0
+              ],
+              "rotationXYZW": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "id": "o-22",
+            "role": "petal",
+            "name": "petal",
+            "parent": "o-10",
+            "lineage": "whorl/2",
+            "symmetry": {
+              "group": "corolla",
+              "member": 2
+            },
+            "attachment": {
+              "kind": "inserts-on",
+              "carrier": "o-10",
+              "axialFraction": 1,
+              "azimuthRad": 3.141592653589793
+            },
+            "frame": {
+              "translation": [
+                0,
+                0.1,
+                0
+              ],
+              "rotationXYZW": [
+                0,
+                1,
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "frames": {
+    "coordinateFrame": "RH_Y_UP_Z_FRONT",
+    "tolerance": 1e-12,
+    "syntheticSI": {
+      "description": "Constructed 0.10 m head offset, not a measured plant",
+      "cluster": {
+        "position": [
+          0,
+          0.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "nod": 0
+      },
+      "local": [
+        0.02,
+        0.01,
+        0
+      ],
+      "parent": [
+        0.02,
+        0.11,
+        0
+      ],
+      "inverse": [
+        0.02,
+        0.009999999999999995,
+        0
+      ]
+    },
+    "nonidentitySourceProbe": {
+      "description": "Synthetic probe through actual frozen source; unknown physical scale",
+      "cluster": {
+        "position": [
+          0,
+          0.19999999999999998,
+          -0.2
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ],
+        "scale": 2,
+        "nod": 0
+      },
+      "local": [
+        0.02,
+        0.01,
+        0.03
+      ],
+      "parent": [
+        0.04,
+        0.13999999999999999,
+        -0.18
+      ],
+      "analyticInverse": [
+        0.02,
+        0.010000000000000009,
+        0.030000000000000013
+      ],
+      "localAnchor": [
+        0,
+        0.1,
+        0
+      ],
+      "preservedHeadAnchor": [
+        0,
+        0.19999999999999998,
+        0
+      ]
+    }
+  },
+  "rng": {
+    "mode": "legacy-raw",
+    "vectors": [
+      {
+        "input": "",
+        "seed": 2166136261,
+        "uint32": [
+          2625274932,
+          2119670693,
+          3324411561
+        ]
+      },
+      {
+        "input": "petal",
+        "seed": 2987140979,
+        "uint32": [
+          2889540991,
+          3568887313,
+          3624796293
+        ]
+      },
+      {
+        "input": "🌱",
+        "seed": 3224320254,
+        "uint32": [
+          869759000,
+          3347916169,
+          983109867
+        ]
+      }
+    ],
+    "newCanonicalNamespace": "unsupported; no hidden prefix or alternate hash",
+    "ordinalTraversalIs": "new declared enumeration, not frozen generator traversal parity"
+  },
+  "instanceWitness": {
+    "definitionShared": true,
+    "seed": {
+      "algorithm": "frozen-mulberry32",
+      "hash": "fnv1a-utf16-code-units",
+      "namespace": "legacy-raw",
+      "sourceRevision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+      "input": "petal"
+    },
+    "order": {
+      "kind": "ordinal-organ-id"
+    },
+    "run": [
+      {
+        "frame": 0,
+        "input": {
+          "contractVersion": "lc-evaluation-1",
+          "definitionId": "synthetic/axis-two-petals",
+          "definitionVersion": "1",
+          "instanceId": "plant/A",
+          "elapsedSeconds": 0,
+          "deltaSeconds": 0,
+          "stage": "bud",
+          "bloom": 0,
+          "growth": 1,
+          "poses": [],
+          "constraints": []
+        },
+        "draws": [
+          {
+            "organId": "o-10",
+            "value": 0.6727736887987703
+          },
+          {
+            "organId": "o-21",
+            "value": 0.8309463302139193
+          },
+          {
+            "organId": "o-22",
+            "value": 0.8439636540133506
+          }
+        ]
+      },
+      {
+        "frame": 1,
+        "input": {
+          "contractVersion": "lc-evaluation-1",
+          "definitionId": "synthetic/axis-two-petals",
+          "definitionVersion": "1",
+          "instanceId": "plant/A",
+          "elapsedSeconds": 0.125,
+          "deltaSeconds": 0.125,
+          "stage": "opening",
+          "bloom": 0.25,
+          "growth": 1,
+          "poses": [],
+          "constraints": []
+        },
+        "draws": [
+          {
+            "organId": "o-10",
+            "value": 0.06838077330030501
+          },
+          {
+            "organId": "o-21",
+            "value": 0.8283409832511097
+          },
+          {
+            "organId": "o-22",
+            "value": 0.09089264902286232
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "input": {
+          "contractVersion": "lc-evaluation-1",
+          "definitionId": "synthetic/axis-two-petals",
+          "definitionVersion": "1",
+          "instanceId": "plant/A",
+          "elapsedSeconds": 0.25,
+          "deltaSeconds": 0.125,
+          "stage": "opening",
+          "bloom": 0.75,
+          "growth": 1,
+          "poses": [],
+          "constraints": []
+        },
+        "draws": [
+          {
+            "organId": "o-10",
+            "value": 0.27048808382824063
+          },
+          {
+            "organId": "o-21",
+            "value": 0.9457834516651928
+          },
+          {
+            "organId": "o-22",
+            "value": 0.1919055818580091
+          }
+        ]
+      }
+    ],
+    "resetReplayEqual": true,
+    "otherInstanceUnchanged": true,
+    "otherInstanceSnapshot": {
+      "definitionId": "synthetic/axis-two-petals",
+      "definitionVersion": "1",
+      "instanceId": "plant/B",
+      "elapsedSeconds": 0,
+      "rngDraws": 3,
+      "frames": 1,
+      "lastInput": {
+        "contractVersion": "lc-evaluation-1",
+        "definitionId": "synthetic/axis-two-petals",
+        "definitionVersion": "1",
+        "instanceId": "plant/B",
+        "elapsedSeconds": 0,
+        "deltaSeconds": 0,
+        "stage": "bud",
+        "bloom": 0,
+        "growth": 1,
+        "poses": [],
+        "constraints": []
+      }
+    },
+    "reorderedGraphSameFirstFrame": true,
+    "explicitLegacyTraversal": {
+      "frame": 0,
+      "input": {
+        "contractVersion": "lc-evaluation-1",
+        "definitionId": "synthetic/axis-two-petals",
+        "definitionVersion": "1",
+        "instanceId": "plant/A",
+        "elapsedSeconds": 0,
+        "deltaSeconds": 0,
+        "stage": "bud",
+        "bloom": 0,
+        "growth": 1,
+        "poses": [],
+        "constraints": []
+      },
+      "draws": [
+        {
+          "organId": "o-22",
+          "value": 0.6727736887987703
+        },
+        {
+          "organId": "o-10",
+          "value": 0.8309463302139193
+        },
+        {
+          "organId": "o-21",
+          "value": 0.8439636540133506
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Definitions are synthetic, not reconstructed real species graphs.",
+    "The source-bound probe preserves unknown scale and four null conversion/reference/uncertainty fields; executing V1 math cannot establish meters.",
+    "Stage/bloom/growth/pose/constraints are validated authored targets, not biological timing or an implemented solver.",
+    "Ordinal traversal and explicit legacy traversal are separate; whole-generator tie/traversal parity is not asserted.",
+    "The test observer is synchronous witness instrumentation, not serialized API.",
+    "No browser/GPU, portable sampler, full engine/reset implementation, rights, namespace, publication or other gate acceptance."
+  ]
+}

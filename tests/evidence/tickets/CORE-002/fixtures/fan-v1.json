@@ -1,0 +1,383 @@
+{
+  "format": "lc-authored-scene",
+  "schemaVersion": 1,
+  "definitionId": "study/fan",
+  "source": null,
+  "graph": {
+    "schemaVersion": "core-preview-1",
+    "coordinateFrame": "RH_Y_UP_Z_FRONT",
+    "origin": "rooted",
+    "units": {
+      "length": "m",
+      "angle": "rad",
+      "time": "s"
+    },
+    "calibration": {
+      "status": "synthetic",
+      "reference": "Constructed fan study, not observed"
+    },
+    "nodes": [
+      {
+        "id": "stem",
+        "role": "axis",
+        "lineage": "study/stem",
+        "parent": null,
+        "attachment": null,
+        "frame": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotationXYZW": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "id": "fan",
+        "role": "petal",
+        "lineage": "study/fan-petal",
+        "parent": "stem",
+        "attachment": {
+          "kind": "inserts-on",
+          "carrier": "stem",
+          "axialFraction": 1,
+          "azimuthRad": 0
+        },
+        "frame": {
+          "translation": [
+            0,
+            0.25,
+            0
+          ],
+          "rotationXYZW": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "recipe": {
+    "algorithm": "fan-polygon",
+    "version": 1,
+    "seed": 41,
+    "namespace": "study/fan",
+    "dependencies": [
+      {
+        "id": "graph",
+        "version": "core-preview-1"
+      }
+    ],
+    "stemHeight": 0.25,
+    "halfWidth": 0.0625,
+    "petalHeight": 0.125
+  },
+  "anchors": {
+    "root": {
+      "organId": "stem",
+      "point": [
+        0,
+        0,
+        0
+      ]
+    },
+    "head": {
+      "organId": "fan",
+      "point": [
+        0,
+        0.25,
+        0
+      ]
+    }
+  },
+  "materials": [
+    {
+      "id": "green",
+      "baseColor": [
+        0.125,
+        0.5,
+        0.25,
+        1
+      ],
+      "colorEncoding": "linear-srgb",
+      "roughness": 0.75,
+      "textures": []
+    },
+    {
+      "id": "coral",
+      "baseColor": [
+        0.75,
+        0.25,
+        0.3125,
+        1
+      ],
+      "colorEncoding": "linear-srgb",
+      "roughness": 0.375,
+      "textures": [
+        {
+          "role": "baseColor",
+          "ref": "study/pigment",
+          "encoding": "srgb"
+        },
+        {
+          "role": "roughness",
+          "ref": "study/surface",
+          "encoding": "linear"
+        }
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "id": "left",
+      "frame": {
+        "translation": [
+          -0.25,
+          0,
+          0
+        ],
+        "rotationXYZW": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "stage": "opening",
+      "bloom": 0.5,
+      "growth": 1,
+      "timeMs": 375,
+      "poses": [
+        {
+          "organId": "fan",
+          "frame": {
+            "translation": [
+              0,
+              0.25,
+              0
+            ],
+            "rotationXYZW": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "right",
+      "frame": {
+        "translation": [
+          0.25,
+          0,
+          0
+        ],
+        "rotationXYZW": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "stage": "open",
+      "bloom": 1,
+      "growth": 1,
+      "timeMs": 625,
+      "poses": [
+        {
+          "organId": "fan",
+          "frame": {
+            "translation": [
+              0,
+              0.25,
+              0
+            ],
+            "rotationXYZW": [
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "kind": "evaluated-master",
+    "space": "organ-local",
+    "matrixOrder": "column-major",
+    "sourceToLocal": [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "frontFace": "CCW",
+    "meshes": [
+      {
+        "id": "stalk",
+        "organId": "stem",
+        "materialIndex": 0,
+        "bounds": {
+          "min": [
+            -0.0078125,
+            0,
+            0
+          ],
+          "max": [
+            0.0078125,
+            0.25,
+            0
+          ]
+        },
+        "motion": {
+          "kind": "static"
+        },
+        "views": {
+          "position": {
+            "type": "f32",
+            "components": 3,
+            "offset": 0,
+            "count": 4,
+            "stride": 12
+          },
+          "normal": {
+            "type": "f32",
+            "components": 3,
+            "offset": 48,
+            "count": 4,
+            "stride": 12
+          },
+          "tangent": {
+            "type": "f32",
+            "components": 4,
+            "offset": 96,
+            "count": 4,
+            "stride": 16
+          },
+          "uv": {
+            "type": "f32",
+            "components": 2,
+            "offset": 160,
+            "count": 4,
+            "stride": 8
+          },
+          "color": {
+            "type": "f32",
+            "components": 4,
+            "offset": 192,
+            "count": 4,
+            "stride": 16
+          },
+          "indices": {
+            "type": "u16",
+            "components": 1,
+            "offset": 256,
+            "count": 6,
+            "stride": 2
+          }
+        }
+      },
+      {
+        "id": "blade",
+        "organId": "fan",
+        "materialIndex": 1,
+        "bounds": {
+          "min": [
+            -0.0625,
+            0,
+            0
+          ],
+          "max": [
+            0.0625,
+            0.125,
+            0
+          ]
+        },
+        "motion": {
+          "kind": "shape-key",
+          "target": "flare",
+          "topology": "stable"
+        },
+        "views": {
+          "position": {
+            "type": "f32",
+            "components": 3,
+            "offset": 268,
+            "count": 5,
+            "stride": 12
+          },
+          "normal": {
+            "type": "f32",
+            "components": 3,
+            "offset": 328,
+            "count": 5,
+            "stride": 12
+          },
+          "tangent": {
+            "type": "f32",
+            "components": 4,
+            "offset": 388,
+            "count": 5,
+            "stride": 16
+          },
+          "uv": {
+            "type": "f32",
+            "components": 2,
+            "offset": 468,
+            "count": 5,
+            "stride": 8
+          },
+          "color": {
+            "type": "f32",
+            "components": 4,
+            "offset": 508,
+            "count": 5,
+            "stride": 16
+          },
+          "deltaPosition": {
+            "type": "f32",
+            "components": 3,
+            "offset": 588,
+            "count": 5,
+            "stride": 12
+          },
+          "indices": {
+            "type": "u16",
+            "components": 1,
+            "offset": 648,
+            "count": 9,
+            "stride": 2
+          }
+        }
+      }
+    ],
+    "buffer": {
+      "byteLength": 666,
+      "sha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "littleEndian": true
+    }
+  }
+}

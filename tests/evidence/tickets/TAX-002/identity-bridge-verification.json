@@ -1,0 +1,44 @@
+{
+  "ticket": "TAX-002",
+  "schema": "lc-tax002-evidence/1",
+  "scope": "Evidence only: an explicit caller-supplied historical binding through the TAX-001 reader, exact route lookup and transition validator.",
+  "inputs": {
+    "taxonomyReader": {
+      "path": "packages/taxonomy/src/index.ts",
+      "gitBlob": "9f253375d5a05c6e1ecd0b42fcbfd9cee9609021"
+    },
+    "historicalCatalogRouteNames": {
+      "path": "tests/evidence/tickets/BAS-001/inventory.json",
+      "gitBlob": "c500d2d7a0bf3c85b86c9c2920fd77295d9b33d9",
+      "unboundRouteCountInWitness": 87
+    },
+    "historicalIdentityEvidence": {
+      "status": "synthetic-fixture-only",
+      "specimenId": "fixture-only:lc-stable-specimen-v1",
+      "canonicalRoute": "tax002-private-synthetic-specimen",
+      "retainedAlias": "tax002-private-synthetic-legacy"
+    }
+  },
+  "result": {
+    "status": "verified-synthetic-transition",
+    "previousTreatmentState": "source-qualified",
+    "nextTreatmentState": "conflicted",
+    "preservesPreviousSourceTriplesAndAddsSeparateNextSourceTriple": true,
+    "selectsTaxonomicWinner": false,
+    "observesAnyRealStableLcIdentityBinding": false,
+    "rejects": [
+      "wrong stable ID or mismatched exact canonical route",
+      "missing or duplicate explicit assignment",
+      "duplicate candidate route",
+      "rewrite of historical source triple, canonical route or alias",
+      "historical ID removal or substitution"
+    ]
+  },
+  "checks": {
+    "source": "node --test tests/evidence/tickets/TAX-002/wfo-history-bridge.test.mjs",
+    "build": "tsc -p packages/taxonomy/tsconfig.json",
+    "emitted": "LC_TAXONOMY_EMITTED=1 node --test tests/evidence/tickets/TAX-002/wfo-history-bridge.test.mjs",
+    "expectedPassingTestsPerMode": 7
+  },
+  "boundary": "This fixture does not import real authority IDs or attach identities to catalog routes. Real stable LC IDs and corresponding reviewed historical assignments were not verified in the pinned public inputs. No production migration, application integration, TAX-003 acceptance, publication decision or release-rights claim follows from this evidence."
+}

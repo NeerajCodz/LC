@@ -12,13 +12,18 @@ import html
 import io
 import json
 import re
-import urllib.request
+import tempfile
 import zipfile
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Changing WFO source metadata or archive bytes requires an explicit reviewed
+# edition change, not an altered manifest or an on-demand network fetch.
+PINNED_SOURCE_SHA256 = "52109d9d5fce352652fce1a12ab2ce7cd7dd35fd7844511285c1c14722a56776"
+PINNED_ARCHIVE_SHA256 = "75f1ad1f371978c9e46f3044152c07ed276fe57be9fb9a15b3621b19cf231987"
 
 
 @dataclass(frozen=True)
@@ -80,53 +85,96 @@ def digest(path: Path, algorithm: str) -> str:
     return hasher.hexdigest()
 
 
-def ensure_archive(source: dict, check: bool) -> Path:
+def validate_source_claims(source: dict) -> None:
+    if source.get("authority", "WFO") != "WFO" or source.get("license") != "CC0-1.0":
+        raise ValueError("Unverified WFO source authority or license")
+
+
+def load_pinned_source(path: Path) -> dict:
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != PINNED_SOURCE_SHA256:
+        raise ValueError("Unverified WFO source manifest; review its exact edition and update the integrity pins")
+    source = json.loads(raw)
+    validate_source_claims(source)
+    return source
+
+
+def ensure_archive(source: dict) -> Path:
     target = ROOT / "dist/taxonomy" / source["archive"]
-    if not target.exists():
-        if check:
-            raise ValueError("Archive unavailable; run npm run flowers:inventory first")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        partial = target.with_suffix(".zip.partial")
-        print(f"Downloading {source['title']} ({source['bytes']:,} bytes)", flush=True)
-        with urllib.request.urlopen(source["url"], timeout=60) as response, partial.open("wb") as output:
-            size = 0
-            while block := response.read(1024 * 1024):
-                output.write(block)
-                size += len(block)
-                if size % (16 * 1024 * 1024) == 0:
-                    print(f"Downloaded {size:,} bytes", flush=True)
-        if partial.stat().st_size != source["bytes"] or digest(partial, "md5") != source["md5"]:
-            raise ValueError("Downloaded archive does not match the pinned publisher checksum")
-        partial.replace(target)
-    if target.stat().st_size != source["bytes"] or digest(target, "md5") != source["md5"]:
+    if not target.is_file():
+        raise ValueError("Archive unavailable; stage the exact verified publisher archive in dist/taxonomy/ first")
+    if (
+        target.stat().st_size != source["bytes"]
+        or digest(target, "md5") != source["md5"]
+        or digest(target, "sha256") != PINNED_ARCHIVE_SHA256
+    ):
         raise ValueError(f"Unverified archive at {target}; no documentation was changed")
     return target
 
 
-def rows(archive: zipfile.ZipFile, filename: str, required: set[str]):
-    with archive.open(filename) as binary:
+# Exact headers for the checksum-pinned archive. Minimal forms are accepted only
+# by explicitly unpinned in-memory fixtures, never by the executable importer.
+PINNED_HEADERS = {
+    "taxon.tsv": (
+        "ID", "alternativeID", "nameID", "parentID", "accordingToID", "scrutinizer",
+        "scrutinizerID", "scrutinizerDate", "referenceID", "extinct", "link",
+    ),
+    "name.tsv": (
+        "ID", "alternativeID", "basionymID", "scientificName", "authorship", "rank",
+        "uninomial", "genus", "infragenericEpithet", "specificEpithet",
+        "infraspecificEpithet", "code", "referenceID", "publishedInYear", "link",
+    ),
+    "synonym.tsv": ("ID", "taxonID", "nameID", "accordingToID", "referenceID", "link"),
+}
+FIXTURE_HEADERS = {
+    "taxon.tsv": ("ID", "parentID", "nameID", "extinct"),
+    "name.tsv": ("ID", "scientificName", "rank"),
+}
+TAXON_FIELDS = {"ID", "parentID", "nameID", "extinct"}
+NAME_FIELDS = {"ID", "scientificName", "rank"}
+SYNONYM_FIELDS = set(PINNED_HEADERS["synonym.tsv"])
+
+
+def rows(archive: zipfile.ZipFile, filename: str, required: set[str], *, pinned: bool = False):
+    matches = [entry for entry in archive.infolist() if entry.filename == filename]
+    if len(matches) != 1:
+        raise ValueError(f"Missing or duplicate {filename} archive member")
+    with archive.open(matches[0]) as binary:
         with io.TextIOWrapper(binary, encoding="utf-8-sig", newline="") as text:
-            reader = csv.DictReader(text, delimiter="\t")
-            if not required.issubset(reader.fieldnames or []):
-                raise ValueError(f"Unexpected {filename} schema")
-            for row in reader:
-                if None in row:
-                    raise ValueError(f"Malformed {filename} row at line {reader.line_num}")
-                yield row
+            reader = csv.reader(text, delimiter="\t", strict=True)
+            headers = (PINNED_HEADERS[filename],)
+            if not pinned and filename in FIXTURE_HEADERS:
+                headers += (FIXTURE_HEADERS[filename],)
+            try:
+                header = tuple(next(reader, ()))
+                if header not in headers or not required.issubset(header):
+                    raise ValueError(f"Unexpected {filename} schema")
+                for row in reader:
+                    if len(row) != len(header):
+                        raise ValueError(f"Malformed {filename} row at line {reader.line_num}")
+                    yield dict(zip(header, row, strict=True))
+            except csv.Error as error:
+                raise ValueError(f"Malformed {filename} row at line {reader.line_num}") from error
 
 
-def read_taxa(archive: zipfile.ZipFile) -> dict[str, Taxon]:
+def read_taxa(archive: zipfile.ZipFile, *, pinned: bool = False) -> dict[str, Taxon]:
     usages: dict[str, dict] = {}
-    for row in rows(archive, "taxon.tsv", {"ID", "parentID", "nameID", "extinct"}):
+    for row in rows(archive, "taxon.tsv", TAXON_FIELDS, pinned=pinned):
+        if not row["ID"].strip() or not row["nameID"].strip():
+            raise ValueError("Missing accepted taxon or name ID")
         if row["ID"] in usages:
             raise ValueError(f"Duplicate accepted taxon ID: {row['ID']}")
+        if row["extinct"] not in {"false", "true"}:
+            raise ValueError(f"Invalid extinct flag for {row['ID']}")
         usages[row["ID"]] = {key: row[key] for key in ["ID", "parentID", "nameID", "extinct"]}
     wanted = {row["nameID"] for row in usages.values()}
     names: dict[str, tuple[str, str]] = {}
-    for row in rows(archive, "name.tsv", {"ID", "scientificName", "rank"}):
+    for row in rows(archive, "name.tsv", NAME_FIELDS, pinned=pinned):
         if row["ID"] in wanted:
             if row["ID"] in names:
                 raise ValueError(f"Duplicate name ID: {row['ID']}")
+            if not row["scientificName"].strip() or not row["rank"].strip():
+                raise ValueError(f"Missing scientific name or rank: {row['ID']}")
             names[row["ID"]] = (row["scientificName"], row["rank"])
     missing = wanted - names.keys()
     if missing:
@@ -138,6 +186,138 @@ def read_taxa(archive: zipfile.ZipFile) -> dict[str, Taxon]:
 
 def normalized(name: str) -> str:
     return " ".join(name.replace("×", " × ").split()).casefold()
+
+
+def build_mapping_report(
+    archive: zipfile.ZipFile,
+    taxa: dict[str, Taxon],
+    lineage: dict[str, Lineage],
+    catalog: list[dict],
+    source: dict,
+    audit: dict,
+    *,
+    pinned: bool = False,
+) -> dict:
+    """Return review candidates only; never choose or create an LC identity."""
+    validate_source_claims(source)
+    studies = {}
+    for item in catalog:
+        slug, scientific = item.get("slug"), item.get("scientificName")
+        if not isinstance(slug, str) or not slug or slug != slug.strip():
+            raise ValueError("Missing or malformed catalog slug")
+        if slug in studies:
+            raise ValueError(f"Duplicate catalog slug: {slug}")
+        if not isinstance(scientific, str) or not scientific.strip():
+            raise ValueError(f"Missing catalog scientific name: {slug}")
+        studies[slug] = scientific
+    wanted = {normalized(value) for value in studies.values()}
+    targets = {
+        identifier for identifier, lin in lineage.items() if lin.flowering and lin.species_level
+    }
+    by_name: dict[str, list[dict]] = defaultdict(list)
+
+    def append_candidate(target: Taxon, name_id: str, scientific: str, synonym: dict | None):
+        by_name[normalized(scientific)].append({
+            "kind": "accepted-name" if synonym is None else "synonym",
+            "taxonId": target.id,
+            "acceptedNameId": target.name_id,
+            "acceptedName": target.name,
+            "rank": target.rank,
+            "matchedNameId": name_id,
+            "matchedScientificName": scientific,
+            "synonym": synonym,
+        })
+
+    for identifier in targets:
+        target = taxa[identifier]
+        if normalized(target.name) in wanted:
+            append_candidate(target, target.name_id, target.name, None)
+
+    # Retain full membership, but only materialize strings for candidate names.
+    # Reference/according-to IDs are publisher locators, not granted permissions
+    # or a new copy of source treatment records.
+    name_ids = set()
+    wanted_names = {}
+    for row in rows(archive, "name.tsv", NAME_FIELDS, pinned=pinned):
+        identifier = row["ID"]
+        if not identifier.strip() or not row["scientificName"].strip() or not row["rank"].strip():
+            raise ValueError("Missing name identifier, scientific name or rank")
+        if identifier in name_ids:
+            raise ValueError(f"Duplicate name ID: {identifier}")
+        name_ids.add(identifier)
+        if normalized(row["scientificName"]) in wanted:
+            wanted_names[identifier] = row["scientificName"]
+
+    synonym_ids = set()
+    for row in rows(archive, "synonym.tsv", SYNONYM_FIELDS, pinned=pinned):
+        identifier, target_id, name_id = row["ID"], row["taxonID"], row["nameID"]
+        if not identifier.strip():
+            raise ValueError("Missing synonym ID")
+        if identifier in synonym_ids:
+            raise ValueError(f"Duplicate synonym ID: {identifier}")
+        synonym_ids.add(identifier)
+        if target_id not in taxa:
+            raise ValueError(f"Missing accepted taxon for synonym {identifier}: {target_id}")
+        if name_id not in name_ids:
+            raise ValueError(f"Missing synonym name for {identifier}: {name_id}")
+        if target_id in targets and name_id in wanted_names:
+            append_candidate(taxa[target_id], name_id, wanted_names[name_id], {
+                "id": identifier,
+                "accordingToId": row["accordingToID"] or None,
+                "referenceId": row["referenceID"] or None,
+            })
+
+    def candidate_key(c: dict) -> tuple:
+        return (c["taxonId"], c["kind"], c["matchedNameId"], (c["synonym"] or {}).get("id", ""))
+
+    memberships: dict[str, set[str]] = defaultdict(set)
+    results = []
+    for slug, scientific in sorted(studies.items()):
+        candidates = sorted(by_name[normalized(scientific)], key=candidate_key)
+        identifiers = sorted({c["taxonId"] for c in candidates})
+        for target in identifiers:
+            memberships[target].add(slug)
+        results.append({
+            "slug": slug,
+            "scientificName": scientific,
+            "candidateTaxonIds": identifiers,
+            "candidates": candidates,
+            "identityAssertion": None,
+        })
+    shared = {target: sorted(slugs) for target, slugs in memberships.items() if len(slugs) > 1}
+    for row in results:
+        identifiers = row["candidateTaxonIds"]
+        kinds = {c["kind"] for c in row["candidates"]}
+        if not identifiers:
+            status = "unresolved"
+        elif len(identifiers) > 1:
+            status = "conflicting-candidates"
+        elif identifiers[0] in shared:
+            status = "shared-target-candidate"
+        elif kinds == {"accepted-name"}:
+            status = "accepted-name-candidate"
+        elif kinds == {"synonym"}:
+            status = "synonym-candidate"
+        else:
+            status = "mixed-name-candidate"
+        row["status"] = status
+
+    return {
+        "schema": "lc-wfo-mapping-candidates/1",
+        "purpose": "WFO dataset candidates for human review, not LC identities or release permissions",
+        "source": {**source, "authority": "WFO"},
+        "inputs": {key: audit[key] for key in ("archiveSha256", "catalogSha256", "documentSha256")},
+        "studies": results,
+        "sharedTargets": [
+            {"taxonId": target, "studySlugs": slugs} for target, slugs in sorted(shared.items())
+        ],
+        "limits": [
+            "Catalog slugs are route keys, not minted specimen or taxon IDs.",
+            "Accepted and synonym string matches do not resolve a specimen identity or conflicting authorities.",
+            "No work was done to merge external authority treatments or to change historical identity decisions.",
+            "Dataset terms do not grant rights to code, captures, reference media or generated assets.",
+        ],
+    }
 
 
 def escape(text: str) -> str:
@@ -152,14 +332,25 @@ def generate(taxa: dict[str, Taxon], lineage: dict[str, Lineage], catalog: list[
         families[lineage[node.id].family or "Unplaced flowering plants"].append(node)
         name_index[normalized(node.name)].append(node)
     rank_counts = Counter(node.rank for node in plants)
-    matches: dict[str, str] = {}
-    current: list[str] = []
+    # Keep all contenders for an accepted ID. The historic per-target annotation
+    # is retained only when exactly one authored study points to it.
+    matches: dict[str, list[str]] = defaultdict(list)
+    exact_matches = []
     for specimen in catalog:
         found = name_index.get(normalized(specimen["scientificName"]), [])
         exact = found[0] if len(found) == 1 else None
+        exact_matches.append((specimen, exact))
         if exact:
-            matches[exact.id] = specimen["slug"]
-        status = f"Exact accepted-name match: `{exact.id}`" if exact else "Taxonomic mapping requires review"
+            matches[exact.id].append(specimen["slug"])
+    unique_matches = {identifier: slugs[0] for identifier, slugs in matches.items() if len(slugs) == 1}
+    current = []
+    for specimen, exact in exact_matches:
+        if exact is None:
+            status = "Taxonomic mapping requires review"
+        elif exact.id not in unique_matches:
+            status = f"Taxonomic mapping requires review: multiple authored studies share candidate `{exact.id}`"
+        else:
+            status = f"Exact accepted-name match: `{exact.id}`"
         current.append(f"| [{escape(specimen['name'])}](http://localhost:1607/flower/{specimen['slug']}/) | {escape(specimen['scientificName'])} | {status} |")
     species = rank_counts.get("species", 0)
     lines = [
@@ -190,7 +381,7 @@ def generate(taxa: dict[str, Taxon], lineage: dict[str, Lineage], catalog: list[
         for node in sorted(families[family], key=lambda n: (normalized(n.name), n.id)):
             label = "" if node.rank == "species" else f" · {escape(node.rank)}"
             label += " · source flags extinct" if node.extinct else ""
-            label += f" · authored study: `{matches[node.id]}`" if node.id in matches else ""
+            label += f" · authored study: `{unique_matches[node.id]}`" if node.id in unique_matches else ""
             lines.append(f"- {escape(node.name)} — `{node.id}`{label}")
         lines.append("")
     document = "\n".join(lines)
@@ -200,7 +391,7 @@ def generate(taxa: dict[str, Taxon], lineage: dict[str, Lineage], catalog: list[
         "inventoryTaxa": len(plants),
         "ranks": dict(sorted(rank_counts.items())),
         "familyHeadings": len(families),
-        "matchedAuthoredStudies": len(matches),
+        "matchedAuthoredStudies": len(unique_matches),
         "catalogStudies": len(catalog),
         "exactBiologicalSimulationVerified": False,
         "documentSha256": hashlib.sha256(document.encode("utf-8")).hexdigest(),
@@ -209,31 +400,102 @@ def generate(taxa: dict[str, Taxon], lineage: dict[str, Lineage], catalog: list[
     return document, audit
 
 
+def replace_outputs(outputs: dict[Path, bytes]) -> None:
+    """Stage every changed file and recover earlier replacements on rename error.
+
+    This guards ordinary synchronous output failures, not process-crash
+    atomicity across multiple filesystem entries.
+    """
+    staging = []
+    plans = {}
+    replaced = []
+
+    def stage(path: Path, content: bytes, mode: int | None) -> Path:
+        with tempfile.NamedTemporaryFile(
+            dir=path.parent, prefix=f".{path.name}.", suffix=".tmp", delete=False,
+        ) as stream:
+            temporary = Path(stream.name)
+            staging.append(temporary)
+            stream.write(content)
+        if mode is not None:
+            temporary.chmod(mode)
+        return temporary
+
+    try:
+        for path, content in outputs.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            previous = path.read_bytes() if path.exists() else None
+            if previous == content:
+                continue
+            mode = path.stat().st_mode & 0o777 if previous is not None else None
+            backup = stage(path, previous, mode) if previous is not None else None
+            plans[path] = (stage(path, content, mode), backup)
+        for path, (temporary, _backup) in plans.items():
+            temporary.replace(path)
+            replaced.append(path)
+    except OSError as original_error:
+        failures = []
+        for path in reversed(replaced):
+            try:
+                backup = plans[path][1]
+                if backup is None:
+                    path.unlink()
+                else:
+                    backup.replace(path)
+            except OSError as rollback_error:
+                failures.append(f"{path}: {rollback_error}")
+                # Keep recoverable backup bytes if rollback itself fails.
+                backup = plans[path][1]
+                if backup is not None:
+                    staging.remove(backup)
+        if failures:
+            raise OSError("Inventory replacement failed; recovery also failed: " + "; ".join(failures)) from original_error
+        raise
+    finally:
+        for temporary in staging:
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError:
+                # Do not mask the exact output or recovery error.
+                pass
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument(
+        "--mapping-report", action="store_true",
+        help="verify the existing inventory and emit an ignored WFO candidate report",
+    )
     args = parser.parse_args()
-    source = json.loads((ROOT / "data/taxonomy/source.json").read_text(encoding="utf-8"))
-    archive = ensure_archive(source, args.check)
+    check = args.check or args.mapping_report
+    source = load_pinned_source(ROOT / "data/taxonomy/source.json")
+    archive = ensure_archive(source)
     catalog = json.loads((ROOT / "dist/taxonomy/catalog.json").read_text(encoding="utf-8"))
+    # Review every required source table in every mode before replacing any
+    # tracked output or a previous candidate report.
     with zipfile.ZipFile(archive) as zipped:
-        taxa = read_taxa(zipped)
-    lineage = classify(taxa, source["angiospermRoot"], source.get("externalRoots"))
-    document, audit = generate(taxa, lineage, catalog, source)
-    audit["archiveSha256"] = digest(archive, "sha256")
+        taxa = read_taxa(zipped, pinned=True)
+        lineage = classify(taxa, source["angiospermRoot"], source.get("externalRoots"))
+        document, audit = generate(taxa, lineage, catalog, source)
+        audit["archiveSha256"] = PINNED_ARCHIVE_SHA256
+        report = build_mapping_report(zipped, taxa, lineage, catalog, source, audit, pinned=True)
     outputs = {
         ROOT / "docs/FLOWERS.md": document,
         ROOT / "data/taxonomy/inventory.json": json.dumps(audit, indent=2, ensure_ascii=False) + "\n",
     }
-    for path, content in outputs.items():
-        if args.check:
-            if not path.exists() or path.read_text(encoding="utf-8") != content:
+    encoded_outputs = {path: content.encode("utf-8") for path, content in outputs.items()}
+    if check:
+        for path, content in encoded_outputs.items():
+            if not path.is_file() or path.read_bytes() != content:
                 raise ValueError(f"Stale generated inventory: {path}")
-        else:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            temporary = path.with_suffix(path.suffix + ".tmp")
-            temporary.write_text(content, encoding="utf-8", newline="\n")
-            temporary.replace(path)
+    else:
+        replace_outputs(encoded_outputs)
+    if args.mapping_report:
+        target = ROOT / "dist/taxonomy/wfo-mapping-candidates.json"
+        content = (json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
+        replace_outputs({target: content})
     print(json.dumps({key: audit[key] for key in ["inventoryTaxa", "ranks", "familyHeadings", "matchedAuthoredStudies"]}))
 
 

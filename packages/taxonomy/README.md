@@ -1,10 +1,12 @@
 # Taxonomy identity history preview
 
 Refs #189. **Provisional executable V2 code, not an approved schema.** This
-package-local preview implements the identity-history subset of R1/R5 and
-AC1/AC5 preparation. It remains draft until the actual #51/#57 and M0 decisions
-are accepted. Main is still the V1 app; this directory does not wire a workspace,
-move the app, claim issue completion or publish a package.
+package-local preview implements bounded identity-history and source-qualified
+record preparation for R1/R2/R5. CORE-001 #51, DEC-002 #57 and QA-M0 are
+completed. This narrow taxonomy increment still requires independent review;
+full #189 acceptance and production core/taxonomy integration are not claimed.
+This increment neither wires taxonomy into the workspace nor moves the legacy
+app, claims issue completion or publishes a package.
 
 ## What runs
 
@@ -26,8 +28,14 @@ A dependency-free TypeScript library separates a stable authored specimen
 - `findSourceAssertions(snapshot, source)` returns all assertions for one exact
   authority/version/source-local-identifier triple. It never chooses a winner.
 
-All input is plain data. IDs, slugs and source metadata are opaque nonempty text;
-the preview does not define the future neutral core's identifier grammar. No
+Supply plain data, such as parsed JSON, rather than arbitrary live JavaScript
+objects. These readers are validators, not an isolation or security sandbox:
+reflective inspection can invoke Proxy traps. Ordinary accessors are rejected,
+but this does not guarantee that arbitrary live objects are inert.
+
+IDs, slugs and source metadata are opaque nonempty text;
+the preview does not redefine core identifier semantics or provide a
+specimen/taxon ID parser. No
 clock, randomness, filesystem, network, renderer, React or global application
 state is used by `src/`. List order is retained, and the same input produces the
 same values. Revision counters use positive JavaScript safe integers. Outputs
@@ -93,7 +101,8 @@ is available/licensed. It stores assertions, not accepted identity. It neither
 looks up WFO nor converts a catalog slug/common name into a taxon. Competing
 assertions must be linked explicitly by the caller; semantic conflicts are not
 automatically detected. Only `unresolved` conflicts are supported. There is no
-winner, veto, synonym-direction rule, correction event or resolution operation.
+winner, veto, global synonym-direction reconciliation, correction event or
+resolution operation.
 A legitimate correction must wait for an approved append-only event design.
 
 An artifact reference is opaque: it preserves the declared specimen revision,
@@ -102,9 +111,151 @@ chain. Separate snapshot validation cannot prove an assertion was present in a
 missing historical revision. Callers retaining history must validate each
 transition and retain the originals; there is no storage service here.
 
-Accepted-name/synonym structures, evidence grades and trait claims,
-cultivar/variety/individual/variant records, aliases, R4/AC4 organ-frame
-corrections, surface recovery and bounded healthy variation remain outside this
+Evidence grades and trait claims, cultivar/variety/individual/variant records,
+aliases, R4/AC4 organ-frame corrections, surface recovery and bounded healthy variation remain outside this
 subset. So do official core integration, schema migration, authority acceptance,
 GPU/browser validation and package/asset publication. These limits keep the
 unapproved decisions reversible rather than turning draft fixtures into policy.
+
+## Versioned source-qualified envelope (partial TAX-001 increment)
+
+`readIdentityEnvelope(unknown)` validates format
+`lc-taxonomy-identity-envelope/1` and returns a detached, deeply frozen union:
+
+- `kind: "authored-specimen"` wraps the **unchanged** identity snapshot and
+  adds structured source treatments. Each treatment links one existing assertion
+  and must match its exact authority/version/source-local identifier and
+  provenance. Its accepted name is that **source's attributed treatment**, not
+  global acceptance or confirmed identification of the authored specimen.
+- `kind: "taxonomy-target"` is explicitly `implemented: false` and
+  `downloadable: false`. It carries one source-qualified name treatment, no
+  authored specimen/history, asset, validation or download field. It cannot be
+  converted into an authored specimen by a transition or returned by a specimen
+  treatment query.
+
+Version meaning is explicit: `dataset-release`,
+`repository-documented-review-date` (validated Gregorian `YYYY-MM-DD`), or
+`synthetic-release`. This does not certify that the caller chose the correct
+meaning. Unknown synonym data is `{status: "unknown", reason: ...}`, distinct
+from `{status: "known", names: []}`. A known list is qualified by its enclosing
+source triple; names are not separate taxon IDs. The library does not reverse
+synonym direction, combine authorities, fill unknown lists or normalize names.
+Exact duplicate names and an exact self-synonym are rejected; semantic equivalence
+between differently written names is not determined.
+
+An authored identity is `unresolved`, `conflicted`, or `source-qualified`.
+Source qualification requires explicit treatment links and is not a global
+`accepted` state. Every unresolved historical conflict must remain explicit;
+there is no winner field or resolution operation. Undeclared semantic conflicts
+are not discovered automatically. No specimen ID is generated from a slug or
+cast to core `InstanceId`: core does not supply a specimen/taxon ID parser here.
+ID collisions are checked within the envelope; global registry uniqueness is
+not implemented.
+
+`validateIdentityEnvelopeTransition(previous, current)` delegates the original
+snapshot transition to `validateIdentityTransition` and additionally rejects
+structured treatment removal or rewrite. Stable IDs/slugs and old artifact
+origins are retained. A new history revision may add source treatments but must
+not silently remove previous source-qualified links. Unknown-to-known synonym
+data is a **new assertion/treatment**, not an overwrite. Targets have no revision
+history API in this slice. The format discriminator is not a schema migration;
+there is no persisted migration runner or target-promotion workflow.
+
+`findSourceTreatments(envelope, source)` queries an authored specimen by the exact
+source triple, without choosing a winner. Source metadata and accepted-name
+strings remain attributed declarations: syntax/link validation cannot determine
+biological truth, the availability of a provenance URL, or permission to reuse a
+source. No external source is fetched by the implementation or tests.
+
+### Frozen examples and reproducible checks
+
+The [fixture](tests/fixtures/source-qualified-records.json) uses synthetic local
+identity IDs with only already-public frozen repository statements:
+
+- Rose and Lily keep their exact slugs but remain unresolved. Their catalog
+  display names do not establish WFO IDs, cultivars or a `Rosa gallica` mapping.
+- Tuberose preserves WFO's `2026-06` **candidate** `wfo-0001425429` / _Agave
+  amica_, with WFO synonyms explicitly unknown. Separately, the October 13, 2026
+  repository dossier reports POWO accepting _Polianthes tuberosa_ and including
+  _Agave amica_ as a synonym. That date is a **documented review date**, not an
+  invented POWO release or a current external lookup. The conflict remains open.
+- The target-only example reuses the expressly synthetic target/concept
+  expectations from pinned #586. No real inventory row is declared unimplemented
+  merely because its mapping is absent. Adapting these selected fixture values
+  is not a schema migration.
+
+```sh
+node --test packages/taxonomy/tests/*.test.mjs packages/taxonomy/tests/plan/*.test.mjs
+npm --prefix packages/taxonomy run build
+LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/identity-records.test.mjs
+```
+
+The fixture test requires the exact frozen V1 and #586 Git objects already
+available locally; it does not fetch them or skip missing inputs. It checks Git
+blob identities, catalog literals via the TypeScript AST, version metadata,
+repo-documented treatments, and the original synthetic Python fixture's literal
+values without executing its code. The same behavior and declaration-consumer
+suite runs against source and emitted ESM.
+
+This increment does **not** close #189: evidence-backed cultivar versus botanical
+variety, bounded variants, observed individuals, full compiled-asset links,
+trait/E0–E4 validation, organ-frame correction/provenance, recoverable source
+geometry, healthy variation, alias policy and schema migration remain outside it.
+No species, authority, model, texture, package or asset distribution rights are
+certified by these tests.
+
+Scoped results and limits are recorded in the
+[identity-envelope evidence receipts](../../tests/evidence/tickets/TAX-001/identity-envelope/identity-schema-check.json),
+[command results](../../tests/evidence/tickets/TAX-001/identity-envelope/contract-test-results.json)
+and [provenance review](../../tests/evidence/tickets/TAX-001/identity-envelope/provenance-review.json).
+These do not replace earlier TAX-001 history or claim full acceptance.
+
+## Specimen roles (separate structural preview for AC2)
+
+The history and envelope formats above are unchanged. The optional
+`lc-taxonomy-specimen-roles/1` wrapper adds related declarations around an
+authored specimen, not around a target-only row. Use
+`readSpecimenRoleBundle(unknown)` on plain data. It returns a detached, frozen
+bundle. Empty role lists are valid: nothing about an existing slug, common name
+or unresolved identity supplies an identification.
+
+- A **cultivar** is not a rank. A **botanical variety** must declare rank
+  `variety` and name the treatment whose accepted name exactly matches its
+  designation. Each requires a purpose-specific E1 identification reference
+  matching the specimen, role ID and exact claim. These are caller declarations,
+  not independent checks of the source, its credibility or the plant.
+- The **authored variant** example bounds a rotation in radians with a finite,
+  in-range default. Its specification must repeat the parameter, units, bounds
+  and default at that specimen revision. It is not a biological range or a
+  species approval.
+- An **observed individual** needs its own observation record with matching
+  conditions and accession. Explicit unknown conditions and a null accession
+  are allowed. A seed or a runtime instance is not an observation.
+- A **compiled asset detail** enriches an existing artifact ID, preserving its
+  specimen, original specimen revision and artifact revision. It declares a
+  build profile, versioned inputs, byte count and SHA-256. The reader validates
+  links and syntax, not file existence or the bytes. Only the tests hash the two
+  tiny synthetic payloads. No asset is made downloadable.
+
+References carry source, version and provenance. Permission is always explicitly
+unknown. The [synthetic fixture](tests/fixtures/specimen-roles.json) supplies no
+real identifications. Rose and Lily remain unresolved and Tuberose remains
+conflicted in the earlier examples.
+
+Use `validateSpecimenRoleTransition(previous, current)` for each revision. It
+checks the envelope transition and retains every old reference, designation,
+variant, individual and artifact detail by ID and exact value. Rows can be
+reordered or appended but not removed or rewritten. It cannot reconstruct
+missing history, authenticate claims or migrate stored data.
+
+```sh
+node --test packages/taxonomy/tests/specimen-roles.test.mjs
+npm --prefix packages/taxonomy run build
+LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/specimen-roles.test.mjs
+```
+
+See [scoped test results](../../tests/evidence/tickets/TAX-001/specimen-roles/contract-test-results.json)
+and [fixture provenance](../../tests/evidence/tickets/TAX-001/specimen-roles/provenance.json).
+These checks cover structural distinctions only, not full #189 acceptance,
+formal taxon ranks generally, biological variation, trait evidence grading,
+organ-frame correction, aliases, publication rights or workspace registration.

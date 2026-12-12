@@ -184,6 +184,10 @@ def read_taxa(archive: zipfile.ZipFile, *, pinned: bool = False) -> dict[str, Ta
             for identity, row in usages.items()}
 
 
+def is_inventory_target(lineage: Lineage) -> bool:
+    return lineage.flowering and lineage.species_level
+
+
 def normalized(name: str) -> str:
     return " ".join(name.replace("×", " × ").split()).casefold()
 
@@ -212,7 +216,7 @@ def build_mapping_report(
         studies[slug] = scientific
     wanted = {normalized(value) for value in studies.values()}
     targets = {
-        identifier for identifier, lin in lineage.items() if lin.flowering and lin.species_level
+        identifier for identifier, lin in lineage.items() if is_inventory_target(lin)
     }
     by_name: dict[str, list[dict]] = defaultdict(list)
 
@@ -325,7 +329,7 @@ def escape(text: str) -> str:
 
 
 def generate(taxa: dict[str, Taxon], lineage: dict[str, Lineage], catalog: list[dict], source: dict):
-    plants = [node for node in taxa.values() if lineage[node.id].flowering and lineage[node.id].species_level]
+    plants = [node for node in taxa.values() if is_inventory_target(lineage[node.id])]
     families: dict[str, list[Taxon]] = defaultdict(list)
     name_index: dict[str, list[Taxon]] = defaultdict(list)
     for node in plants:
@@ -400,6 +404,39 @@ def generate(taxa: dict[str, Taxon], lineage: dict[str, Lineage], catalog: list[
     return document, audit
 
 
+def build_target_index(
+    taxa: dict[str, Taxon], lineage: dict[str, Lineage], source: dict, audit: dict,
+) -> dict:
+    """Index the same accepted source targets; never attach LC identities."""
+    selected = sorted(
+        (node for node in taxa.values() if is_inventory_target(lineage[node.id])),
+        key=lambda node: node.id,
+    )
+    if len(selected) != audit["inventoryTaxa"]:
+        raise ValueError("WFO target membership disagrees with the verified inventory count")
+    membership = hashlib.sha256()
+    targets = []
+    for node in selected:
+        # Keep exact source spellings. These separators are reserved by the
+        # membership digest preimage and cannot occur inside a field.
+        if any(ch in field for field in (node.id, node.rank) for ch in "\t\r\n"):
+            raise ValueError("WFO target identifier or rank includes a membership delimiter")
+        membership.update(f"{node.id}\t{node.rank}\n".encode("utf-8"))
+        targets.append({"taxonId": node.id, "rank": node.rank})
+    return {
+        "schema": "lc-tax003-target-index/1",
+        "source": {
+            "authority": "WFO",
+            "version": source["version"],
+            "archiveSha256": audit["archiveSha256"],
+            "documentSha256": audit["documentSha256"],
+        },
+        "count": len(targets),
+        "membershipSha256": membership.hexdigest(),
+        "targets": targets,
+    }
+
+
 def replace_outputs(outputs: dict[Path, bytes]) -> None:
     """Stage every changed file and recover earlier replacements on rename error.
 
@@ -468,8 +505,12 @@ def main():
         "--mapping-report", action="store_true",
         help="verify the existing inventory and emit an ignored WFO candidate report",
     )
+    mode.add_argument(
+        "--target-index", action="store_true",
+        help="verify the existing inventory and emit an ignored WFO target-only index",
+    )
     args = parser.parse_args()
-    check = args.check or args.mapping_report
+    check = args.check or args.mapping_report or args.target_index
     source = load_pinned_source(ROOT / "data/taxonomy/source.json")
     archive = ensure_archive(source)
     catalog = json.loads((ROOT / "dist/taxonomy/catalog.json").read_text(encoding="utf-8"))
@@ -495,6 +536,11 @@ def main():
     if args.mapping_report:
         target = ROOT / "dist/taxonomy/wfo-mapping-candidates.json"
         content = (json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
+        replace_outputs({target: content})
+    if args.target_index:
+        target = ROOT / "dist/taxonomy/wfo-target-index.json"
+        index = build_target_index(taxa, lineage, source, audit)
+        content = (json.dumps(index, ensure_ascii=True, separators=(",", ":")) + "\n").encode("ascii")
         replace_outputs({target: content})
     print(json.dumps({key: audit[key] for key in ["inventoryTaxa", "ranks", "familyHeadings", "matchedAuthoredStudies"]}))
 

@@ -1,36 +1,113 @@
 {
-  "status": "draft-only",
-  "biologicalClaims": "none; schema examples are synthetic",
-  "inputs": [
-    {
-      "path": "lib/flowers/catalog.ts",
-      "commit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
-      "sha256": "fa218dc7d9dc892948f4f0538102d2ac4009c1048b61f71abfb7a956c4ecacc2"
+  "ticket": "TAX-001 #189",
+  "scope": "Private schema and test-evidence candidate, not an approval, biological finding, publication decision or new package registration.",
+  "inputs": {
+    "repository": "NeerajCodz/LC",
+    "main": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+    "historyDraft599": "04e828d5dda86fe8b74f95a3d122cfe415c427d2",
+    "priorEvidence586": "8e143fbc5531ed5df3953d2fdfc14bc9f54ef710"
+  },
+  "priorReport": {
+    "retainedAs": "prior-proof/586/origins.json",
+    "gitBlob": "fd7549a13809ab4de6e1027b1ab99c7015e1ad3a",
+    "sha256": "29138d851399fee55278a6dbf2e33ecc15e16dd6ab4b59b612f07178ac88c564"
+  },
+  "priorProof": {
+    "commit": "8e143fbc5531ed5df3953d2fdfc14bc9f54ef710",
+    "subtree": "f1d71013d01758ca3c7073d165ca622bfd1e192a",
+    "files": {
+      "README.md": {
+        "gitBlob": "9e72439fe3b6e98aacd7a6e29ed6440a25338afb",
+        "sha256": "3933a40a205aa4ef03948b507f8f2cd8a0488183821c87a68b7f7ef8a77583c7"
+      },
+      "conflict-history/README.md": {
+        "gitBlob": "7c6ecffcef740372774ef0d7a6a432944cc0a48d",
+        "sha256": "c263d35f98ec0cccf9b9cf3dfe1a2d97d7aca2cc8c3eebef12db246425e30bbe"
+      },
+      "conflict-history/history.py": {
+        "gitBlob": "e962d9e9ef29701662e524d8532f0db79c64e386",
+        "sha256": "a3097120d6720c1cd45b0a2e3251d0ee8d46b171c5044217e71d8956b6bf241e"
+      },
+      "conflict-history/results.json": {
+        "gitBlob": "457d738089b09aea84f57b5181ed379c842fcbc3",
+        "sha256": "d128ca50c096d4d2a1340507c15ab5a504ed05a8f6b15b3bbe79ec5513a588e9"
+      },
+      "conflict-history/synthetic-history.json": {
+        "gitBlob": "b5be65a1f0998c00c5ae9b65fae0803f6c890785",
+        "sha256": "9936e826d41896eaf601d4ce35fbf9d469a4bbe8694756728cd9a3a632390252"
+      },
+      "conflict-history/test_history.py": {
+        "gitBlob": "fff8e71675abe6116f270186bf89a09eeefae009",
+        "sha256": "c61346eccba5b8647abdb09c2b4a4076518895d0c76ef23c2112786eb17579b9"
+      },
+      "contract-test-results.json": {
+        "gitBlob": "5597b7fc5ff2a3da5f2bf7a192bd5dfd1e0a9647",
+        "sha256": "cbd085870d39d94cb32e7e94f05536b3014a03d448e36c5823ce88577343ea6e"
+      },
+      "fixtures.py": {
+        "gitBlob": "b2b3bfa95d88f87e7703c0c2083a613e0c0dee85",
+        "sha256": "5ce43bc2790f639b9012013517e5e9e04c7f38ee86425b66c3cb0b6fb976b0c1"
+      },
+      "identity-schema-check.json": {
+        "gitBlob": "cd350bd0eeb7c37fa1665c689d1b7e94e3384d73",
+        "sha256": "11baff4c936e75fbb9acf2625386c6bf48929eaaf8f76305c4aac229c8b4b599"
+      },
+      "identity.py": {
+        "gitBlob": "e2b25e69bafd5f771d6392ba15b5bc890741e4dc",
+        "sha256": "6c609c4a0e148a5526c51db052fab3ded587929d71581cd660a3fbc191e8d82b"
+      },
+      "provenance-review.json": {
+        "gitBlob": "fd7549a13809ab4de6e1027b1ab99c7015e1ad3a",
+        "sha256": "29138d851399fee55278a6dbf2e33ecc15e16dd6ab4b59b612f07178ac88c564"
+      },
+      "test_identity.py": {
+        "gitBlob": "200ad2bbcfe684d43f1895ec55ee311ab775c02a",
+        "sha256": "6c46ba06dcef12760962cb626f67d66ff8d1dd61b5b640e37c8cafb8c5de257b"
+      }
     },
-    {
-      "path": "data/taxonomy/source.json",
-      "commit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
-      "sha256": "52109d9d5fce352652fce1a12ab2ce7cd7dd35fd7844511285c1c14722a56776"
-    },
-    {
-      "path": "data/taxonomy/inventory.json",
-      "commit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
-      "sha256": "a2570f4f73560e6eb400a759815091af13235a9cc141c349917fd3b987991e9c"
-    },
-    {
-      "path": "docs/botanical-references.md",
-      "commit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
-      "sha256": "7046dd4cab2021b0d8b7e7ab2a8fab8fd526ab9171b558804147929da6243c60"
+    "retention": "The three original JSON records are archived byte-for-byte under prior-proof/586 with noncanonical names. Original root README is the exact suffix of this directory’s README. All other prior files retain their names and bytes. Historical gate labels do not describe current approvals."
+  },
+  "currentSourceSha256": "c9e8b130d111a98c8ce16b4c63d059bf1c6c0a6f25cc79a98b0db6a45e1e44a2",
+  "earlierSourcePrefixes": {
+    "specimen-roles": 42880,
+    "trait-evidence": 67115,
+    "organ-corrections": 78277
+  },
+  "interpretation": "The previous three component source checksums cover the indicated LF byte prefixes of the current append-only implementation. They are not checksums of the full current source. Components are identified by exact bytes; the canonical reports describe the integrated implementation.",
+  "fixtures": {
+    "source-qualified-records": "d4d605ef42c65407e4904d24755d190472f9d1c6c7a9118eb064e126796a104f",
+    "specimen-roles": "84695dc4ce972ec6eb0f2caf527eb6cf667a63683a3e79f1aea88dbd8bfc1bf3",
+    "trait-evidence": "d690eab185f5333fd967b3031856ec672dbe1a480381e2e3dfdb80f7a52b83e8",
+    "organ-corrections": "7d4a140e4e67e94803fbf9c230a7a9099a022ff981b51568ec2a578c41b5713c",
+    "identity-register": "da253c7db3b40c494269e909f4126a28f03110899aa927611d7b38c8c9dec88d"
+  },
+  "policy": {
+    "path": "tests/evidence/tickets/DEC-002/identity-and-evidence-decision.md",
+    "sha256": "420419f264304f85fd269411080100f9d0e2edfd3afff395ae3bee6068e1ed01",
+    "gitBlob": "9cd1200dfb1a30d5b00bd1ae1eb90129a9bc24cf"
+  },
+  "pinnedProjectInputs": {
+    "commit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "gitBlobs": {
+      "lib/flowers/catalog.ts": "a8a2a8de3b6a3641eb74bdc9782f176b0c450608",
+      "data/taxonomy/source.json": "405120e1d1394bed80a02c44cf5227e13cea3d84",
+      "data/taxonomy/inventory.json": "63f22290513e5460330f4f7474e0d5056abb8a79",
+      "docs/botanical-references.md": "d81cbd149c96f801758806bdd8e0b0090b1b5625",
+      "docs/research/tuberose.md": "49e2379fce6dbc15419ea1d577e25c5df001d09d"
     }
+  },
+  "comparison": [
+    "The frozen catalog displays Rosa × hybrida and Lilium orientalis. The botanical references require ornamental Rose and Lily clarification. Neither the labels nor their stable routes establish a species, cultivar or variety.",
+    "The inventory and source metadata identify WFO 2026-06. Aggregate rank counts cannot identify a specimen. The Tuberose dossier cites Agave amica, WFO candidate wfo-0001425429, and separately reports POWO urn:lsid:ipni.org:names:318009-2 accepting Polianthes tuberosa with Agave amica among synonyms. October 13, 2026 is a dossier review date, not a POWO release. No current external adjudication or universal synonym direction.",
+    "The historical Python fixture contains a synthetic ruler and E1 description. Its grade checks alone are not E3/E4 protocol evidence. The TS ledger is a separate synthetic fixture with per-claim scope and protocol. No Borage example, personal identifiers, captures, real anatomy measurement or source-rights decision is imported.",
+    "The authored correction is independent of the synthetic base; provenance, conditions, explicit non-grant and consent disposition are retained. The test-only graph input uses the pinned core fixture. No inferred consent, calibration of a real photograph, proof of biological fidelity or permission to release data."
   ],
-  "observations": [
-    "catalog preserves rose slug; botanical references explicitly require ornamental Rose identity clarification",
-    "inventory source records WFO June 2026; inventory presence does not establish an LC specimen mapping"
-  ],
-  "unresolved": [
-    "No Rose taxon ID or cultivar asserted",
-    "No actual plant measurement or source permission certified",
-    "Synthetic fixture references resolve within fixtures.py, not external observations",
-    "Correction correspondence, organ-frame reconstruction and non-damaging variation remain unimplemented"
-  ]
+  "permissions": "Citation does not validate a source or confer rights. This fixture validates declared structure and relationships, not legitimacy of evidence, field identification or licensing.",
+  "components": {
+    "identity-envelope/provenance-review.json": "5f3cf725c95a0745526ceb4e08fbce1d8146846c658af9a034031b155d17830e",
+    "identity-register/provenance-review.json": "b67c7f1ddb9763180c1125aa684f20a24c4c51ab1ed51605f04cdbff830dd355",
+    "organ-corrections/provenance.json": "f8bd97db17205ba9f7f4e9caf85f82e9764b59f0d5e74c50106f3960651ad2a4",
+    "specimen-roles/provenance.json": "b445f043271a865be31d07fdf3b75559470438682535e8436b67e97377ed2021",
+    "trait-evidence/provenance.json": "c9abbda397db3c32e3d92902a5fc678234cfc204b503261e5e543c32b03b80d6"
+  }
 }

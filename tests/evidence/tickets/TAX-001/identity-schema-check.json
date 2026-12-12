@@ -1,21 +1,60 @@
 {
-  "status": "draft-only",
-  "blockedBy": [
-    "#51",
-    "#57",
-    "#147"
-  ],
-  "pinnedDraftInputs": {
-    "CORE-001": "e65e89348d022281d7c821a9030f7ca08f14e9ef",
-    "DEC-002": "735e106c0383d36c0fe98ae2ae90a6f6f2b0a922"
+  "ticket": "TAX-001 #189",
+  "scope": "Private schema and test-evidence candidate, not an approval, biological finding, publication decision or new package registration.",
+  "inputs": {
+    "repository": "NeerajCodz/LC",
+    "main": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+    "historyDraft599": "04e828d5dda86fe8b74f95a3d122cfe415c427d2",
+    "priorEvidence586": "8e143fbc5531ed5df3953d2fdfc14bc9f54ef710"
   },
-  "scope": "executable fixture prototype, not public API or production schema",
-  "stableIdentity": "revision changes classification without changing opaque specimen ID or catalog slug",
-  "limits": [
-    "single-specimen fixture bundle",
-    "conflict reasons supported, multi-source conflict graph deferred",
-    "E4 sampling/instrument protocol deferred",
-    "AC4 correction and variation safety not implemented",
-    "no migration into packages/taxonomy"
-  ]
+  "priorReport": {
+    "retainedAs": "prior-proof/586/schema.json",
+    "gitBlob": "cd350bd0eeb7c37fa1665c689d1b7e94e3384d73",
+    "sha256": "11baff4c936e75fbb9acf2625386c6bf48929eaaf8f76305c4aac229c8b4b599"
+  },
+  "implementation": "packages/taxonomy/src/index.ts is the sole package implementation. Legacy Python is historical test evidence only.",
+  "criteria": {
+    "AC1": {
+      "result": "fixture verified",
+      "evidence": ["identity-envelope", "identity-register"],
+      "limit": "Accepted names and synonyms are source-specific. Rose and Lily unresolved; both dated Tuberose treatments retained without a winner. Formal ranks remain unknown where unsupported. Positive rank and unmapped-literal tests are synthetic only."
+    },
+    "AC2": {
+      "result": "fixture verified",
+      "evidence": ["specimen-roles", "identity-register"],
+      "limit": "Distinct specimen, target, cultivar, botanical variety, bounded authored variant, observation and asset revision. An explicit known rank cannot contradict an attached variety on the same owner and treatment. No real accession, identity, physical variation, file release or claim that an asset profile is globally unique."
+    },
+    "AC3": {
+      "result": "synthetic ledger verified",
+      "evidence": ["trait-evidence"],
+      "limit": "Nine claims, ten references. Unknown, authored, inferred, source-backed and measured are separate. E0 alone supports nothing. E1 organ description, E2 uncalibrated apparent shape, E3 scale and appearance separately, E4 sampled tissue protocol. Uncertainty checks finite nonnegative magnitude, interpretation, unit and exact agreement, not interval endpoints."
+    },
+    "AC4": {
+      "result": "one synthetic correction topology verified",
+      "evidence": ["organ-corrections"],
+      "limit": "Exact source revision, permission state and digest separated from the authored correction. Test-only witness uses the actual neutral core parser and opaque organ o-22, not species slugs or rendered names. One rectangular UV height field only; intact boundary and attachment, fixed XY, rotated local delta, no vertex jitter or default damage. Disable and re-read hashed base bytes. Not an arbitrary mesh, adjacent organs, production evaluator or observation."
+    },
+    "AC5": {
+      "result": "explicit fixture migration and rejection controls verified",
+      "evidence": ["identity-register"],
+      "limit": "Exact plain parser and typed consumer controls; no silent aliases, rank overwrites or renderer state. No assumption of production storage, malicious live objects, global ID allocation or router migration."
+    }
+  },
+  "migration": {
+    "from": "lc-taxonomy-identity-envelope/1",
+    "to": "lc-taxonomy-identity-register/2",
+    "input": "The four examples[].envelope values in packages/taxonomy/tests/fixtures/source-qualified-records.json. This is a genuine persisted local fixture, not a deployed database.",
+    "notInputs": [
+      "The unversioned identity snapshot API in the original #599 draft",
+      "TAX-001/draft-1 and TAX-001/conflict-history-draft-1 from #586",
+      "Catalog names, release totals or aliases guessed from display text"
+    ],
+    "procedure": "Read exact v1; preserve records and source triples; default missing classifications and aliases to unrecorded. A new disposition needs an explicit matching treatment, assertion, edition and provenance. Use the transition validator for historical comparisons and the dedicated serializer for signed zero. Unknown, unmapped and absent ranks are not inferred from roles.",
+    "status": "All original identities and conflict spellings round-trip. The supplemental authored specimen proves retention of historical assets. Aliases target authored IDs only. Ambiguous decisions retain all declared candidates. Existing routes are not HTTP redirects."
+  },
+  "dependencyLimits": "The test witness consumes the existing core graph, unit and ID parsers. Stable specimen IDs are local opaque strings, not runtime InstanceIds. This is not a new workspace unit, a public export or engine integration. The neutral schemas carry data and links, not rendered geometry or biological decision logic.",
+  "components": {
+    "identity-envelope/identity-schema-check.json": "e82b0469453116cdd8325d8d016eb0df58659d31b2b2280b71a53110200c50d2",
+    "identity-register/identity-schema-check.json": "ea90299733f3045be7dfb8343ae8783b15cf3e4ade81f823f5a94a5265fbf21c"
+  }
 }

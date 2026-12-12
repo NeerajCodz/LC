@@ -1,0 +1,68 @@
+{
+  "schema": "lc-tax003-import-boundary-report/1",
+  "baseRevision": "a75dce85b648ed6576a290155598812444d401d7",
+  "scope": "Public-source verification of internal metadata only. No renderer or application expansion, package release, asset publication, or rights authorization.",
+  "compiler": "6.0.3",
+  "compilerPolicy": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ES2022",
+    "lib": [
+      "es2022"
+    ],
+    "types": []
+  },
+  "audit": {
+    "status": "allow",
+    "resolution": "complete",
+    "edges": [
+      {
+        "from": "packages/taxonomy/src/catalog.ts",
+        "to": "packages/taxonomy/src/generated/authored-catalog.ts",
+        "specifier": "./generated/authored-catalog.js",
+        "typeOnly": false
+      },
+      {
+        "from": "packages/taxonomy/src/catalog.ts",
+        "to": "packages/taxonomy/src/generated/authored-catalog.ts",
+        "specifier": "./generated/authored-catalog.js",
+        "typeOnly": true
+      },
+      {
+        "from": "packages/taxonomy/src/catalog-views.ts",
+        "to": "packages/taxonomy/src/catalog.ts",
+        "specifier": "./catalog.js",
+        "typeOnly": false
+      },
+      {
+        "from": "packages/taxonomy/src/catalog-views.ts",
+        "to": "packages/taxonomy/src/index.ts",
+        "specifier": "./index.js",
+        "typeOnly": false
+      }
+    ],
+    "declarations": 1112,
+    "violations": []
+  },
+  "commands": {
+    "build": "tsc -p packages/taxonomy/tsconfig.json",
+    "audit": "node scripts/v2-boundaries/taxonomy-metadata.mts",
+    "controls": "node --test scripts/v2-boundaries/tests/taxonomy-metadata.test.mts"
+  },
+  "controls": {
+    "testGroups": 10,
+    "resolvedDenied": [
+      "React",
+      "Next",
+      "Three",
+      "Vue",
+      "WebGPU types",
+      "Blender host fixture",
+      "DOM host fixture",
+      "local generated geometry",
+      "dynamic import of an otherwise neutral module"
+    ],
+    "unresolved": "Unresolved dependencies remain incomplete, not misreported as a resolved denial."
+  },
+  "boundary": "No renderer, geometry, browser globals, application modules, or platform I/O in the neutral import closure. Legacy V1 module paths remain opaque values only."
+}

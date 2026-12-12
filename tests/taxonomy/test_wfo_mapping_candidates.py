@@ -250,7 +250,7 @@ class CandidateCliBoundaries(unittest.TestCase):
             self.assert_fails_without_replacing(self.pinned_bytes(), [], "Archive unavailable", write_archive=False)
 
     def test_source_pin_and_claims_are_required_in_every_mode(self):
-        for mode in ([], ["--check"], ["--mapping-report"]):
+        for mode in ([], ["--check"], ["--mapping-report"], ["--target-index"]):
             with self.subTest(mode=mode):
                 self.assert_fails_without_replacing(
                     self.pinned_bytes(), mode, "Unverified WFO source manifest", source_pin_override="0" * 64,
@@ -268,7 +268,7 @@ class CandidateCliBoundaries(unittest.TestCase):
 
     def test_all_modes_reject_duplicate_slugs_and_unused_duplicate_names(self):
         duplicates = [study("same", "Syntheticus one"), study("same", "Syntheticus two")]
-        for mode in ([], ["--check"], ["--mapping-report"]):
+        for mode in ([], ["--check"], ["--mapping-report"], ["--target-index"]):
             with self.subTest(mode=mode):
                 self.assert_fails_without_replacing(
                     self.pinned_bytes(), mode, "Duplicate catalog slug", catalog=duplicates,
@@ -291,7 +291,7 @@ class CandidateCliBoundaries(unittest.TestCase):
                 if name == "synonym.tsv":
                     payload = payload.replace(b"taxonID", b"invalid")
                 after.writestr(name, payload)
-        for mode in ([], ["--check"], ["--mapping-report"]):
+        for mode in ([], ["--check"], ["--mapping-report"], ["--target-index"]):
             for pay, error in (
                 (wrong_header.getvalue(), "Unexpected synonym.tsv schema"),
                 (self.pinned_bytes(synonyms="s\trare-missing\tn3\t\t\t\n"), "Missing accepted taxon"),
@@ -301,7 +301,7 @@ class CandidateCliBoundaries(unittest.TestCase):
                     self.assert_fails_without_replacing(pay, mode, error)
 
     def test_all_modes_reject_whitespace_only_required_source_fields(self):
-        for mode in ([], ["--check"], ["--mapping-report"]):
+        for mode in ([], ["--check"], ["--mapping-report"], ["--target-index"]):
             for fixture, error in (
                 (self.pinned_bytes(taxa=TAXA.replace("b\troot\tn2", " \troot\tn2")),
                  "Missing accepted taxon or name ID"),
@@ -336,7 +336,7 @@ class CandidateCliBoundaries(unittest.TestCase):
     def test_check_and_report_reject_crlf_only_changes_as_stale_bytes(self):
         payload = self.pinned_bytes()
         for name in ("document", "audit"):
-            for mode in ("--check", "--mapping-report"):
+            for mode in ("--check", "--mapping-report", "--target-index"):
                 with self.subTest(name=name, mode=mode), TemporaryDirectory() as directory:
                     root = Path(directory)
                     paths = self.provision(root, payload)
@@ -350,6 +350,116 @@ class CandidateCliBoundaries(unittest.TestCase):
                                 inventory.main()
                     self.assertEqual(paths["sidecar"].read_bytes(), b"previous-sidecar\n")
                     self.assertNotEqual(paths[name].read_bytes(), canonical)
+
+    def test_target_index_keeps_legacy_outputs_fixed_and_source_targets_open_ended(self):
+        # Only the second verified archive adds an accepted descendant of
+        # a species and an out-of-scope item. Neither alters the authored list.
+        fixtures = (
+            self.pinned_bytes(synonyms="s\tb\tn3\t\t\t\n"),
+            self.pinned_bytes(
+                taxa=TAXA + "plant\t\tn4\tfalse\nnon-flowering\tplant\tn5\tfalse\nnew\ta\tn6\ttrue\n",
+                names=NAMES + "n4\tPlantae\tkingdom\nn5\tSyntheticus needle\tspecies\nn6\tSyntheticus one var. new\tvariety\n",
+                synonyms="s\tb\tn3\t\t\t\n",
+            ),
+        )
+        results = []
+        catalogs = []
+        for fixture_index, fixture in enumerate(fixtures):
+            with TemporaryDirectory() as directory:
+                root = Path(directory)
+                catalog = [study("first", "Syntheticus one"), study("second", "Syntheticus old")]
+                paths = self.provision(root, fixture, catalog=catalog)
+                path = root / "dist/taxonomy/wfo-target-index.json"
+                with self.cli_scope(root, paths, fixture), redirect_stdout(StringIO()):
+                    for mode in ([], ["--mapping-report"]):
+                        with patch.object(sys, "argv", ["flower_inventory.py", *mode]):
+                            inventory.main()
+                    self.assertFalse(path.exists(), "legacy modes must not emit an index")
+                    before = {name: paths[name].read_bytes() for name in ("catalog", "document", "audit", "sidecar", "source")}
+                    with patch.object(sys, "argv", ["flower_inventory.py", "--target-index"]):
+                        inventory.main()
+                        first = path.read_bytes()
+                        inventory.main()
+                    self.assertEqual(path.read_bytes(), first)
+                    self.assertEqual({name: paths[name].read_bytes() for name in before}, before)
+                self.assertTrue(first.isascii() and first.endswith(b"\n"))
+                decoded = json.loads(first)
+                self.assertEqual(set(decoded), {"schema", "source", "count", "membershipSha256", "targets"})
+                self.assertEqual(decoded["schema"], "lc-tax003-target-index/1")
+                audit = json.loads(before["audit"])
+                self.assertEqual(decoded["source"], {
+                    "authority": "WFO",
+                    "version": "synthetic-v1",
+                    "archiveSha256": hashlib.sha256(fixture).hexdigest(),
+                    "documentSha256": hashlib.sha256(before["document"]).hexdigest(),
+                })
+                ids = [target["taxonId"] for target in decoded["targets"]]
+                ranks = [target["rank"] for target in decoded["targets"]]
+                self.assertEqual(ids, ["a", "b"] if fixture_index == 0 else ["a", "b", "new"])
+                self.assertEqual(ranks, ["species", "species"] if fixture_index == 0 else ["species", "species", "variety"])
+                self.assertEqual(decoded["count"], len(ids))
+                self.assertEqual(decoded["count"], audit["inventoryTaxa"])
+                member_bytes = b"a\tspecies\nb\tspecies\n" + (b"new\tvariety\n" if fixture_index else b"")
+                self.assertEqual(decoded["membershipSha256"], hashlib.sha256(member_bytes).hexdigest())
+                for row in json.loads(before["sidecar"])["studies"]:
+                    self.assertLessEqual(set(row["candidateTaxonIds"]), set(ids))
+                    self.assertIsNone(row["identityAssertion"])
+                self.assertNotIn("first", first.decode())
+                self.assertNotIn("second", first.decode())
+                results.append(first)
+                catalogs.append(before["catalog"])
+        self.assertNotEqual(*results)
+        self.assertEqual(*catalogs)
+
+    def test_target_membership_keeps_ordinal_identity_and_exact_rank_bytes(self):
+        Taxon = inventory.Taxon
+        taxa = {
+            "root": Taxon("root", "", "n0", "Angiosperms", "clade"),
+            "Z": Taxon("Z", "root", "n1", "Syntheticus one", "species"),
+            "z": Taxon("z", "Z", "n2", "Syntheticus infraspecific", " formé "),
+            "É": Taxon("É", "root", "n3", "Syntheticus two", "species"),
+        }
+        audit = {"inventoryTaxa": 3, "archiveSha256": DIGEST, "documentSha256": DIGEST}
+        def build(nodes):
+            return inventory.build_target_index(nodes, inventory.classify(nodes, "root"), SOURCE, audit)
+        result = build(taxa)
+        self.assertEqual(result, build(dict(reversed(list(taxa.items())))))
+        self.assertEqual(result["targets"], [
+            {"taxonId": "Z", "rank": "species"},
+            {"taxonId": "z", "rank": " formé "},
+            {"taxonId": "É", "rank": "species"},
+        ])
+        exact = "Z\tspecies\nz\t formé \nÉ\tspecies\n".encode("utf-8")
+        self.assertEqual(result["membershipSha256"], hashlib.sha256(exact).hexdigest())
+        for rank in ("bad\trank", "bad\nrank", "bad\rrank"):
+            with self.subTest(rank=rank), self.assertRaisesRegex(ValueError, "membership delimiter"):
+                build({**taxa, "z": Taxon("z", "Z", "n2", "Syntheticus infraspecific", rank)})
+
+    def test_target_index_fails_closed_before_replacing_previous_index(self):
+        base = self.pinned_bytes()
+        for fixture, options, error in (
+            (base, {"write_archive": False}, "Archive unavailable"),
+            (base, {"archive_pin_override": "0" * 64}, "Unverified archive"),
+            (base, {"source_pin_override": "0" * 64}, "Unverified WFO source manifest"),
+            (base, {"source_changes": {"license": "unknown"}}, "Unverified WFO source authority or license"),
+            (self.pinned_bytes(synonyms="s\tbad-target\tn3\t\t\t\n"), {}, "Missing accepted taxon"),
+            (base, {}, "Stale generated inventory"),
+        ):
+            with self.subTest(error=error), TemporaryDirectory() as directory:
+                root = Path(directory)
+                fixture_options = options.copy()
+                pins = {key: fixture_options.pop(key) for key in list(fixture_options) if key.endswith("_pin_override")}
+                paths = self.provision(root, fixture, **fixture_options)
+                previous = {name: paths[name].read_bytes() for name in ("catalog", "document", "audit", "sidecar", "source")}
+                index = root / "dist/taxonomy/wfo-target-index.json"
+                index.write_bytes(b"previous-target-index\n")
+                with self.cli_scope(root, paths, fixture, **pins), patch.object(
+                    sys, "argv", ["flower_inventory.py", "--target-index"],
+                ), patch("urllib.request.urlopen", side_effect=AssertionError("No network permitted")):
+                    with self.assertRaisesRegex(ValueError, error):
+                        inventory.main()
+                self.assertEqual(index.read_bytes(), b"previous-target-index\n")
+                self.assertEqual({name: paths[name].read_bytes() for name in previous}, previous)
 
     def test_legacy_generation_never_chooses_one_of_two_studies_for_same_target(self):
         payload = self.pinned_bytes()

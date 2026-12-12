@@ -1,0 +1,70 @@
+{
+  "schema": "lc-tax003-catalog-status-matrix/1",
+  "baseRevision": "a75dce85b648ed6576a290155598812444d401d7",
+  "status": "verified-separate-source-authored-and-release-projections",
+  "scope": "Public-source verification of internal metadata only. No renderer or application expansion, package release, asset publication, or rights authorization.",
+  "views": {
+    "target": {
+      "source": {
+        "authority": "WFO",
+        "version": "2026-06"
+      },
+      "inventoryCount": 396788,
+      "canonicalMarkdownSha256": "bc6de815e0f3e4c30e78dbccd400ece0b6259528b04a10c69997ee82b94ec9be",
+      "archiveSha256": "75f1ad1f371978c9e46f3044152c07ed276fe57be9fb9a15b3621b19cf231987",
+      "ignoredTargetIndexSha256": "fb101fd966d921021b654abfdf464ce1d191bbbc8041139191c706af92dec33f",
+      "membershipSha256": "4bf5cf610a2f94b6dca3d0a6ef7ee22d5cfcedd281e849d406aa710f2f69c728",
+      "membershipEncoding": "Ordinal ASCII WFO identifier; UTF-8 id<TAB>rank<LF>, exact source rank.",
+      "externalPinChecks": [
+        "authority",
+        "edition",
+        "archive hash",
+        "canonical document hash",
+        "independent member count",
+        "independent member digest"
+      ],
+      "actualTargetOnlyExample": {
+        "taxonId": "wfo-0000743296",
+        "implemented": false,
+        "downloadable": false,
+        "isCatalogNameCandidate": false
+      },
+      "tax002CandidateIdsAllInSourceTargets": 97,
+      "emittedIntoPackage": false
+    },
+    "authored": {
+      "actualV1LocatorCount": 87,
+      "generatedModule": "packages/taxonomy/src/generated/authored-catalog.ts",
+      "generatedModuleSha256": "97636a9ae36bdc317578fa5ac3f7a6f7d42dc638ab767612cd4e3b8db755a9f1",
+      "actualVerifiedLcIdentityBindingCount": 0,
+      "authoringLabels": "Preserved as authored display/search text, not accepted names, rights or identity assertions.",
+      "historicalAliasAndConflictFixture": "Uses the merged TAX-001 reader, transition validator and exact slug/alias lookup with wholly invented specimen IDs and conflicting source treatments; distinguishes unresolved, unbound and ambiguous data."
+    },
+    "published": {
+      "actualVerifiedPublishedArtifacts": 0,
+      "syntheticApprovedProjectionCount": 1,
+      "syntheticArtifactSha256": "c8ca9668f763444c03b69b6a0a10fb14d51cb1eda96046c27eea01c7b1debf85",
+      "requires": [
+        "approval binding the exact manifest bytes",
+        "independent matching rights receipt and channel",
+        "canonical reviewed LC specimen and identity revision",
+        "matching reviewed authored source revision",
+        "compiler and artifact versions",
+        "exact profile",
+        "artifact byte length and SHA-256"
+      ],
+      "disposition": "The fixture is not an LC artifact, publication action or approval. No real publication records are present."
+    }
+  },
+  "checks": {
+    "readers": [
+      "source",
+      "emitted"
+    ],
+    "realSourceTest": "tests/evidence/tickets/TAX-003/real-target-parity.test.mjs",
+    "realProof": "Every membership row compared to the independently parsed exact canonical Markdown; resolved source count and digest match.",
+    "syntheticGrowth": "An extra trusted synthetic target changes only target membership. A self-consistent target list with a newly calculated but unapproved digest is rejected.",
+    "authoredAndReleaseFixtures": "packages/taxonomy/tests/catalog-views.test.mjs",
+    "boundaryReceipt": "tests/evidence/tickets/TAX-003/import-boundary-report.json"
+  }
+}

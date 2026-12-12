@@ -1,5 +1,7 @@
 # Project LC · Living Colors
 
+<img src="./assets/logo/lc-logo-ivory.svg" width="160" height="160" alt="">
+
 **Our mission is to bring every single flower in the world to life in 3D.** Project LC is an ever-growing collection of interactive botanical specimens, built as a standalone Next.js application. The current catalog is a beginning; the mission grows beyond it. Every flower is built from curved, sealed 3D petal geometry; the collection contains no photographs, sprites, billboards, or imported flower models.
 
 Explore the flowers currently available through the collection page. The source of truth for implemented specimens is `lib/flowers/catalog.ts`; new flowers join the collection as their geometry, materials, and behavior are developed and reviewed.

@@ -1,0 +1,197 @@
+{
+  "schema": "lc-qa-m1-node-import/1",
+  "gateId": "QA-M1",
+  "issue": 148,
+  "criterion": "AC1",
+  "sourceCommit": "544f31bc97dabff39a127798f67f2729b9d36775",
+  "scope": "Bounded internal evidence only; candidate pending independent gate signoff.",
+  "workspaceExports": ["@lc/core/preview", "@lc/core/preview/authored-scene"],
+  "commands": [
+    {
+      "id": "v2-consumer",
+      "command": "corepack pnpm@10.28.2 run v2:consumer",
+      "startedUtc": "2026-12-12T12:54:10Z",
+      "finishedUtc": "2026-12-12T12:54:12Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 1468,
+        "sha256": "c4ac1ba606537ec24f364479c623b4d96d14824c894df7569eb1e214a8e09b8f"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "passed": 5,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "id": "core004-detached",
+      "command": "node tests/evidence/tickets/CORE-004/verify.mjs",
+      "startedUtc": "2026-12-12T12:54:38Z",
+      "finishedUtc": "2026-12-12T12:54:38Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 22358,
+        "sha256": "e49df12768919fcaff46d8bf45fa9d7f78e2583e36a1cc7cbe736138d7cb7147"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "detachedProcesses": 2,
+        "byteIdentical": true,
+        "loadedEsmModules": 3,
+        "separatePlantedThreeImport": "rejected by the actual resolve hook",
+        "detachedMalformedReadAndMigrationPairsRejected": 10
+      }
+    }
+  ],
+  "isolation": {
+    "manifestsStaged": 2,
+    "emittedModulesStaged": 3,
+    "transpilerOrLoader": "No TypeScript loader or strip-types; Node resolve/load observation hooks only.",
+    "dependencyResolution": "Detached temporary directory outside checkout; no workspace symlink, installed host packages, search paths or browser shims.",
+    "note": "The initial lockfile install includes legacy app dependencies. The detached test justifies the neutral graph claim; the whole checkout is not renderer-free."
+  },
+  "runtimeTrace": {
+    "node": "v24.24.0",
+    "flags": ["--no-global-search-paths", "--no-strip-types"],
+    "globalsAbsent": [
+      "window",
+      "document",
+      "HTMLElement",
+      "HTMLCanvasElement",
+      "OffscreenCanvas",
+      "GPU",
+      "GPUBuffer",
+      "bpy",
+      "navigator.gpu"
+    ],
+    "hostCrypto": "Web Crypto (Node built-in)",
+    "unavailable": [
+      "next",
+      "react",
+      "react-dom",
+      "three",
+      "canvas",
+      "webgpu",
+      "@webgpu/types",
+      "vgpu",
+      "bpy"
+    ],
+    "unexported": [
+      "@lc/core",
+      "@lc/core/dist/authored-scene/index.js",
+      "@lc/core/preview/authored-scene/index.js"
+    ],
+    "resolved": [
+      {
+        "from": "driver.mjs",
+        "specifier": "./consumer/dist/authored-proof.js",
+        "to": "consumer/dist/authored-proof.js"
+      },
+      {
+        "from": "consumer/dist/authored-proof.js",
+        "specifier": "@lc/core/preview",
+        "to": "node_modules/@lc/core/dist/index.js"
+      },
+      {
+        "from": "consumer/dist/authored-proof.js",
+        "specifier": "@lc/core/preview/authored-scene",
+        "to": "node_modules/@lc/core/dist/authored-scene/index.js"
+      },
+      {
+        "from": "node_modules/@lc/core/dist/authored-scene/index.js",
+        "specifier": "../index.js",
+        "to": "node_modules/@lc/core/dist/index.js"
+      }
+    ],
+    "loaded": [
+      "consumer/dist/authored-proof.js",
+      "node_modules/@lc/core/dist/index.js",
+      "node_modules/@lc/core/dist/authored-scene/index.js"
+    ],
+    "plantedBlocked": [
+      {
+        "from": "planted-renderer.mjs",
+        "specifier": "three"
+      }
+    ]
+  },
+  "exactDetachedRepeat": {
+    "processCount": 2,
+    "exact": true,
+    "stdoutSha256": "07d250485d44a4b026284793d036419e6587a6eee67df730958e9dba35e0f155"
+  },
+  "stagedFileSha256": {
+    "node_modules/@lc/core/package.json": "ce055ddd4203d4886878a4353de90d501f86c26eea19e506481db0338b7be117",
+    "node_modules/@lc/core/dist/index.js": "57ec2dc3657256ad1b49bcca444e701db977761a8dc3f6c7d66d8197bd17f36b",
+    "node_modules/@lc/core/dist/authored-scene/index.js": "af3b644caff4040aac81138518dd3d9619473c4cbc1e2957b8ad21116537139e",
+    "consumer/package.json": "41b80956bce557e5b8c4ebe58b32f379a5606561534b74a47368af720911ff52",
+    "consumer/dist/authored-proof.js": "5f0c7b7555244491b9b3b5e89ec88c60e5f287df653727165f49794bd7727b4a"
+  },
+  "references": [
+    {
+      "path": "tests/evidence/tickets/CORE-004/README.md",
+      "gitBlob": "a4ef221121765e4cb9553b79b1e5acc56b5c0069",
+      "sha256": "12f495eed46d4d8d3e6f3a086853a39fdd40d77e4345f095684be993b6617bb5"
+    },
+    {
+      "path": "tests/evidence/tickets/CORE-004/driver.mjs",
+      "gitBlob": "f17845f4ce5fbe261490ce69086249e5dcf65de6",
+      "sha256": "67de790ede0ae51b9d3e964e3d6ace312dab661821f2459dae4eb2e93de0d28d"
+    },
+    {
+      "path": "tests/evidence/tickets/CORE-004/reference.mjs",
+      "gitBlob": "0fc736312dd51382fa2b32d2a1fee29ce4a8a5d5",
+      "sha256": "5775d5da33ef948d0e73c737c9e68009c3bcf570170039f791a15a426db773cd"
+    },
+    {
+      "path": "tests/evidence/tickets/CORE-004/verify.mjs",
+      "gitBlob": "45c4e6e2d57bf18052ebdc80d640cf7fe8ddaa29",
+      "sha256": "9b4e547634842f84266ffecb303c23b4c6ee4b45c104687038789578090682e1"
+    },
+    {
+      "path": "tests/evidence/tickets/CORE-004/node-import-trace.json",
+      "gitBlob": "859ed1a44737cb93f69aec586899ae32ed24547c",
+      "sha256": "d93a94ba514b13c5773672406adc305b1af5af8fefd5bda37df4df34c5f4a3b0"
+    },
+    {
+      "path": "tests/evidence/tickets/CORE-004/verification-metadata.json",
+      "gitBlob": "810cae699b913b65401f882361547077e50a7a8a",
+      "sha256": "de9f66ee112425460b8ae74bc5233e8dc2888701061036807e44bd0527117572"
+    },
+    {
+      "path": "packages/core/package.json",
+      "gitBlob": "437f9b9331d015521ce35065c5eb6a14f1f6ab6f",
+      "sha256": "ce055ddd4203d4886878a4353de90d501f86c26eea19e506481db0338b7be117"
+    },
+    {
+      "path": "examples/workspace-consumer/package.json",
+      "gitBlob": "80608ea57d12b7357ea7e99328419d735705a365",
+      "sha256": "41b80956bce557e5b8c4ebe58b32f379a5606561534b74a47368af720911ff52"
+    },
+    {
+      "path": "examples/workspace-consumer/src/authored-proof.ts",
+      "gitBlob": "23a96e35f252ba9b3da652cb6f66f70008d768bd",
+      "sha256": "7ff236363ed0cb8cdf641eb251da8ad23a94641f8324aaa059a4c38298240daf"
+    },
+    {
+      "path": "examples/workspace-consumer/test/authored-detached.test.mjs",
+      "gitBlob": "8ca7dd9294bfe2e0a944b729d888295ff859111f",
+      "sha256": "37851f35552778d5125c06cb1df80fc6a0f4ddf543ff289a1b5190c45313f105"
+    },
+    {
+      "path": "examples/workspace-consumer/test/authored-export.test.mjs",
+      "gitBlob": "5bc29294eb4c33c0891a30776b7e411eb036ac47",
+      "sha256": "0764692882e89587978ed5d1a9b419b7034806317b0b665152224d174c8095f9"
+    }
+  ],
+  "limitation": "Private ESM preview only. Native Node Web Crypto is permitted. Missing and prohibited renderer facilities do not imply verification on any browser, DCC, GPU or deployed application."
+}

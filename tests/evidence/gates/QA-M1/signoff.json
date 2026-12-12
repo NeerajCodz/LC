@@ -1,0 +1,273 @@
+{
+  "schema": "lc-qa-m1-signoff/1",
+  "gateId": "QA-M1",
+  "issue": 148,
+  "criterion": "AC1–AC5",
+  "sourceCommit": "544f31bc97dabff39a127798f67f2729b9d36775",
+  "scope": "Bounded internal evidence only; candidate pending independent gate signoff.",
+  "state": "candidate-pending-independent-review",
+  "source": {
+    "revision": "544f31bc97dabff39a127798f67f2729b9d36775",
+    "gitTree": "a833b2244735d6f5fbfcd578bbea529921d705ab",
+    "authenticatedCommitRecord": "https://github.com/NeerajCodz/LC/commit/544f31bc97dabff39a127798f67f2729b9d36775",
+    "checkout": "Clean detached fetch of exact public main; gate evidence is the only intended change.",
+    "verificationSurface": "Local normal CPU lane only; no hosted workflow result claimed here."
+  },
+  "preparedAtUtc": "2026-12-12T13:00:26Z",
+  "environment": {
+    "platform": "Debian GNU/Linux 13.7 (trixie), Linux 6.18.64 x86_64",
+    "node": "v24.24.0",
+    "python": "Python 3.12.16",
+    "pnpm": "10.28.2",
+    "corepack": "0.36.0",
+    "npm": "11.21.3",
+    "git": "2.56.1",
+    "coreCompiler": "Version 7.0.2",
+    "taxonomyCompilerShim": "Version 7.0.2",
+    "staticCompilerApi": "6.0.3",
+    "execution": "CI=1; NO_COLOR=1; dedicated writable OS temporary directory outside the checkout.",
+    "rawCommandStreams": "Byte counts and SHA-256 identify the captured streams; replay may change host paths/timings. Unredacted streams are not committed."
+  },
+  "sourceReferences": [
+    {
+      "path": "pnpm-lock.yaml",
+      "gitBlob": "543e689cf2c3f6b70a9de49af68d190758acf291",
+      "sha256": "2a1c3957a1b202a310744761559a4e81f2d4b7303e12fe965b7b091e8dee740a"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "gitBlob": "6af901c82d36196139de2a9afe1531b0d8fb1d2e",
+      "sha256": "1784b265aafdd9fff5f5f1740daa4155f63a2237b873dd4796c1a76eb691efdd"
+    },
+    {
+      "path": "package.json",
+      "gitBlob": "85d04084716c4ed037d101098754a61e77cc5e0e",
+      "sha256": "e426647074943e0edbe31428aa5244800051c2d8ca31f69897d8e292008f0089"
+    },
+    {
+      "path": "tests/evidence/gates/QA-M0/signoff.json",
+      "gitBlob": "add55964ba6d8f1b090ba2463005c147875368d1",
+      "sha256": "d2808fce63a37048ad35223cba06c2cd1779c5a8e7e3d314b6baecf852ca58a6"
+    }
+  ],
+  "trackerObservation": {
+    "gateAtRead": "open",
+    "prerequisites": [
+      {
+        "issue": 54,
+        "id": "CORE-004",
+        "relationship": "direct",
+        "url": "https://github.com/NeerajCodz/LC/issues/54",
+        "stateAtRead": "closed/completed",
+        "closedUtc": "2026-12-12T12:20:40Z",
+        "completionRecord": "https://github.com/NeerajCodz/LC/issues/54#issuecomment-7651466477"
+      },
+      {
+        "issue": 58,
+        "id": "DEC-003",
+        "relationship": "direct",
+        "url": "https://github.com/NeerajCodz/LC/issues/58",
+        "stateAtRead": "closed/completed",
+        "closedUtc": "2026-12-12T06:12:22Z",
+        "completionRecord": "https://github.com/NeerajCodz/LC/issues/58#issuecomment-7646102978"
+      },
+      {
+        "issue": 59,
+        "id": "DEC-004",
+        "relationship": "direct",
+        "url": "https://github.com/NeerajCodz/LC/issues/59",
+        "stateAtRead": "closed/completed",
+        "closedUtc": "2026-12-12T06:14:15Z",
+        "completionRecord": "https://github.com/NeerajCodz/LC/issues/59#issuecomment-7646138393"
+      },
+      {
+        "issue": 191,
+        "id": "TAX-003",
+        "relationship": "direct",
+        "url": "https://github.com/NeerajCodz/LC/issues/191",
+        "stateAtRead": "closed/completed",
+        "closedUtc": "2026-12-12T07:30:36Z",
+        "completionRecord": "https://github.com/NeerajCodz/LC/issues/191#issuecomment-7647313025"
+      },
+      {
+        "issue": 51,
+        "id": "CORE-001",
+        "relationship": "transitive",
+        "url": "https://github.com/NeerajCodz/LC/issues/51",
+        "stateAtRead": "closed/completed",
+        "closedUtc": "2026-12-11T13:39:51Z"
+      },
+      {
+        "issue": 52,
+        "id": "CORE-002",
+        "relationship": "transitive",
+        "url": "https://github.com/NeerajCodz/LC/issues/52",
+        "stateAtRead": "closed/completed",
+        "closedUtc": "2026-12-12T11:30:15Z",
+        "completionRecord": "https://github.com/NeerajCodz/LC/issues/52#issuecomment-7650769746"
+      },
+      {
+        "issue": 53,
+        "id": "CORE-003",
+        "relationship": "transitive",
+        "url": "https://github.com/NeerajCodz/LC/issues/53",
+        "stateAtRead": "closed/completed",
+        "closedUtc": "2026-12-11T12:32:28Z"
+      },
+      {
+        "issue": 56,
+        "id": "DEC-001",
+        "relationship": "transitive",
+        "url": "https://github.com/NeerajCodz/LC/issues/56",
+        "stateAtRead": "closed/completed",
+        "closedUtc": "2026-12-11T11:48:36Z"
+      },
+      {
+        "issue": 57,
+        "id": "DEC-002",
+        "relationship": "transitive",
+        "url": "https://github.com/NeerajCodz/LC/issues/57",
+        "stateAtRead": "closed/completed",
+        "closedUtc": "2026-12-11T11:43:06Z"
+      },
+      {
+        "issue": 189,
+        "id": "TAX-001",
+        "relationship": "transitive",
+        "url": "https://github.com/NeerajCodz/LC/issues/189",
+        "stateAtRead": "closed/completed",
+        "closedUtc": "2026-12-12T06:08:38Z",
+        "completionRecord": "https://github.com/NeerajCodz/LC/issues/189#issuecomment-7646048419"
+      },
+      {
+        "issue": 190,
+        "id": "TAX-002",
+        "relationship": "transitive",
+        "url": "https://github.com/NeerajCodz/LC/issues/190",
+        "stateAtRead": "closed/completed",
+        "closedUtc": "2026-12-12T06:48:30Z",
+        "completionRecord": "https://github.com/NeerajCodz/LC/issues/190#issuecomment-7646674328"
+      },
+      {
+        "issue": 147,
+        "id": "QA-M0",
+        "relationship": "transitive-entry-evidence-not-an-extra-direct-dependency",
+        "url": "https://github.com/NeerajCodz/LC/issues/147",
+        "stateAtRead": "closed/completed",
+        "closedUtc": "2026-12-11T11:34:06Z"
+      }
+    ],
+    "distinction": "Child closure is entry/accounting evidence, not independent QA-M1 signoff. Repeat tracker and source verification against the exact merge candidate."
+  },
+  "replay": {
+    "path": "README.md",
+    "bytes": 2515,
+    "sha256": "977c3e9fe99580ff2933ec66e001580e0ffda3020ab948655c218b3dd8388a18"
+  },
+  "criteria": {
+    "AC1": {
+      "result": "observed-pass-pending-independent-review",
+      "observed": "Detached neutral import, typed stable graph/anchors, bounded versioned synthetic IR, conversion, RNG and Node/Python controls reproduced without an application or browser.",
+      "reports": [
+        {
+          "path": "node-import.json",
+          "bytes": 7278,
+          "sha256": "688b5dc1e41123553f2a640b835839a4c1153f2a0ff42f96c4406bb4df327df2"
+        },
+        {
+          "path": "ir-validation.json",
+          "bytes": 35492,
+          "sha256": "495645c907f52674e37fb44d2519f13d3a8521932154a3b118ad3f19f9329a31"
+        }
+      ]
+    },
+    "AC2": {
+      "result": "observed-pass-pending-independent-review",
+      "observed": "Literal frozen install and private dependency/exports/compiler/negative-policy checks reproduced.",
+      "reports": [
+        {
+          "path": "workspace-boundaries.json",
+          "bytes": 16854,
+          "sha256": "1c2d39570d586b48aa8efd98cb30188a5be9b3c868788ba2e39e6230ff191719"
+        }
+      ]
+    },
+    "AC3": {
+      "result": "observed-pass-pending-independent-review",
+      "observed": "Exact public WFO archive and both full target parity replays verified, including approved metadata graph and explicit historical conflicts/unbound concepts.",
+      "reports": [
+        {
+          "path": "taxonomy-traceability.json",
+          "bytes": 22782,
+          "sha256": "e17000347b0839aa7b57575e07dbe6f8688f794879ceb89fb5dc270085bdb3ed"
+        }
+      ]
+    },
+    "AC4": {
+      "result": "recorded-policy-pending-independent-review",
+      "owner": "NeerajCodz",
+      "references": [
+        {
+          "path": "tests/evidence/tickets/DEC-001/architecture-boundary-decision.md",
+          "gitBlob": "811588f5c3cf4105df79fd1c04d3ceceae6a2ad5",
+          "sha256": "1900d84c6b4a36446230dab7ae204d13a2e3185a0cb96c186ad7a1fcadb16890"
+        },
+        {
+          "path": "tests/evidence/tickets/DEC-002/identity-and-evidence-decision.md",
+          "gitBlob": "9cd1200dfb1a30d5b00bd1ae1eb90129a9bc24cf",
+          "sha256": "420419f264304f85fd269411080100f9d0e2edfd3afff395ae3bee6068e1ed01"
+        }
+      ],
+      "observed": "Library-first direction, editable master first, fallback/no-regression, real geometry and quality-before-cost policies retained. The source/trait and authority/edition distinctions remain policies, not observed biological facts.",
+      "withheld": "Unknown scale, calibration, cultivar/species, identity and provenance stay unknown. Authored values, dimensions, plant behavior and historical alternatives are not promoted to measurements or parity."
+    },
+    "AC5": {
+      "result": "recorded-limited-policy-pending-independent-review",
+      "owner": "NeerajCodz",
+      "references": [
+        {
+          "path": "tests/evidence/tickets/DEC-003/package-scope-access-review.md",
+          "gitBlob": "99faca60d072857102dae40185b0020d424396db",
+          "sha256": "1b210656a3fe10cf8445ded652c01d97aa9415dea3be51750d31d02723c8157d"
+        },
+        {
+          "path": "tests/evidence/tickets/DEC-004/rights-policy-decision.md",
+          "gitBlob": "3eb4207e7a5bd0a2860815fca688350fb3eaa3f9",
+          "sha256": "eccbb40654380d95f4bf1bdaa5a6589e4b38c6ce89e2cc87f55ecc463a0c4d40"
+        },
+        {
+          "path": "tests/evidence/tickets/DEC-004/rights-provenance-register.csv",
+          "gitBlob": "ab2090fd5969a784ad3b76a368f9d51412abb483",
+          "sha256": "2e9832aa19b423b4afd4735197a223c860cbbde2a0c8c7fa06219bec8a039d48"
+        }
+      ],
+      "observed": "Retain the six planned @lc names for local/private use only; authenticated npm scope/team/release authority is unknown, product/trademark review is incomplete, and no alternative or repository rename was selected.",
+      "withheld": "No public package, distribution or release clearance. MIT is limited to LC-owned code; unchanged upstream terms still apply. Withhold affected artifacts until exact-source/path rights, contributors, capture consent, derivatives, dependencies and notices/attribution are verified for the intended channel. Existing GitHub source permissions do not grant V2 downstream rights."
+    }
+  },
+  "p0Preflight": {
+    "state": "author-observation-only",
+    "finding": "No unresolved P0 was identified in the required normal-lane tests and exact linked records. This is not a repository-wide zero-P0 claim. Any unresolved blocker in the required scope makes the gate no-go.",
+    "separateHolds": [
+      "Unknown scale/calibration and actual taxonomy identity are preserved, not cleared.",
+      "Package access, trademark, exact-file/asset/capture/contributor rights and publication remain separately held.",
+      "No historical V1 flower recovery, migrated-flower completeness, app cutover, realism, browser/GPU/DCC/runtime or release acceptance; these checks were outside scope and not run."
+    ]
+  },
+  "signoff": {
+    "expectedReviewerAccount": "NeerajCodz",
+    "reviewer": null,
+    "dateUtc": null,
+    "verdict": null,
+    "independentReview": {
+      "status": "pending",
+      "required": "Separate reviewer verifies candidate bytes and input pins, confirms exact replay evidence and issues the final scoped verdict. Record delegated reviewer attribution without implying a human personal review."
+    },
+    "authorRecommendation": "BOUNDED INTERNAL PASS only, conditional on independent review of this exact evidence and normal reviewed merge.",
+    "scopeUnlockedNow": [],
+    "scopeIfIndependentlyVerifiedAndMerged": [
+      "Neutral bridge and capture work only: CAP-001; GEO-001, GEO-002, GEO-003, GEO-006; MAT-001."
+    ],
+    "hold": "This candidate cannot close #148, grant public rights/package clearance, or pass any other gate."
+  }
+}

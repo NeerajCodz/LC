@@ -191,6 +191,33 @@ values to decoded float32 positions. Duplicate JSON keys are rejected.
   reported as a valid but unrestorable artifact.
 
 The included ordinary Node CPU test uses a newly invented, non-botanical panel
-and its own independently initialized expected binary target. The change does
-not prove historical migration, cross-language fixture agreement, complete
-scene/motion/material support, or all of #52 AC4.
+and its own independently initialized expected binary target. On its own that
+test does not demonstrate cross-language fixture agreement. Neither the regular
+test nor the optional check below establishes historical migration, complete
+scene/motion/material support, or full #52 AC4 coverage.
+
+### Optional live Node → Python fixture check
+
+This check is not part of the normal builds, tests, or CI. With Node 24 and
+Python 3 on PATH, run this from the repository root:
+
+```sh
+node packages/core/witness/evaluated-migration-live.mjs
+```
+
+The command uses `python3` on Unix and `python` on Windows by default. Pass
+the path to a Python executable as the sole argument to override that choice.
+It uses only the standard libraries and does not install anything.
+
+The driver invokes the real Node migration for the synthetic panel and passes
+its returned descriptor, bytes, and migration receipt to Python. Python
+independently parses both versions, widens the indices, and checks exact
+payloads, parsed metadata, both SHA-256 digests, and the preserved float32
+bits. It also checks diagnostic agreement for missing schema, empty bytes,
+reverse migration with a stale payload, and an out-of-range index both before
+and after rehashing. Running the Python file alone is a Python-only self-check,
+not live cross-language evidence.
+
+This compares one synthetic fixture, not arbitrary LC inputs, historical
+migration, or restoration of authoring evidence. It is not acceptance of
+CORE-002 or a change to package exports.

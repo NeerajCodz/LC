@@ -16,7 +16,7 @@
       "id": "workspace-consumer",
       "role": "cli",
       "root": "examples/workspace-consumer",
-      "entries": ["src/index.ts"]
+      "entries": ["src/index.ts", "src/authored-proof.ts"]
     }
   ],
   "compilerOptions": {

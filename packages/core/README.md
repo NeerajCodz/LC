@@ -4,9 +4,11 @@
 TypeScript under `packages/core`, isolated from the V1 app. It has no runtime
 imports or dependencies and does not change application routes, specimen
 generators, adapters, taxonomy, or release behavior. CORE-003 links this same
-source as the private local workspace package `@lc/core`, with only the
-provisional `@lc/core/preview` subpath. There is no package root import, registry
-publication or stable SDK export.
+source as the private local workspace package `@lc/core`. Its exact provisional
+subpaths are `@lc/core/preview` for the graph and
+`@lc/core/preview/authored-scene` for the implemented CORE-002 authored scene
+reader. There is no package root import, registry publication or stable SDK
+export.
 
 ## Pinned inputs and dependency boundary
 
@@ -51,8 +53,11 @@ packages. The workspace build uses the package-local pinned
 install, these commands do not download runtime inputs.
 Generated JS and declarations remain in ignored `packages/core/dist/`; only the
 private fixture imports the preview via the workspace dependency. The root V1
-application does not import it. This proves a linked synthetic graph preview,
-not a complete core contract or installed specimen geometry.
+application does not import it. The
+[CORE-004 headless witness](../../tests/evidence/tickets/CORE-004/README.md)
+exercises both exact exports from a detached emitted Node copy. This is an
+internal import and numerical proof, not a complete core contract, installed
+specimen or public package.
 
 ## API
 

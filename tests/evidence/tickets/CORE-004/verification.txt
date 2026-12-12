@@ -1,0 +1,39 @@
+✔ nonuniform scale uses inverse-transpose normal, not point transform (3.586303ms)
+✔ reflection reverses winding and tangent parity (0.374025ms)
+✔ shear detects transpose mistakes (0.55026ms)
+✔ synthetic root and head anchors remain distinct in animated samples (1.055803ms)
+✔ rejects singular without output (0.63638ms)
+✔ rejects unknown scale without output (0.201645ms)
+✔ rejects missing front without output (0.166361ms)
+✔ rejects unknown handedness without output (0.222196ms)
+✔ rejects projective without output (0.360184ms)
+✔ rejects nonfinite point without output (0.41116ms)
+✔ rejects zero normal without output (0.172901ms)
+✔ rejects parallel tangent without output (0.149105ms)
+✔ rejects invalid parity without output (0.131308ms)
+✔ rejects malformed matrix without output (0.139911ms)
+✔ rejects invalid index without output (0.124077ms)
+✔ rejects degenerate triangle without output (0.2382ms)
+✔ identity preserves values and does not mutate input (0.611873ms)
+✔ 90-degree Y rotation explicitly maps +Z front to +X (0.385182ms)
+✔ triangle winding agrees with transformed normal after reflection (0.911095ms)
+✔ rejects sparse matrix at input boundary (0.340594ms)
+✔ rejects sparse point at input boundary (0.187854ms)
+✔ rejects sparse normal at input boundary (0.263397ms)
+✔ rejects sparse tangent at input boundary (0.140412ms)
+✔ rejects sparse indices at input boundary (0.126831ms)
+✔ affine singular linear transform reaches determinant rejection (0.296958ms)
+✔ rejects the exactly dependent review matrix despite cofactor cancellation (0.354996ms)
+✔ rejects exact dependent dyadic scalings and reflections (1.042083ms)
+✔ nonzero cancellation keeps analytically positive and negative parity (0.441426ms)
+✔ fractional scale retains the independent analytic normal direction (0.440896ms)
+✔ exact determinant domain retains its absolute lower boundary (0.570922ms)
+✔ exact determinant domain retains its finite upper boundary (0.425362ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 185.786412

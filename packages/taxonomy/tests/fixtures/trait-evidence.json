@@ -1,0 +1,545 @@
+{
+  "scope": "Synthetic structural examples only. No measured biology, actual observations, captures, instruments, source grants or export rights.",
+  "ac2Sha256": "84695dc4ce972ec6eb0f2caf527eb6cf667a63683a3e79f1aea88dbd8bfc1bf3",
+  "observationAddition": {
+    "individual": {
+      "id": "individual:synthetic-trait-study",
+      "specimen": "specimen:synthetic",
+      "observationRef": "ref:synthetic-trait-observation",
+      "conditions": {
+        "status": "documented",
+        "description": "Synthetic fixed setup A; no physical capture."
+      },
+      "accession": null
+    },
+    "reference": {
+      "id": "ref:synthetic-trait-observation",
+      "subject": "individual:synthetic-trait-study",
+      "specimen": "specimen:synthetic",
+      "specimenRevision": 2,
+      "source": "synthetic-study",
+      "sourceRevision": "demo-1",
+      "provenance": "fixture://synthetic-study/observation",
+      "permission": {
+        "status": "unknown",
+        "reason": "No source grant inferred."
+      },
+      "purpose": "observation",
+      "basis": "observation-record",
+      "claim": {
+        "conditions": {
+          "status": "documented",
+          "description": "Synthetic fixed setup A; no physical capture."
+        },
+        "accession": null
+      }
+    }
+  },
+  "ledger": {
+    "schema": "lc-taxonomy-trait-evidence/1",
+    "scope": "synthetic-only",
+    "claims": [
+      {
+        "id": "claim:unknown",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": null,
+          "organ": "synthetic-organ"
+        },
+        "facet": "tissue-thickness",
+        "status": "unknown",
+        "value": null,
+        "uncertainty": null,
+        "rationale": "No measurement available at specimen scope. Require a sampled observation before any measurement.",
+        "condition": null,
+        "support": [],
+        "context": ["evidence:sketch"]
+      },
+      {
+        "id": "claim:authored",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": null,
+          "organ": "synthetic-organ"
+        },
+        "facet": "length",
+        "status": "authored",
+        "value": {
+          "kind": "quantity",
+          "amount": 0.015,
+          "unit": "m"
+        },
+        "uncertainty": null,
+        "rationale": "Illustrative dimension selected for the synthetic study, not measured.",
+        "condition": null,
+        "support": [],
+        "context": []
+      },
+      {
+        "id": "claim:arrangement",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": null,
+          "organ": "synthetic-organ"
+        },
+        "facet": "arrangement",
+        "status": "source-backed",
+        "value": {
+          "kind": "qualitative",
+          "term": "alternate"
+        },
+        "uncertainty": null,
+        "rationale": "Two synthetic descriptions agree only on arrangement.",
+        "condition": null,
+        "support": ["evidence:organ-a", "evidence:organ-b"],
+        "context": []
+      },
+      {
+        "id": "claim:views",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": null,
+          "organ": "synthetic-organ"
+        },
+        "facet": "visible-shape",
+        "status": "source-backed",
+        "value": {
+          "kind": "qualitative",
+          "term": "rounded"
+        },
+        "uncertainty": null,
+        "rationale": "Apparent outline in uncalibrated synthetic views, not geometry.",
+        "condition": null,
+        "support": ["evidence:views"],
+        "context": []
+      },
+      {
+        "id": "claim:interpretation",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": "individual:synthetic-trait-study",
+          "organ": "synthetic-organ"
+        },
+        "facet": "visible-shape",
+        "status": "inferred",
+        "value": {
+          "kind": "qualitative",
+          "term": "tapered"
+        },
+        "uncertainty": null,
+        "rationale": "Interpretation, not measurement or an independent observation.",
+        "condition": "Only if the synthetic oblique view reflects a fold.",
+        "support": [],
+        "context": ["evidence:possible-outline"]
+      },
+      {
+        "id": "claim:length",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": "individual:synthetic-trait-study",
+          "organ": "synthetic-organ"
+        },
+        "facet": "length",
+        "status": "measured",
+        "value": {
+          "kind": "quantity",
+          "amount": 0.012,
+          "unit": "m"
+        },
+        "uncertainty": {
+          "magnitude": 0.0004,
+          "unit": "m",
+          "meaning": "standard-uncertainty"
+        },
+        "rationale": "Synthetic calibration witness only for this individual and organ.",
+        "condition": null,
+        "support": ["evidence:scale"],
+        "context": []
+      },
+      {
+        "id": "claim:lightness",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": "individual:synthetic-trait-study",
+          "organ": "synthetic-organ"
+        },
+        "facet": "lightness",
+        "status": "measured",
+        "value": {
+          "kind": "quantity",
+          "amount": 55,
+          "unit": "L*"
+        },
+        "uncertainty": {
+          "magnitude": 0.5,
+          "unit": "L*",
+          "meaning": "standard-uncertainty"
+        },
+        "rationale": "Synthetic color calibration witness, never a geometry estimate.",
+        "condition": null,
+        "support": ["evidence:appearance"],
+        "context": []
+      },
+      {
+        "id": "claim:thickness",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": "individual:synthetic-trait-study",
+          "organ": "synthetic-organ"
+        },
+        "facet": "tissue-thickness",
+        "status": "measured",
+        "value": {
+          "kind": "quantity",
+          "amount": 0.0001,
+          "unit": "m"
+        },
+        "uncertainty": {
+          "magnitude": 1e-5,
+          "unit": "m",
+          "meaning": "standard-uncertainty"
+        },
+        "rationale": "Synthetic sampled patch only; not a population estimate.",
+        "condition": null,
+        "support": ["evidence:instrument"],
+        "context": []
+      },
+      {
+        "id": "claim:conflict",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": "individual:synthetic-trait-study",
+          "organ": "synthetic-organ"
+        },
+        "facet": "arrangement",
+        "status": "unknown",
+        "value": null,
+        "uncertainty": null,
+        "rationale": "Conflicting descriptions; revisit the individual before resolving.",
+        "condition": null,
+        "support": [],
+        "context": ["evidence:candidate-a", "evidence:candidate-b"]
+      }
+    ],
+    "references": [
+      {
+        "id": "evidence:sketch",
+        "claim": "claim:unknown",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": null,
+          "organ": "synthetic-organ"
+        },
+        "facet": "tissue-thickness",
+        "use": "context",
+        "source": "example:sketch",
+        "sourceRevision": "demo-1",
+        "locator": "fixture://synthetic-study/sketch",
+        "provenance": "Invented sketch example, limited to the declared study.",
+        "permission": "synthetic-only",
+        "grade": "E0",
+        "protocol": {
+          "kind": "inspiration"
+        },
+        "value": null,
+        "uncertainty": null
+      },
+      {
+        "id": "evidence:organ-a",
+        "claim": "claim:arrangement",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": null,
+          "organ": "synthetic-organ"
+        },
+        "facet": "arrangement",
+        "use": "support",
+        "source": "example:organ-a",
+        "sourceRevision": "demo-1",
+        "locator": "fixture://synthetic-study/organ-a",
+        "provenance": "Invented organ-a example, limited to the declared study.",
+        "permission": "synthetic-only",
+        "grade": "E1",
+        "protocol": {
+          "kind": "description",
+          "locus": "Example A, organ list, clause 1"
+        },
+        "value": {
+          "kind": "qualitative",
+          "term": "alternate"
+        },
+        "uncertainty": null
+      },
+      {
+        "id": "evidence:organ-b",
+        "claim": "claim:arrangement",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": null,
+          "organ": "synthetic-organ"
+        },
+        "facet": "arrangement",
+        "use": "support",
+        "source": "example:organ-b",
+        "sourceRevision": "demo-1",
+        "locator": "fixture://synthetic-study/organ-b",
+        "provenance": "Invented organ-b example, limited to the declared study.",
+        "permission": "synthetic-only",
+        "grade": "E1",
+        "protocol": {
+          "kind": "description",
+          "locus": "Example B, arrangement note 2"
+        },
+        "value": {
+          "kind": "qualitative",
+          "term": "alternate"
+        },
+        "uncertainty": null
+      },
+      {
+        "id": "evidence:views",
+        "claim": "claim:views",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": null,
+          "organ": "synthetic-organ"
+        },
+        "facet": "visible-shape",
+        "use": "support",
+        "source": "example:views",
+        "sourceRevision": "demo-1",
+        "locator": "fixture://synthetic-study/views",
+        "provenance": "Invented views example, limited to the declared study.",
+        "permission": "synthetic-only",
+        "grade": "E2",
+        "protocol": {
+          "kind": "uncalibrated-multi-view",
+          "views": ["view:front", "view:side"],
+          "conditions": "Synthetic uncontrolled light and perspective."
+        },
+        "value": {
+          "kind": "qualitative",
+          "term": "rounded"
+        },
+        "uncertainty": null
+      },
+      {
+        "id": "evidence:possible-outline",
+        "claim": "claim:interpretation",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": "individual:synthetic-trait-study",
+          "organ": "synthetic-organ"
+        },
+        "facet": "visible-shape",
+        "use": "context",
+        "source": "example:possible-outline",
+        "sourceRevision": "demo-1",
+        "locator": "fixture://synthetic-study/possible-outline",
+        "provenance": "Invented possible-outline example, limited to the declared study.",
+        "permission": "synthetic-only",
+        "grade": "E2",
+        "protocol": {
+          "kind": "uncalibrated-multi-view",
+          "views": ["view:front", "view:side"],
+          "conditions": "Synthetic uncontrolled light and perspective."
+        },
+        "value": {
+          "kind": "qualitative",
+          "term": "rounded"
+        },
+        "uncertainty": null
+      },
+      {
+        "id": "evidence:scale",
+        "claim": "claim:length",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": "individual:synthetic-trait-study",
+          "organ": "synthetic-organ"
+        },
+        "facet": "length",
+        "use": "support",
+        "source": "example:scale",
+        "sourceRevision": "demo-1",
+        "locator": "fixture://synthetic-study/scale",
+        "provenance": "Invented scale example, limited to the declared study.",
+        "permission": "synthetic-only",
+        "grade": "E3",
+        "protocol": {
+          "observationRef": "ref:synthetic-trait-observation",
+          "conditions": "Synthetic fixed setup A; no physical capture.",
+          "kind": "scale",
+          "target": {
+            "kind": "length-standard",
+            "reference": "fixture://standards/scale-1"
+          },
+          "method": "multi-view-scale-fit",
+          "unit": "m",
+          "views": ["view:front", "view:side"]
+        },
+        "value": {
+          "kind": "quantity",
+          "amount": 0.012,
+          "unit": "m"
+        },
+        "uncertainty": {
+          "magnitude": 0.0004,
+          "unit": "m",
+          "meaning": "standard-uncertainty"
+        }
+      },
+      {
+        "id": "evidence:appearance",
+        "claim": "claim:lightness",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": "individual:synthetic-trait-study",
+          "organ": "synthetic-organ"
+        },
+        "facet": "lightness",
+        "use": "support",
+        "source": "example:appearance",
+        "sourceRevision": "demo-1",
+        "locator": "fixture://synthetic-study/appearance",
+        "provenance": "Invented appearance example, limited to the declared study.",
+        "permission": "synthetic-only",
+        "grade": "E3",
+        "protocol": {
+          "observationRef": "ref:synthetic-trait-observation",
+          "conditions": "Synthetic fixed setup A; no physical capture.",
+          "kind": "appearance",
+          "target": {
+            "kind": "color-chart",
+            "reference": "fixture://standards/chart-1"
+          },
+          "method": "chart-fit",
+          "colorSpace": "CIELAB-D65-2deg",
+          "views": ["view:front", "view:side"]
+        },
+        "value": {
+          "kind": "quantity",
+          "amount": 55,
+          "unit": "L*"
+        },
+        "uncertainty": {
+          "magnitude": 0.5,
+          "unit": "L*",
+          "meaning": "standard-uncertainty"
+        }
+      },
+      {
+        "id": "evidence:instrument",
+        "claim": "claim:thickness",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": "individual:synthetic-trait-study",
+          "organ": "synthetic-organ"
+        },
+        "facet": "tissue-thickness",
+        "use": "support",
+        "source": "example:instrument",
+        "sourceRevision": "demo-1",
+        "locator": "fixture://synthetic-study/instrument",
+        "provenance": "Invented instrument example, limited to the declared study.",
+        "permission": "synthetic-only",
+        "grade": "E4",
+        "protocol": {
+          "observationRef": "ref:synthetic-trait-observation",
+          "conditions": "Synthetic fixed setup A; no physical capture.",
+          "kind": "sampled-thickness",
+          "instrument": "Synthetic probe A",
+          "settings": "Synthetic preset 1",
+          "sampling": "Synthetic patch A; three readings at one location",
+          "unit": "m",
+          "repeatability": {
+            "count": 3,
+            "spread": 2e-6,
+            "unit": "m"
+          }
+        },
+        "value": {
+          "kind": "quantity",
+          "amount": 0.0001,
+          "unit": "m"
+        },
+        "uncertainty": {
+          "magnitude": 1e-5,
+          "unit": "m",
+          "meaning": "standard-uncertainty"
+        }
+      },
+      {
+        "id": "evidence:candidate-a",
+        "claim": "claim:conflict",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": "individual:synthetic-trait-study",
+          "organ": "synthetic-organ"
+        },
+        "facet": "arrangement",
+        "use": "context",
+        "source": "example:candidate-a",
+        "sourceRevision": "demo-1",
+        "locator": "fixture://synthetic-study/candidate-a",
+        "provenance": "Invented candidate-a example, limited to the declared study.",
+        "permission": "synthetic-only",
+        "grade": "E1",
+        "protocol": {
+          "kind": "description",
+          "locus": "Candidate A"
+        },
+        "value": {
+          "kind": "qualitative",
+          "term": "alternate"
+        },
+        "uncertainty": null
+      },
+      {
+        "id": "evidence:candidate-b",
+        "claim": "claim:conflict",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "individual": "individual:synthetic-trait-study",
+          "organ": "synthetic-organ"
+        },
+        "facet": "arrangement",
+        "use": "context",
+        "source": "example:candidate-b",
+        "sourceRevision": "demo-1",
+        "locator": "fixture://synthetic-study/candidate-b",
+        "provenance": "Invented candidate-b example, limited to the declared study.",
+        "permission": "synthetic-only",
+        "grade": "E1",
+        "protocol": {
+          "kind": "description",
+          "locus": "Candidate B"
+        },
+        "value": {
+          "kind": "qualitative",
+          "term": "opposite"
+        },
+        "uncertainty": null
+      }
+    ]
+  }
+}

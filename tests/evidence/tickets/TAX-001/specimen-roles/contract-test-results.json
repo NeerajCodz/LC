@@ -1,0 +1,43 @@
+{
+  "status": "partial-structural-checks-only",
+  "issue": 189,
+  "scope": "R2/AC2 role declarations; neither acceptance nor independent review",
+  "schema": "lc-taxonomy-specimen-roles/1",
+  "inputs": {
+    "main": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+    "draft": "04e828d5dda86fe8b74f95a3d122cfe415c427d2",
+    "composition": "Draft integrated with main, followed by the source-qualified envelope and this role increment. These results are not for the unmodified draft."
+  },
+  "runtime": {
+    "node": "24.24.0",
+    "typescriptCli": "7.0.2",
+    "typescriptApi": "6.0.3",
+    "prerequisites": "Existing lockfile dependencies, Python 3, Git and locally available pinned objects named by the fixtures."
+  },
+  "checks": [
+    {
+      "command": "node --test packages/taxonomy/tests/*.test.mjs packages/taxonomy/tests/plan/*.test.mjs",
+      "passed": 225,
+      "includes": "66 history/plan, 65 envelope, 94 roles"
+    },
+    {
+      "command": "npm --prefix packages/taxonomy run build",
+      "exit": 0
+    },
+    {
+      "command": "LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/identity-records.test.mjs packages/taxonomy/tests/specimen-roles.test.mjs",
+      "passed": 159,
+      "includes": "65 envelope and 94 roles against emitted ESM, including declaration consumers"
+    },
+    {
+      "command": "node --test packages/taxonomy/tests/specimen-roles.test.mjs",
+      "passed": 94
+    },
+    {
+      "command": "LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/specimen-roles.test.mjs",
+      "passed": 94
+    }
+  ],
+  "interpretation": "The focused runs repeat subsets, not additional cases. Transition checks cover advancing with a conflict, appending roles, reordering and retaining all historical rows, including exact signed zero. The type consumer distinguishes a cultivar from a rank, a target from an authored specimen and a runtime instance from an observation, and checks readonly bounds and artifact origin.",
+  "limits": "No external authority verification, rights decision, real specimen identification, biological measurement, production asset validation, schema migration or release."
+}

@@ -1,0 +1,165 @@
+{
+  "status": "draft",
+  "catalogSlug": "synthetic-example",
+  "taxonId": null,
+  "namespaceProposal": "lc/core/draft-1",
+  "legacyHash": "offset 2166136261; for each UTF-16 charCodeAt(i), imul(hash XOR code, 16777619); final >>> 0",
+  "legacyGenerator": "lib/three/noise.ts seededRandom; expected output = uint32 numerator / 4294967296",
+  "vectors": [
+    {
+      "input": "",
+      "seed": 2166136261,
+      "uint32": [
+        2625274932,
+        2119670693,
+        3324411561
+      ]
+    },
+    {
+      "input": "petal",
+      "seed": 2987140979,
+      "uint32": [
+        2889540991,
+        3568887313,
+        3624796293
+      ]
+    },
+    {
+      "input": "🌱",
+      "seed": 3224320254,
+      "uint32": [
+        869759000,
+        3347916169,
+        983109867
+      ]
+    }
+  ],
+  "graph": [
+    {
+      "id": "o-10",
+      "role": "axis",
+      "parent": null,
+      "attachment": null,
+      "lineage": "axis/prototype",
+      "frame": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotationXYZW": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "o-21",
+      "role": "petal",
+      "name": "petal",
+      "parent": "o-10",
+      "lineage": "whorl/1",
+      "symmetry": {
+        "group": "corolla",
+        "member": 1
+      },
+      "attachment": {
+        "kind": "inserts-on",
+        "carrier": "o-10",
+        "axialFraction": 1,
+        "azimuthRad": 0
+      },
+      "frame": {
+        "translation": [
+          0,
+          0.1,
+          0
+        ],
+        "rotationXYZW": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "o-22",
+      "role": "petal",
+      "name": "petal",
+      "parent": "o-10",
+      "lineage": "whorl/2",
+      "symmetry": {
+        "group": "corolla",
+        "member": 2
+      },
+      "attachment": {
+        "kind": "inserts-on",
+        "carrier": "o-10",
+        "axialFraction": 1,
+        "azimuthRad": 3.141592653589793
+      },
+      "frame": {
+        "translation": [
+          0,
+          0.1,
+          0
+        ],
+        "rotationXYZW": [
+          0,
+          1,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "canonicalExpected": [
+    "o-10",
+    "o-21",
+    "o-22"
+  ],
+  "reordered": [
+    "o-22",
+    "o-10",
+    "o-21"
+  ],
+  "negative": [
+    [
+      "duplicate ID",
+      "o-22.id := o-21"
+    ],
+    [
+      "dangling carrier",
+      "o-21.attachment.carrier := missing"
+    ],
+    [
+      "role as identity",
+      "key both petals by role"
+    ],
+    [
+      "slug as taxon",
+      "taxonId := catalogSlug absent authoritative source"
+    ],
+    [
+      "mutable alias",
+      "two placements share mutable pose buffer; reset A changes B"
+    ]
+  ],
+  "evaluation": {
+    "seed": 7,
+    "elapsedSeconds": [
+      0,
+      0.125,
+      0.25
+    ],
+    "resetReplaySeconds": [
+      0,
+      0.125,
+      0.25
+    ],
+    "expected": "same seed, explicit inputs and initial state replay within one evaluator; reset A leaves B unchanged"
+  }
+}

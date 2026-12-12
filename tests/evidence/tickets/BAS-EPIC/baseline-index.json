@@ -1,5 +1,5 @@
 {
-  "snapshotMainCommit": "46a4c754bfa790acc3bb4dbc8d5f7c598f6e43ce",
+  "snapshotMainCommit": "5334a3d40f11d7391186a3b6de82b4c2f92ddcbe",
   "children": [
     {
       "issue": 14,
@@ -64,6 +64,7 @@
               "typecheck"
             ],
             "status": "pass",
+            "exit": 0,
             "log": "logs/typecheck.txt"
           },
           {
@@ -72,6 +73,7 @@
               "lint"
             ],
             "status": "pass",
+            "exit": 0,
             "log": "logs/lint.txt"
           },
           {
@@ -80,6 +82,7 @@
               "test"
             ],
             "status": "fail",
+            "exit": 1,
             "log": "logs/test.txt"
           },
           {
@@ -88,6 +91,7 @@
               "docs:check"
             ],
             "status": "pass",
+            "exit": 0,
             "log": "logs/docs-check.txt"
           },
           {
@@ -96,6 +100,7 @@
               "flowers:check"
             ],
             "status": "blocked",
+            "exit": 1,
             "log": "logs/flowers-check.txt"
           },
           {
@@ -104,6 +109,7 @@
               "test:taxonomy"
             ],
             "status": "pass",
+            "exit": 0,
             "log": "logs/test-taxonomy.txt"
           },
           {
@@ -112,6 +118,7 @@
               "build"
             ],
             "status": "pass",
+            "exit": 0,
             "log": "logs/build.txt"
           }
         ],
@@ -122,6 +129,7 @@
               "test"
             ],
             "status": "blocked",
+            "exit": 1,
             "log": "retry/logs/test.txt"
           },
           {
@@ -130,6 +138,7 @@
               "flowers:check"
             ],
             "status": "blocked",
+            "exit": 1,
             "log": "retry/logs/flowers-check.txt"
           }
         ],
@@ -137,11 +146,13 @@
           {
             "command": "node --import tsx --test tests/*.test.ts",
             "status": "pass",
+            "exit": 0,
             "log": "logs/supplement-unit.txt"
           },
           {
             "command": "node --import tsx scripts/export-flower-catalog.ts && python scripts/flower_inventory.py --check",
             "status": "pass",
+            "exit": 0,
             "log": "logs/supplement-taxonomy.txt"
           }
         ]
@@ -152,7 +163,7 @@
       "issue": 16,
       "root": "tests/evidence/tickets/BAS-003/",
       "evidence": "partial-merged-receipt",
-      "evidenceMainCommit": "46a4c754bfa790acc3bb4dbc8d5f7c598f6e43ce",
+      "evidenceMainCommit": "5334a3d40f11d7391186a3b6de82b4c2f92ddcbe",
       "artifactsSHA256": {
         "README.md": "f2b381b876ad45fce328b90632a7d6f954260fee5d71cae832c2e9833fe0f0f8",
         "capture.ts": "f8d085c71d70bf760d9cd3ade4fc7d370701c92fffca3849a5416bf4c74b050d",
@@ -208,6 +219,30 @@
         "cohorts/ten-specimen/README.md": "5fd9e542af08480fe8f378b3f94b4ffc388d608ede181993fe0b34cc16063d45",
         "cohorts/ten-specimen/capture.ts": "9f042aef488736eef1d6bcc02aa0b4435ea9d7d9a9096a900ca40d3aeba2793e",
         "cohorts/ten-specimen/measurements.json": "31a31b554ece03c31bba90e7b1fc001f36060e8b3ef0264ace147cdd722425cc",
+        "final-capture/README.md": "3cbcc40751b7a0c9c0efd9b90f240f901b2da00d1fc1c4c56d25121640ed87d4",
+        "final-capture/SHA256SUMS": "e48be43cd3cc0be0ffce02b38e674d479ea2353c8adbff2b35afed768ad2ee52",
+        "final-capture/evidence.py": "8bef53c50daacc65b49007e473e0b4178b0ea4aa406ba7518af333a273c07d13",
+        "final-capture/existing-evidence.json": "45e1c5262d105fb9ed1c6c46ee18817641b6a00d2fb4ae80adc91066ad198451",
+        "final-capture/hosted/SHA256SUMS": "532dd4e1920545015a1cb6074073004a179b6daa0e3dbbf963037f4ac5d606c6",
+        "final-capture/hosted/bootstrap.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "final-capture/hosted/bootstrap.log": "da13ab9d025b19c91553bc7d4c450975d3e4e36dd7c5fef6f223f8008ba39547",
+        "final-capture/hosted/install.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "final-capture/hosted/install.log": "14ca9f64873d1489d1d8b39eb3a1be7a1c52f1ccb314adb40794fb505a7ca693",
+        "final-capture/hosted/run.json": "5063dce18f7658f3a3617716e85946c63f52fd0c26c34210cea37c2911ef62c1",
+        "final-capture/hosted/source-integrity.log": "ef5d7e1fd9dff8e6790389e35d0b6798c1968176d68cc4435db9fbdac4331933",
+        "final-capture/hosted/source.SHA256SUMS": "b95d5183b4c9c08226c24135cc74f0f29b38b16937c8e42fac7ccfd980860a4a",
+        "final-capture/hosted/test.end": "c3e82c0c9df0c42b4688e0326bffa3718d52fab39489a2e9fe347965f8ac8fca",
+        "final-capture/hosted/test.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "final-capture/hosted/test.start": "5ab3b81f12561d2b8aec57658d95b5a554ff67b0692706a39fd66627f03e0150",
+        "final-capture/hosted/test.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "final-capture/hosted/test.stdout": "c39933f9201966e2b52ffa7f1a4a791bb378f3c7de0019e4205482a4e2ea21e9",
+        "final-capture/images/borage-inspection-1920x1100-dpr1.png": "41efffce53fe78679cb70b0c5eaadcba94314963c0ab31566e50c9977f587636",
+        "final-capture/images/rose-inspection-1920x1100-dpr1.png": "700e9f1a2ff640321d1aedb4007f6a60ccb8e8e35c3544f503cbe103370fe2ff",
+        "final-capture/manifest.json": "911a1a030abe5dc8f0658eedaa02c1b94e67f89c70eebcd73703fd4ce1634f5d",
+        "final-capture/test_evidence.py": "025d27af0ee1b2a982126da9e5b354b34d79b0cfde375f1eaf7edcbe7e4bc7df",
+        "final-capture/test_manifest.py": "aa27cbfd016cdbadf12feaaed795cb7b1f454a86831b8c674b8842272e1cac90",
+        "final-capture/verification.txt": "cc154f004189e28267387ceb792d61634ed2388d64f6855cc49970ad503c1352",
+        "final-capture/verify.py": "5a558e6c2d7ef76cf2d67255a2d9ace16f52b311294931df58b67c757c91041d",
         "five-floral-forms/README.md": "18fd6c700b4b62969d4e15e78fe1d246009612753bb59e184a28bfe1e19c5f9b",
         "five-floral-forms/SHA256SUMS": "ddfdb0d7efe44646c07cc6c8470102c8fb35690e4eb0ebedf5a25faa5935e087",
         "five-floral-forms/capture.ts": "e1b2d3d54bce57de9f42f646703c66ea1ed9397f9372dd7728ff3c5d9d7170ca",
@@ -229,7 +264,20 @@
         "reconciliation/README.md": "48469ab4a8f6878e2f98d06453d243501457f4a125d372fd0ebee859d6f7d4cd",
         "reconciliation/coverage.json": "5e39f4ad169766d34c6a6e6b51ca15f832e8ca88b48f0dac64e23e0f9b641548",
         "reconciliation/reconcile.py": "a65e4291fffa0e07c70a66eb3a7711a3c17b8614aeffc2cf20c25d7ac398ce02",
-        "reconciliation/test_reconcile.py": "67579eae1ba24f65534a57bf7e244fdf9037a4be1de833ef38ac1d8de08f630c"
+        "reconciliation/test_reconcile.py": "67579eae1ba24f65534a57bf7e244fdf9037a4be1de833ef38ac1d8de08f630c",
+        "visual-addendum/README.md": "b861c195cb40fb36e70d12d17f2cbaf39c413dd307de2dc3b857335095cccabb",
+        "visual-addendum/SHA256SUMS": "9434c34e5d378da5138b8b14ef377270b57f84329789ee53ea459d5138cb5559",
+        "visual-addendum/check.py": "41cbbe71eeda6aa7e210f36d084390c604130e3cc197e1dd8fbc739125267118",
+        "visual-addendum/images/hoya-inspection-1920x1100-dpr1-blank.png": "6cf3c960a195272046d97cebf8881ecb2fb7683105a93bb570d1f4c5d9e28f70",
+        "visual-addendum/images/lily-inspection-1920x1100-dpr1-blank.png": "741d99ec0868e55ebe9c735153dcbace13324e0a20b339ed13022ffd60dfbbe3",
+        "visual-addendum/images/lily-inspection-1920x1100-dpr1-reloaded.png": "8f344b59aa8b7a341d0aa511c9b20f487072e2ae4be17716d613318650762667",
+        "visual-addendum/images/lotus-inspection-1920x1100-dpr1-reloaded.png": "f19dd314ab6f30af6b5b1c502a5dd3c6dbf9be16aaa33758a3989d9b101e7b1b",
+        "visual-addendum/images/lotus-inspection-1920x1100-dpr1.png": "f84d762c015f77a351cc813c33cee1e66e8e013b0c5c515d8c5b6be66a878dc5",
+        "visual-addendum/images/orchid-inspection-1920x1100-dpr1.png": "6803f2484cd058578e7838daa369fa414d9e945f2af71aa5969e517c078d39c7",
+        "visual-addendum/images/sunflower-inspection-1920x1100-dpr1.png": "367db377aed287ff774d68390a0dc510973f601a6afb0f86bad0efcd8e27e1ea",
+        "visual-addendum/manifest.json": "7dcb90e03ea36f79e6e6bdaf70ccf248f6ff27ea00b43380671f42586ff9b297",
+        "visual-addendum/test_check.py": "9af1538b16dfe272ac1767cb255f900b2fabc34a501f62a2c84f9d0d08cec80c",
+        "visual-addendum/verification.txt": "04826d87a06fd2b0bebfebbecaeeebdedb7e3dc1496894e3e03119c62641efc1"
       },
       "historicalReconciliation": "reconciliation/coverage.json",
       "coverageCounts": {
@@ -238,7 +286,7 @@
         "organMorphology": 15,
         "poseOrMorph": 73,
         "timedSolver": 61,
-        "visual": 0
+        "visual": 6
       },
       "supplementalMotion": {
         "motion-cohorts/rare-five/checkpoints.json": [
@@ -297,7 +345,242 @@
         "sunflower",
         "tulip"
       ],
-      "limitation": "Separate scoped CPU dimensions; no fresh visual evidence or milestone verdict.",
+      "limitation": "Partial static display receipts and separate scoped CPU results; no visual acceptance or milestone verdict.",
+      "visualCoverage": {
+        "manifests": [
+          "final-capture/manifest.json",
+          "visual-addendum/manifest.json"
+        ],
+        "rendered": [
+          "borage",
+          "lily",
+          "lotus",
+          "orchid",
+          "rose",
+          "sunflower"
+        ],
+        "attemptedBlankOnly": [
+          "hoya"
+        ],
+        "unattempted": [
+          "african-violet",
+          "agapanthus",
+          "alstroemeria",
+          "amaryllis",
+          "anemone",
+          "anthurium",
+          "bat-flower",
+          "bird-of-paradise",
+          "bleeding-heart",
+          "bluebell",
+          "bottlebrush",
+          "bougainvillea",
+          "calla-lily",
+          "camellia",
+          "canna",
+          "carnation",
+          "cherry-blossom",
+          "chrysanthemum",
+          "columbine",
+          "cosmos",
+          "crocus",
+          "cyclamen",
+          "daffodil",
+          "dahlia",
+          "daisy",
+          "delphinium",
+          "echinacea",
+          "foxglove",
+          "freesia",
+          "fritillaria",
+          "fuchsia",
+          "gardenia",
+          "gazania",
+          "gerbera",
+          "gladiolus",
+          "gloriosa",
+          "hardy-begonia",
+          "hellebore",
+          "hibiscus",
+          "hollyhock",
+          "hyacinth",
+          "hydrangea",
+          "impatiens",
+          "iris",
+          "ixora",
+          "jade-vine",
+          "jasmine",
+          "kangaroo-paw",
+          "king-protea",
+          "lantana",
+          "lavender",
+          "lily-of-the-valley",
+          "lisianthus",
+          "lobelia",
+          "lupine",
+          "magnolia",
+          "marigold",
+          "morning-glory",
+          "nasturtium",
+          "nicotiana",
+          "nigella",
+          "pansy",
+          "passionflower",
+          "pentas",
+          "peony",
+          "petunia",
+          "plumeria",
+          "poppy",
+          "primrose",
+          "ranunculus",
+          "salvia",
+          "scabiosa",
+          "snapdragon",
+          "snowdrop",
+          "sweet-pea",
+          "torenia",
+          "tuberose",
+          "tulip",
+          "wisteria",
+          "zinnia"
+        ],
+        "imageAttempts": [
+          {
+            "id": "rose-inspection",
+            "slug": "rose",
+            "path": "final-capture/images/rose-inspection-1920x1100-dpr1.png",
+            "outcome": "captured-partial",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "borage-inspection",
+            "slug": "borage",
+            "path": "final-capture/images/borage-inspection-1920x1100-dpr1.png",
+            "outcome": "captured-partial",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "lotus-initial",
+            "slug": "lotus",
+            "path": "visual-addendum/images/lotus-inspection-1920x1100-dpr1.png",
+            "outcome": "partial-framing",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "lotus-reloaded",
+            "slug": "lotus",
+            "path": "visual-addendum/images/lotus-inspection-1920x1100-dpr1-reloaded.png",
+            "outcome": "rendered-board",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "orchid-board",
+            "slug": "orchid",
+            "path": "visual-addendum/images/orchid-inspection-1920x1100-dpr1.png",
+            "outcome": "rendered-board",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "sunflower-board",
+            "slug": "sunflower",
+            "path": "visual-addendum/images/sunflower-inspection-1920x1100-dpr1.png",
+            "outcome": "rendered-board",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "hoya-blank",
+            "slug": "hoya",
+            "path": "visual-addendum/images/hoya-inspection-1920x1100-dpr1-blank.png",
+            "outcome": "attempted-blank",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "lily-blank",
+            "slug": "lily",
+            "path": "visual-addendum/images/lily-inspection-1920x1100-dpr1-blank.png",
+            "outcome": "attempted-blank",
+            "pixels": [
+              1920,
+              1100
+            ]
+          },
+          {
+            "id": "lily-reloaded",
+            "slug": "lily",
+            "path": "visual-addendum/images/lily-inspection-1920x1100-dpr1-reloaded.png",
+            "outcome": "rendered-board",
+            "pixels": [
+              1920,
+              1100
+            ]
+          }
+        ],
+        "laterHoyaRetry": {
+          "dateUTC": "2026-12-10",
+          "kind": "operator-report-only",
+          "outcome": "An isolated browser tab reported Interactive 3D is unavailable. One reload reset controls; after reselecting Hoya/Standard and one explicit retry, unavailable remained. Native screenshot capture was unavailable; no new PNG produced.",
+          "newImage": null,
+          "newSpeciesCounted": 0,
+          "causeVerified": false
+        }
+      },
+      "hostedFrozenCpuSuite": {
+        "sourceCommit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+        "workflowHead": "7b6325b5ff5a86f7b0a41f38f250b38d78ab481e",
+        "workflowMerge": "2deb4c09b88ee9c0a5d0ad09db1efe895c010c5c",
+        "pullRequest": 596,
+        "runURL": "https://github.com/NeerajCodz/LC/actions/runs/48424882607",
+        "attempt": 1,
+        "job": 148735687681,
+        "artifact": 16343099344,
+        "command": "pnpm test",
+        "testFiles": 134,
+        "tests": 906,
+        "pass": 906,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "exit": 0,
+        "stdoutSHA256": "c39933f9201966e2b52ffa7f1a4a791bb378f3c7de0019e4205482a4e2ea21e9",
+        "scope": "Frozen root CPU unit/geometry command only, not browser/GPU/visual/migration acceptance. Prior original-host failures remain historical records.",
+        "artifacts": {
+          "run.json": "final-capture/hosted/run.json",
+          "source.SHA256SUMS": "final-capture/hosted/source.SHA256SUMS",
+          "source-integrity.log": "final-capture/hosted/source-integrity.log",
+          "bootstrap.log": "final-capture/hosted/bootstrap.log",
+          "bootstrap.exit": "final-capture/hosted/bootstrap.exit",
+          "install.log": "final-capture/hosted/install.log",
+          "install.exit": "final-capture/hosted/install.exit",
+          "test.stdout": "final-capture/hosted/test.stdout",
+          "test.stderr": "final-capture/hosted/test.stderr",
+          "test.exit": "final-capture/hosted/test.exit",
+          "test.start": "final-capture/hosted/test.start",
+          "test.end": "final-capture/hosted/test.end",
+          "SHA256SUMS": "final-capture/hosted/SHA256SUMS"
+        }
+      },
       "captureSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
     },
     {
@@ -311,6 +594,7 @@
         "test_markers.py": "3aa26d246611e9bdcfb6fab3a7827d953d7e7337e8e58e8300aa65bc2d417183"
       },
       "privateArchiveDigestAsReported": "ccac9bb4e87ffb81e16cb590c258e8a6d3b4e1b979c3ad22f2b1f037d8e155ea",
+      "publicAuditSummary": "https://github.com/NeerajCodz/LC/blob/4a136680de2451bcb3a043b9ccb6924dcb216b9a/tests/evidence/tickets/BAS-004/README.md",
       "limitation": "Public audit receipt only; private bytes not revalidated. No redistribution clearance.",
       "captureSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
     },
@@ -386,6 +670,7 @@
           "stderr": "loader-behavior.stderr"
         }
       ],
+      "workloadCoverage": "https://github.com/NeerajCodz/LC/blob/5cac1c0dd630837a4a16dae8b92820b515f5b29e/tests/evidence/tickets/BAS-005/README.md#L13-L22",
       "unavailable": [
         "exclusive CPU scheduling",
         "thermal/frequency telemetry",
@@ -416,8 +701,63 @@
       "captureSource": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
     }
   ],
+  "normalGate": {
+    "id": "QA-M0",
+    "issue": 147,
+    "url": "https://github.com/NeerajCodz/LC/issues/147"
+  },
   "specialistLanes": {
-    "GPU": "not-run",
-    "Playwright": "not-run"
+    "GPU": {
+      "owners": [
+        {
+          "id": "GPU-001",
+          "issue": 84,
+          "url": "https://github.com/NeerajCodz/LC/issues/84"
+        },
+        {
+          "id": "GPU-002",
+          "issue": 85,
+          "url": "https://github.com/NeerajCodz/LC/issues/85"
+        },
+        {
+          "id": "GPU-003",
+          "issue": 86,
+          "url": "https://github.com/NeerajCodz/LC/issues/86"
+        }
+      ],
+      "gate": {
+        "id": "GPU-G0",
+        "issue": 100,
+        "url": "https://github.com/NeerajCodz/LC/issues/100"
+      },
+      "status": "not-run",
+      "statusScope": "indexed evidence only"
+    },
+    "Playwright": {
+      "owners": [
+        {
+          "id": "PW-001",
+          "issue": 119,
+          "url": "https://github.com/NeerajCodz/LC/issues/119"
+        },
+        {
+          "id": "PW-002",
+          "issue": 120,
+          "url": "https://github.com/NeerajCodz/LC/issues/120"
+        },
+        {
+          "id": "PW-003",
+          "issue": 121,
+          "url": "https://github.com/NeerajCodz/LC/issues/121"
+        }
+      ],
+      "gate": {
+        "id": "PW-G0",
+        "issue": 138,
+        "url": "https://github.com/NeerajCodz/LC/issues/138"
+      },
+      "status": "not-run",
+      "statusScope": "indexed evidence only"
+    }
   }
 }

@@ -1,0 +1,83 @@
+{
+  "state": "detached-offline-linked-preview-pass",
+  "baseMain": "f6b3d0c6ca7ffa20cd3c980a3647557451638d9b",
+  "checkedAt": "2026-12-11T12:14:06+00:00",
+  "isolation": "Fresh workspace external to repository checkout. Copied only actual core/consumer sources, tests and configs with a minimal private root. No V1 files, Next/React/Three installation, original node_modules, or previously emitted files. Exact existing TypeScript pins seeded the disposable lock before pnpm offline lock-only verification; that lock is not tracked.",
+  "node": "24.24.0",
+  "pnpm": "10.28.2",
+  "packageLocalTypeScript": "7.0.2",
+  "offlineLockSha256": "7496bab7a76dd8d5c623afbef7fa86e1319ba713ae197bef582f92d2bf18c06f",
+  "commands": [
+    {
+      "command": "pnpm install --offline --lockfile-only --ignore-scripts",
+      "exit": 0
+    },
+    {
+      "command": "pnpm install --offline --frozen-lockfile --ignore-scripts",
+      "exit": 0,
+      "reusedPackages": 2,
+      "downloadedPackages": 0
+    },
+    {
+      "command": "pnpm -r --workspace-concurrency=1 run build",
+      "exit": 0,
+      "order": ["@lc/core", "@lc/workspace-consumer-fixture"]
+    },
+    {
+      "command": "pnpm -r run typecheck",
+      "exit": 0,
+      "typeUse": "OrganGraph and graph utility declarations from @lc/core/preview"
+    },
+    {
+      "command": "pnpm -r test",
+      "exit": 0,
+      "corePassed": 45,
+      "consumerPassed": 3
+    }
+  ],
+  "runtime": {
+    "requested": "@lc/core/preview",
+    "resolvedRelativeToDetachedRoot": "packages/core/dist/index.js",
+    "sourceAndEmittedConsumer": true,
+    "graphResult": {
+      "order": ["axis/1", "petal/1"],
+      "key": "[\"fixture/1\",\"petal/1\"]",
+      "frozen": true
+    }
+  },
+  "negativeExports": {
+    "caseNames": [
+      "@lc/core",
+      "@lc/core/src/index.ts",
+      "@lc/core/dist/index.js",
+      "@lc/core/ids"
+    ],
+    "code": "ERR_PACKAGE_PATH_NOT_EXPORTED"
+  },
+  "absentFromNodeResolution": [
+    "next",
+    "react",
+    "three",
+    "@react-three/fiber",
+    "webgpu",
+    "bpy"
+  ],
+  "browserGlobalsAbsent": true,
+  "inputSha256": {
+    "pnpm-workspace.yaml": "1784b265aafdd9fff5f5f1740daa4155f63a2237b873dd4796c1a76eb691efdd",
+    "tsconfig.base.json": "1742f534b18b4f739648c8454498f281727c729135bdf16b30b00049ff22d0ef",
+    "packages/core/package.json": "f355e1b718ee8fdf4991e0949ba5266a315cb7137ccbd07fae135d0b9278b44f",
+    "packages/core/tsconfig.json": "a9679161912bb815fb4d896dde2d241b2c81882d7a9ce4d0074dca064716e9b3",
+    "examples/workspace-consumer/package.json": "41b80956bce557e5b8c4ebe58b32f379a5606561534b74a47368af720911ff52",
+    "examples/workspace-consumer/tsconfig.json": "e0dcaf38aa33c1affc81425294b08ffd4b4ddc2f032a0fb1cdd6ff6e926735a2",
+    "examples/workspace-consumer/src/index.ts": "9b2feadab53edd95e5f07e708d2e188219f953392255139b69f132311de80781",
+    "examples/workspace-consumer/test/consumer.test.mjs": "d3db722fab746fd8ec349e583fd97fa28acaa40697b2fc34c1a33d95491c601f"
+  },
+  "outputSha256": {
+    "packages/core/dist/index.js": "57ec2dc3657256ad1b49bcca444e701db977761a8dc3f6c7d66d8197bd17f36b",
+    "packages/core/dist/index.d.ts": "9211d98402f12aa963e538ac21c42c8668d7ddc5312a1cd904f595b80e9f7a97",
+    "examples/workspace-consumer/dist/index.js": "e2ab3d28b413ae8c0b7b815e1579e3460e7de9168df2ff21073ef9ab2f57c3ab",
+    "examples/workspace-consumer/dist/index.d.ts": "393f5cc4764a075f42bee3e226d0c770c5913552f35df728125beac6f8cd2db7"
+  },
+  "limitation": "This is synthetic organ-graph behavior, link/exports and generated declaration consumption. No package distribution, package-root API, device, Blender, complete core, installed specimen geometry or SDK maturity claim."
+}

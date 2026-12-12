@@ -1,0 +1,21 @@
+{
+  "schema": "lc-synthetic-rectangle/1",
+  "revision": "sheet-1",
+  "subject": {
+    "specimen": "specimen:synthetic",
+    "specimenRevision": 2,
+    "organId": "o-22",
+    "lineage": "whorl/2",
+    "clusterId": "corolla"
+  },
+  "definition": {
+    "id": "source:graph",
+    "revision": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+    "sha256": "3d9ae76884628ec98273d31d1888bc57d24a5b6f3cc8db1e71b4a7c42ac4933d"
+  },
+  "frame": "organ-local",
+  "unit": "m",
+  "topology": "closed-uv-rectangle",
+  "width": 0.02,
+  "height": 0.05
+}

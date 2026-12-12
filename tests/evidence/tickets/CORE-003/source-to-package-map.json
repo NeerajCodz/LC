@@ -1,0 +1,724 @@
+{
+  "status": "proposed-destinations-not-source-moves",
+  "currentRevision": "f6b3d0c6ca7ffa20cd3c980a3647557451638d9b",
+  "requirements": "CORE-003 #53 R4 and §23.2; rows 01–31 are the plan table, row 32 is the post-table path/dependency and compatibility guard.",
+  "direction": "apps → adapters → engine → core; compiler consumes engine/exporter interfaces, Blender consumes serialized inputs",
+  "ownership": {
+    "core": "Portable organ graph, identities, frames, SI and evaluation contracts; no host or renderer.",
+    "math": "Pure numerical and seeded-randomness utilities.",
+    "geometry": "Neutral anatomy primitives, topology and mesh generation.",
+    "materials": "Neutral optical fields/maps and provenance, not renderer objects.",
+    "animation": "Phenology, growth and authored motion over explicit time.",
+    "physics": "Portable wind/contact/solver data and validated stepping.",
+    "engine": "Host-independent assembly and per-instance state; no web hooks.",
+    "taxonomy": "Identity, source-specific names and provenance; no renderer.",
+    "species": "Evidence-backed procedural definitions and variants; stable species-folder separation.",
+    "gpu": "Optional acceleration behind portable contracts; no device dependency in core.",
+    "three": "Three adapter, buffers, GPU resources, lifecycle and rendering.",
+    "react": "React host/interaction adapter; no core trait implementation.",
+    "exporters": "Versioned portable conversions, validated IDs, units and receipts.",
+    "registry": "Discovery/metadata, version/rights/integrity and download; no untrusted code execution.",
+    "cli": "Local consumer tools, fetch/verification/export orchestration without executing untrusted downloaded code.",
+    "compiler": "Consumes engine/exporter interfaces and writes artifact receipts; never consumes JSX.",
+    "blender": "Master pipeline consumes serialized versioned snapshots and authorized sidecars, not browser JSX.",
+    "web": "Presentation and navigation via adapters; does not monopolize portable algorithms."
+  },
+  "rightsAndStorage": "Generated and licensed large sources require recoverable permission-controlled storage and Git metadata/index only. No distribution authority or licensing inference. The installed preview graph runs locally/offline; no full installed-specimen geometry claim.",
+  "rows": [
+    {
+      "obligation": "23.2#01",
+      "current": [
+        {
+          "path": "app",
+          "gitObject": "6fc0ab2f57a37ecdd1bb2c93a6ab0ac031c26859",
+          "kind": "tree"
+        }
+      ],
+      "proposed": ["apps/web/app"],
+      "preserve": "Routes, load/error boundaries, metadata, canonical URLs and port 1607.",
+      "recheckBeforeMove": "Inventory current app routes/headers, resolve metadata imports, compare canonical links and direct navigation before cutover."
+    },
+    {
+      "obligation": "23.2#02",
+      "current": [
+        {
+          "path": "components/Experience.tsx",
+          "gitObject": "ee6cf69044e8761a8ff7c61f4476bb5ee729ddba",
+          "kind": "blob"
+        },
+        {
+          "path": "components/Gallery.tsx",
+          "gitObject": "d1e65b5e94051ce748b3c9964fc15bd965bfc03a",
+          "kind": "blob"
+        },
+        {
+          "path": "components/AngleGallery.tsx",
+          "gitObject": "7f7e39b236ff4706dd7836ee2e7b0c9de227c141",
+          "kind": "blob"
+        },
+        {
+          "path": "components/Garden.tsx",
+          "gitObject": "3a8c50b4fbe3aa90dac78bdec3e294dfa1c66699",
+          "kind": "blob"
+        }
+      ],
+      "proposed": [
+        "apps/web/components",
+        "packages/registry",
+        "packages/react"
+      ],
+      "preserve": "Portfolio and garden presentation, controls and discovery stay separate from algorithms.",
+      "recheckBeforeMove": "Resolve each component and SDK import; compare gallery/garden navigation, URL state and empty/loading controls."
+    },
+    {
+      "obligation": "23.2#03",
+      "current": [
+        {
+          "path": "components/ui",
+          "gitObject": "b0b9573a66e30c6633facedb1015132e0f423e22",
+          "kind": "tree"
+        }
+      ],
+      "proposed": ["apps/web/components/ui"],
+      "preserve": "Theme, emblem, loaders, access controls and interface identity.",
+      "recheckBeforeMove": "Inventory rendering hooks/imports; test theme/access toggles, skeletons and keyboard focus."
+    },
+    {
+      "obligation": "23.2#04",
+      "current": [
+        {
+          "path": "components/flowers/Flower.tsx",
+          "gitObject": "069649cb404e1d244b24e016635715f8d318f812",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/react"],
+      "preserve": "Selective lazy dispatch with retained compatibility props.",
+      "recheckBeforeMove": "Inspect dynamic imports and retired aliases; resolve known, unknown and deferred flower requests."
+    },
+    {
+      "obligation": "23.2#05",
+      "current": [
+        {
+          "path": "components/flowers/FlowerPlant.tsx",
+          "gitObject": "12d1144c18a9f711b4d2f58e63d5eba7ba347fac",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/engine", "packages/three", "packages/react"],
+      "preserve": "State and pose/organ assembly separated from renderer and effect lifetimes.",
+      "recheckBeforeMove": "Resolve hooks/model dependencies; replay explicit clock/pose, remount/dispose and stable placement probes."
+    },
+    {
+      "obligation": "23.2#06",
+      "current": [
+        {
+          "path": "components/flowers/PetalWhorl.tsx",
+          "gitObject": "002c4e83e3acfecfa09e6b88fab909d52669f2c1",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/geometry", "packages/three"],
+      "preserve": "Deterministic placement, sampling and morph buffers, plus instancing efficiency.",
+      "recheckBeforeMove": "Measure the actual seeded signatures and morph rest/end ordering on both sides; compare instance count and resource ownership."
+    },
+    {
+      "obligation": "23.2#07",
+      "current": [
+        {
+          "path": "components/flowers/FlowerCore.tsx",
+          "gitObject": "87360a3f9a57c5bd49d8af5cefb322d8753c9196",
+          "kind": "blob"
+        },
+        {
+          "path": "components/flowers/FloralParts.tsx",
+          "gitObject": "866180d1d295f2440bf9be8a35bac7ecd55c3b68",
+          "kind": "blob"
+        }
+      ],
+      "proposed": [
+        "packages/species",
+        "packages/geometry",
+        "packages/three",
+        "packages/react"
+      ],
+      "preserve": "Anatomical geometry detached from JSX draw objects.",
+      "recheckBeforeMove": "Trace JSX/model imports; compare anatomical part order, attachments and neutral mesh fixtures."
+    },
+    {
+      "obligation": "23.2#08",
+      "current": [
+        {
+          "path": "components/flowers/Stem.tsx",
+          "gitObject": "9b697148fea8d66f6b25510b07ec138eb85505d3",
+          "kind": "blob"
+        },
+        {
+          "path": "components/flowers/Branch.tsx",
+          "gitObject": "c33bb9039d40c4ec7c8dad6e9dac7b0b7d1434dd",
+          "kind": "blob"
+        },
+        {
+          "path": "components/flowers/BotanicalStem.tsx",
+          "gitObject": "f6c0d4431d2a1a4be6e15572cfc423abb7004cc7",
+          "kind": "blob"
+        },
+        {
+          "path": "components/flowers/Calyx.tsx",
+          "gitObject": "5c7a60b04a9f239194a8cfd84d38a9a4ba2842bc",
+          "kind": "blob"
+        }
+      ],
+      "proposed": [
+        "packages/geometry",
+        "packages/animation",
+        "packages/species",
+        "packages/three",
+        "packages/react"
+      ],
+      "preserve": "Rooted supports, leaf attachments, calyx and special motion.",
+      "recheckBeforeMove": "Trace inherited frames and carrier lookups; compare rooted endpoints, articulation and attachment under motion."
+    },
+    {
+      "obligation": "23.2#09",
+      "current": [
+        {
+          "path": "components/flowers/SpecimenAssembly.tsx",
+          "gitObject": "ea81b9d52d03d26ca73c253e2cff5c095229b43a",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/engine", "packages/three", "packages/react"],
+      "preserve": "Neutral graph/state/cages distinct from material and draw lifetimes.",
+      "recheckBeforeMove": "Validate actual dependency split, per-instance state, cage attachment and adapter cleanup before replacement."
+    },
+    {
+      "obligation": "23.2#10",
+      "current": [
+        {
+          "path": "components/flowers/rose",
+          "gitObject": "45e4ca6991b68dea7360ac15aad8f818059f4977",
+          "kind": "tree"
+        },
+        {
+          "path": "components/flowers/borage",
+          "gitObject": "7ca96c1686b9046f32066ce9e85062d0ab68090b",
+          "kind": "tree"
+        }
+      ],
+      "proposed": ["packages/species/src/<slug>", "packages/react"],
+      "preserve": "Distinct species metadata, anatomy, material, motion and tests; keep compatibility components per slug.",
+      "recheckBeforeMove": "Before any species move, enumerate that actual directory and donor imports, preserve slug and baseline pose evidence; Rose/Borage here are examples, not exhaustive."
+    },
+    {
+      "obligation": "23.2#11",
+      "current": [
+        {
+          "path": "lib/flowers/types.ts",
+          "gitObject": "8e29a5e61c8464cd5ce1cb569683a075f59cc3d0",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/core", "packages/react"],
+      "preserve": "Neutral IDs, type shapes and quality semantics distinct from host callbacks.",
+      "recheckBeforeMove": "Compile a DOM-free consumer of neutral types, and compare React adapter prop and callback behavior against current declarations."
+    },
+    {
+      "obligation": "23.2#12",
+      "current": [
+        {
+          "path": "lib/flowers/catalog.ts",
+          "gitObject": "a8a2a8de3b6a3641eb74bdc9782f176b0c450608",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/flowers/structures.ts",
+          "gitObject": "2fc5dfdae23b9304108e8a43376df6e71f753ffc",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/flowers/structure.ts",
+          "gitObject": "dd94c25feda63e1c35701fccbd72a369b70905b8",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/flowers/foliage.ts",
+          "gitObject": "e25cf77aa7978dd5fb2b8690fc7f790d19d5e216",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/species", "packages/taxonomy", "packages/core"],
+      "preserve": "Metadata, entrypoints, attributed traits and reusable structures.",
+      "recheckBeforeMove": "Verify catalog IDs, source mappings, structure defaults, import ownership and specimen inventory completeness."
+    },
+    {
+      "obligation": "23.2#13",
+      "current": [
+        {
+          "path": "lib/flowers/palettes.ts",
+          "gitObject": "47579862ebe2cb97e8ef0dbc129857542a75c51f",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/materials", "packages/species"],
+      "preserve": "Canonical pigments/tissue roles without changing known palette output.",
+      "recheckBeforeMove": "Verify unit/color-space conventions and before/after deterministic palette lookup by specimen and defaults."
+    },
+    {
+      "obligation": "23.2#14",
+      "current": [
+        {
+          "path": "lib/flowers/wind.ts",
+          "gitObject": "1ca55e6b7316c0028dae6136aae11b1f7d46a335",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/physics", "packages/animation"],
+      "preserve": "Separate forces, profiles and state from host timing.",
+      "recheckBeforeMove": "Check clock units and seed/profile inputs; compare explicit time-sampled force and pose sequences."
+    },
+    {
+      "obligation": "23.2#15",
+      "current": [
+        {
+          "path": "lib/three/noise.ts",
+          "gitObject": "d32d74871b10f615d3bc66e566e78fb58989af19",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/easing.ts",
+          "gitObject": "ddeee3607f1014deba3b546ee14da8b446ba3409",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/math", "packages/animation"],
+      "preserve": "Legacy deterministic RNG/hash and easing without renderer ownership.",
+      "recheckBeforeMove": "Pin the actual source hash and compare edge seeds, exact sequences, easing endpoints and host-free imports."
+    },
+    {
+      "obligation": "23.2#16",
+      "current": [
+        {
+          "path": "lib/three/geometry.ts",
+          "gitObject": "3c5f5e025d025f3849ba6fd7b576021d531ec509",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/parametricShell.ts",
+          "gitObject": "3f6a6291f5e79fc3b045d11e759ea867ff408a86",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/organicTube.ts",
+          "gitObject": "cdad3aa8504c6b13a5a12cfc787fb769e57c326b",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/geometry", "packages/three"],
+      "preserve": "Neutral topology and sampling; only adapter creates BufferGeometry.",
+      "recheckBeforeMove": "Record current seams, vertex attributes, periodic UV, normals and winding; compare two adapters against same neutral mesh."
+    },
+    {
+      "obligation": "23.2#17",
+      "current": [
+        {
+          "path": "lib/three/specimenModel.ts",
+          "gitObject": "8d7c1b2576d5b8246753cdf196d00f9ddcde4323",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/core", "packages/geometry", "packages/physics"],
+      "preserve": "Preserve model semantics, special fields, geometry and cages across the contract split.",
+      "recheckBeforeMove": "Check the exact field/edge/default inventory and sampler bindings before moves; compare cage/attachment/pressure fixtures and unknown-scale behavior."
+    },
+    {
+      "obligation": "23.2#18",
+      "current": [
+        {
+          "path": "lib/three/floralOrgans.ts",
+          "gitObject": "71da0cd3c3326a23d2903ba2d73b7ecabc76c4a0",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/floralSurfaces.ts",
+          "gitObject": "23d67d7c3acb09fad5fb4499e7ee505d22214873",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/botanicalBlades.ts",
+          "gitObject": "0f99cdd462d0b27820978849b8e201bb6cf54b44",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/pubescence.ts",
+          "gitObject": "d27b6db496e65a9b38c4832ac155028011fb843e",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/spadixGeometry.ts",
+          "gitObject": "d591830b80232465d56ea17cda697d33c5627f34",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/geometry", "packages/species"],
+      "preserve": "Reusable organ, blade, pubescence and spadix primitives preserve actual anatomy.",
+      "recheckBeforeMove": "Resolve species-specific callbacks/materials; compare known organ count, topology, surface sampling and landmarks."
+    },
+    {
+      "obligation": "23.2#19",
+      "current": [
+        {
+          "path": "lib/three/petalDynamics.ts",
+          "gitObject": "83731e3984320ab4648e4f950898fc870e7a6c54",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/petalContacts.ts",
+          "gitObject": "d8be8cd9b615d614f754ce4105c9b9cd760d4272",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/physics"],
+      "preserve": "Portable CPU solver, typed buffers, later optional native/GPU branches.",
+      "recheckBeforeMove": "Compare fixed-step positions, contacts, cohesion and overflow behavior against pinned CPU snapshots."
+    },
+    {
+      "obligation": "23.2#20",
+      "current": [
+        {
+          "path": "lib/three/petalDeformation.ts",
+          "gitObject": "d3d5f81d5df2b2163580037ef33952a6c69e6327",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/surfaceBatch.ts",
+          "gitObject": "340051829b2fd774f19b672fedb369daceccbb0e",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/surfaceBatchPose.ts",
+          "gitObject": "86c1a43ed867a0cd01407248543df371536336c3",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/organBatch.ts",
+          "gitObject": "971eb117a6f4f195c16607ee6a5e6d9254a67d01",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/floretInstances.ts",
+          "gitObject": "8ddbfe8cd81dfa12099e6ed727cd8055ef77b05d",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/three", "packages/engine"],
+      "preserve": "Adapter buffer and draw batching with canonical pose/deformation only in shared contracts.",
+      "recheckBeforeMove": "Prove pose, bounds, counts, stable instances and per-instance resource disposal without a global loop."
+    },
+    {
+      "obligation": "23.2#21",
+      "current": [
+        {
+          "path": "lib/three/materials.ts",
+          "gitObject": "d623bc41f83ed4a591610951e61781825e768dbe",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/specimenMaterials.ts",
+          "gitObject": "fb4d5f7f08d8eaf63b6a3af635c3dec80fad64e6",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/botanicalBladeMaterial.ts",
+          "gitObject": "c33952e031bc368cd9a6ef79b3c6721a7c1271eb",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/specimenTissue.ts",
+          "gitObject": "2012ad9cdaa0f2592b7a20f78b01db0bc4abf710",
+          "kind": "blob"
+        }
+      ],
+      "proposed": [
+        "packages/materials",
+        "packages/three",
+        "pipelines/blender/materials"
+      ],
+      "preserve": "Neutral optical fields, renderer-specific objects and portable maps remain separate.",
+      "recheckBeforeMove": "Trace shader/callback/bake inputs and compare palette/output under defined renderer and rights-checked inputs."
+    },
+    {
+      "obligation": "23.2#22",
+      "current": [
+        {
+          "path": "lib/gpu/tissue-atlas.ts",
+          "gitObject": "69f7dcb9af4aea7da3e9c805bc2ff6617ccef3a9",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/gpu/tissue-fallback.ts",
+          "gitObject": "0ca35b64c3e70555a53aa3ddab0944e9a0900505",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/gpu/shaders/petal-tissue.wgsl",
+          "gitObject": "ddf2d2fdf9e8399531edfb61a5f82817c4b9efcb",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/gpu/shaders/studio-lighting.wgsl",
+          "gitObject": "713b626653e38b3145d1f88f62cf00fdf9d21171",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/materials", "packages/gpu", "packages/three"],
+      "preserve": "Reference field separate from GPU resources and renderer-owned textures.",
+      "recheckBeforeMove": "Compare reference/fallback field samples; require separate GPU shader/readback and context loss controls before replacing."
+    },
+    {
+      "obligation": "23.2#23",
+      "current": [
+        {
+          "path": "lib/three/studio-environment.ts",
+          "gitObject": "d75d319f6f304b1214f33ec8e9677fec3c1a6e95",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/gpu/studio-field.ts",
+          "gitObject": "053a393a2f2f1dccfc1a82df725fc0f00b8767af",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/three", "apps/web"],
+      "preserve": "Studio reference light and existing preview fallback.",
+      "recheckBeforeMove": "Trace field/backend requirements; compare lighting/fallback management with available rendering evidence, no calibration inferred from this map."
+    },
+    {
+      "obligation": "23.2#24",
+      "current": [
+        {
+          "path": "components/scene/PreviewStage.tsx",
+          "gitObject": "2ec7395d6b629db8688afb468e312d12bd60f489",
+          "kind": "blob"
+        },
+        {
+          "path": "components/scene/RenderBudget.tsx",
+          "gitObject": "f9e7ce7da5ddfaeffa380fcb5972ec3d77fd25ab",
+          "kind": "blob"
+        },
+        {
+          "path": "components/scene/SceneReady.tsx",
+          "gitObject": "e2a30d5613265b3ba848c4c71b1d10bd0e47ed54",
+          "kind": "blob"
+        },
+        {
+          "path": "components/scene/GardenDynamics.tsx",
+          "gitObject": "6792d91e55615831556cf4d4d435abaa696fcabc",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["apps/web", "packages/three", "packages/react"],
+      "preserve": "Retain viewport scissor, persistence and frame pacing with reusable adapter policies.",
+      "recheckBeforeMove": "Trace scheduling and teardown dependencies; compare status, scissor, pacing and resource caps after migration."
+    },
+    {
+      "obligation": "23.2#25",
+      "current": [
+        {
+          "path": "hooks/useActiveFrame.tsx",
+          "gitObject": "e51135d127923b6526c017a7ee4a3a1a77fbfee1",
+          "kind": "blob"
+        },
+        {
+          "path": "hooks/useBloomAnimation.ts",
+          "gitObject": "de2b9b5844deb4fcded9c65a6c05de7b4c2d19ad",
+          "kind": "blob"
+        },
+        {
+          "path": "hooks/useFlowerInteraction.ts",
+          "gitObject": "3587199417be02e0b5dc2cf6c61ec385d054da09",
+          "kind": "blob"
+        },
+        {
+          "path": "hooks/useExperienceSettings.ts",
+          "gitObject": "442a97cf0738a6c80eef777211fe9ac408c98bd4",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/react", "apps/web"],
+      "preserve": "Host integration and settings with core state/clock independent.",
+      "recheckBeforeMove": "Check host-hook ownership and replay timing/input/settings across rerenders and remounts."
+    },
+    {
+      "obligation": "23.2#26",
+      "current": [
+        {
+          "path": "lib/three/events.ts",
+          "gitObject": "d7f4f2edd7ab4d98ec107f83d8a6be9000ce200a",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/previewResidency.ts",
+          "gitObject": "f03227086b018388622bbee6d87ec8693ab78edc",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/shadows.ts",
+          "gitObject": "a532f1e57a07214c3553bb1e414aaf85bb3edf50",
+          "kind": "blob"
+        },
+        {
+          "path": "lib/three/sceneProgramPreparation.ts",
+          "gitObject": "1257e19eab4340826d9e861abf9c1f5575f80dab",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/three", "apps/web"],
+      "preserve": "Renderer resource, event, shadow and preparation behavior stays adapter-owned.",
+      "recheckBeforeMove": "Test disposal/eviction limits, add/remove events, delayed program preparation and shadow policy."
+    },
+    {
+      "obligation": "23.2#27",
+      "current": [
+        {
+          "path": "scripts/export-flower-catalog.ts",
+          "gitObject": "901066dfa50ae7be5d524697fbca90a71241fcdc",
+          "kind": "blob"
+        },
+        {
+          "path": "scripts/flower_inventory.py",
+          "gitObject": "ab01bd6dbe2bdc60d5f5917b357d10219604e561",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages/taxonomy", "scripts"],
+      "preserve": "Catalog/WFO source authority and documentation links remain traceable.",
+      "recheckBeforeMove": "Run exact catalog/export checks and reconcile inventory IDs, counts and documented source releases."
+    },
+    {
+      "obligation": "23.2#28",
+      "current": [
+        {
+          "path": "docs/research",
+          "gitObject": "f45fd5c247dfebd889bb84d124b0fb7525244e5d",
+          "kind": "tree"
+        },
+        {
+          "path": "docs/specimens",
+          "gitObject": "2664a5506ca71164f24ef161c88f8d1af8a0b235",
+          "kind": "tree"
+        },
+        {
+          "path": "docs/validation",
+          "gitObject": "db27aa17979e8802b03f33bf8336500c88ad30ba",
+          "kind": "tree"
+        },
+        {
+          "path": "docs/FLOWERS.md",
+          "gitObject": "f85105b5bf315332d8689d78aae21305a5243109",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["docs"],
+      "preserve": "Documented source, provenance, validation and measurement history remain accessible.",
+      "recheckBeforeMove": "Verify existing docs/link integrity, no new measurements or rights claims, and specimen-specific source attribution remains intact."
+    },
+    {
+      "obligation": "23.2#29",
+      "current": [
+        {
+          "path": "tests",
+          "gitObject": "18e0024d707b44226ef4d344f135e8ef9d81b814",
+          "kind": "tree"
+        },
+        {
+          "path": "tests/browser",
+          "gitObject": "208d00118add2962bf6cd914158303bab2074d83",
+          "kind": "tree"
+        },
+        {
+          "path": "tests/gpu",
+          "gitObject": "44894f1a2e435da1d88fd501e10c180565a7538d",
+          "kind": "tree"
+        },
+        {
+          "path": "tests/geometry.test.ts",
+          "gitObject": "d0cbdb66d075513ef7e53a82d24b4f47a26ef189",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["packages", "apps/web/tests", "tests"],
+      "preserve": "Preserve every existing regression; expand dedicated backend and physical-device checks separately.",
+      "recheckBeforeMove": "Compare test selection and assertions before/after; run CPU/browser/GPU lanes individually and report unavailable tools."
+    },
+    {
+      "obligation": "23.2#30",
+      "current": [
+        {
+          "path": "scripts/patch-fiber.mjs",
+          "gitObject": "63dc8cf0a8a63a2de0e7589a59a3355dc4c585f8",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["apps/web", "packages/react"],
+      "preserve": "Retain version-gated Fiber repair until tested replacement; currently normal root postinstall.",
+      "recheckBeforeMove": "Check exact dependency version and patch preconditions through frozen install before removing or relocating the root hook."
+    },
+    {
+      "obligation": "23.2#31",
+      "current": [
+        {
+          "path": "AGENTS.md",
+          "gitObject": "f05977216a8ff2ca2cc18711dc1278b282edf5ff",
+          "kind": "blob"
+        },
+        {
+          "path": "package.json",
+          "gitObject": "d1db251d7dca9f7e736918a2867255f6553d2d0a",
+          "kind": "blob"
+        },
+        {
+          "path": "tsconfig.json",
+          "gitObject": "2072ff3fd134dd4155b1b66c0312d7d422b8baad",
+          "kind": "blob"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "gitObject": "fc2490fd519d38fee7f31f2c5701d72ac0a6d61b",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["repository-root", "apps/web", "packages"],
+      "preserve": "Keep sole instructions, private root, root lock, public local import discipline and existing site command/port behavior.",
+      "recheckBeforeMove": "Compare root scripts/dependencies and 1607; prove lock/import behavior, CI wrapper compatibility and accepted nested config."
+    },
+    {
+      "obligation": "23.2#32",
+      "current": [
+        {
+          "path": "package.json",
+          "gitObject": "d1db251d7dca9f7e736918a2867255f6553d2d0a",
+          "kind": "blob"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "gitObject": "fc2490fd519d38fee7f31f2c5701d72ac0a6d61b",
+          "kind": "blob"
+        },
+        {
+          "path": "tsconfig.json",
+          "gitObject": "2072ff3fd134dd4155b1b66c0312d7d422b8baad",
+          "kind": "blob"
+        },
+        {
+          "path": "scripts/v2-boundaries/cli.mts",
+          "gitObject": "30d4c1484d2a234050cfce11d4351282e8ed95c4",
+          "kind": "blob"
+        }
+      ],
+      "proposed": ["repository-root"],
+      "preserve": "Cross-cutting post-table guard: recheck observed paths and dependencies, use compatibility exports, never global replacement.",
+      "recheckBeforeMove": "Resolve real paths/imports on the exact move revision, reject cycles/alias escapes, preserve old entrypoints until interface parity; no source move in this increment."
+    }
+  ]
+}

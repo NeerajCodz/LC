@@ -1,0 +1,291 @@
+{
+  "synthetic": true,
+  "scope": "Invented role declarations for structural tests only; no actual cultivar, variety, observation, accession, source permission or botanical artifact is asserted.",
+  "priorEnvelopeFixture": {
+    "path": "packages/taxonomy/tests/fixtures/source-qualified-records.json",
+    "sha256": "d4d605ef42c65407e4904d24755d190472f9d1c6c7a9118eb064e126796a104f"
+  },
+  "authoredVariantPlan": {
+    "commit": "8e143fbc5531ed5df3953d2fdfc14bc9f54ef710",
+    "path": "tests/evidence/tickets/TAX-001/fixtures.py",
+    "blob": "b2b3bfa95d88f87e7703c0c2083a613e0c0dee85",
+    "note": "Reuse the synthetic authored rotation bounds/units only; explicit default 0 is this fixture choice, not a measured value or schema migration."
+  },
+  "bundle": {
+    "schema": "lc-taxonomy-specimen-roles/1",
+    "envelope": {
+      "schema": "lc-taxonomy-identity-envelope/1",
+      "kind": "authored-specimen",
+      "history": {
+        "revision": 1,
+        "specimen": {
+          "id": "specimen:synthetic",
+          "slug": "synthetic-study"
+        },
+        "assertions": [
+          {
+            "id": "assertion:synthetic-variety",
+            "source": {
+              "authority": "fixture-only",
+              "version": "example-1",
+              "identifier": "synthetic:variety"
+            },
+            "statement": "Invented botanical-variety treatment for structural tests only.",
+            "provenance": "fixture://synthetic-variety"
+          }
+        ],
+        "conflicts": [],
+        "assets": [
+          {
+            "id": "asset:synthetic-text",
+            "specimen": "specimen:synthetic",
+            "specimenRevision": 1,
+            "revision": "synthetic-text-1"
+          },
+          {
+            "id": "asset:synthetic-json",
+            "specimen": "specimen:synthetic",
+            "specimenRevision": 1,
+            "revision": "synthetic-json-1"
+          }
+        ]
+      },
+      "treatments": [
+        {
+          "id": "treatment:synthetic-variety",
+          "assertion": "assertion:synthetic-variety",
+          "source": {
+            "authority": "fixture-only",
+            "version": "example-1",
+            "identifier": "synthetic:variety"
+          },
+          "versionMeaning": "synthetic-release",
+          "acceptedName": "Synthetic botanical variety",
+          "synonyms": {
+            "status": "known",
+            "names": []
+          },
+          "provenance": "fixture://synthetic-variety"
+        }
+      ],
+      "identity": {
+        "status": "source-qualified",
+        "treatments": ["treatment:synthetic-variety"]
+      }
+    },
+    "references": [
+      {
+        "id": "ref:cultivar",
+        "purpose": "designation-identification",
+        "subject": "designation:cultivar",
+        "specimen": "specimen:synthetic",
+        "specimenRevision": 1,
+        "source": "fixture-only",
+        "sourceRevision": "example-1",
+        "provenance": "fixture://ref:cultivar",
+        "permission": {
+          "status": "unknown",
+          "reason": "No source permission decision; these are explicitly synthetic test declarations."
+        },
+        "evidenceGrade": "E1",
+        "claim": {
+          "kind": "cultivar",
+          "designation": "Synthetic Garden Form"
+        }
+      },
+      {
+        "id": "ref:variety",
+        "purpose": "designation-identification",
+        "subject": "designation:variety",
+        "specimen": "specimen:synthetic",
+        "specimenRevision": 1,
+        "source": "fixture-only",
+        "sourceRevision": "example-1",
+        "provenance": "fixture://ref:variety",
+        "permission": {
+          "status": "unknown",
+          "reason": "No source permission decision; these are explicitly synthetic test declarations."
+        },
+        "evidenceGrade": "E1",
+        "claim": {
+          "kind": "botanical-variety",
+          "designation": "Synthetic botanical variety",
+          "rank": "variety",
+          "treatment": "treatment:synthetic-variety"
+        }
+      },
+      {
+        "id": "ref:variant",
+        "purpose": "authored-variant-specification",
+        "subject": "variant:synthetic",
+        "specimen": "specimen:synthetic",
+        "specimenRevision": 1,
+        "source": "fixture-only",
+        "sourceRevision": "example-1",
+        "provenance": "fixture://ref:variant",
+        "permission": {
+          "status": "unknown",
+          "reason": "No source permission decision; these are explicitly synthetic test declarations."
+        },
+        "basis": "authored-specification",
+        "claim": {
+          "parameter": "authored-pose-rotation",
+          "units": "rad",
+          "bounds": [-0.1, 0.1],
+          "default": 0
+        }
+      },
+      {
+        "id": "ref:observation",
+        "purpose": "observation",
+        "subject": "individual:synthetic",
+        "specimen": "specimen:synthetic",
+        "specimenRevision": 1,
+        "source": "fixture-only",
+        "sourceRevision": "example-1",
+        "provenance": "fixture://ref:observation",
+        "permission": {
+          "status": "unknown",
+          "reason": "No source permission decision; these are explicitly synthetic test declarations."
+        },
+        "basis": "observation-record",
+        "claim": {
+          "conditions": {
+            "status": "unknown",
+            "reason": "Synthetic observation has no claimed capture conditions."
+          },
+          "accession": null
+        }
+      },
+      {
+        "id": "ref:input-0",
+        "purpose": "build-input",
+        "subject": "asset:synthetic-text",
+        "specimen": "specimen:synthetic",
+        "specimenRevision": 1,
+        "source": "fixture-only",
+        "sourceRevision": "example-1",
+        "provenance": "fixture://ref:input-0",
+        "permission": {
+          "status": "unknown",
+          "reason": "No source permission decision; these are explicitly synthetic test declarations."
+        },
+        "basis": "declared-build-input"
+      },
+      {
+        "id": "ref:input-1",
+        "purpose": "build-input",
+        "subject": "asset:synthetic-json",
+        "specimen": "specimen:synthetic",
+        "specimenRevision": 1,
+        "source": "fixture-only",
+        "sourceRevision": "example-1",
+        "provenance": "fixture://ref:input-1",
+        "permission": {
+          "status": "unknown",
+          "reason": "No source permission decision; these are explicitly synthetic test declarations."
+        },
+        "basis": "declared-build-input"
+      }
+    ],
+    "designations": [
+      {
+        "id": "designation:cultivar",
+        "specimen": "specimen:synthetic",
+        "kind": "cultivar",
+        "designation": "Synthetic Garden Form",
+        "identificationRefs": ["ref:cultivar"]
+      },
+      {
+        "id": "designation:variety",
+        "specimen": "specimen:synthetic",
+        "kind": "botanical-variety",
+        "designation": "Synthetic botanical variety",
+        "rank": "variety",
+        "treatment": "treatment:synthetic-variety",
+        "identificationRefs": ["ref:variety"]
+      }
+    ],
+    "variants": [
+      {
+        "id": "variant:synthetic",
+        "specimen": "specimen:synthetic",
+        "specimenRevision": 1,
+        "status": "authored",
+        "parameter": "authored-pose-rotation",
+        "units": "rad",
+        "bounds": [-0.1, 0.1],
+        "default": 0,
+        "specificationRef": "ref:variant"
+      }
+    ],
+    "observedIndividuals": [
+      {
+        "id": "individual:synthetic",
+        "specimen": "specimen:synthetic",
+        "observationRef": "ref:observation",
+        "conditions": {
+          "status": "unknown",
+          "reason": "Synthetic observation has no claimed capture conditions."
+        },
+        "accession": null
+      }
+    ],
+    "assetDetails": [
+      {
+        "id": "asset:synthetic-text",
+        "specimen": "specimen:synthetic",
+        "specimenRevision": 1,
+        "revision": "synthetic-text-1",
+        "buildProfile": {
+          "id": "profile:synthetic-0",
+          "revision": "example-1",
+          "format": "synthetic-text"
+        },
+        "inputs": [
+          {
+            "reference": "ref:input-0",
+            "sourceRevision": "example-1"
+          }
+        ],
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "d6b3b817f3c0d969285dabf82e000bcb7b3978e937057c8aabba352e8d1b7a05",
+          "bytes": 28
+        }
+      },
+      {
+        "id": "asset:synthetic-json",
+        "specimen": "specimen:synthetic",
+        "specimenRevision": 1,
+        "revision": "synthetic-json-1",
+        "buildProfile": {
+          "id": "profile:synthetic-1",
+          "revision": "example-1",
+          "format": "synthetic-json"
+        },
+        "inputs": [
+          {
+            "reference": "ref:input-1",
+            "sourceRevision": "example-1"
+          }
+        ],
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "59d6239d70c2740280ab87a16c781247b21d754414699174c821fb3158335da8",
+          "bytes": 38
+        }
+      }
+    ]
+  },
+  "syntheticArtifactPayloads": [
+    {
+      "asset": "asset:synthetic-text",
+      "utf8": "LC synthetic descriptor one\n"
+    },
+    {
+      "asset": "asset:synthetic-json",
+      "utf8": "{\"synthetic\":true,\"descriptor\":\"two\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "schema": "lc-tax-epic-coverage/1",
+  "repository": "NeerajCodz/LC",
+  "snapshotCommit": "a342126c49663f260c78660d6eac715aa2e1c47b",
+  "epic": "TAX-EPIC",
+  "issue": 192,
+  "issueUrl": "https://github.com/NeerajCodz/LC/issues/192",
+  "milestone": "M1",
+  "workPackage": "M1.3",
+  "criterion": "AC4",
+  "disposition": "bounded coordination record",
+  "childEvidenceIndex": "tests/evidence/tickets/TAX-EPIC/child-evidence-index.json",
+  "scope": "Maps existing reviewed child outcomes to M1.3. It does not re-test children, mark an epic-level pass, approve an identity or release, impose a dependency, or satisfy the separate QA-M1 gate.",
+  "childCoverage": [
+    {
+      "ticket": "TAX-001",
+      "issue": 189,
+      "requirement": "R1",
+      "epicCriterion": "AC1",
+      "record": "closed child with reviewed contract and fixture evidence",
+      "covered": "Source-qualified taxon and synonyms with unresolved concepts; distinct stable LC identity and slug, cultivar/variety/variant, observation, target-only row and asset; authored/inferred/source-backed/measured/unknown states, provenance and uncertainty.",
+      "limits": "Rose and Lily remain unresolved; both Tuberose treatments survive. Persisted fixtures demonstrate stable history, alias handling and bounded organ-local corrections only. Illustrative Borage evidence and synthetic measurements do not establish specimen identity, calibrated biology or production migration."
+    },
+    {
+      "ticket": "TAX-002",
+      "issue": 190,
+      "requirement": "R2",
+      "epicCriterion": "AC2",
+      "record": "closed child with reviewed supplier, reproduction, conflict and history evidence",
+      "covered": "Checksum-pinned June 2026 WFO input; two deterministic direct replays preserve the canonical inventory. Accepted-name and synonym candidate links and dated cross-authority disagreement are retained without choosing an authority.",
+      "limits": "Literal pnpm/tsx launcher blocked before comparison in the recorded environment; the direct loader/Python replay passed separately. No real LC specimen ID assignment or authority winner. The archive and candidate output remain ignored locally; supplier terms do not clear other sources or downstream artifacts."
+    },
+    {
+      "ticket": "TAX-003",
+      "issue": 191,
+      "requirement": "R3",
+      "epicCriterion": "AC3",
+      "record": "closed child with reviewed derived metadata, status and neutrality evidence",
+      "covered": "55 initial records plus 32 pushes reconcile with all 87 declared types and tracked named V1 locators. Authored metadata keeps exact opaque locators, separate target and artifact views, and source/compiled import closure without renderer or geometry. Real target membership is checked independently.",
+      "limits": "No fabricated target implementation and no general route or engine migration. Actual LC identity bindings and published artifacts are not established in this evidence; approved release and alias/history positives are fixture-only."
+    }
+  ],
+  "sourceCoverage": [
+    {
+      "sourceKey": "§18.1",
+      "children": [
+        "TAX-002",
+        "TAX-003"
+      ],
+      "coverage": "Target, authored and published views remain separate."
+    },
+    {
+      "sourceKey": "§23.2",
+      "children": [
+        "TAX-002",
+        "TAX-003"
+      ],
+      "coverage": "Versioned source, preserved disagreement and candidate-to-inventory reconciliation without promoting candidate names."
+    },
+    {
+      "sourceKey": "M1.3",
+      "children": [
+        "TAX-001",
+        "TAX-002",
+        "TAX-003"
+      ],
+      "coverage": "Identity/evidence traceability, pinned inventory, and metadata-only authored coverage; this is coordination, not a gate."
+    },
+    {
+      "sourceKey": "§4.3",
+      "children": [
+        "TAX-003"
+      ],
+      "coverage": "Typed opaque legacy module locators only; no physical specimen directory migration, renderer, or asset implementation."
+    },
+    {
+      "sourceKey": "§5.1",
+      "children": [
+        "TAX-001"
+      ],
+      "coverage": "Separates authored specimen IDs and aliases from source-specific identities, roles, targets and assets."
+    },
+    {
+      "sourceKey": "§5.2",
+      "children": [
+        "TAX-001"
+      ],
+      "coverage": "Evidence grades, explicit unknowns, provenance and uncertainty in bounded fixtures; no empirical claim."
+    },
+    {
+      "sourceKey": "§5.4",
+      "children": [
+        "TAX-001"
+      ],
+      "coverage": "Illustrative schema examples and synthetic evidence validation, not permission to use source material or validate actual observations."
+    }
+  ],
+  "reconciledSnapshot": {
+    "taxonomyTargets": {
+      "authority": "World Flora Online Consortium",
+      "version": "2026-06",
+      "supplierRecord": "https://zenodo.org/records/20782718",
+      "supplierDatasetTerms": "CC0-1.0",
+      "archiveSha256": "75f1ad1f371978c9e46f3044152c07ed276fe57be9fb9a15b3621b19cf231987",
+      "publishedArchiveBytes": 132643291,
+      "acceptedArchiveUsages": 454688,
+      "floweringInventoryTargets": 396788,
+      "speciesWithinTargetInventory": 347476,
+      "membershipSha256": "4bf5cf610a2f94b6dca3d0a6ef7ee22d5cfcedd281e849d406aa710f2f69c728",
+      "targetOnlyExample": {
+        "taxonId": "wfo-0000743296",
+        "implemented": false,
+        "downloadable": false,
+        "isCatalogNameCandidate": false
+      }
+    },
+    "authoredCatalog": {
+      "declaredV1Routes": 87,
+      "initializerRecords": 55,
+      "pushRecords": 32,
+      "namedV1Locators": 87,
+      "verifiedRealStableIdentityBindings": 0
+    },
+    "candidateRelations": {
+      "studies": 87,
+      "links": 102,
+      "distinctTargetIdsInPinnedInventory": 97,
+      "studyStatusCounts": {
+        "accepted-name-candidate": 71,
+        "conflicting-candidates": 11,
+        "mixed-name-candidate": 3,
+        "unresolved": 2
+      },
+      "newIdentityAssertions": 0,
+      "countMeaning": "Several name links can reference the same target. Neither the links nor the distinct ID count represent additional modeled or assigned specimens."
+    },
+    "artifactProjection": {
+      "verifiedRealPublishedArtifacts": 0,
+      "syntheticApprovedProjectionCount": 1,
+      "claim": "Count in the reviewed view only; it is not a statement about every external service or permission to ship."
+    }
+  },
+  "unresolvedOrExcluded": [
+    {
+      "kind": "identity",
+      "status": "no reviewed real bindings established by these children",
+      "limitation": "No inference from scientific strings, aliases, common names, slugs or candidate counts; no production data migration or site redirect change."
+    },
+    {
+      "kind": "archive-and-launcher",
+      "status": "checked archive; recorded literal launcher blocked",
+      "limitation": "Exact verified supplier archive staged locally; archive/sidecars are not tracked outputs and no new availability test ran here. The literal command below is not counted as a pass.",
+      "recordedLiteralCheck": {
+        "command": "corepack pnpm@10.28.2 flowers:check",
+        "exit": 1,
+        "result": "Blocked before comparison by local tsx IPC."
+      }
+    },
+    {
+      "kind": "mapping",
+      "status": "unresolved and conflicting study candidates preserved",
+      "limitation": "Dated external comparisons are not complete cross-provider review, accepted identities, or a reclassification of the historical WFO edition."
+    },
+    {
+      "kind": "evidence",
+      "status": "bounded schema and fixture witnesses only",
+      "limitation": "Unknown or unsupported trait evidence remains explicit. No empirical observations, calibrated measurements, general geometry/correction behavior, physical correctness or complete biological simulation is established."
+    },
+    {
+      "kind": "rights-and-release",
+      "status": "separate release hold",
+      "policyIssue": "https://github.com/NeerajCodz/LC/issues/59",
+      "policyReceipt": "https://github.com/NeerajCodz/LC/issues/59#issuecomment-7646138393",
+      "limitation": "CC0-1.0 covers the pinned supplier dataset only. MIT applies to LC-owned code only; exact permissions and attribution are unresolved for V2 flower assets, captures, references and datasets where DEC-004 requires withholding. No package, data, or artifact release is approved by this epic."
+    },
+    {
+      "kind": "workspace-and-engine",
+      "status": "outside this coordination record",
+      "openAtReview": [
+        "https://github.com/NeerajCodz/LC/issues/148",
+        "https://github.com/NeerajCodz/LC/issues/52",
+        "https://github.com/NeerajCodz/LC/issues/54"
+      ],
+      "limitation": "QA-M1 workspace signoff and current scene IR/headless engine work are separate. Taxonomy-only neutrality says nothing about those broader gates or app migration."
+    }
+  ]
+}

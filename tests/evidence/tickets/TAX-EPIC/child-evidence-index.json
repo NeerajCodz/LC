@@ -1,0 +1,147 @@
+{
+  "schema": "lc-tax-epic-child-evidence-index/1",
+  "repository": "NeerajCodz/LC",
+  "snapshotCommit": "a342126c49663f260c78660d6eac715aa2e1c47b",
+  "epic": "TAX-EPIC",
+  "issue": 192,
+  "issueUrl": "https://github.com/NeerajCodz/LC/issues/192",
+  "milestone": "M1",
+  "workPackage": "M1.3",
+  "scope": "Selected public child records and cross-cutting inputs present at the pinned revision. GitHub closure and review links record child outcomes; they do not rerun those checks. Earlier draft or candidate text in the receipts is historical.",
+  "children": [
+    {
+      "ticket": "TAX-001",
+      "issue": 189,
+      "issueUrl": "https://github.com/NeerajCodz/LC/issues/189",
+      "outcome": "closed-completed",
+      "closedAtUtc": "2026-12-12T06:08:38Z",
+      "closureReceipt": "https://github.com/NeerajCodz/LC/issues/189#issuecomment-7646048419",
+      "mergedPullRequest": "https://github.com/NeerajCodz/LC/pull/599",
+      "mergeCommit": "480137529a4cb48ff9c010b7f89f4bfab95e6575",
+      "mergeUrl": "https://github.com/NeerajCodz/LC/commit/480137529a4cb48ff9c010b7f89f4bfab95e6575",
+      "independentReview": "https://github.com/NeerajCodz/LC/pull/599#pullrequestreview-6311249768",
+      "evidence": [
+        {
+          "path": "tests/evidence/tickets/TAX-001/identity-schema-check.json",
+          "gitBlob": "fe6c508138092fe08d132e7f228da26897d087ce",
+          "sha256": "4545a5080159630a2964c3f8254585320e221466caa6d5e5f6387a8ef647c8c1",
+          "role": "Source-qualified identity, distinct roles, evidence/uncertainty, bounded correction and explicit fixture migration."
+        },
+        {
+          "path": "tests/evidence/tickets/TAX-001/contract-test-results.json",
+          "gitBlob": "24cbb26fa93c922beb7574cfe22e2cb1402ca195",
+          "sha256": "6e9d511d96ff7b27fe7b0ccece81223b672aa84065e42c6710b594f6899d9244",
+          "role": "Test and boundary results for the reviewed identity contract and fixtures."
+        },
+        {
+          "path": "tests/evidence/tickets/TAX-001/provenance-review.json",
+          "gitBlob": "b542591973e8a734c815263027558ed810d83d83",
+          "sha256": "f41caf1ec31bb08bb82c518d59bf0dd431853e004df8ecd56f443cca3f3fb1c0",
+          "role": "Source/fixture traceability, retained historical records and permissions boundary."
+        }
+      ]
+    },
+    {
+      "ticket": "TAX-002",
+      "issue": 190,
+      "issueUrl": "https://github.com/NeerajCodz/LC/issues/190",
+      "outcome": "closed-completed",
+      "closedAtUtc": "2026-12-12T06:48:30Z",
+      "closureReceipt": "https://github.com/NeerajCodz/LC/issues/190#issuecomment-7646674328",
+      "mergedPullRequest": "https://github.com/NeerajCodz/LC/pull/623",
+      "mergeCommit": "a75dce85b648ed6576a290155598812444d401d7",
+      "mergeUrl": "https://github.com/NeerajCodz/LC/commit/a75dce85b648ed6576a290155598812444d401d7",
+      "independentReview": "https://github.com/NeerajCodz/LC/pull/623#pullrequestreview-6311482779",
+      "evidence": [
+        {
+          "path": "tests/evidence/tickets/TAX-002/wfo-source-verification.json",
+          "gitBlob": "bca86d14d7be302df34d9402fd7bdc495d43e411",
+          "sha256": "e87ad902f1fda663e4bc22f177b3b36cc1f241dd597eae71577ba681ee292785",
+          "role": "Supplier, edition, terms and checksum-pinned archive."
+        },
+        {
+          "path": "tests/evidence/tickets/TAX-002/inventory-reproduction.json",
+          "gitBlob": "61d8f824edbc00e377c25f0872fd5d3d9458f3d1",
+          "sha256": "9f6a3e91b34b1504df894dc273c2013f7c8df36e97d33b06e5e40b2b86c98dd1",
+          "role": "Exact replay, unchanged canonical inventory and separately recorded blocked literal launcher."
+        },
+        {
+          "path": "tests/evidence/tickets/TAX-002/mapping-conflicts.json",
+          "gitBlob": "84382a8042b5d2ff2270a5c4691ec8d7ccab2f36",
+          "sha256": "ae52ce4f42aed5ff642521b978c4276d4ba737792a1ef77510282d8a9bb63f98",
+          "role": "Source-qualified candidates, historical comparisons, unresolved rows and explicit no-winner policy."
+        },
+        {
+          "path": "tests/evidence/tickets/TAX-002/identity-bridge-verification.json",
+          "gitBlob": "d3a7a2da15aa88cf5cd0ef687aef1faa04675b6d",
+          "sha256": "0701c9be76f4d7acced59f483a00a4f76adf9446ff2037fb259779d045daa52b",
+          "role": "Explicit synthetic register transition and unbound historical catalog routes."
+        }
+      ]
+    },
+    {
+      "ticket": "TAX-003",
+      "issue": 191,
+      "issueUrl": "https://github.com/NeerajCodz/LC/issues/191",
+      "outcome": "closed-completed",
+      "closedAtUtc": "2026-12-12T07:30:36Z",
+      "closureReceipt": "https://github.com/NeerajCodz/LC/issues/191#issuecomment-7647313025",
+      "mergedPullRequest": "https://github.com/NeerajCodz/LC/pull/624",
+      "mergeCommit": "a342126c49663f260c78660d6eac715aa2e1c47b",
+      "mergeUrl": "https://github.com/NeerajCodz/LC/commit/a342126c49663f260c78660d6eac715aa2e1c47b",
+      "independentReview": "https://github.com/NeerajCodz/LC/pull/624#issuecomment-7647297621",
+      "evidence": [
+        {
+          "path": "tests/evidence/tickets/TAX-003/slug-reconciliation.json",
+          "gitBlob": "76411b48750dd937ae63fa3ba641b09889dcbdf3",
+          "sha256": "70553c220e45cc8422f0670add963f09bf7a9d0c46aa23e54bec56624614d2a9",
+          "role": "Declared types, initializer and push records, V1 locators and historical versus current check scope."
+        },
+        {
+          "path": "tests/evidence/tickets/TAX-003/catalog-status-matrix.json",
+          "gitBlob": "4930ad007fe786faff76240e18e77ee5fb4ee553",
+          "sha256": "f52dbae712101b35f9c9538b689ba695f2ecf1a9a6e3903092f78f643d1ff3bb",
+          "role": "Separate target, authored and artifact views, actual pinned parity, and synthetic-only approval projection."
+        },
+        {
+          "path": "tests/evidence/tickets/TAX-003/import-boundary-report.json",
+          "gitBlob": "d186ea06dc19bb05d00d38d1ec6e60986cdd886d",
+          "sha256": "247f849bec202c0b7e29e3b92b280bf69de09d8758947987baa18f8a93d7bd9e",
+          "role": "Resolved neutral metadata compiler/import boundary and negative controls."
+        }
+      ]
+    }
+  ],
+  "publicInputs": [
+    {
+      "path": "data/taxonomy/source.json",
+      "gitBlob": "405120e1d1394bed80a02c44cf5227e13cea3d84",
+      "sha256": "52109d9d5fce352652fce1a12ab2ce7cd7dd35fd7844511285c1c14722a56776",
+      "role": "The pinned WFO June 2026 supplier manifest."
+    },
+    {
+      "path": "data/taxonomy/inventory.json",
+      "gitBlob": "63f22290513e5460330f4f7474e0d5056abb8a79",
+      "sha256": "a2570f4f73560e6eb400a759815091af13235a9cc141c349917fd3b987991e9c",
+      "role": "The existing canonical audited inventory summary."
+    },
+    {
+      "path": "docs/FLOWERS.md",
+      "gitBlob": "f85105b5bf315332d8689d78aae21305a5243109",
+      "sha256": "bc6de815e0f3e4c30e78dbccd400ece0b6259528b04a10c69997ee82b94ec9be",
+      "role": "The existing canonical flowering target enumeration, not a set of implementations."
+    },
+    {
+      "path": "tests/evidence/tickets/DEC-004/rights-policy-decision.md",
+      "gitBlob": "3eb4207e7a5bd0a2860815fca688350fb3eaa3f9",
+      "sha256": "eccbb40654380d95f4bf1bdaa5a6589e4b38c6ce89e2cc87f55ecc463a0c4d40",
+      "role": "The public V2 release hold and the code-only scope of LC's MIT decision."
+    },
+    {
+      "path": "tests/evidence/tickets/DEC-004/rights-provenance-register.csv",
+      "gitBlob": "ab2090fd5969a784ad3b76a368f9d51412abb483",
+      "sha256": "2e9832aa19b423b4afd4735197a223c860cbbde2a0c8c7fa06219bec8a039d48",
+      "role": "Public scoped rights and provenance dispositions, not a per-file clearance ledger."
+    }
+  ]
+}

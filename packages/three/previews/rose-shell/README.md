@@ -26,10 +26,10 @@ asserted by the oracle loader.
   topology. It does not normalize, calibrate, change axes, or reinterpret unknown
   legacy units. The bridge does not validate generic topology, handedness or UVs.
 - The host supplies and owns the material, mesh placement, attachment and
-  timing. `setFoldWeight(weight)` accepts finite values in `[0, 1]`: 0 is open
-  (default), 1 folded. For this one linear absolute position morph, the endpoint
-  union box and enclosing sphere cover all intermediate poses. Three's plain
-  `Mesh` applies the active weight when CPU picking. This is not an
+  timing. By default `setFoldWeight(weight)` accepts finite values in `[0, 1]`:
+  0 is open (initial pose), 1 folded. The default path uses Three's box and
+  sphere around the authored endpoints. Three's plain `Mesh` applies the active
+  weight when CPU picking. This is not an
   `InstancedMesh` picking contract. Stored endpoint normals are exact; shaded
   appearance, interpolated-normal rendering, and shadow parity are not assessed.
 - Each handle owns its geometry and fold state. The host may attach and
@@ -38,6 +38,32 @@ asserted by the oracle loader.
   parent and disposes the owned geometry once. It never disposes the material
   or its maps. Further handle access and updates throw. Drop borrowed mesh
   references afterwards; a raw Three object cannot be revoked from callers.
+
+## Opt-in signed weights for the frozen no-motion layout
+
+The source-only [frozen authored Rose layout preview](https://github.com/NeerajCodz/LC/pull/609)
+can supply a small negative weight. A caller using that profile can opt in when
+creating the handle:
+
+```ts
+const preview = createRoseShellMeshPreview(shell, material, {
+  foldWeightProfile: "frozen-authored-no-motion",
+});
+preview.setFoldWeight(rawLayoutWeight);
+```
+
+This fixed profile accepts finite values in `[-0.0072, 1]`. It stores the
+caller's binary64 value verbatim, not clamped or converted to float32. Out-of-range
+and nonfinite inputs still throw without changing the current pose. It is not a
+generic weight-range or motion API.
+
+For each vertex component, the opt-in box encloses `open + (closed - open) * weight`
+at both accepted extrema, rounding outward through the arithmetic. The sphere
+encloses that box. The extrema suffice for the one linear absolute position
+morph; a box and sphere built only from the authored open and folded arrays
+can cull valid extrapolated CPU hits. The default path is unchanged. This is
+local-space binary64 CPU evidence, not GPU precision, visual or integration
+verification.
 
 ## Run from the repository root
 
@@ -58,7 +84,12 @@ weights 0, 0.5 and 1. Legacy-oracle and adapter hits agree exactly; the oracle
 distances also match the independently recorded constants within `1e-7` legacy
 units. Replacing the box with an open-only box suppresses a folded hit. A
 different authored profile (layer 5, same seed and quality) has folded vertices
-outside its open-only sphere. CPU coverage uses a plain Three scene and no DOM
+outside its open-only sphere. Signed-weight tests verify strict binary64
+preservation, both accepted extrema, out-of-range rejection, and containment
+across all six published authored shell layers. An independent synthetic
+triangle demonstrates that restoring either original bound on its own loses a
+valid signed CPU hit. Separate numeric fixtures check outward rounding and
+folded-endpoint cancellation. CPU coverage uses a plain Three scene and no DOM
 or renderer; the scoped compiler also checks with no DOM or Node declarations.
 
 No browser, Playwright, GPU, shading, visual, full-plant, built package,

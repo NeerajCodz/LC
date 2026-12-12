@@ -8,6 +8,7 @@ import {
   MeshBasicMaterial,
   Raycaster,
   Scene,
+  Sphere,
   Texture,
   Vector3,
   type BufferAttribute,
@@ -114,6 +115,8 @@ test("fold updates reject nonfinite and out-of-range weights without changing th
     Number.POSITIVE_INFINITY,
     Number.NEGATIVE_INFINITY,
     -0.01,
+    -0.0072,
+    -Number.MIN_VALUE,
     1.01,
   ]) {
     assert.throws(() => instance.setFoldWeight(bad), RangeError, String(bad));
@@ -137,6 +140,194 @@ function cast(mesh: Mesh, origin: XYZ, direction: XYZ) {
     new Vector3(...direction),
   ).intersectObject(mesh, false)[0];
 }
+
+const signedFoldOptions = {
+  foldWeightProfile: "frozen-authored-no-motion",
+} as const;
+const signedMinimum = -0.0072;
+
+function extrapolatingTriangle(): LegacyRoseShellBuffers {
+  // Independent arithmetic fixture, not legacy or botanical evidence. At the
+  // signed minimum, the right edge moves from x=2 to x=2+4*0.0072.
+  const normals = new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1]);
+  return {
+    sourceRevision: "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    sourceLayerIndex: 0,
+    coordinateSpace: "legacy-unmeasured",
+    columns: 1,
+    rows: 1,
+    positions: new Float32Array([-2, 0, 0, 2, -1, 0, 2, 1, 0]),
+    normals,
+    uvs: new Float32Array([0, 0.5, 1, 0, 1, 1]),
+    colors: new Float32Array(9).fill(1),
+    indices: new Uint16Array([0, 1, 2]),
+    closedPositions: new Float32Array([-1, 0, 0, -2, -1, 0, -2, 1, 0]),
+    closedNormals: normals.slice(),
+  };
+}
+
+test("frozen no-motion Rose profile preserves raw signed binary64 weights", (t) => {
+  const material = new MeshBasicMaterial();
+  const instance = createRoseShellMeshPreview(
+    buffers(),
+    material,
+    signedFoldOptions,
+  );
+  t.after(() => {
+    instance.dispose();
+    material.dispose();
+  });
+
+  assert.equal(instance.mesh.morphTargetInfluences?.[0], 0);
+  const signedSample = -0.003123456789123456;
+  assert.notEqual(Math.fround(signedSample), signedSample);
+  for (const weight of [
+    signedMinimum,
+    signedSample,
+    -Number.MIN_VALUE,
+    -0,
+    0,
+    0.5,
+    1,
+  ]) {
+    instance.setFoldWeight(weight);
+    assert.equal(instance.mesh.morphTargetInfluences?.[0], weight);
+  }
+  instance.setFoldWeight(signedSample);
+  for (const weight of [
+    -0.007200000000000001,
+    1 + Number.EPSILON,
+    Infinity,
+    -Infinity,
+    NaN,
+  ]) {
+    assert.throws(
+      () => instance.setFoldWeight(weight),
+      RangeError,
+      String(weight),
+    );
+    assert.equal(instance.mesh.morphTargetInfluences?.[0], signedSample);
+  }
+});
+
+for (const bound of ["box", "sphere"] as const) {
+  test(`signed ${bound} independently keeps an extrapolated CPU hit`, (t) => {
+    const material = new MeshBasicMaterial({ side: DoubleSide });
+    const instance = createRoseShellMeshPreview(
+      extrapolatingTriangle(),
+      material,
+      signedFoldOptions,
+    );
+    // An independent Mesh isolates bounds from the handle's input validation.
+    const geometry = instance.mesh.geometry.clone();
+    const mesh = new Mesh(geometry, material);
+    mesh.morphTargetInfluences![0] = signedMinimum;
+    t.after(() => {
+      geometry.dispose();
+      instance.dispose();
+      material.dispose();
+    });
+
+    // The ray hits the signed triangle, but is outside x<=2 and outside the
+    // original sphere (its squared distance from the Z axis exceeds 5).
+    const origin: XYZ = [2.025, 0.99, 4];
+    const direction: XYZ = [0, 0, -1];
+    if (bound === "box") {
+      geometry.boundingSphere = new Sphere(new Vector3(), 100);
+    } else {
+      geometry.boundingBox = null;
+    }
+    assert.equal(
+      cast(mesh, origin, direction)?.faceIndex,
+      0,
+      `${bound} clipped the signed hit`,
+    );
+
+    if (bound === "box") geometry.computeBoundingBox();
+    else geometry.computeBoundingSphere();
+    assert.equal(
+      cast(mesh, origin, direction),
+      undefined,
+      `the original ${bound} must cull`,
+    );
+  });
+}
+
+test("signed box rounds the extrapolated endpoint outward instead of rounding it in", (t) => {
+  const material = new MeshBasicMaterial();
+  const instance = createRoseShellMeshPreview(
+    extrapolatingTriangle(),
+    material,
+    signedFoldOptions,
+  );
+  t.after(() => {
+    instance.dispose();
+    material.dispose();
+  });
+  const box = instance.mesh.geometry.boundingBox;
+  assert.ok(box);
+  // 2 + 4*abs(-0.0072) rounds DOWN to 2.0288 in binary64. Its next
+  // representable neighbor on the high side is the first safe upper bound.
+  assert.ok(box.max.x >= 2.0288000000000004, String(box.max.x));
+});
+
+test("signed box includes CPU subtraction cancellation at the folded endpoint", (t) => {
+  const source = extrapolatingTriangle();
+  for (let i = 2; i < source.positions.length; i += 3) {
+    source.positions[i] = 1;
+    source.closedPositions[i] = 2 ** -60;
+  }
+  const material = new MeshBasicMaterial();
+  const instance = createRoseShellMeshPreview(
+    source,
+    material,
+    signedFoldOptions,
+  );
+  t.after(() => {
+    instance.dispose();
+    material.dispose();
+  });
+
+  instance.setFoldWeight(1);
+  const point = instance.mesh.getVertexPosition(0, new Vector3());
+  assert.equal(
+    point.z,
+    0,
+    "Three's binary64 closed-open subtraction rounds to -1",
+  );
+  assert.ok(instance.mesh.geometry.boundingBox?.containsPoint(point));
+  assert.ok(instance.mesh.geometry.boundingSphere?.containsPoint(point));
+});
+
+test("signed box and sphere contain vertices from all six public authored shell layers", (t) => {
+  const material = new MeshBasicMaterial();
+  t.after(() => material.dispose());
+  const point = new Vector3();
+  for (let layer = 0; layer < 6; layer++) {
+    const source = createLegacyRoseShellPreview(layer, 1607, "overview");
+    const instance = createRoseShellMeshPreview(
+      source,
+      material,
+      signedFoldOptions,
+    );
+    try {
+      const mesh = instance.mesh;
+      const { boundingBox, boundingSphere } = mesh.geometry;
+      assert.ok(boundingBox && boundingSphere);
+      for (const weight of [signedMinimum, -0.003123456789123456, 0, 0.5, 1]) {
+        instance.setFoldWeight(weight);
+        for (let i = 0; i < source.positions.length / 3; i++) {
+          mesh.getVertexPosition(i, point);
+          const label = `layer ${layer}, weight ${weight}, vertex ${i}`;
+          assert.ok(boundingBox.containsPoint(point), `box: ${label}`);
+          assert.ok(boundingSphere.containsPoint(point), `sphere: ${label}`);
+        }
+      }
+    } finally {
+      instance.dispose();
+    }
+  }
+});
 
 test("CPU picking agrees with the independent legacy mesh at open, intermediate and folded poses", (t) => {
   const material = new MeshBasicMaterial({ side: DoubleSide });

@@ -4,8 +4,8 @@
   "issue": 148,
   "criterion": "AC1–AC5",
   "sourceCommit": "544f31bc97dabff39a127798f67f2729b9d36775",
-  "scope": "Bounded internal evidence only; candidate pending independent gate signoff.",
-  "state": "candidate-pending-independent-review",
+  "scope": "Internal normal-lane contracts and workspace only. The four linked reports and replay guide preserve the original pre-review observations; the dated independent decision below governs this receipt.",
+  "state": "independently-reviewed-scoped-pass",
   "source": {
     "revision": "544f31bc97dabff39a127798f67f2729b9d36775",
     "gitTree": "a833b2244735d6f5fbfcd578bbea529921d705ab",
@@ -166,7 +166,7 @@
   },
   "criteria": {
     "AC1": {
-      "result": "observed-pass-pending-independent-review",
+      "result": "satisfied-with-recorded-limitations",
       "observed": "Detached neutral import, typed stable graph/anchors, bounded versioned synthetic IR, conversion, RNG and Node/Python controls reproduced without an application or browser.",
       "reports": [
         {
@@ -182,7 +182,7 @@
       ]
     },
     "AC2": {
-      "result": "observed-pass-pending-independent-review",
+      "result": "satisfied-with-recorded-limitations",
       "observed": "Literal frozen install and private dependency/exports/compiler/negative-policy checks reproduced.",
       "reports": [
         {
@@ -193,7 +193,7 @@
       ]
     },
     "AC3": {
-      "result": "observed-pass-pending-independent-review",
+      "result": "satisfied-with-recorded-limitations",
       "observed": "Exact public WFO archive and both full target parity replays verified, including approved metadata graph and explicit historical conflicts/unbound concepts.",
       "reports": [
         {
@@ -204,7 +204,7 @@
       ]
     },
     "AC4": {
-      "result": "recorded-policy-pending-independent-review",
+      "result": "satisfied-with-recorded-limitations",
       "owner": "NeerajCodz",
       "references": [
         {
@@ -222,7 +222,7 @@
       "withheld": "Unknown scale, calibration, cultivar/species, identity and provenance stay unknown. Authored values, dimensions, plant behavior and historical alternatives are not promoted to measurements or parity."
     },
     "AC5": {
-      "result": "recorded-limited-policy-pending-independent-review",
+      "result": "satisfied-as-explicit-hold",
       "owner": "NeerajCodz",
       "references": [
         {
@@ -256,18 +256,103 @@
   },
   "signoff": {
     "expectedReviewerAccount": "NeerajCodz",
-    "reviewer": null,
-    "dateUtc": null,
-    "verdict": null,
+    "reviewer": "NeerajCodz",
+    "dateUtc": "2026-12-12T13:30:20Z",
+    "verdict": "PASS",
     "independentReview": {
-      "status": "pending",
-      "required": "Separate reviewer verifies candidate bytes and input pins, confirms exact replay evidence and issues the final scoped verdict. Record delegated reviewer attribution without implying a human personal review."
+      "status": "verified",
+      "actualRole": "Independent AI reviewer, separate from the implementation and evidence author, under delegation to the authenticated NeerajCodz account. This is not a claim of personal human review.",
+      "verifiedAtUtc": "2026-12-12T13:33:30Z",
+      "evidenceRevision": "dc8cd9c8806cff33576d30e1fa686a49553ad558",
+      "evidenceTree": "db1ff0461aa8b2c1c47f79b4512a6dd488090ff5",
+      "evidenceParent": "544f31bc97dabff39a127798f67f2729b9d36775",
+      "inputReceiptSha256": "76c333709552b91bd6bf87dcf4b599bb8e4e341479644119202eb505bbf39da0",
+      "inputFullIndexBinaryDiffSha256": "6579972a72e328f1cb8e484b60bbd18d376df3f8750bf00f932b2fb81f5c3208",
+      "binding": "The reviewed local candidate and the GitHub evidence commit have the same parent, exact tree and six added paths. The follow-up changes only this receipt. The input digest covers the pre-review signoff, not this file recursively.",
+      "verification": [
+        "All four direct dependencies and eight other entry records were independently confirmed closed/completed on GitHub. QA-M0 is entry evidence, not an extra direct dependency. All 89 reference entries (83 distinct paths) matched Git blob IDs and raw SHA-256 on the source revision. Four reports and the replay guide matched their pinned bytes. The 28 unique authored command records matched the captured local streams, including the combined install log.",
+        "Replayed all 28 commands in an isolated clean full-history checkout on the recorded platform/toolchain. Frozen install added 423 packages (422 reused, one downloaded in this independent pass); lock unchanged. Unapproved optional build scripts remained ignored. Typecheck, Core 119, consumer 5 plus its dedicated repeat, workspace 13, and both static dependency modes passed. The separate policy suite attempts are recorded below.",
+        "AC1: the original synthetic fixture generator, live Node/Python and detached Node results reproduced byte-for-byte. 45 Python tests passed. Both private entrypoints loaded only the three expected emitted modules with no browser/renderer or Blender dependency; the planted Three import was denied. Verified 30 shared negatives and 10 separate detached malformed read/migration pairs, two exact detached runs, transform, units, anchor and seeded order witnesses, and the 666-to-696-byte authored-scene migration. This is not a historical V1 flower recovery. Legacy physical scale remains unknown.",
+        "AC2: only the private consumer-to-Core workspace edge was present; no runtime/peer requirements in Core. The resolution and policy reports matched all nine edges and 1,605 declaration references per mode with no findings. The private taxonomy module is separate. The installed legacy application is not itself renderer-free.",
+        "AC3: 729 metadata tests, 34 Python tests and five historical acceptance tests passed. The metadata-only graph matched four edges and 1,112 declaration references. Verified June 2026 publisher credit, version DOI, CC0 scope and ZIP MD5 against the linked Zenodo record; local ZIP size, MD5, SHA-256 and three named member hashes matched TAX-002. All four regenerated output hashes matched. Both real source and compiled parity runs passed 1/1 with zero skipped, checking 396,788 target rows. The 87 authored locators have 102 candidate relationships to 97 distinct target IDs, zero approved identity bindings and zero released artifacts here. Rose and Lily remain unresolved; differing authority treatments are preserved.",
+        "AC4–5: reviewed the dated owner decisions and rights register against the tracker and source. Architecture and source policies are not observations, measurements or specimen acceptance. Local-only names and the publication hold remain in force."
+      ],
+      "toolchainSha256": {
+        "corepack": "3655bc798f300951f2070fee411b337d626b0c3ae80c2d24c46ccac4595d4bf9",
+        "git": "aea17c7f983188d0a363250aa119fa53d0aba4fde9ce3f38ceea47b52c2e5507",
+        "node": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd",
+        "npm": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+        "pnpm.cjs": "930fe74c335e95a8f9f6786f115f00c37ae82493ba7bdbddaddd9e06de542f43",
+        "python3": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+        "tsc": "4f2de678286401759b3fb4475bafe35b8f32b4b3a07d92642bbf37eadc9b34a4",
+        "typescript.js": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+      },
+      "toolchainScope": "Review host executable or entrypoint bytes, not full installations. pnpm.cjs is the versioned dist entry, tsc is the Linux x64 native compiler and typescript.js is the 6.0.3 compiler API. The recorded lockfile pins the package graph.",
+      "boundaryPolicyAttempts": [
+        {
+          "command": "node --test scripts/v2-boundaries/tests/*.test.mts",
+          "exit": 1,
+          "result": "76 passed, 1 file-level failure (review-603.test.mts); no assertion-level diagnostic.",
+          "stdout": {
+            "bytes": 6018,
+            "sha256": "8b71fc82c86dfc694003aa4929c593b7bef8380bd57a31ae4c8877cc3c4e563b"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "command": "node --test scripts/v2-boundaries/tests/*.test.mts",
+          "exit": 0,
+          "result": "Unchanged full suite: 96 passed.",
+          "stdout": {
+            "bytes": 7292,
+            "sha256": "bbe96994ed21c6653b31358ad284df06c58bfeca2fb1ae1bc3c4edfd6f86a13b"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "command": "node --test scripts/v2-boundaries/tests/review-603.test.mts",
+          "exit": 0,
+          "result": "Previously failing file only: 20 passed.",
+          "stdout": {
+            "bytes": 1625,
+            "sha256": "fe3ca4643e48e9ef76b678321a4d4f3463ebfad494b4f897e05ef104bdfbf6c6"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "command": "node --test scripts/v2-boundaries/tests/*.test.mts",
+          "exit": 0,
+          "result": "Second unchanged full-suite replay: 96 passed.",
+          "stdout": {
+            "bytes": 7294,
+            "sha256": "4bbc4d4bf9cdf9a7f4ad41f6ed1323864bcd385cd3bb9d6c667ff27d8c00d8bc"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ],
+      "boundaryPolicyDisposition": "The first independent run returned a file-level failure without an assertion or identified cause. The exact full suite then passed, the specific file passed separately, and the full suite passed again, all without source, test, dependency or configuration changes. No reproducible failing check remained; retain the first result rather than counting it as a pass."
     },
     "authorRecommendation": "BOUNDED INTERNAL PASS only, conditional on independent review of this exact evidence and normal reviewed merge.",
-    "scopeUnlockedNow": [],
-    "scopeIfIndependentlyVerifiedAndMerged": [
+    "hold": "Effective only through the normal reviewed merge of this receipt. No other gate, QA-M5, app cutover, Rose or catalog migration, biological or realism acceptance, asset reuse, npm access, trademark clearance or distribution is approved. GPU, Playwright and DCC checks were not run for this gate.",
+    "unresolvedP0Disposition": {
+      "scope": "QA-M1 AC1–AC5, normal internal lane only.",
+      "decision": "No unresolved P0 identified in the required scoped evidence. Not a repository-wide zero-P0 or a product-readiness claim. Unknown identity, scale, rights and package access remain withheld for affected uses. The recorded initial test-process anomaly is not relabelled as a pass."
+    },
+    "scopeUnlockedAfterReviewedMerge": [
       "Neutral bridge and capture work only: CAP-001; GEO-001, GEO-002, GEO-003, GEO-006; MAT-001."
     ],
-    "hold": "This candidate cannot close #148, grant public rights/package clearance, or pass any other gate."
+    "scopeUnlockedAtReview": []
   }
 }

@@ -209,8 +209,9 @@ export function createPlantSpringReplay(
         stepCount = MAX_TICKS;
         carryTicks = 0;
       } else if (elapsed > 0) {
-        const available =
-          carryTicks + Math.min(elapsed, MAX_ELAPSED) * TICKS_PER_SECOND;
+        // Cap admitted ticks below, not elapsed time. Clipping only positive
+        // rounding at nominal 50 ms would slowly drain fractional carry.
+        const available = carryTicks + elapsed * TICKS_PER_SECOND;
         stepCount = Math.min(MAX_TICKS, Math.floor(available + TICK_SLOP));
         carryTicks = Math.max(0, available - stepCount);
       }

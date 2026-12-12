@@ -177,6 +177,7 @@ function previewFactory() {
 
 const base = { observedSeconds: 0, bloom: 0.25, growth: 0.4 };
 const dt = 1 / 120;
+const zeroTarget = { targetX: 0, targetZ: 0 };
 const advance = (
   replay: ReturnType<ReturnType<typeof previewFactory>>,
   observedSeconds: number,
@@ -249,6 +250,56 @@ test("fixed-step batches and fractional partitions agree for identical per-tick 
   assert.equal(advance(c, dt).ticks, 1);
   const unchanged = c.snapshot();
   assert.deepEqual(advance(c, dt), unchanged);
+});
+
+test("nominal 50 ms partitions preserve fractional carry over a long run", () => {
+  for (const stepMs of [25, 50]) {
+    const replay = previewFactory()(toreniaReplayProfile, base);
+    // Start between tick boundaries; sample from integer milliseconds to avoid
+    // introducing accumulated drift in the caller's observed timestamps.
+    for (let ms = 5; ms <= 180_005; ms += stepMs) {
+      advance(replay, ms / 1000, zeroTarget);
+    }
+    assert.equal(replay.snapshot().ticks, 21_600, `${stepMs} ms cadence`);
+    const boundary = advance(replay, 180.025, zeroTarget);
+    assert.equal(
+      boundary.ticks,
+      21_603,
+      `${stepMs} ms cadence at the tick boundary`,
+    );
+    assert.equal(boundary.simulatedSeconds, 180.025);
+  }
+});
+
+test("nominal 50 ms partitions preserve fractional carry after rebasing from pause", () => {
+  const replay = previewFactory()(toreniaReplayProfile, base);
+  advance(replay, 100, { ...zeroTarget, paused: true });
+  const resumedAt = 3600;
+  assert.equal(advance(replay, resumedAt, zeroTarget).ticks, 0);
+  for (let ms = 5; ms <= 4_005; ms += 50) {
+    advance(replay, resumedAt + ms / 1000, zeroTarget);
+  }
+  assert.equal(replay.snapshot().ticks, 480);
+  const boundary = advance(replay, resumedAt + 4.025, zeroTarget);
+  assert.equal(boundary.ticks, 483);
+  assert.equal(boundary.simulatedSeconds, 4.025);
+});
+
+test("the inclusive 50 ms gap tolerance preserves carry only for ordinary samples", () => {
+  const cases = [
+    { elapsed: 0.05, nextTicks: 7 },
+    { elapsed: 0.05 + 1e-9 / 120, nextTicks: 7 },
+    { elapsed: 0.05 + 2e-9 / 120, nextTicks: 6 },
+  ];
+  for (const { elapsed, nextTicks } of cases) {
+    const replay = previewFactory()(toreniaReplayProfile, base);
+    const anchor = 1 / 256; // Exact binary64 timestamp, less than one tick.
+    assert.equal(advance(replay, anchor, zeroTarget).ticks, 0);
+    const now = anchor + elapsed;
+    assert.equal(advance(replay, now, zeroTarget).ticks, 6);
+    assert.equal(advance(replay, now + 0.6 * dt, zeroTarget).ticks, nextTicks);
+    assert.equal(advance(replay, now + dt, zeroTarget).ticks, 7);
+  }
 });
 
 test("long unobserved gaps accept six ticks once and discard both the stale gap and old fractional carry", () => {

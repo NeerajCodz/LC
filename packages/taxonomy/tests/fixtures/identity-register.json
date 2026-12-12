@@ -1,0 +1,100 @@
+{
+  "scope": "Private structural register example. All route aliases, formal rank witnesses and LC IDs are synthetic; no biological or permission decision.",
+  "predecessorSha256": "d4d605ef42c65407e4904d24755d190472f9d1c6c7a9118eb064e126796a104f",
+  "dispositions": [
+    {
+      "id": "declaration:fixture-wfo",
+      "backbone": "pinned-inventory",
+      "source": {
+        "authority": "WFO",
+        "version": "2026-06",
+        "identifier": "wfo-0001425429"
+      },
+      "edition": { "kind": "dataset-release", "value": "2026-06" },
+      "provenance": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/research/tuberose.md",
+      "rank": {
+        "status": "unknown",
+        "reason": "No exact rank declaration established by this inventory citation."
+      }
+    },
+    {
+      "id": "declaration:fixture-powo",
+      "backbone": "separately-cited",
+      "source": {
+        "authority": "POWO",
+        "version": "2026-10-13",
+        "identifier": "urn:lsid:ipni.org:names:318009-2"
+      },
+      "edition": { "kind": "reviewed-as-of", "value": "2026-10-13" },
+      "provenance": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/research/tuberose.md",
+      "rank": {
+        "status": "unknown",
+        "reason": "This dossier review is neither a release nor a rank determination."
+      }
+    },
+    {
+      "id": "declaration:fixture-target",
+      "backbone": "synthetic-fixture",
+      "source": {
+        "authority": "fixture-only",
+        "version": "1",
+        "identifier": "synthetic:1"
+      },
+      "edition": { "kind": "synthetic-release", "value": "1" },
+      "provenance": "fixture://explicitly-invented-target",
+      "rank": {
+        "status": "unmapped",
+        "literal": "synthetic test group",
+        "source": {
+          "authority": "fixture-only",
+          "version": "1",
+          "identifier": "synthetic:1"
+        },
+        "provenance": "fixture://explicitly-invented-target",
+        "locus": "invented field: target.rank"
+      }
+    },
+    {
+      "id": "declaration:fixture-variety",
+      "backbone": "synthetic-fixture",
+      "source": {
+        "authority": "fixture-only",
+        "version": "example-1",
+        "identifier": "synthetic:variety"
+      },
+      "edition": { "kind": "synthetic-release", "value": "example-1" },
+      "provenance": "fixture://synthetic-variety",
+      "rank": {
+        "status": "known",
+        "literal": "variety",
+        "value": "variety",
+        "source": {
+          "authority": "fixture-only",
+          "version": "example-1",
+          "identifier": "synthetic:variety"
+        },
+        "provenance": "fixture://synthetic-variety",
+        "locus": "invented field: treatment.rank"
+      }
+    }
+  ],
+  "aliases": {
+    "status": "declared",
+    "rows": [
+      {
+        "id": "alias:sample-one",
+        "alias": "legacy-sample",
+        "status": "resolved",
+        "specimenId": "specimen:fixture-rose",
+        "provenance": "fixture://route-example-one"
+      },
+      {
+        "id": "alias:sample-pair",
+        "alias": "legacy-pair",
+        "status": "ambiguous",
+        "candidates": ["specimen:fixture-rose", "specimen:example-002"],
+        "provenance": "fixture://route-example-pair"
+      }
+    ]
+  }
+}

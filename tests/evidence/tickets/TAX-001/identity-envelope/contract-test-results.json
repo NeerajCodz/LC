@@ -1,0 +1,87 @@
+{
+  "status": "partial-candidate-verification-not-acceptance",
+  "checkedAt": "2026-12-11T13:41:11.479219+00:00",
+  "base": "04e828d5dda86fe8b74f95a3d122cfe415c427d2",
+  "runtime": {
+    "node": "v24.24.0",
+    "compilerApi": "6.0.3",
+    "compilerCli": "7.0.2",
+    "dependencies": "Existing installed lockfile dependency tree reused read-only; no package install/change."
+  },
+  "checks": [
+    {
+      "command": "node --test packages/taxonomy/tests/*.test.mjs packages/taxonomy/tests/plan/*.test.mjs",
+      "exit": 0,
+      "passed": 131,
+      "existingHistoryAndPlanTests": 66,
+      "newEnvelopeTests": 65
+    },
+    {
+      "command": "npm --prefix packages/taxonomy run build",
+      "exit": 0,
+      "compiler": "7.0.2"
+    },
+    {
+      "command": "LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/identity-records.test.mjs",
+      "exit": 0,
+      "passed": 65,
+      "includes": "Same envelope behavior plus actual emitted declaration consumer without DOM/global types."
+    },
+    {
+      "command": "node_modules/.bin/tsc --noEmit --incremental false",
+      "exit": 0,
+      "compiler": "7.0.2"
+    },
+    {
+      "command": "node node_modules/typescript/lib/tsc.js --noEmit --incremental false",
+      "exit": 0,
+      "compiler": "6.0.3"
+    },
+    {
+      "command": "npm run test:taxonomy",
+      "exit": 0,
+      "passed": 6
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js packages/taxonomy/src packages/taxonomy/tests --max-warnings 0",
+      "exit": 0
+    },
+    {
+      "command": "node node_modules/prettier/bin/prettier.cjs --check packages/taxonomy/tests/identity-records.test.mjs packages/taxonomy/tests/fixtures/source-qualified-records.json packages/taxonomy/README.md tests/evidence/tickets/TAX-001/identity-envelope/*.json",
+      "exit": 0,
+      "scope": "New source extension also formatted/checked separately; original history prefix retained byte-for-byte, not reformatted."
+    },
+    {
+      "command": "node scripts/check-documentation.mjs",
+      "exit": 0,
+      "links": 1172
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    },
+    {
+      "command": "npm test",
+      "exit": 1,
+      "status": "blocked-before-cases",
+      "reason": "tsx IPC listen EPERM; no ordinary root test cases ran and no broad fallback run is claimed."
+    }
+  ],
+  "determinism": {
+    "cases": "Four explicit fixture envelopes and exact-source queries",
+    "freshEmittedProcesses": 2,
+    "sourceProcesses": 1,
+    "byteIdentical": true,
+    "bytes": 4347,
+    "sha256": "db0e67489c05c41de1252955f6e3c45aab7847e8e756f435f7bbc88e28535fdf"
+  },
+  "fixtureSha256": "d4d605ef42c65407e4904d24755d190472f9d1c6c7a9118eb064e126796a104f",
+  "notRun": [
+    "Broad root CPU fallback suite",
+    "Full root lint",
+    "Legacy production app build",
+    "Browser/GPU checks",
+    "Post-#51 latest-main integration"
+  ],
+  "fullIssueComplete": false
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "../../../../tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "plugins": [],
+    "types": ["node"]
+  },
+  "include": [
+    "./transfer.test.mts",
+    "../../src/legacy-cage-transfer-preview/index.ts"
+  ]
+}

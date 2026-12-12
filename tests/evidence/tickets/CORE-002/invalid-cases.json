@@ -1,0 +1,212 @@
+[
+  {
+    "name": "unsupported version",
+    "fixture": 1,
+    "operation": "unsupported-version",
+    "code": "version",
+    "path": "$.schemaVersion"
+  },
+  {
+    "name": "truncated byte buffer",
+    "fixture": 1,
+    "operation": "truncate",
+    "code": "length",
+    "path": "$.snapshot.buffer.byteLength"
+  },
+  {
+    "name": "stale payload hash",
+    "fixture": 2,
+    "operation": "corrupt-byte",
+    "code": "checksum",
+    "path": "$.snapshot.buffer.sha256"
+  },
+  {
+    "name": "position stride mismatch",
+    "fixture": 1,
+    "operation": "position-stride",
+    "code": "layout",
+    "path": "$.snapshot.meshes[0].views.position.stride"
+  },
+  {
+    "name": "normal count mismatch",
+    "fixture": 2,
+    "operation": "normal-count",
+    "code": "layout",
+    "path": "$.snapshot.meshes[0].views.normal.count"
+  },
+  {
+    "name": "rehashed NaN position",
+    "fixture": 1,
+    "operation": "nan-position",
+    "code": "nonfinite",
+    "path": "$.snapshot.meshes[0].views.position"
+  },
+  {
+    "name": "rehashed out-of-range index",
+    "fixture": 2,
+    "operation": "excess-index",
+    "code": "index-range",
+    "path": "$.snapshot.meshes[0].views.indices"
+  },
+  {
+    "name": "rehashed repeated triangle index",
+    "fixture": 1,
+    "operation": "repeat-index",
+    "code": "degenerate",
+    "path": "$.snapshot.meshes[0].views.indices"
+  },
+  {
+    "name": "rehashed collinear triangle with distinct indices",
+    "fixture": 2,
+    "operation": "collinear",
+    "code": "degenerate",
+    "path": "$.snapshot.meshes[0].views.indices"
+  },
+  {
+    "name": "unknown interpretation of graph axes",
+    "fixture": 1,
+    "operation": "graph-axes",
+    "code": "coordinates",
+    "path": "$.graph.coordinateFrame"
+  },
+  {
+    "name": "singular source transform",
+    "fixture": 2,
+    "operation": "singular-transform",
+    "code": "transform",
+    "path": "$.snapshot.sourceToLocal"
+  },
+  {
+    "name": "unknown-scale source cannot be labelled meters",
+    "fixture": 1,
+    "operation": "uncalibrated-metres",
+    "code": "units",
+    "path": "$.graph.units.length"
+  },
+  {
+    "name": "changing topology cannot be labelled a shape key",
+    "fixture": 2,
+    "operation": "changing-topology",
+    "code": "topology",
+    "path": "$.snapshot.meshes[1].motion.topology"
+  },
+  {
+    "name": "roughness map cannot be sRGB",
+    "fixture": 1,
+    "operation": "nonlinear-data-map",
+    "code": "encoding",
+    "path": "$.materials[1].textures[1].encoding"
+  },
+  {
+    "name": "duplicate JSON key",
+    "fixture": 2,
+    "operation": "duplicate-json-key",
+    "code": "json",
+    "path": "$"
+  },
+  {
+    "name": "exact source shape-key endpoint collapse hidden by affine rounding",
+    "fixture": 1,
+    "operation": "source-endpoint-collapse",
+    "code": "degenerate",
+    "path": "$.snapshot.meshes[1].views.deltaPosition"
+  },
+  {
+    "name": "source-valid shape-key endpoint collapses in evaluated local space",
+    "fixture": 1,
+    "operation": "local-endpoint-collapse",
+    "code": "degenerate",
+    "path": "$.snapshot.meshes[1].views.deltaPosition"
+  },
+  {
+    "name": "absent nonroot attachment",
+    "fixture": 1,
+    "operation": "absent-attachment",
+    "code": "attachment",
+    "path": "$.graph.nodes[1].attachment"
+  },
+  {
+    "name": "root used for the head anchor",
+    "fixture": 1,
+    "operation": "root-for-head",
+    "code": "reference",
+    "path": "$.anchors.head.organId"
+  },
+  {
+    "name": "seed outside the unsigned 32-bit domain",
+    "fixture": 1,
+    "operation": "outside-seed-domain",
+    "code": "range",
+    "path": "$.recipe.seed"
+  },
+  {
+    "name": "scheme-like texture reference",
+    "fixture": 1,
+    "operation": "scheme-like-ref",
+    "code": "reference",
+    "path": "$.materials[1].textures[0].ref"
+  },
+  {
+    "name": "supplementary-plane ID over 128 UTF-16 code units",
+    "fixture": 1,
+    "operation": "overlong-id",
+    "code": "identity",
+    "path": "$.instances[0].id"
+  },
+  {
+    "name": "large-coordinate mismatch outside absolute anchor tolerance",
+    "fixture": 1,
+    "operation": "outside-anchor-tolerance",
+    "code": "anchor",
+    "path": "$.anchors.head.point"
+  },
+  {
+    "name": "returned local position plus delta collapses despite alternate rounding",
+    "fixture": 1,
+    "operation": "grouped-endpoint-collapse",
+    "code": "degenerate",
+    "path": "$.snapshot.meshes[1].views.deltaPosition"
+  },
+  {
+    "name": "nonuniform transform amplifies previously permitted tangent error",
+    "fixture": 1,
+    "operation": "amplified-tangent",
+    "code": "transform",
+    "path": "$.snapshot.meshes[0].views.tangent"
+  },
+  {
+    "name": "instance list with 257 records",
+    "fixture": 1,
+    "operation": "instances-over-record-bound",
+    "code": "shape",
+    "path": "$.instances"
+  },
+  {
+    "name": "material list with 257 records",
+    "fixture": 1,
+    "operation": "materials-over-record-bound",
+    "code": "shape",
+    "path": "$.materials"
+  },
+  {
+    "name": "authored organ graph with 257 records",
+    "fixture": 1,
+    "operation": "organ-nodes-over-record-bound",
+    "code": "shape",
+    "path": "$.graph.nodes"
+  },
+  {
+    "name": "legal declared 16 MiB layout with a deliberately short payload",
+    "fixture": 1,
+    "operation": "binary-layout-at-cap-short-payload",
+    "code": "length",
+    "path": "$.snapshot.buffer.byteLength"
+  },
+  {
+    "name": "final view extends six bytes past the declared layout ceiling",
+    "fixture": 1,
+    "operation": "binary-layout-over-cap",
+    "code": "layout",
+    "path": "$.snapshot.meshes[3].views.indices"
+  }
+]

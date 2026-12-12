@@ -1,0 +1,78 @@
+{
+  "format": "lc-authored-scene",
+  "status": "internal-preview",
+  "schemaVersions": [1, 2],
+  "scope": {
+    "fixture": "Original fan flower study, constructed solely to exercise the wire contract",
+    "calibration": "synthetic SI; not a dimensional claim about a species",
+    "publication": "test fixture only, not an SDK, distribution derivative, taxon, or release"
+  },
+  "representationBoundaries": {
+    "authoring": [
+      "definitionId",
+      "source",
+      "graph",
+      "recipe",
+      "anchors",
+      "materials",
+      "instances"
+    ],
+    "evaluatedMaster": ["snapshot"],
+    "distributionDerivative": "Different representation; not accepted as an authoring source",
+    "recipe": "Versioned data identifiers and parameters only, not serialized executable samplers"
+  },
+  "wireConventions": {
+    "organGraph": "core-preview-1",
+    "coordinateFrame": "RH_Y_UP_Z_FRONT",
+    "meshSpace": "organ-local",
+    "matrixOrder": "column-major",
+    "sourceFrontFace": "CCW",
+    "attributeEncoding": "IEEE-754 binary32, little-endian, tightly packed planar attributes",
+    "indexEncoding": "Little-endian; uint16 in v1, uint32 in v2",
+    "bufferIntegrity": "SHA-256 of exact raw binary payload",
+    "colorEncoding": "Linear sRGB RGBA for vertex colors/material baseColor; sRGB base-color map, linear roughness map",
+    "textureReferences": "Synthetic identifiers, not bundled or resolved files",
+    "normalAndWinding": "Use inverse-transpose normals; negative determinant reverses the index winding and tangent sign after transformation",
+    "motion": "Rest layout and topology-stable position deltas. The full authored source endpoint and actual decoded local rest position plus decoded local delta must each remain nondegenerate; do not regroup the local calculation as a single transform of source position plus delta. Caller-selected weights are independent of bloom stage. Topology-changing caches do not fit this profile",
+    "bounds": "Rest bounds in organ-local space after applying the documented source transform",
+    "pose": "A stage pose replaces the organ's authored local rest frame for that instance; do not add the rest translation again",
+    "identities": "Opaque IDs of at most 128 UTF-16 code units; texture references are relative identifiers, not URI schemes",
+    "recipeDomain": "Unsigned 32-bit seed, opaque namespace, and versioned dependency IDs; no executable callbacks",
+    "anchors": "Definition-rest points match their bound organ's rest position per axis within an absolute 1e-10 tolerance in the graph's units",
+    "descriptorBudget": "Compact UTF-16 JSON text of at most 65536 code units; a migration checks that its output will still be readable",
+    "tangentValidation": "Both the source tangent and the decoded tangent must remain perpendicular to their respective normals within absolute dot-product tolerance 1e-5. A nonuniform basis may amplify a tolerated source error and fail local validation",
+    "recordBudget": "Up to 256 records per authored-scene collection, including graph nodes, materials, instances and mesh records",
+    "binaryBudget": "Canonical contiguous mesh views may span at most 16777216 bytes in one payload. The cap applies to the migrated payload, too; declared length and actual bytes must match before checksum verification"
+  },
+  "migrationEdges": [
+    {
+      "from": 1,
+      "to": 2,
+      "materialReference": "Resolve each checked materialIndex against the authored materials array and preserve its materialId",
+      "time": "Convert integer timeMs to timeSeconds only if multiplying the binary64 seconds by 1000 then rounding to nearest integer (nonnegative ties upward) recovers exactly the authored milliseconds",
+      "indices": "Widen uint16 to uint32. Recompute byte offsets, layout, byte length and digest; preserve all float32 attribute bytes and index order",
+      "unsupported": [
+        {
+          "path": "$.legacyFields.phaseCoefficient",
+          "code": "ambiguous-time",
+          "behavior": "Report explicitly; return no descriptor or buffer"
+        },
+        {
+          "path": "$.instances[*].timeMs",
+          "code": "lossy-time",
+          "behavior": "Report each lossy conversion in source instance order; return no migrated descriptor or buffer"
+        },
+        {
+          "path": "$",
+          "code": "output-budget",
+          "behavior": "Valid v1 would migrate to a compact v2 descriptor over 65536 UTF-16 code units; return no descriptor or buffer"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    "Restoring a historical evaluated-only asset when graph, attachment frame or recipe are absent",
+    "Reverse or unknown version conversion",
+    "Catalog/app migration, visual parity, or asset distribution"
+  ]
+}

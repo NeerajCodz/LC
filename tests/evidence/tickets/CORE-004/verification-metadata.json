@@ -1,0 +1,84 @@
+{
+  "baseCommit": "b989cc7757e0e108570841719d5faa00b9ac2a8d",
+  "fixtureHashes": {
+    "fan-v1.json": "9f023e43d4b878ce5f28c71a150a318167f30dec249b466deda83d02e06d44c3",
+    "fan-v1.bin": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+    "fan-v2.json": "6939afb238e0e7fd26626e0bad899b469e2b9ec8b736932b2b51f150890145a1",
+    "fan-v2.bin": "95bc7291b7e63438ab1f2908603256f75f64346a2854e9a39d2448037e8b3b22"
+  },
+  "sourceMap": {
+    "packages/core/package.json": "ce055ddd4203d4886878a4353de90d501f86c26eea19e506481db0338b7be117",
+    "packages/core/src/index.ts": "8bd99a4e3f5ee384ffedfd84df3ce026dbc5efea86cda0c884a23dac51f9619c",
+    "packages/core/src/authored-scene/index.ts": "ed9ccf1797ca6c857ef4d514ae3f4a591610b14f5d86e255ad0ddda231c4daf4",
+    "examples/workspace-consumer/package.json": "41b80956bce557e5b8c4ebe58b32f379a5606561534b74a47368af720911ff52",
+    "examples/workspace-consumer/src/authored-proof.ts": "7ff236363ed0cb8cdf641eb251da8ad23a94641f8324aaa059a4c38298240daf",
+    "examples/workspace-consumer/test/authored-detached.test.mjs": "37851f35552778d5125c06cb1df80fc6a0f4ddf543ff289a1b5190c45313f105",
+    "examples/workspace-consumer/test/authored-export.test.mjs": "0764692882e89587978ed5d1a9b419b7034806317b0b665152224d174c8095f9",
+    "packages/core/tsconfig.json": "a9679161912bb815fb4d896dde2d241b2c81882d7a9ce4d0074dca064716e9b3",
+    "examples/workspace-consumer/tsconfig.json": "e0dcaf38aa33c1affc81425294b08ffd4b4ddc2f032a0fb1cdd6ff6e926735a2",
+    "tsconfig.base.json": "1742f534b18b4f739648c8454498f281727c729135bdf16b30b00049ff22d0ef",
+    "pnpm-lock.yaml": "2a1c3957a1b202a310744761559a4e81f2d4b7303e12fe965b7b091e8dee740a",
+    "scripts/v2-workspace/boundary-manifest.json": "80dd450e4dd92f426022e311ab92e336356d3f1fc4f3fda15d08265e4eb01b8f",
+    "scripts/v2-workspace/check.mjs": "85fb4f347515de728370f98c327af83cb3c305701e8ce9f8277429d05e05c725",
+    "scripts/v2-workspace/check.test.mjs": "1c8415f8a4843c7828a1660432aa007a7cb600421c66a73f4dab5737a9e8ed27",
+    "lib/three/noise.ts": "d5ace314791867e7f82b1cf489d1fad7708a0f7cf8bae09594cdc7d831e92b14",
+    "tests/evidence/tickets/CORE-001/evaluation-contract/source-lock.json": "6c88df845e7e686b0c6229b9904eb71fdd3a1021f71e2824db616d0369c3f4c4",
+    "tests/evidence/tickets/CORE-001/seed-order-fixtures.json": "3d9ae76884628ec98273d31d1888bc57d24a5b6f3cc8db1e71b4a7c42ac4933d",
+    "tests/evidence/tickets/CORE-001/legacy-unit-map.json": "57a3f20e666a27efeb56c9efbf35875b341515cb3a7d2c0286b5036cc809fd62",
+    "tests/evidence/tickets/CORE-002/verify.mjs": "c8a0c44382afe23cc3b6088538596772086105474e2a4ec057b7ac28933ec935",
+    "tests/evidence/tickets/CORE-002/invalid-cases.json": "daae7ad03f26b454f68651cd75a1747b772286e399daca00b0f37b872016b2db",
+    "packages/core/tests/authored_scene/reader.py": "d031bb83dcc4b1190999a5a51a685184133b36b935dbbdabb19046a4115107f7",
+    "tests/evidence/tickets/CORE-004/driver.mjs": "67de790ede0ae51b9d3e964e3d6ace312dab661821f2459dae4eb2e93de0d28d",
+    "tests/evidence/tickets/CORE-004/reference.mjs": "5775d5da33ef948d0e73c737c9e68009c3bcf570170039f791a15a426db773cd",
+    "tests/evidence/tickets/CORE-004/verify.mjs": "9b4e547634842f84266ffecb303c23b4c6ee4b45c104687038789578090682e1"
+  },
+  "stagedHashes": {
+    "node_modules/@lc/core/package.json": "ce055ddd4203d4886878a4353de90d501f86c26eea19e506481db0338b7be117",
+    "node_modules/@lc/core/dist/index.js": "57ec2dc3657256ad1b49bcca444e701db977761a8dc3f6c7d66d8197bd17f36b",
+    "node_modules/@lc/core/dist/authored-scene/index.js": "af3b644caff4040aac81138518dd3d9619473c4cbc1e2957b8ad21116537139e",
+    "consumer/package.json": "41b80956bce557e5b8c4ebe58b32f379a5606561534b74a47368af720911ff52",
+    "consumer/dist/authored-proof.js": "5f0c7b7555244491b9b3b5e89ec88c60e5f287df653727165f49794bd7727b4a"
+  },
+  "toolchain": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "pnpm": "10.28.2",
+    "typescript": "Version 7.0.2",
+    "detachedFlags": [
+      "--no-global-search-paths",
+      "--no-strip-types"
+    ],
+    "python": "Python 3.12.16"
+  },
+  "workspace": [
+    {
+      "command": "corepack pnpm@10.28.2 run v2:typecheck",
+      "exit": 0
+    },
+    {
+      "command": "corepack pnpm@10.28.2 run v2:test",
+      "exit": 0
+    },
+    {
+      "command": "corepack pnpm@10.28.2 run v2:consumer",
+      "exit": 0
+    },
+    {
+      "command": "corepack pnpm@10.28.2 run v2:boundaries",
+      "exit": 0
+    }
+  ],
+  "separateCore002Replay": {
+    "argv": [
+      "--no-global-search-paths",
+      "--no-strip-types",
+      "tests/evidence/tickets/CORE-002/verify.mjs",
+      "python3"
+    ],
+    "exit": 0,
+    "checkedCases": 30,
+    "replaySha256": "a75e365d5dfcd27d4cd8b0389fd6d4aa6129c9aaf94e2a1c44ebc7ca309649fd"
+  },
+  "scope": "Core private import/numerics only. No app build, visual, rendering, physics, external format, SDK, publication, or broader QA acceptance."
+}

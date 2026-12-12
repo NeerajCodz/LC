@@ -1,0 +1,232 @@
+{
+  "baseCommit": "b989cc7757e0e108570841719d5faa00b9ac2a8d",
+  "fixtureHashes": {
+    "fan-v1.json": "9f023e43d4b878ce5f28c71a150a318167f30dec249b466deda83d02e06d44c3",
+    "fan-v1.bin": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+    "fan-v2.json": "6939afb238e0e7fd26626e0bad899b469e2b9ec8b736932b2b51f150890145a1",
+    "fan-v2.bin": "95bc7291b7e63438ab1f2908603256f75f64346a2854e9a39d2448037e8b3b22"
+  },
+  "coordinateFrame": "RH_Y_UP_Z_FRONT",
+  "units": {
+    "length": "m",
+    "angle": "rad",
+    "time": "s"
+  },
+  "root": [
+    0,
+    0,
+    0
+  ],
+  "head": [
+    0,
+    0.25,
+    0
+  ],
+  "headRelative": [
+    -0.06640625,
+    0.0625,
+    0
+  ],
+  "identity": {
+    "point": [
+      0.0625,
+      0.03125,
+      0
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "tangent": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "winding": [
+      0,
+      1,
+      2
+    ]
+  },
+  "reflected": {
+    "point": [
+      -0.0625,
+      0.0625,
+      0
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "tangent": [
+      -1,
+      0,
+      0,
+      -1
+    ],
+    "winding": [
+      0,
+      2,
+      1
+    ]
+  },
+  "sheared": {
+    "point": [
+      -0.0625,
+      0.0625,
+      0.03125
+    ],
+    "normal": [
+      0,
+      -0.4472135954999579,
+      0.8944271909999159
+    ],
+    "tangent": [
+      -1,
+      0,
+      0,
+      -1
+    ],
+    "winding": [
+      0,
+      2,
+      1
+    ],
+    "orientedNormalDot": 0.0065509804028314154
+  },
+  "posed": [
+    {
+      "id": "left",
+      "timeSeconds": 0.375,
+      "weight": 0.25,
+      "position": [
+        -0.31640625,
+        0.3125,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "right",
+      "timeSeconds": 0.625,
+      "weight": 0.75,
+      "position": [
+        0.32421875,
+        0.3125,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "timed": [
+    {
+      "id": "left",
+      "timeSeconds": 0.375,
+      "weight": 0.25,
+      "position": [
+        -0.31640625,
+        0.3125,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "left",
+      "timeSeconds": 0.625,
+      "weight": 0.75,
+      "position": [
+        -0.17578125,
+        0.3125,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "legacy": {
+    "origin": "legacy-head",
+    "units": {
+      "length": "source-unit",
+      "angle": "rad",
+      "time": "s"
+    },
+    "calibration": {
+      "status": "unknown",
+      "sourceReference": "lib/three/specimenModel.ts: anchoredHeadCluster(0) default anchorY=0; position origin (visual units)",
+      "metersPerSourceUnit": null,
+      "dimensionalReference": null,
+      "uncertaintyMeters": null,
+      "legacyToSI": null
+    }
+  },
+  "originalSummary": {
+    "schemaVersion": 1,
+    "definitionId": "study/fan",
+    "organIds": [
+      "fan",
+      "stem"
+    ],
+    "instanceIds": [
+      "left",
+      "right"
+    ],
+    "meshIds": [
+      "blade",
+      "stalk"
+    ],
+    "materialIds": [
+      "coral",
+      "green"
+    ],
+    "vertexCount": 9,
+    "indexCount": 15,
+    "lengthUnit": "m",
+    "coordinateFrame": "RH_Y_UP_Z_FRONT",
+    "bufferSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9"
+  },
+  "migratedSummary": {
+    "schemaVersion": 2,
+    "definitionId": "study/fan",
+    "organIds": [
+      "fan",
+      "stem"
+    ],
+    "instanceIds": [
+      "left",
+      "right"
+    ],
+    "meshIds": [
+      "blade",
+      "stalk"
+    ],
+    "materialIds": [
+      "coral",
+      "green"
+    ],
+    "vertexCount": 9,
+    "indexCount": 15,
+    "lengthUnit": "m",
+    "coordinateFrame": "RH_Y_UP_Z_FRONT",
+    "bufferSha256": "95bc7291b7e63438ab1f2908603256f75f64346a2854e9a39d2448037e8b3b22"
+  },
+  "migrationMatchesGoldenBytes": true,
+  "scope": "Synthetic fan coordinates and explicit fixture-host weights/rotation, not optical, runtime or physical animation evidence."
+}

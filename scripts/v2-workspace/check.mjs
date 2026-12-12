@@ -50,21 +50,32 @@ export function validateManifests(root, core, consumer) {
       "preview must use only its pinned local compiler",
     );
   }
-  const preview = core.exports?.["./preview"];
+  const allowedExports = new Map([
+    ["./preview", "./dist/index"],
+    ["./preview/authored-scene", "./dist/authored-scene/index"],
+  ]);
   required(
     core.type === "module" &&
-      Object.keys(core.exports ?? {}).length === 1 &&
-      Object.keys(preview ?? {}).join(",") === "types,import" &&
-      preview.types === "./dist/index.d.ts" &&
-      preview.import === "./dist/index.js" &&
+      Object.keys(core.exports ?? {}).length === allowedExports.size &&
+      [...allowedExports].every(([subpath, target]) => {
+        const entry = core.exports?.[subpath];
+        // Type resolution must precede the runtime import condition.
+        return (
+          Object.keys(entry ?? {}).join(",") === "types,import" &&
+          entry.types === target + ".d.ts" &&
+          entry.import === target + ".js"
+        );
+      }) &&
       !["main", "module", "types", "imports"].some((key) =>
         Object.hasOwn(core, key),
       ),
-    "core must retain the exact preview export and no implicit entrypoint",
+    "core must retain the exact preview exports and no implicit entrypoint",
   );
   return {
     edges: [["@lc/workspace-consumer-fixture", "@lc/core"]],
-    export: "@lc/core/preview",
+    exports: [...allowedExports.keys()].map(
+      (subpath) => "@lc/core" + subpath.slice(1),
+    ),
   };
 }
 

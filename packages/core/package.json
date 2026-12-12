@@ -7,6 +7,10 @@
     "./preview": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./preview/authored-scene": {
+      "types": "./dist/authored-scene/index.d.ts",
+      "import": "./dist/authored-scene/index.js"
     }
   },
   "scripts": {

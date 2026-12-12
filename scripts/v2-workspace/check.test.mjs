@@ -16,7 +16,7 @@ function fixture() {
 test("the real manifests allow only the consumer-to-core workspace edge", () => {
   assert.deepEqual(validateManifests(...fixture()), {
     edges: [["@lc/workspace-consumer-fixture", "@lc/core"]],
-    export: "@lc/core/preview",
+    exports: ["@lc/core/preview", "@lc/core/preview/authored-scene"],
   });
 });
 
@@ -67,6 +67,27 @@ for (const [name, mutate, pattern] of [
     "escaped preview export",
     ([, core]) => {
       core.exports["./preview"].import = "../../app/page.tsx";
+    },
+    /exact preview export/,
+  ],
+  [
+    "missing authored-scene export",
+    ([, core]) => {
+      delete core.exports["./preview/authored-scene"];
+    },
+    /exact preview export/,
+  ],
+  [
+    "substituted authored-scene export",
+    ([, core]) => {
+      core.exports["./preview/authored-scene"].import = "./dist/index.js";
+    },
+    /exact preview export/,
+  ],
+  [
+    "wildcard authored-scene export",
+    ([, core]) => {
+      core.exports["./preview/*"] = "./dist/*.js";
     },
     /exact preview export/,
   ],

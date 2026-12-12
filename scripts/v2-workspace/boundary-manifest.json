@@ -12,6 +12,12 @@
       ]
     },
     {
+      "id": "math",
+      "role": "math",
+      "root": "packages/math",
+      "entries": ["src/index.mts", "src/legacy-seed.mts"]
+    },
+    {
       "id": "workspace-consumer",
       "role": "cli",
       "root": "examples/workspace-consumer",

@@ -2169,3 +2169,365 @@ export function validateTraitEvidenceTransition(
   }
   return after;
 }
+
+/** AC4 structural records only. Source bytes, graph binding and recovery are checked by a separate fixture consumer. */
+export const CORRECTION_EVIDENCE_SCHEMA = "lc-taxonomy-correction-evidence/1";
+export interface CorrectionSubject {
+  readonly specimen: string;
+  readonly specimenRevision: number;
+  readonly organId: string;
+  readonly lineage: string;
+  readonly clusterId: string;
+}
+export interface CorrectionSourceLink {
+  readonly id: string;
+  readonly revision: string;
+  readonly sha256: string;
+}
+export interface CorrectionSource extends CorrectionSourceLink {
+  readonly kind: "organ-definition" | "base-surface" | "authored-correction";
+  readonly subject: CorrectionSubject;
+  readonly bytes: number;
+  readonly locator: string;
+  readonly provenance: string;
+  readonly conditions: string;
+  readonly permission: "not-asserted";
+  readonly consent: "not-applicable-synthetic";
+}
+export interface HealthyCorrectionGains {
+  readonly specimen: number;
+  readonly cluster: number;
+  readonly organ: number;
+}
+export interface OrganCorrection {
+  readonly id: string;
+  readonly revision: string;
+  readonly subject: CorrectionSubject;
+  readonly definition: CorrectionSourceLink;
+  readonly base: CorrectionSourceLink;
+  readonly instruction: CorrectionSourceLink;
+  readonly basis: "authored-sculpt";
+  readonly frame: "organ-local";
+  readonly unit: "m";
+  readonly correspondence: "normalized-uv-fixed-boundary";
+  readonly healthy: {
+    readonly profile: "coherent-product-16uv/1";
+    readonly amplitudeM: number;
+    readonly gainBounds: readonly [0, 1];
+    readonly defaults: HealthyCorrectionGains;
+    readonly damageDefault: false;
+    readonly perVertexJitter: false;
+  };
+}
+export interface OrganCorrectionArchive {
+  readonly schema: typeof CORRECTION_EVIDENCE_SCHEMA;
+  readonly scope: "synthetic-only";
+  readonly ledger: TraitEvidenceLedger;
+  readonly sources: readonly CorrectionSource[];
+  readonly corrections: readonly OrganCorrection[];
+}
+
+function correctionSubject(input: unknown, path: string): CorrectionSubject {
+  const r = record(
+    input,
+    ["specimen", "specimenRevision", "organId", "lineage", "clusterId"],
+    path,
+  );
+  return Object.freeze({
+    specimen: text(r.specimen, path + ".specimen"),
+    specimenRevision: revision(r.specimenRevision, path + ".specimenRevision"),
+    organId: text(r.organId, path + ".organId"),
+    lineage: text(r.lineage, path + ".lineage"),
+    clusterId: text(r.clusterId, path + ".clusterId"),
+  });
+}
+function sourceLinkFields(r: RecordValue, path: string): CorrectionSourceLink {
+  const sha256 = text(r.sha256, path + ".sha256");
+  requireValue(
+    /^[a-f0-9]{64}$/u.test(sha256),
+    path,
+    "expected a lowercase SHA-256 digest",
+  );
+  return Object.freeze({
+    id: text(r.id, path + ".id"),
+    revision: text(r.revision, path + ".revision"),
+    sha256,
+  });
+}
+function correctionLink(input: unknown, path: string): CorrectionSourceLink {
+  return sourceLinkFields(
+    record(input, ["id", "revision", "sha256"], path),
+    path,
+  );
+}
+function correctionSource(input: unknown, path: string): CorrectionSource {
+  const r = record(
+    input,
+    [
+      "id",
+      "revision",
+      "kind",
+      "subject",
+      "sha256",
+      "bytes",
+      "locator",
+      "provenance",
+      "conditions",
+      "permission",
+      "consent",
+    ],
+    path,
+  );
+  requireValue(
+    r.kind === "organ-definition" ||
+      r.kind === "base-surface" ||
+      r.kind === "authored-correction",
+    path,
+    "unsupported source kind",
+  );
+  requireValue(
+    r.permission === "not-asserted" && r.consent === "not-applicable-synthetic",
+    path,
+    "this fixture cannot attest consent or grant permission",
+  );
+  return Object.freeze({
+    ...sourceLinkFields(r, path),
+    kind: r.kind,
+    subject: correctionSubject(r.subject, path + ".subject"),
+    bytes: revision(r.bytes, path + ".bytes"),
+    locator: fixtureLocator(r.locator, path + ".locator"),
+    provenance: text(r.provenance, path + ".provenance"),
+    conditions: text(r.conditions, path + ".conditions"),
+    permission: r.permission,
+    consent: r.consent,
+  });
+}
+
+/** Three coherent gains only. No per-vertex coordinates, seeds or callbacks. */
+export function readHealthyCorrectionGains(
+  input: unknown,
+): HealthyCorrectionGains {
+  const r = record(input, ["specimen", "cluster", "organ"], "gains");
+  function gain(key: string): number {
+    const n = finiteNumber(r[key], "gains." + key);
+    // Do not turn an edited declaration into the old value before history checks.
+    requireValue(
+      !Object.is(n, -0) && n >= 0 && n <= 1,
+      "gains." + key,
+      "expected a gain in [0,1] with canonical positive zero",
+    );
+    return n;
+  }
+  return Object.freeze({
+    specimen: gain("specimen"),
+    cluster: gain("cluster"),
+    organ: gain("organ"),
+  });
+}
+function healthyCorrection(
+  input: unknown,
+  path: string,
+): OrganCorrection["healthy"] {
+  const r = record(
+    input,
+    [
+      "profile",
+      "amplitudeM",
+      "gainBounds",
+      "defaults",
+      "damageDefault",
+      "perVertexJitter",
+    ],
+    path,
+  );
+  const bounds = list(r.gainBounds, finiteNumber, path + ".gainBounds");
+  requireValue(
+    bounds.length === 2 && Object.is(bounds[0], 0) && bounds[1] === 1,
+    path,
+    "expected fixed gain bounds",
+  );
+  const amplitudeM = finiteNumber(r.amplitudeM, path + ".amplitudeM");
+  requireValue(
+    !Object.is(amplitudeM, -0) && amplitudeM >= 0 && amplitudeM <= 0.002,
+    path,
+    "synthetic amplitude must be in [0,0.002] metres",
+  );
+  const defaults = readHealthyCorrectionGains(r.defaults);
+  requireValue(
+    defaults.specimen === 0 && defaults.cluster === 0 && defaults.organ === 0,
+    path,
+    "expected neutral default gains",
+  );
+  requireValue(
+    r.damageDefault === false &&
+      r.perVertexJitter === false &&
+      r.profile === "coherent-product-16uv/1",
+    path,
+    "only the undamaged coherent profile is supported",
+  );
+  return Object.freeze({
+    profile: r.profile,
+    amplitudeM,
+    gainBounds: Object.freeze([0, 1] as const),
+    defaults,
+    damageDefault: false,
+    perVertexJitter: false,
+  });
+}
+function organCorrection(input: unknown, path: string): OrganCorrection {
+  const r = record(
+    input,
+    [
+      "id",
+      "revision",
+      "subject",
+      "definition",
+      "base",
+      "instruction",
+      "basis",
+      "frame",
+      "unit",
+      "correspondence",
+      "healthy",
+    ],
+    path,
+  );
+  requireValue(
+    r.basis === "authored-sculpt" &&
+      r.frame === "organ-local" &&
+      r.unit === "m" &&
+      r.correspondence === "normalized-uv-fixed-boundary",
+    path,
+    "expected authored, organ-local UV correspondence in synthetic metres",
+  );
+  return Object.freeze({
+    id: text(r.id, path + ".id"),
+    revision: text(r.revision, path + ".revision"),
+    subject: correctionSubject(r.subject, path + ".subject"),
+    definition: correctionLink(r.definition, path + ".definition"),
+    base: correctionLink(r.base, path + ".base"),
+    instruction: correctionLink(r.instruction, path + ".instruction"),
+    basis: r.basis,
+    frame: r.frame,
+    unit: r.unit,
+    correspondence: r.correspondence,
+    healthy: healthyCorrection(r.healthy, path + ".healthy"),
+  });
+}
+
+/** Validate immutable declarations, not files or a graph. Resolve bytes and the exact organ before using a layer. */
+export function readOrganCorrectionArchive(
+  input: unknown,
+): OrganCorrectionArchive {
+  const r = record(
+    input,
+    ["schema", "scope", "ledger", "sources", "corrections"],
+    "corrections",
+  );
+  requireValue(
+    r.schema === CORRECTION_EVIDENCE_SCHEMA && r.scope === "synthetic-only",
+    "corrections",
+    "unexpected archive scope or version",
+  );
+  const ledger = readTraitEvidenceLedger(r.ledger);
+  const sources = list(r.sources, correctionSource, "corrections.sources");
+  const corrections = list(
+    r.corrections,
+    organCorrection,
+    "corrections.layers",
+  );
+  const { history } = ledger.roles.envelope;
+  const ids = traitRoleIds(ledger.roles);
+  for (const row of ledger.claims) ids.add(row.id);
+  for (const row of ledger.references) ids.add(row.id);
+  for (const group of [sources, corrections])
+    for (const row of group) {
+      requireValue(!ids.has(row.id), "corrections", "duplicate record ID");
+      ids.add(row.id);
+      requireValue(
+        row.subject.specimen === history.specimen.id &&
+          row.subject.specimenRevision <= history.revision,
+        "corrections",
+        "foreign or future specimen",
+      );
+    }
+  const byId = new Map(sources.map((s) => [s.id, s]));
+  const used = new Set<string>(),
+    organs = new Set<string>();
+  for (const c of corrections) {
+    const key = JSON.stringify([c.subject.specimenRevision, c.subject.organId]);
+    requireValue(
+      !organs.has(key),
+      "corrections",
+      "one bounded layer per organ and study revision; stacking is unsupported",
+    );
+    organs.add(key);
+    const links = [
+      [c.definition, "organ-definition"],
+      [c.base, "base-surface"],
+      [c.instruction, "authored-correction"],
+    ] as const;
+    const digests = new Set<string>(),
+      locators = new Set<string>();
+    for (const [link, kind] of links) {
+      const s = byId.get(link.id);
+      requireValue(
+        s &&
+          s.kind === kind &&
+          sameRoleData(s.subject, c.subject) &&
+          s.revision === link.revision &&
+          s.sha256 === link.sha256,
+        "corrections",
+        "wrong source purpose, subject, revision or digest",
+      );
+      requireValue(
+        !digests.has(s.sha256) && !locators.has(s.locator),
+        "corrections",
+        "definition, base and correction must be separate inputs",
+      );
+      digests.add(s.sha256);
+      locators.add(s.locator);
+      used.add(s.id);
+    }
+  }
+  requireValue(
+    used.size === sources.length,
+    "corrections",
+    "unbound source record",
+  );
+  return Object.freeze({
+    schema: CORRECTION_EVIDENCE_SCHEMA,
+    scope: "synthetic-only",
+    ledger,
+    sources,
+    corrections,
+  });
+}
+
+/** Existing source declarations and corrections can be retained, never silently replaced by later revisions. */
+export function validateOrganCorrectionTransition(
+  previous: unknown,
+  current: unknown,
+): OrganCorrectionArchive {
+  const before = readOrganCorrectionArchive(previous),
+    after = readOrganCorrectionArchive(current);
+  validateTraitEvidenceTransition(before.ledger, after.ledger);
+  const revision = before.ledger.roles.envelope.history.revision;
+  for (const field of ["sources", "corrections"] as const) {
+    const next = new Map(after[field].map((row) => [row.id, row]));
+    const prior = new Set(before[field].map((row) => row.id));
+    for (const row of before[field])
+      requireValue(
+        sameRoleData(next.get(row.id), row),
+        "corrections.transition",
+        "source or layer removed or rewritten",
+      );
+    for (const row of after[field])
+      requireValue(
+        prior.has(row.id) || row.subject.specimenRevision > revision,
+        "corrections.transition",
+        "backdated layer or source",
+      );
+  }
+  return after;
+}

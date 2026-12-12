@@ -317,3 +317,74 @@ The vocabulary intentionally omits other traits, full color/spectral fields,
 mechanics and real capture protocols. The reader cannot verify source truth,
 independence, consent or rights. This does not register a workspace package,
 migrate persisted data, correct geometry or close TAX-001.
+
+**Uncertainty limit:** The trait reader checks finite nonnegative magnitude,
+units, interpretation and agreement with the source. It does not check interval
+endpoints. For example, a declared L\* of 55 with a matching half-width of 60
+passes even though its interval goes outside [0, 100]. Standard uncertainty is
+not necessarily a physical bound. No previous record or rule is changed here.
+
+## Organ-local correction records (AC4 synthetic preview)
+
+`readOrganCorrectionArchive(unknown)` validates `lc-taxonomy-correction-evidence/1`
+over the earlier trait ledger. Each authored correction links three separate
+versioned sources by ID, revision and SHA-256: the organ definition, the
+recoverable base surface and the sculpt instruction. Each source has its own
+locator, byte count, origin, conditions and explicit non-grant. The record holds
+links and limits, not geometry, executable callbacks or renderer state.
+
+A declaration alone **does not verify bytes or a graph**. The
+[test-only consumer](../../tests/evidence/tickets/TAX-001/organ-corrections/witness.mjs)
+checks the independent fixture pins and uses the actual core graph parser. It
+selects the opaque organ ID `o-22`, not the shared petal name or array position,
+then checks the lineage, attachment, cluster and local frame. The `corolla`
+symmetry group is the synthetic cluster, not a new containment node. The
+definition is explicitly synthetic and rooted in metres. Unknown legacy scale
+cannot be converted to metres by this witness. No previous trait becomes
+measured and no calibration or real capture is asserted.
+
+`readHealthyCorrectionGains(unknown)` accepts only three finite gains in [0, 1]:
+specimen, cluster and organ. Defaults are zero; damage and independent vertex
+jitter are off. Stored gain bounds, amplitude, defaults and runtime gain
+overrides must use positive zero: a JSON `-0` is rejected, not silently changed
+before comparing revision history. UV inputs are sampling coordinates, not
+declarations. The test witness maps either zero sign to the same boundary and
+returns positive zero for zero displacement, preserving exact restored bytes.
+
+This preview admits one coherent authored layer per organ and
+specimen revision, not a stack of layers. Use
+`validateOrganCorrectionTransition(previous, current)` to preserve the ledger,
+old links and exact declarations. Changed sources or layers need new IDs and a
+later study revision; do not apply a previous correction to a new base by name.
+
+### What the fixture proves
+
+On a closed UV square the [base](../../tests/evidence/tickets/TAX-001/organ-corrections/base-v1.json)
+is `B(u,v) = (0.02u, 0.05v, 0)` metres. The separate
+[instruction](../../tests/evidence/tickets/TAX-001/organ-corrections/overlay-v1.json)
+adds only `Δz = A s c o · 16u(1-u)v(1-v)` in the organ frame. Since each
+`4t(1-t)` is in [0, 1], the offset is between zero and `A ≤ 0.002 m`.
+It vanishes along the entire boundary, including the insertion at (0, 0).
+The unchanged XY projection is one-to-one and the +Z component of the tangent
+cross product is `0.02 × 0.05 > 0`. Thus this one rectangular height field
+cannot fold over or overlap itself. This argument does not extend to arbitrary
+meshes, shells, adjacent organs, biological plausibility or real capture data.
+
+A nonidentity Y rotation carries the local +Z displacement to parent −Z.
+The parent translation applies to points only. Recovery reads the original
+source again and verifies its digest before sampling. It never subtracts a
+rounded offset. The [fixture](tests/fixtures/organ-corrections.json) binds
+the earlier synthetic ledger without changing the prior examples.
+
+```sh
+node --test packages/taxonomy/tests/organ-corrections.test.mjs packages/taxonomy/tests/organ-witness.test.mjs
+npm --prefix packages/taxonomy run build
+npm run v2:build
+LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/organ-corrections.test.mjs packages/taxonomy/tests/organ-witness.test.mjs
+```
+
+Keep pinned input bytes unchanged (including LF endings). See the
+[checks](../../tests/evidence/tickets/TAX-001/organ-corrections/contract-test-results.json)
+and [provenance](../../tests/evidence/tickets/TAX-001/organ-corrections/provenance.json).
+No workspace registration, production evaluator, general recovery service,
+approval, public grant or TAX-001 closure is implied.

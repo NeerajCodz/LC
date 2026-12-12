@@ -1,0 +1,28 @@
+{
+  "schema": "lc-synthetic-bump/1",
+  "revision": "bump-1",
+  "subject": {
+    "specimen": "specimen:synthetic",
+    "specimenRevision": 2,
+    "organId": "o-22",
+    "lineage": "whorl/2",
+    "clusterId": "corolla"
+  },
+  "definition": {
+    "id": "source:graph",
+    "revision": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+    "sha256": "3d9ae76884628ec98273d31d1888bc57d24a5b6f3cc8db1e71b4a7c42ac4933d"
+  },
+  "base": {
+    "id": "source:sheet",
+    "revision": "sheet-1",
+    "sha256": "68f92cd1e43c937309ca66a089103d2f2221e6903da0f4a64fb9160ebcf60eb8"
+  },
+  "basis": "authored-sculpt",
+  "frame": "organ-local",
+  "unit": "m",
+  "correspondence": "normalized-uv-fixed-boundary",
+  "profile": "coherent-product-16uv/1",
+  "axis": "+Z",
+  "amplitudeM": 0.002
+}

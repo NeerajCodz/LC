@@ -1,0 +1,84 @@
+# Borage corolla: isolated renderer-free V2 preview
+
+Refs #76. **Draft extraction, not the completed neutral Borage evaluator.**
+QA-M1 (#148) and architecture/contract gates remain pending. Nothing here is
+wired into the application or a package export; this is not a published SDK,
+whole-plant migration, specimen signoff, or a reason to change issue acceptance.
+
+## Executable scope
+
+`evaluateBorageCorollaPreview(quality, bloom)` returns six local sealed shells:
+the short fused tube and five star lobes from the **first mature flower** in
+[frozen Borage source](https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/components/flowers/borage/borageGeometry.ts).
+The legacy cluster ordinal is 1; original surface ordinals are
+`0, 1, 4, 7, 10, 13`. These ordinals are provenance, **not stable graph IDs**.
+
+Inputs are exactly `overview | low | medium | high | ultra` and a finite numeric
+bloom in `[0, 1]`. Other inputs throw `RangeError` without coercion or clamping.
+Each call returns fresh caller-owned buffers, with no cache or external imports.
+It rebuilds both endpoints and is **not designed as a per-frame API**.
+
+Every surface includes:
+
+- `Uint16Array index`: frozen indexed triangle order and winding;
+- `Float32Array position`, `normal`: open endpoint;
+- `Float32Array closedPosition`, `closedNormal`: folded endpoint;
+- `Float32Array uv`, `color`, `tissueSide`: authored shell attributes;
+- `Float32Array evaluatedPosition`, `evaluatedNormal`: the unposed ambient CPU
+  morph at the requested bloom, with interpolated normals normalized;
+- source ordinal, authored name/role, periodicity, grid dimensions, thickness,
+  and the actual Float32 bloom-start threshold.
+
+Coordinates and thickness remain **legacy authored units, unresolved**.
+No millimetre/metre conversion or botanical measurement is implied. Space is
+local to that flower, before its rotation, scale, or position in the plant.
+
+| Quality  | Tube grid | Lobe grid | Vertices: tube / each lobe |
+| -------- | --------- | --------- | -------------------------- |
+| overview | 5 × 1     | 2 × 2     | 20 / 18                    |
+| low      | 12 × 16   | 12 × 16   | 408 / 442                  |
+| medium   | 20 × 24   | 20 × 24   | 1000 / 1050                |
+| high     | 32 × 32   | 32 × 32   | 2112 / 2178                |
+| ultra    | 48 × 44   | 48 × 44   | 4320 / 4410                |
+
+The tube wraps angular samples without duplicating `u=1`, joining the two skins
+at both axial rims. Lobes join both skins around their nonperiodic perimeter.
+Finite-difference skin offsets and indexed area-weighted normals preserve the
+frozen Float32 storage order. Colours are the shell's original white vertex
+attribute, **not Borage's material/shader pigment**.
+
+## Intermediate bloom is not analytic stage resampling
+
+The frozen production ambient path constructs closed/open shells and blends their
+stored attributes. Its per-surface start is stored as Float32:
+
+```text
+start = Float32(originalSurfaceOrdinal * 0.31 * 0.004)  // this flower has delay 0
+progress = clamp((bloom - start) / (1 - start), 0, 1)
+open = progress² * (3 - 2 * progress)
+point = openEndpoint + (closedEndpoint - openEndpoint) * (1 - open)
+```
+
+The preview follows that path, including the six **original** ordinals, rather
+than calling the nonlinear Borage sampler at an intermediate analytic stage.
+The real `createSurfaceBatch` / `surfaceBatchVertex` / `surfaceBatchNormal` CPU
+path is the independent test oracle, with no pose texture, pressure, or hinge.
+This establishes sampled local CPU morph equivalence, **not shader/GPU equality**
+and not the separately caged/detailed-physics rendering path.
+
+## Deliberately absent
+
+Other mature flowers and young buds; cluster transforms and graph identity;
+cyme, pedicels, faucal scales, calyx, reproductive organs, stem, leaves, hairs;
+attachments, contact/cage metadata and simulation; pressure states; materials,
+optics, textures and GPU work; measured scale; exporting and engine adapters.
+The full issue's AC1–AC3 remain unmet. No species-wide parity is claimed.
+
+## Source and verification
+
+The runtime consists only of `index.mts`, `samples.mts`, and `shell.mts`.
+The local `tsconfig.json` emits `.mjs` and declarations without DOM/Node or
+renderer types. No root configuration, dependencies, lockfile, or package
+manifests are changed.
+
+See [verification and commands](../../../tests/borage-corolla-preview/README.md).

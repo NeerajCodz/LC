@@ -1,0 +1,15 @@
+{
+  "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "three": "0.185.0",
+  "sha256": {
+    "components/flowers/borage/borageGeometry.ts": "7a2b4f1568d275622f459989323d2e20cf9efde510fa60df15d47eded8e86842",
+    "lib/three/specimenModel.ts": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+    "lib/three/parametricShell.ts": "199c805e5e09747715791598ae3a49e223eee118549112101d063f4f2e0f7b2b",
+    "lib/three/organicTube.ts": "cf79787a538a3fa220316417dc60c7ee6cb8afa1ad6ea0b4bcf0d535a080ffa8",
+    "lib/three/noise.ts": "d5ace314791867e7f82b1cf489d1fad7708a0f7cf8bae09594cdc7d831e92b14",
+    "lib/three/petalDynamics.ts": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+    "lib/three/petalContacts.ts": "a62901eb381e256eed156bd177489b28c9b79dc742f912400ec4c1bd0c61eb56",
+    "lib/three/surfaceBatch.ts": "59f611b712aa81fe1d79f45e165943130cda93eb841747bad8a562f0d46224ef",
+    "lib/three/surfaceBatchPose.ts": "ba9cbdcf546880a45e548687452d1fbc5134793eefe19c978777e2abfa47c9bc"
+  }
+}

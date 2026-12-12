@@ -1,0 +1,18 @@
+{
+  "scope": "Synthetic structural fixtures only. No real subject, source, instrument, calibration, capture, permission or publication is asserted.",
+  "policy": {
+    "path": "tests/evidence/tickets/DEC-002/identity-and-evidence-decision.md",
+    "gitBlob": "9cd1200dfb1a30d5b00bd1ae1eb90129a9bc24cf",
+    "use": "Separate permitted scope per claim-source pair from how the trait value entered the record. Keep unknowns explicit and withhold unsupported assertions."
+  },
+  "relationship": "The synthetic role bundle is hash-pinned, copied and advanced one revision with an additional documented synthetic observation. The historical examples and prior role records remain unchanged. Earlier synthetic ruler and grade examples are not accepted as complete protocols or reused as real evidence.",
+  "fixture": "Nine claims, ten references. E0 context only, E1 arrangement, E2 uncalibrated shape, E3 scale and lightness separately, E4 sampled thickness. All numbers are invented test inputs; no values or observations were copied onto real studies. Two conflicting candidate descriptions remain contextual to an unknown claim.",
+  "sha256": {
+    "tests/evidence/tickets/DEC-002/identity-and-evidence-decision.md": "420419f264304f85fd269411080100f9d0e2edfd3afff395ae3bee6068e1ed01",
+    "packages/taxonomy/tests/fixtures/source-qualified-records.json": "d4d605ef42c65407e4904d24755d190472f9d1c6c7a9118eb064e126796a104f",
+    "packages/taxonomy/tests/fixtures/specimen-roles.json": "84695dc4ce972ec6eb0f2caf527eb6cf667a63683a3e79f1aea88dbd8bfc1bf3",
+    "packages/taxonomy/tests/fixtures/trait-evidence.json": "d690eab185f5333fd967b3031856ec672dbe1a480381e2e3dfdb80f7a52b83e8",
+    "packages/taxonomy/tests/trait-evidence.test.mjs": "7b71dcc5233f67d951f5b4c1fb1032a4501e8b5ade0ce51784039e55b2c55d14",
+    "packages/taxonomy/src/index.ts": "0550f017673daa7aae73b09e5769da5c69ba81382b5aa8d5c1c5a738f15c6eba"
+  }
+}

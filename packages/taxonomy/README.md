@@ -259,3 +259,61 @@ and [fixture provenance](../../tests/evidence/tickets/TAX-001/specimen-roles/pro
 These checks cover structural distinctions only, not full #189 acceptance,
 formal taxon ranks generally, biological variation, trait evidence grading,
 organ-frame correction, aliases, publication rights or workspace registration.
+
+## Synthetic trait ledger (AC3 structural preview)
+
+`readTraitEvidenceLedger(unknown)` reads `lc-taxonomy-trait-evidence/1`.
+It wraps, rather than changes, the specimen role bundle. Supply plain parsed
+data. The returned ledger is detached and deeply frozen. This is a neutral
+record contract, not a species definition, geometry evaluator or source of
+traits inferred from names. Its only scope is `synthetic-only`.
+
+A claim is about one facet, specimen revision and optional individual and organ.
+The ID of a source row resolves locally, not over the network. A reference must
+name that exact claim, subject and facet, identify its source revision, locator,
+provenance and permission state, and be used exactly once. A reference offering
+direct support must repeat the exact value and uncertainty. An attribution or
+candidate is context, not direct support. An unqualified source grade does not
+transfer across traits.
+
+- **Unknown** has a rationale, null value and null uncertainty. It may retain
+  incompatible contextual reports. No number, unit or winner is inferred.
+- **Authored** is a choice, not an observation. An optional numerical tolerance
+  must state its meaning and match the quantity's unit. E0 is inspiration only.
+- **Inferred** is a conditional interpretation of attributed qualitative cues.
+  It cannot be promoted to a measurement by changing its label.
+- **Source-backed** is limited here to E1 organ arrangement and E2 visible
+  shape. E1 requires a cited description. E2 requires distinct uncalibrated
+  views and conditions. Neither supports a dimension, measured color or ID.
+- **Measured** is limited to a specified organ on an observed individual at
+  the stated revision. Conditions must match the observation. E3 separates
+  multi-view scale in metres from chart-calibrated CIELAB lightness. One
+  calibration target cannot serve both modalities. E4 covers sampled thickness
+  in metres with instrument, settings, sampling and repeatability. All require
+  finite, unit-matched uncertainty. The protocol is a declaration, not proof
+  that an instrument, observation or calibration exists.
+
+Use `validateTraitEvidenceTransition(previous, current)` at each change. It
+delegates role history checks and preserves existing rows by ID and exact value.
+New claims must be on a later revision. Repeated dispositions for a single scoped
+facet are rejected. Competing interpretations can be retained on one unknown
+row; a later judgment does not erase the old one.
+
+The [fixture](tests/fixtures/trait-evidence.json) is a delta: see
+[makeLedger in the tests](tests/trait-evidence.test.mjs) for assembly against
+the unchanged, hash-pinned synthetic roles. It adds one synthetic observation
+at revision 2. No measurements or trait claims are added to any real specimen.
+
+```sh
+node --test packages/taxonomy/tests/trait-evidence.test.mjs
+npm --prefix packages/taxonomy run build
+LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/trait-evidence.test.mjs
+```
+
+The [check results](../../tests/evidence/tickets/TAX-001/trait-evidence/contract-test-results.json)
+and [input notes](../../tests/evidence/tickets/TAX-001/trait-evidence/provenance.json)
+are scoped to this synthetic subset of [DEC-002](../../tests/evidence/tickets/DEC-002/identity-and-evidence-decision.md).
+The vocabulary intentionally omits other traits, full color/spectral fields,
+mechanics and real capture protocols. The reader cannot verify source truth,
+independence, consent or rights. This does not register a workspace package,
+migrate persisted data, correct geometry or close TAX-001.

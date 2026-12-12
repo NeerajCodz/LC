@@ -1328,3 +1328,844 @@ export function validateSpecimenRoleTransition(
   }
   return after;
 }
+
+/** AC3: a separate, synthetic-only claim ledger; the identity formats are unchanged. */
+export const TRAIT_EVIDENCE_SCHEMA = "lc-taxonomy-trait-evidence/1";
+
+export type TraitFacet =
+  "arrangement" | "visible-shape" | "length" | "lightness" | "tissue-thickness";
+export interface TraitSubject {
+  readonly specimen: string;
+  readonly specimenRevision: number;
+  readonly individual: string | null;
+  readonly organ: string | null;
+}
+export interface TraitLabel {
+  readonly kind: "qualitative";
+  readonly term:
+    "alternate" | "opposite" | "whorled" | "rounded" | "tapered" | "flat";
+}
+export interface TraitQuantity {
+  readonly kind: "quantity";
+  readonly amount: number;
+  readonly unit: "m" | "L*";
+}
+export interface TraitUncertainty {
+  readonly magnitude: number;
+  readonly unit: TraitQuantity["unit"];
+  readonly meaning: "standard-uncertainty" | "half-width";
+}
+
+interface TraitScope {
+  readonly id: string;
+  readonly subject: TraitSubject;
+  readonly facet: TraitFacet;
+}
+export type TraitClaim = TraitScope & {
+  readonly rationale: string;
+  readonly support: readonly string[];
+  readonly context: readonly string[];
+} & (
+    | {
+        readonly status: "unknown";
+        readonly value: null;
+        readonly uncertainty: null;
+        readonly condition: null;
+      }
+    | {
+        readonly status: "authored";
+        readonly value: TraitLabel | TraitQuantity;
+        readonly uncertainty: TraitUncertainty | null;
+        readonly condition: null;
+      }
+    | {
+        readonly status: "inferred";
+        readonly value: TraitLabel;
+        readonly uncertainty: null;
+        readonly condition: string;
+      }
+    | {
+        readonly status: "source-backed";
+        readonly value: TraitLabel;
+        readonly uncertainty: null;
+        readonly condition: null;
+      }
+    | {
+        readonly status: "measured";
+        readonly value: TraitQuantity;
+        readonly uncertainty: TraitUncertainty;
+        readonly condition: null;
+      }
+  );
+
+interface TraitObservation {
+  readonly observationRef: string;
+  readonly conditions: string;
+}
+type TraitCalibration = TraitObservation & {
+  readonly views: readonly string[];
+} & (
+    | {
+        readonly kind: "scale";
+        readonly target: {
+          readonly kind: "length-standard";
+          readonly reference: string;
+        };
+        readonly method: "multi-view-scale-fit";
+        readonly unit: "m";
+      }
+    | {
+        readonly kind: "appearance";
+        readonly target: {
+          readonly kind: "color-chart";
+          readonly reference: string;
+        };
+        readonly method: "chart-fit";
+        readonly colorSpace: "CIELAB-D65-2deg";
+      }
+  );
+interface TraitSampling extends TraitObservation {
+  readonly kind: "sampled-thickness";
+  readonly instrument: string;
+  readonly settings: string;
+  readonly sampling: string;
+  readonly unit: "m";
+  readonly repeatability: {
+    readonly count: number;
+    readonly spread: number;
+    readonly unit: "m";
+  };
+}
+interface SupportingMeasurement {
+  readonly use: "support";
+  readonly value: TraitQuantity;
+  readonly uncertainty: TraitUncertainty;
+}
+interface QualitativeEvidence {
+  readonly use: "support" | "context";
+  readonly value: TraitLabel;
+  readonly uncertainty: null;
+}
+export type TraitEvidenceReference = TraitScope & {
+  readonly claim: string;
+  readonly source: string;
+  readonly sourceRevision: string;
+  readonly locator: string;
+  readonly provenance: string;
+  readonly permission: "synthetic-only";
+} & (
+    | {
+        readonly grade: "E0";
+        readonly use: "context";
+        readonly value: null;
+        readonly uncertainty: null;
+        readonly protocol: { readonly kind: "inspiration" };
+      }
+    | (QualitativeEvidence & {
+        readonly grade: "E1";
+        readonly protocol: {
+          readonly kind: "description";
+          readonly locus: string;
+        };
+      })
+    | (QualitativeEvidence & {
+        readonly grade: "E2";
+        readonly protocol: {
+          readonly kind: "uncalibrated-multi-view";
+          readonly views: readonly string[];
+          readonly conditions: string;
+        };
+      })
+    | (SupportingMeasurement & {
+        readonly grade: "E3";
+        readonly protocol: TraitCalibration;
+      })
+    | (SupportingMeasurement & {
+        readonly grade: "E4";
+        readonly protocol: TraitSampling;
+      })
+  );
+
+export interface TraitEvidenceLedger {
+  readonly schema: typeof TRAIT_EVIDENCE_SCHEMA;
+  readonly scope: "synthetic-only";
+  readonly roles: SpecimenRoleBundle;
+  readonly claims: readonly TraitClaim[];
+  readonly references: readonly TraitEvidenceReference[];
+}
+
+function traitScope(item: RecordValue, path: string): TraitScope {
+  const s = record(
+    item.subject,
+    ["specimen", "specimenRevision", "individual", "organ"],
+    path + ".subject",
+  );
+  const facet = item.facet;
+  requireValue(
+    facet === "arrangement" ||
+      facet === "visible-shape" ||
+      facet === "length" ||
+      facet === "lightness" ||
+      facet === "tissue-thickness",
+    path,
+    "unsupported trait facet",
+  );
+  return {
+    id: text(item.id, path + ".id"),
+    facet,
+    subject: Object.freeze({
+      specimen: text(s.specimen, path + ".subject.specimen"),
+      specimenRevision: revision(
+        s.specimenRevision,
+        path + ".subject.specimenRevision",
+      ),
+      individual:
+        s.individual === null
+          ? null
+          : text(s.individual, path + ".subject.individual"),
+      organ: s.organ === null ? null : text(s.organ, path + ".subject.organ"),
+    }),
+  };
+}
+
+/** Use a closed qualitative vocabulary: a physical quantity cannot be smuggled into a label. */
+function traitValue(
+  input: unknown,
+  facet: TraitFacet,
+  path: string,
+): TraitLabel | TraitQuantity {
+  if (facet === "arrangement" || facet === "visible-shape") {
+    const { kind, term } = record(input, ["kind", "term"], path);
+    requireValue(
+      kind === "qualitative",
+      path,
+      "a qualitative term is required",
+    );
+    if (facet === "arrangement") {
+      requireValue(
+        term === "alternate" || term === "opposite" || term === "whorled",
+        path,
+        "unsupported arrangement",
+      );
+      return Object.freeze({ kind, term });
+    }
+    requireValue(
+      term === "rounded" || term === "tapered" || term === "flat",
+      path,
+      "unsupported shape cue",
+    );
+    return Object.freeze({ kind, term });
+  }
+  const item = record(input, ["kind", "unit", "amount"], path);
+  const amount = finiteNumber(item.amount, path + ".amount");
+  const unit = facet === "lightness" ? ("L*" as const) : ("m" as const);
+  requireValue(
+    item.kind === "quantity" && item.unit === unit,
+    path,
+    "quantity and facet units do not agree",
+  );
+  requireValue(
+    unit === "L*" ? amount >= 0 && amount <= 100 : amount > 0,
+    path,
+    "quantity outside supported domain",
+  );
+  return Object.freeze({ kind: "quantity", amount, unit });
+}
+
+function traitUncertainty(
+  input: unknown,
+  value: TraitLabel | TraitQuantity,
+  path: string,
+): TraitUncertainty | null {
+  if (input === null) return null;
+  const item = record(input, ["magnitude", "unit", "meaning"], path);
+  const magnitude = finiteNumber(item.magnitude, path + ".magnitude");
+  requireValue(
+    magnitude >= 0 && value.kind === "quantity" && item.unit === value.unit,
+    path,
+    "uncertainty must be nonnegative with the same units as its quantity",
+  );
+  requireValue(
+    item.meaning === "standard-uncertainty" || item.meaning === "half-width",
+    path,
+    "unsupported uncertainty interpretation",
+  );
+  return Object.freeze({ magnitude, unit: value.unit, meaning: item.meaning });
+}
+function traitClaim(input: unknown, path: string): TraitClaim {
+  const item = record(
+    input,
+    [
+      "id",
+      "subject",
+      "facet",
+      "status",
+      "value",
+      "uncertainty",
+      "rationale",
+      "condition",
+      "support",
+      "context",
+    ],
+    path,
+  );
+  const base = {
+    ...traitScope(item, path),
+    rationale: text(item.rationale, path + ".rationale"),
+    support: list(item.support, text, path + ".support"),
+    context: list(item.context, text, path + ".context"),
+  };
+  const { status } = item;
+  const supporting = status === "source-backed" || status === "measured";
+  requireValue(
+    supporting
+      ? base.support.length > 0 && base.context.length === 0
+      : base.support.length === 0,
+    path,
+    "supported values need exact references, not contextual evidence",
+  );
+  requireValue(
+    status === "inferred" || item.condition === null,
+    path,
+    "only inferences carry a condition",
+  );
+  if (status === "unknown") {
+    requireValue(
+      item.value === null && item.uncertainty === null,
+      path,
+      "unknowns have neither a value nor uncertainty",
+    );
+    return Object.freeze({
+      ...base,
+      status,
+      value: null,
+      uncertainty: null,
+      condition: null,
+    });
+  }
+  const value = traitValue(item.value, base.facet, path + ".value");
+  const uncertainty = traitUncertainty(
+    item.uncertainty,
+    value,
+    path + ".uncertainty",
+  );
+  if (status === "authored")
+    return Object.freeze({
+      ...base,
+      status,
+      value,
+      uncertainty,
+      condition: null,
+    });
+  if (status === "inferred") {
+    requireValue(
+      value.kind === "qualitative" && base.context.length > 0,
+      path,
+      "conditional inference requires a qualitative source",
+    );
+    return Object.freeze({
+      ...base,
+      status,
+      value,
+      uncertainty: null,
+      condition: text(item.condition, path + ".condition"),
+    });
+  }
+  if (status === "source-backed") {
+    requireValue(
+      value.kind === "qualitative",
+      path,
+      "only qualitative descriptions or visible cues are source-backed",
+    );
+    return Object.freeze({
+      ...base,
+      status,
+      value,
+      uncertainty: null,
+      condition: null,
+    });
+  }
+  requireValue(
+    status === "measured" && value.kind === "quantity" && uncertainty !== null,
+    path,
+    "measurements require quantity and uncertainty",
+  );
+  requireValue(
+    base.subject.individual !== null && base.subject.organ !== null,
+    path,
+    "measurements are scoped to an observed individual and organ",
+  );
+  return Object.freeze({
+    ...base,
+    status,
+    value,
+    uncertainty,
+    condition: null,
+  });
+}
+
+function fixtureLocator(input: unknown, path: string): string {
+  const locator = text(input, path);
+  requireValue(
+    /^fixture:\/\/[^\s/][^\s]*$/u.test(locator),
+    path,
+    "only a synthetic fixture locator is allowed",
+  );
+  return locator;
+}
+function traitViews(input: unknown, path: string): readonly string[] {
+  const views = uniqueLinks(input, path);
+  requireValue(views.length >= 2, path, "at least two distinct views required");
+  return views;
+}
+function traitObservation(item: RecordValue, path: string): TraitObservation {
+  return {
+    observationRef: text(item.observationRef, path + ".observationRef"),
+    conditions: text(item.conditions, path + ".conditions"),
+  };
+}
+function traitCalibration(
+  input: unknown,
+  facet: TraitFacet,
+  path: string,
+): TraitCalibration {
+  requireValue(
+    facet === "length" || facet === "lightness",
+    path,
+    "E3 supports only the calibrated modality",
+  );
+  const p = record(
+    input,
+    [
+      "observationRef",
+      "conditions",
+      "kind",
+      "target",
+      "method",
+      "views",
+      facet === "length" ? "unit" : "colorSpace",
+    ],
+    path,
+  );
+  const t = record(p.target, ["kind", "reference"], path + ".target");
+  const reference = fixtureLocator(t.reference, path + ".target.reference");
+  const observed = {
+    ...traitObservation(p, path),
+    views: traitViews(p.views, path + ".views"),
+  };
+  if (facet === "length") {
+    requireValue(
+      p.kind === "scale" &&
+        t.kind === "length-standard" &&
+        p.method === "multi-view-scale-fit" &&
+        p.unit === "m",
+      path,
+      "a ruler only calibrates scale",
+    );
+    return Object.freeze({
+      ...observed,
+      kind: p.kind,
+      target: Object.freeze({ kind: t.kind, reference }),
+      method: p.method,
+      unit: p.unit,
+    });
+  }
+  requireValue(
+    p.kind === "appearance" &&
+      t.kind === "color-chart" &&
+      p.method === "chart-fit" &&
+      p.colorSpace === "CIELAB-D65-2deg",
+    path,
+    "a color chart only calibrates the declared appearance space",
+  );
+  return Object.freeze({
+    ...observed,
+    kind: p.kind,
+    target: Object.freeze({ kind: t.kind, reference }),
+    method: p.method,
+    colorSpace: p.colorSpace,
+  });
+}
+function traitSampling(
+  input: unknown,
+  facet: TraitFacet,
+  path: string,
+): TraitSampling {
+  const p = record(
+    input,
+    [
+      "observationRef",
+      "conditions",
+      "kind",
+      "instrument",
+      "settings",
+      "sampling",
+      "unit",
+      "repeatability",
+    ],
+    path,
+  );
+  requireValue(
+    facet === "tissue-thickness" &&
+      p.kind === "sampled-thickness" &&
+      p.unit === "m",
+    path,
+    "only scoped thickness measurements are supported here",
+  );
+  const r = record(
+    p.repeatability,
+    ["count", "spread", "unit"],
+    path + ".repeatability",
+  );
+  const count = revision(r.count, path + ".repeatability.count");
+  const spread = finiteNumber(r.spread, path + ".repeatability.spread");
+  requireValue(
+    count >= 2 && spread >= 0 && r.unit === "m",
+    path,
+    "repeatability requires multiple samples with dispersion in metres",
+  );
+  return Object.freeze({
+    ...traitObservation(p, path),
+    kind: p.kind,
+    instrument: text(p.instrument, path + ".instrument"),
+    settings: text(p.settings, path + ".settings"),
+    sampling: text(p.sampling, path + ".sampling"),
+    unit: p.unit,
+    repeatability: Object.freeze({ count, spread, unit: r.unit }),
+  });
+}
+function traitReference(input: unknown, path: string): TraitEvidenceReference {
+  const item = record(
+    input,
+    [
+      "id",
+      "claim",
+      "subject",
+      "facet",
+      "use",
+      "source",
+      "sourceRevision",
+      "locator",
+      "provenance",
+      "permission",
+      "grade",
+      "protocol",
+      "value",
+      "uncertainty",
+    ],
+    path,
+  );
+  const { grade, use, permission } = item;
+  requireValue(
+    permission === "synthetic-only" && (use === "support" || use === "context"),
+    path,
+    "only scoped synthetic evidence is allowed",
+  );
+  const base = {
+    ...traitScope(item, path),
+    claim: text(item.claim, path + ".claim"),
+    source: text(item.source, path + ".source"),
+    sourceRevision: text(item.sourceRevision, path + ".sourceRevision"),
+    locator: fixtureLocator(item.locator, path + ".locator"),
+    provenance: text(item.provenance, path + ".provenance"),
+    permission: "synthetic-only" as const,
+  };
+  const pp = path + ".protocol";
+  if (grade === "E0") {
+    const p = record(item.protocol, ["kind"], pp);
+    requireValue(
+      use === "context" &&
+        p.kind === "inspiration" &&
+        item.value === null &&
+        item.uncertainty === null,
+      path,
+      "inspiration cannot support a value",
+    );
+    return Object.freeze({
+      ...base,
+      grade,
+      use,
+      value: null,
+      uncertainty: null,
+      protocol: Object.freeze({ kind: p.kind }),
+    });
+  }
+  const value = traitValue(item.value, base.facet, path + ".value");
+  const uncertainty = traitUncertainty(
+    item.uncertainty,
+    value,
+    path + ".uncertainty",
+  );
+  if (grade === "E1") {
+    const p = record(item.protocol, ["kind", "locus"], pp);
+    requireValue(
+      base.facet === "arrangement" &&
+        value.kind === "qualitative" &&
+        p.kind === "description",
+      path,
+      "E1 must cite a qualitative description",
+    );
+    return Object.freeze({
+      ...base,
+      grade,
+      use,
+      value,
+      uncertainty: null,
+      protocol: Object.freeze({
+        kind: p.kind,
+        locus: text(p.locus, pp + ".locus"),
+      }),
+    });
+  }
+  if (grade === "E2") {
+    const p = record(item.protocol, ["kind", "views", "conditions"], pp);
+    requireValue(
+      base.facet === "visible-shape" &&
+        value.kind === "qualitative" &&
+        p.kind === "uncalibrated-multi-view",
+      path,
+      "E2 supplies visible shape cues, not dimensions or measured color",
+    );
+    return Object.freeze({
+      ...base,
+      grade,
+      use,
+      value,
+      uncertainty: null,
+      protocol: Object.freeze({
+        kind: p.kind,
+        views: traitViews(p.views, pp + ".views"),
+        conditions: text(p.conditions, pp + ".conditions"),
+      }),
+    });
+  }
+  requireValue(
+    use === "support" && value.kind === "quantity" && uncertainty !== null,
+    path,
+    "quantitative evidence requires explicit uncertainty",
+  );
+  if (grade === "E3")
+    return Object.freeze({
+      ...base,
+      grade,
+      use,
+      value,
+      uncertainty,
+      protocol: traitCalibration(item.protocol, base.facet, pp),
+    });
+  requireValue(grade === "E4", path, "unsupported evidence grade");
+  return Object.freeze({
+    ...base,
+    grade,
+    use,
+    value,
+    uncertainty,
+    protocol: traitSampling(item.protocol, base.facet, pp),
+  });
+}
+
+function traitRoleIds(roles: SpecimenRoleBundle): Set<string> {
+  const { history, treatments } = roles.envelope;
+  const ids = new Set([history.specimen.id]);
+  for (const rows of [
+    history.assertions,
+    history.conflicts,
+    history.assets,
+    treatments,
+    roles.references,
+    roles.designations,
+    roles.variants,
+    roles.observedIndividuals,
+  ])
+    for (const row of rows) ids.add(row.id);
+  return ids;
+}
+/** Pair-level validation. No grades, scope, source reliability, or permissions are inferred from nearby rows. */
+function validateTraitLinks(
+  roles: SpecimenRoleBundle,
+  claims: readonly TraitClaim[],
+  references: readonly TraitEvidenceReference[],
+): void {
+  const history = roles.envelope.history;
+  const ids = traitRoleIds(roles);
+  for (const rows of [claims, references])
+    for (const row of rows) {
+      requireValue(
+        !ids.has(row.id),
+        "traits",
+        "claim or evidence ID collision",
+      );
+      ids.add(row.id);
+    }
+  const observations = new Map(
+    roles.observedIndividuals.map((row) => [row.id, row]),
+  );
+  const roleRefs = new Map(roles.references.map((r) => [r.id, r]));
+  const refs = new Map(references.map((r) => [r.id, r]));
+  // One target can be reused for its declared modality, never relabelled for the other.
+  const targetKinds = new Map<string, "length-standard" | "color-chart">();
+  for (const ref of references)
+    if (ref.grade === "E3") {
+      const { reference, kind } = ref.protocol.target;
+      requireValue(
+        !targetKinds.has(reference) || targetKinds.get(reference) === kind,
+        "traits.calibration",
+        "one target reference cannot calibrate both scale and appearance",
+      );
+      targetKinds.set(reference, kind);
+    }
+  const seen = new Set<string>();
+  const used = new Set<string>();
+  for (const c of claims) {
+    const s = c.subject;
+    requireValue(
+      s.specimen === history.specimen.id &&
+        s.specimenRevision <= history.revision,
+      "traits.subject",
+      "foreign specimen or future revision",
+    );
+    const individual =
+      s.individual === null ? undefined : observations.get(s.individual);
+    if (s.individual !== null) {
+      requireValue(
+        individual &&
+          roleRefs.get(individual.observationRef)?.specimenRevision ===
+            s.specimenRevision,
+        "traits.subject",
+        "an individual must have an observation at this revision",
+      );
+    }
+    const key = JSON.stringify([
+      s.specimen,
+      s.specimenRevision,
+      s.individual,
+      s.organ,
+      c.facet,
+    ]);
+    requireValue(
+      !seen.has(key),
+      "traits.claims",
+      "only one disposition per scoped trait; keep competing interpretations as unknown with context",
+    );
+    seen.add(key);
+    const sources = new Set<string>();
+    for (const use of ["support", "context"] as const)
+      for (const id of c[use]) {
+        const ref = refs.get(id);
+        requireValue(
+          ref &&
+            !used.has(id) &&
+            ref.claim === c.id &&
+            ref.use === use &&
+            ref.facet === c.facet &&
+            sameRoleData(ref.subject, s),
+          "traits.references",
+          "missing, repeated, or cross-scoped evidence link",
+        );
+        used.add(id);
+        const sourceKey = JSON.stringify([
+          ref.source,
+          ref.sourceRevision,
+          ref.locator,
+        ]);
+        requireValue(
+          !sources.has(sourceKey),
+          "traits.references",
+          "one source record cannot be counted twice on the same claim",
+        );
+        sources.add(sourceKey);
+        if (use === "context") {
+          requireValue(
+            ref.grade === "E0"
+              ? c.status !== "inferred"
+              : c.status === "unknown" || c.status === "inferred",
+            "traits.context",
+            "context is not direct evidence; inferences require attributed cues",
+          );
+          continue;
+        }
+        requireValue(
+          sameRoleData(ref.value, c.value) &&
+            sameRoleData(ref.uncertainty, c.uncertainty),
+          "traits.support",
+          "evidence must state the exact reading and uncertainty",
+        );
+        if (ref.grade === "E3" || ref.grade === "E4") {
+          requireValue(
+            c.status === "measured" &&
+              individual &&
+              individual.observationRef === ref.protocol.observationRef &&
+              individual.conditions.status === "documented" &&
+              individual.conditions.description === ref.protocol.conditions,
+            "traits.support",
+            "measurement needs the matching observation and capture conditions",
+          );
+        } else {
+          requireValue(
+            c.status === "source-backed" &&
+              (ref.grade === "E1" || ref.grade === "E2"),
+            "traits.support",
+            "qualitative claims require scoped qualitative sources",
+          );
+        }
+      }
+  }
+  requireValue(
+    used.size === references.length,
+    "traits.references",
+    "unbound evidence is not claim support",
+  );
+}
+
+/** Plain, parsed synthetic data only. This checks declarations; it does not authenticate sources or run a calibration. */
+export function readTraitEvidenceLedger(input: unknown): TraitEvidenceLedger {
+  const item = record(
+    input,
+    ["schema", "scope", "roles", "claims", "references"],
+    "traits",
+  );
+  requireValue(
+    item.schema === TRAIT_EVIDENCE_SCHEMA && item.scope === "synthetic-only",
+    "traits",
+    "unsupported trait ledger scope or version",
+  );
+  const roles = readSpecimenRoleBundle(item.roles);
+  const claims = list(item.claims, traitClaim, "traits.claims");
+  const references = list(item.references, traitReference, "traits.references");
+  validateTraitLinks(roles, claims, references);
+  return Object.freeze({
+    schema: TRAIT_EVIDENCE_SCHEMA,
+    scope: "synthetic-only",
+    roles,
+    claims,
+    references,
+  });
+}
+
+/** Advance the wrapped role history, retaining every claim and reference by exact ID and value. */
+export function validateTraitEvidenceTransition(
+  previous: unknown,
+  current: unknown,
+): TraitEvidenceLedger {
+  const before = readTraitEvidenceLedger(previous),
+    after = readTraitEvidenceLedger(current);
+  validateSpecimenRoleTransition(before.roles, after.roles);
+  const priorRevision = before.roles.envelope.history.revision;
+  for (const field of ["claims", "references"] as const) {
+    const next = new Map(after[field].map((row) => [row.id, row]));
+    const prior = new Set(before[field].map((row) => row.id));
+    for (const row of before[field])
+      requireValue(
+        sameRoleData(next.get(row.id), row),
+        "traits.transition",
+        "historical claim or evidence removed or rewritten",
+      );
+    for (const row of after[field])
+      requireValue(
+        prior.has(row.id) || row.subject.specimenRevision > priorRevision,
+        "traits.transition",
+        "new evidence cannot be backdated into retained history",
+      );
+  }
+  return after;
+}

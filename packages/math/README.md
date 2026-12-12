@@ -2,11 +2,10 @@
 
 Refs #54. This is **working but provisional renderer-neutral library code**,
 not an evidence-only evaluator and not a stable or published LC package. The
-application does not consume it. QA-M0 permits scoped M1 work only; #52 and
-#53 remain prerequisites for contract acceptance. This draft does not establish
-CORE-004 acceptance, the complete core contract or V2 cutover.
-There is intentionally no package name, export map, dependency or root-workspace
-registration. No registry name has been reserved.
+application does not consume it. QA-M0 and #53 enable scoped M1 work; the
+versioned schema/buffer work in #52 still blocks CORE-004 (#54) acceptance.
+There is intentionally no package name, export map, dependency or pnpm workspace
+membership. No registry name has been reserved.
 
 ## Bounded design
 
@@ -101,7 +100,7 @@ transform receipt.
 
 ## Run the code without an install
 
-Node **24.22.3** was used (native TypeScript stripping). From the repo root:
+Node **24** is required (native TypeScript stripping). From the repo root:
 
 ```sh
 node --test packages/math/test/*.test.mjs
@@ -118,8 +117,20 @@ JS
 
 Alternatively run `npm test --prefix packages/math`. The direct source entrypoint
 is provisional; no production `@lc/core` or SDK import is being claimed.
-Type-check with `tsc -p packages/math/tsconfig.json` using the repository toolchain
-(TypeScript 7.0.2 was used). The local config has no DOM or Node type dependencies.
+After the repository's frozen pnpm install, use the same scoped checks as the
+workspace CPU workflow:
+
+```sh
+corepack pnpm@10.28.2 exec tsc -p packages/math/tsconfig.json
+node --test scripts/v2-boundaries/tests/math-preview.test.mts
+```
+
+The local Math config has no DOM or Node type dependencies. The workspace
+boundary manifest audits both sources with role `math` using the actual
+TypeScript resolver, without registering a pnpm workspace or exporting either
+module. The boundary test requires the positive graph to have no dependency
+edges and a separately injected renderer import to resolve before policy
+rejects it in each source.
 
 ## What the tests prove
 
@@ -132,20 +143,14 @@ output collinearity independently, nearby noncollinear controls, and array
 accessors or overridden methods. These are CPU mathematical checks, not visual
 or physical validation.
 
-A fresh temporary Node consumer copies the actual source, runs real point/vector
-operations, verifies window/document are absent, and records its resolution
-boundary. Exactly the source module is resolved, with zero package imports. A
-negative control prepends a renderer import and must fail that boundary. This
-proves **this private source module** is headless, not packaging of the future
-core or absence of Node builtins from the test harness itself.
+A fresh temporary Node consumer copies both actual source modules, evaluates
+point/vector operations plus a frozen seed/stream vector, verifies
+`window`/`document` are absent, and records both direct resolutions with no
+dependency imports. A separate negative control for each module injects a
+renderer import that must fail the runtime boundary. This is proof about these
+two private sources, not packaging or a production core/SDK entrypoint.
 
-Initial identity-return stub: 27 tests failed before implementation. Historical
-transform results and exact hashes at `5dc6b3f029e55ffa74f0482667624d32ab04236c`
-remain recorded in `verification.json`.
-Root `npm test`, `npm run lint` and `npm run typecheck` were attempted in this
-clean checkout but could not start because `tsx`, `eslint` and `tsc` respectively
-were not installed there. Scoped type checking uses the cached repository
-compiler. Scoped lint against the cached repository ESLint config also passes
-with a React-version-detection warning because React is absent from this clean
-checkout. No full-suite, browser/GPU, app integration, rendered specimen,
-production build or release verification is claimed.
+The historical transform and seed receipts remain pinned to their original
+revisions. The isolated Math checks do not validate the browser/GPU, app
+integration, rendered specimens, production builds, release or CORE-004
+acceptance.

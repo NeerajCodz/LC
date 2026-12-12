@@ -1,0 +1,27 @@
+{
+  "status": "draft-subset-not-production-schema",
+  "schema": "lc-core002-draft-mesh/1",
+  "dependency": {
+    "issue": 51,
+    "pullRequest": 581,
+    "commit": "e65e89348d022281d7c821a9030f7ca08f14e9ef",
+    "seedOrderFixturesSha256": "3d9ae76884628ec98273d31d1888bc57d24a5b6f3cc8db1e71b4a7c42ac4933d",
+    "organGraphContractSha256": "e64ba274d60ec1c3e0de795816fd82955c32facb4276c3ff26801dffae693389",
+    "approval": "pending"
+  },
+  "supportedRepresentation": "synthetic-evaluated-snapshot",
+  "masterAndDistributionDerivatives": "out-of-scope; neither is generated or inferred",
+  "migration": {
+    "sameDraftVersion": "validate and return equivalent values without repair",
+    "otherVersions": "reject; no cross-version migration implemented",
+    "unknownFields": "reject; do not drop authoring callbacks or legacy metadata",
+    "unknownLegacyScale": "reject; never infer meters",
+    "topologyChangingCacheAsMorph": "reject; only static geometry supported"
+  },
+  "acceptance": {
+    "AC1": "not satisfied: full scene schema and migrations remain",
+    "AC2": "draft synthetic descriptor only",
+    "AC3": "draft reader rejection fixtures only",
+    "AC4": "synthetic Node/Python parity only; migrations remain"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "status": "draft-only",
+  "node": "v24.22.3",
+  "python": "Python 3.12.16",
+  "files": {
+    "binary-layout-fixture.json": "f9cadcb3377cc3134a69183fdae1ffd67d0c0833b524ca34961a5feb8cdcaa21",
+    "mesh.bin": "5bd03472b38f8fa72287c39aa8b53852acc9bf223f63d5420008c44858bc6503",
+    "reader.mjs": "1c4b90f4fd9fec4c985dee9c98838bab271edea55e1c5aebe71a1b6ae88be596",
+    "reader.py": "956bb39a1af9d71602cbd30236ce5fbd49405453843091023edcf4ffdac58f1a",
+    "test_readers.mjs": "6323ec1125ae57b491c805ed7b1913fd8fbb43caf9d35a726673ff0130658e2d",
+    "make_fixture.py": "77e12bffff37a198b0e1a258cc8f44c30f911132c4f29d9df02ed7d5b7a3bad6"
+  },
+  "matchingSnapshot": {
+    "schema": "lc-core002-draft-mesh/1",
+    "definitionId": "synthetic-example",
+    "organId": "o-21",
+    "instanceId": "fixture-instance-1",
+    "vertexCount": 3,
+    "indexCount": 3,
+    "coordinates": {
+      "handedness": "right",
+      "up": "+Y",
+      "front": "+Z",
+      "units": "m",
+      "unitBasis": "synthetic-test-input-not-measured",
+      "matrixStorage": "column-major",
+      "sourceToLocal": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+    },
+    "payloadSha256": "5bd03472b38f8fa72287c39aa8b53852acc9bf223f63d5420008c44858bc6503",
+    "positions": [
+      [0, 0, 0],
+      [1, 0, 0],
+      [0, 1, 0]
+    ],
+    "normals": [
+      [0, 0, 1],
+      [0, 0, 1],
+      [0, 0, 1]
+    ],
+    "uv": [
+      [0, 0],
+      [1, 0],
+      [0, 1]
+    ],
+    "indices": [0, 1, 2],
+    "degenerateTriangles": 0
+  },
+  "tests": 119,
+  "passed": 119,
+  "failed": 0,
+  "closure": false,
+  "migrations": "not implemented",
+  "upstreamApproval": "pending"
+}

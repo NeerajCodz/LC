@@ -2,6 +2,7 @@
  * Isolated GEO-001 shell-kernel preview, derived from LC 6c3604f.
  * Six petal and two support profiles, NOT a Rose graph, evaluator or placed plant.
  * Coordinates retain unknown legacy units. No renderer/DOM or accepted core-ID binding.
+ * DEC-004 (#59): Frozen-source inbound rights are unresolved; release on hold.
  */
 export type LegacyRoseShellQuality =
   "overview" | "low" | "medium" | "high" | "ultra";

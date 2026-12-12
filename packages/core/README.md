@@ -140,3 +140,84 @@ application migration, registry publication, or full CORE-001 acceptance.
 Fields in those areas are rejected until a versioned contract can preserve them.
 The V1 app stays the runnable product; this module is isolated implementation
 progress, not a completed migration or a substitute for M0 acceptance.
+
+## Evaluated-only triangle migration (internal CORE-002 profile)
+
+The separate evaluator-neutral module at [src/evaluated-migration.ts](src/evaluated-migration.ts)
+recognizes exactly two newly specified static snapshot versions. It is not an
+export from the existing preview entry point. The only migration edge is
+forward: version 1 to version 2. Neither version is a synonym for the pinned
+draft mesh, the bundled synthetic scene, or any historical LC format.
+
+| Schema | Position, normal and UV data | Triangle indices |
+| --- | --- | --- |
+| `lc-core002-evaluated-triangles/1` | Packed planar little-endian float32, 3/3/2 components | Packed little-endian uint16 |
+| `lc-core002-evaluated-triangles/2` | Identical float32 bit patterns, order and layout | Packed little-endian uint32 |
+
+For V vertices, position starts at byte 0, normals at 12 × V, UVs at 24 × V,
+and indices at 32 × V. The descriptor states every view’s type, component count,
+offset, stride and element count. No padding, extra attributes, unrecognized
+fields or arbitrary code are allowed. Both profiles bound vertices and
+triangles at 65,536 each. They use organ-local right-handed +Y-up/+Z-front
+coordinates, static counterclockwise triangles, finite attributes, exact
+decoded position bounds, and unit normals (tolerance 1e-6). A zero cross product
+in binary64 after decoding is rejected; there is no metre-based area threshold.
+Indices and normal/winding agreement are validated before conversion.
+
+JSON object number fields (counts, offsets, strides, versions and buffer
+length) use unsigned decimal integer tokens: `0` or a nonzero digit followed
+by digits, within the field's allowed range. Fractions, exponents and
+negative zero are not accepted there, even if parsed as integers. Bounds
+vectors use normal JSON number syntax and are compared as finite binary64
+values to decoded float32 positions. Duplicate JSON keys are rejected.
+
+- **Read:** `readEvaluatedTriangleSnapshot` validates the declared version,
+  descriptor, complete little-endian layout, payload digest and geometry.
+  The reader owns a private byte copy. Metadata is frozen; accessors return
+  independent tuples.
+- **Migrate:** `migrateEvaluatedTriangleSnapshot` accepts the source JSON, binary
+  view and an explicit target schema. It preserves definition/organ/instance
+  IDs, topology, exact float32 attributes and bounds, and declared algorithm
+  and dependency versions. No algorithm or dependency runs. Authored synthetic
+  metres remain synthetic; uncalibrated source units remain uncalibrated.
+  The new buffer has its own length and SHA-256, and the result records both
+  buffer digests. SHA-256 checks byte/descriptor agreement; it does not attest
+  who authored the metadata or whether a claim is true.
+- **Restore:** `restoreEvaluatedTriangleAuthoring` validates either version and
+  returns status `unavailable` with code `missing-authoring-evidence` and stable
+  missing fields `graph`, `attachment`, and `recipe`. Evaluated vertices and opaque
+  IDs are not a substitute for those inputs. Invalid data throws an
+  `EvaluatedTriangleSnapshotError` with a stable code and path; it is never
+  reported as a valid but unrestorable artifact.
+
+The included ordinary Node CPU test uses a newly invented, non-botanical panel
+and its own independently initialized expected binary target. On its own that
+test does not demonstrate cross-language fixture agreement. Neither the regular
+test nor the optional check below establishes historical migration, complete
+scene/motion/material support, or full #52 AC4 coverage.
+
+### Optional live Node → Python fixture check
+
+This check is not part of the normal builds, tests, or CI. With Node 24 and
+Python 3 on PATH, run this from the repository root:
+
+```sh
+node packages/core/witness/evaluated-migration-live.mjs
+```
+
+The command uses `python3` on Unix and `python` on Windows by default. Pass
+the path to a Python executable as the sole argument to override that choice.
+It uses only the standard libraries and does not install anything.
+
+The driver invokes the real Node migration for the synthetic panel and passes
+its returned descriptor, bytes, and migration receipt to Python. Python
+independently parses both versions, widens the indices, and checks exact
+payloads, parsed metadata, both SHA-256 digests, and the preserved float32
+bits. It also checks diagnostic agreement for missing schema, empty bytes,
+reverse migration with a stale payload, and an out-of-range index both before
+and after rehashing. Running the Python file alone is a Python-only self-check,
+not live cross-language evidence.
+
+This compares one synthetic fixture, not arbitrary LC inputs, historical
+migration, or restoration of authoring evidence. It is not acceptance of
+CORE-002 or a change to package exports.

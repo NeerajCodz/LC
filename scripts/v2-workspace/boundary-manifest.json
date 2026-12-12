@@ -5,7 +5,11 @@
       "id": "core",
       "role": "core",
       "root": "packages/core",
-      "entries": ["src/index.ts"]
+      "entries": [
+        "src/index.ts",
+        "src/bundled-synthetic.ts",
+        "src/evaluated-migration.ts"
+      ]
     },
     {
       "id": "workspace-consumer",

@@ -1,0 +1,48 @@
+{
+  "schema": "lc-core002-bundled-synthetic-scene/1",
+  "representation": "evaluated-master",
+  "definition": {
+    "contractVersion": "lc-evaluation-1",
+    "definitionId": "sandbox/woven-bract",
+    "definitionVersion": "witness-1",
+    "source": null,
+    "graph": {
+      "schemaVersion": "core-preview-1",
+      "coordinateFrame": "RH_Y_UP_Z_FRONT",
+      "origin": "rooted",
+      "units": { "length": "m", "angle": "rad", "time": "s" },
+      "calibration": {
+        "status": "synthetic",
+        "reference": "Constructed nominal wedge for contract testing; not observed"
+      },
+      "nodes": [
+        {
+          "id": "axis/seed",
+          "role": "axis",
+          "parent": null,
+          "attachment": null,
+          "lineage": "woven/axis",
+          "frame": { "translation": [0, 0, 0], "rotationXYZW": [0, 0, 0, 1] }
+        },
+        {
+          "id": "panel/δ",
+          "role": "bract",
+          "parent": "axis/seed",
+          "lineage": "woven/bract",
+          "attachment": {
+            "kind": "inserts-on",
+            "carrier": "axis/seed",
+            "axialFraction": 0.375,
+            "azimuthRad": 0.75
+          },
+          "frame": {
+            "translation": [0.25, 0.5, -0.125],
+            "rotationXYZW": [0, 0, 1, 0]
+          }
+        }
+      ]
+    }
+  },
+  "instance": { "instanceId": "loom/β", "organId": "panel/δ" },
+  "recipe": { "spanM": 1.125, "reachM": 0.5, "riseM": 0.1875 }
+}

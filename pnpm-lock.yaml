@@ -82,6 +82,22 @@ importers:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
 
+  examples/workspace-consumer:
+    dependencies:
+      '@lc/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+    devDependencies:
+      '@typescript/native':
+        specifier: npm:typescript@7.0.2
+        version: typescript@7.0.2
+
+  packages/core:
+    devDependencies:
+      '@typescript/native':
+        specifier: npm:typescript@7.0.2
+        version: typescript@7.0.2
+
 packages:
 
   '@babel/code-frame@7.29.7':

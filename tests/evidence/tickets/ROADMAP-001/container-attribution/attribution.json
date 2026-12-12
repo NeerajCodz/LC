@@ -1,0 +1,89 @@
+{
+  "attributions": [
+    {
+      "anchors": [
+        {
+          "line": 22,
+          "line_sha256": "06a69cadca437734803c19120679eb7fd42f7f895d7485a34463ee13d6d74abe",
+          "role": "workstream-scope",
+          "text": "The workstream owns canonical material data, tissue maps, and controlled optical/color research as defined by M3.2. It does not claim universal optical realism, calibration, production tool selection, rights clearance, CPU/GPU equivalence, spectral adoption, Blender bake completion, or release readiness. Research proposals and example thresholds remain unvalidated until their evidence exists."
+        },
+        {
+          "line": 28,
+          "line_sha256": "c51d170a44d60babec097b6f9b1c923095903918ed30cfde9f73caadb32d0447",
+          "role": "named-child-output",
+          "text": "- **R3** Maintain a child-output/evidence coverage index for the normal materials scope: canonical data and tier limitations ([MAT-001](https://github.com/NeerajCodz/LC/issues?q=is%3Aissue%20in%3Atitle%20%22MAT-001%22)), deterministic CPU maps and ownership ([MAT-002](https://github.com/NeerajCodz/LC/issues?q=is%3Aissue%20in%3Atitle%20%22MAT-002%22)), and multi-light/color comparison plus limits ([MAT-003](https://github.com/NeerajCodz/LC/issues?q=is%3Aissue%20in%3Atitle%20%22MAT-003%22)). Aggregate scope and outstanding gaps only; the index is not a gate receipt or implementation signoff."
+        }
+      ],
+      "basis": "explicit-workstream-and-named-output",
+      "container": {
+        "body_sha256": "4d4c4c792fad2b5b5e22fc1ca2dd844050bc829d14e1ad687be3b10ab701a5a5",
+        "number": 107,
+        "updated_at": "2026-12-08T21:23:21Z",
+        "url": "https://github.com/NeerajCodz/LC/issues/107"
+      },
+      "kind": "container-explicit",
+      "leaf": {
+        "body_sha256": "4c8a9f40af6592644a92fce7d933697bf99dec69be21384a3e1c801136f07ea8",
+        "number": 106,
+        "updated_at": "2026-12-08T21:23:19Z",
+        "url": "https://github.com/NeerajCodz/LC/issues/106"
+      },
+      "package": "M3.2",
+      "ticket": "MAT-003"
+    }
+  ],
+  "base_crosswalk_commit": "b8c9e64bbb2b96534c597b6eb1f9285d5926a8cc",
+  "limits": [
+    "One manually curated scope association; no automatic parent inheritance.",
+    "Direct-reference inventory and counts are unchanged.",
+    "This is scope attribution, not a dependency edge, deliverable equivalence, gate, or acceptance receipt.",
+    "No claims about original private plan, product implementation, rights, or specialist lanes."
+  ],
+  "schema": 1,
+  "status": "draft-curated-scope-not-acceptance",
+  "unresolved": [
+    {
+      "candidate_packages": [
+        "M2.1",
+        "M2.2",
+        "M3.3"
+      ],
+      "container": {
+        "body_sha256": "917ef9b96ba7f467356a666a735c183c580532ea5005a1e6f821a3e2971cb072",
+        "number": 83,
+        "updated_at": "2026-12-08T21:22:24Z",
+        "url": "https://github.com/NeerajCodz/LC/issues/83"
+      },
+      "leaf": {
+        "body_sha256": "373b822a4d6717b52de4a870d4b08bc94989535a957ed0a899ae66b725402b7a",
+        "number": 77,
+        "updated_at": "2026-12-08T21:22:10Z",
+        "url": "https://github.com/NeerajCodz/LC/issues/77"
+      },
+      "reason": "listed child; container does not uniquely allocate its work package",
+      "ticket": "GEO-003"
+    },
+    {
+      "candidate_packages": [
+        "M2.1",
+        "M2.2",
+        "M3.3"
+      ],
+      "container": {
+        "body_sha256": "917ef9b96ba7f467356a666a735c183c580532ea5005a1e6f821a3e2971cb072",
+        "number": 83,
+        "updated_at": "2026-12-08T21:22:24Z",
+        "url": "https://github.com/NeerajCodz/LC/issues/83"
+      },
+      "leaf": {
+        "body_sha256": "eb3f5fc4528f53f8bddd9aa15b449fa30b92d2235b2dd0584929d2100387d0e1",
+        "number": 78,
+        "updated_at": "2026-12-08T21:22:13Z",
+        "url": "https://github.com/NeerajCodz/LC/issues/78"
+      },
+      "reason": "listed child; container does not uniquely allocate its work package",
+      "ticket": "GEO-004"
+    }
+  ]
+}

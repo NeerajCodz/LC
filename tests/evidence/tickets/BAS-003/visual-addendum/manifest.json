@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Recovered normal-lane display evidence, not a rerun, acceptance verdict or scientific-quality result.",
+  "base": {
+    "pullRequest": 600,
+    "mergeCommit": "6f625d0b9738a8942c8a171ff188c22839996bbd",
+    "manifest": "../final-capture/manifest.json",
+    "sha256": "911a1a030abe5dc8f0658eedaa02c1b94e67f89c70eebcd73703fd4ce1634f5d",
+    "immutable": true
+  },
+  "sourceProvenance": {
+    "reportedFrozenRevision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "basis": "Prior capture-operator report; PNG bytes do not attest a Git revision. Recovery did not rerun the server or attest an at-capture clean checkout.",
+    "laterHeadCheck": {
+      "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+      "observedAtUTC": "2026-12-10T04:51:28.7497445Z",
+      "method": "Operator read the detached checkout HEAD file; git ownership check prevented a fresh git status. No safety setting was changed.",
+      "attestsAtCaptureCleanWorktree": false
+    }
+  },
+  "settings": {
+    "observedInPixels": {
+      "dimensions": [
+        1920,
+        1100
+      ],
+      "detail": "Specimen detail",
+      "deviceTier": "Standard detail",
+      "palette": "Botanical palette",
+      "panelLabels": [
+        "Front · full",
+        "Side · full",
+        "45° · full",
+        "Macro · full",
+        "Front · bud",
+        "Front · half",
+        "Side · bud"
+      ]
+    },
+    "operatorReported": {
+      "captureMethod": "Native DevTools viewport PNG capture, recovered on 2026-12-10; not a new capture during integration.",
+      "browser": "Brave on Windows",
+      "fixture": "/dev/inspection/",
+      "windStudy": false,
+      "devicePixelRatio": 1
+    },
+    "notInstrumented": [
+      "runtime browser engine version",
+      "GPU renderer",
+      "actual camera matrices and physical scale",
+      "actual runtime seed and solver time",
+      "renderer exposure and color space",
+      "at-capture clean worktree"
+    ],
+    "comparability": "Same visible preset labels and actual PNG dimensions as the two pilots. Filenames and same dimensions do not prove same runtime DPR, CSS viewport, zoom or camera distance. First Lotus board has different layout and incomplete right-side framing. Source-derived camera/light/seed settings in the base bundle are context, not new runtime measurements."
+  },
+  "pngAudit": {
+    "format": "8-bit RGBA PNG",
+    "alphaRange": [
+      255,
+      255
+    ],
+    "chunks": [
+      "IHDR",
+      "IDAT",
+      "IEND"
+    ],
+    "ancillaryMetadata": [],
+    "decodedSuccessfully": true,
+    "crcValid": true,
+    "originalBytesPreserved": true,
+    "privacy": "Every original inspected: LC app content only, no browser chrome, accounts or private paths. Cursor/glow and Next development indicators retained; Lily blank includes 2 Issues.",
+    "displayOnly": true,
+    "rawLinearCaptured": false
+  },
+  "images": [
+    {
+      "id": "lotus-initial",
+      "slug": "lotus",
+      "path": "images/lotus-inspection-1920x1100-dpr1.png",
+      "sha256": "f84d762c015f77a351cc813c33cee1e66e8e013b0c5c515d8c5b6be66a878dc5",
+      "bytes": 363329,
+      "pixels": [
+        1920,
+        1100
+      ],
+      "savedAtUTC": "2026-12-09T23:04:47.4421421Z",
+      "outcome": "partial-framing",
+      "observation": "Seven panels render, macro panel extends past right viewport: partial framing; retain as attempted original, not complete board evidence.",
+      "visibleRenderedPanels": [
+        "Front · full",
+        "Side · full",
+        "45° · full",
+        "Macro · full",
+        "Front · bud",
+        "Front · half",
+        "Side · bud"
+      ],
+      "retouched": false
+    },
+    {
+      "id": "lotus-reloaded",
+      "slug": "lotus",
+      "path": "images/lotus-inspection-1920x1100-dpr1-reloaded.png",
+      "sha256": "f19dd314ab6f30af6b5b1c502a5dd3c6dbf9be16aaa33758a3989d9b101e7b1b",
+      "bytes": 326574,
+      "pixels": [
+        1920,
+        1100
+      ],
+      "savedAtUTC": "2026-12-09T23:05:58.5474386Z",
+      "outcome": "rendered-board",
+      "observation": "All seven panels visibly contain rendered Lotus. Macro lower stem touches panel bottom. Recovery filename is prior-session designation, not a newly rerun test.",
+      "visibleRenderedPanels": [
+        "Front · full",
+        "Side · full",
+        "45° · full",
+        "Macro · full",
+        "Front · bud",
+        "Front · half",
+        "Side · bud"
+      ],
+      "retouched": false
+    },
+    {
+      "id": "orchid-board",
+      "slug": "orchid",
+      "path": "images/orchid-inspection-1920x1100-dpr1.png",
+      "sha256": "6803f2484cd058578e7838daa369fa414d9e945f2af71aa5969e517c078d39c7",
+      "bytes": 298658,
+      "pixels": [
+        1920,
+        1100
+      ],
+      "savedAtUTC": "2026-12-09T23:06:25.9344645Z",
+      "outcome": "rendered-board",
+      "observation": "All seven panels visibly contain Orchid; macro deliberately crops lower foliage.",
+      "visibleRenderedPanels": [
+        "Front · full",
+        "Side · full",
+        "45° · full",
+        "Macro · full",
+        "Front · bud",
+        "Front · half",
+        "Side · bud"
+      ],
+      "retouched": false
+    },
+    {
+      "id": "sunflower-board",
+      "slug": "sunflower",
+      "path": "images/sunflower-inspection-1920x1100-dpr1.png",
+      "sha256": "367db377aed287ff774d68390a0dc510973f601a6afb0f86bad0efcd8e27e1ea",
+      "bytes": 395052,
+      "pixels": [
+        1920,
+        1100
+      ],
+      "savedAtUTC": "2026-12-09T23:06:55.4157429Z",
+      "outcome": "rendered-board",
+      "observation": "All seven panels visibly contain Sunflower; macro lower stem/foliage clipped at panel bottom.",
+      "visibleRenderedPanels": [
+        "Front · full",
+        "Side · full",
+        "45° · full",
+        "Macro · full",
+        "Front · bud",
+        "Front · half",
+        "Side · bud"
+      ],
+      "retouched": false
+    },
+    {
+      "id": "hoya-blank",
+      "slug": "hoya",
+      "path": "images/hoya-inspection-1920x1100-dpr1-blank.png",
+      "sha256": "6cf3c960a195272046d97cebf8881ecb2fb7683105a93bb570d1f4c5d9e28f70",
+      "bytes": 86860,
+      "pixels": [
+        1920,
+        1100
+      ],
+      "savedAtUTC": "2026-12-09T23:07:30.3817518Z",
+      "outcome": "attempted-blank",
+      "observation": "Hoya selection and seven panel labels, no flower pixels. Attempted blank, not proof Hoya is unrenderable.",
+      "visibleRenderedPanels": [],
+      "retouched": false
+    },
+    {
+      "id": "lily-blank",
+      "slug": "lily",
+      "path": "images/lily-inspection-1920x1100-dpr1-blank.png",
+      "sha256": "741d99ec0868e55ebe9c735153dcbace13324e0a20b339ed13022ffd60dfbbe3",
+      "bytes": 88565,
+      "pixels": [
+        1920,
+        1100
+      ],
+      "savedAtUTC": "2026-12-09T23:08:00.1527174Z",
+      "outcome": "attempted-blank",
+      "observation": "Lily selection and blank panel fields, Next development badge reads 2 Issues. Cause unverified.",
+      "visibleRenderedPanels": [],
+      "retouched": false
+    },
+    {
+      "id": "lily-reloaded",
+      "slug": "lily",
+      "path": "images/lily-inspection-1920x1100-dpr1-reloaded.png",
+      "sha256": "8f344b59aa8b7a341d0aa511c9b20f487072e2ae4be17716d613318650762667",
+      "bytes": 237530,
+      "pixels": [
+        1920,
+        1100
+      ],
+      "savedAtUTC": "2026-12-09T23:08:35.2735187Z",
+      "outcome": "rendered-board",
+      "observation": "All seven panels visibly contain Lily. Prior blank retained separately; this is recovery evidence, not proof root cause fixed.",
+      "visibleRenderedPanels": [
+        "Front · full",
+        "Side · full",
+        "45° · full",
+        "Macro · full",
+        "Front · bud",
+        "Front · half",
+        "Side · bud"
+      ],
+      "retouched": false
+    }
+  ],
+  "coverage": {
+    "meaning": "Distinct species with visible rendered boards only; not completed R2 coverage or ticket acceptance. Inherit base pilot limitations.",
+    "existingRendered": [
+      "borage",
+      "rose"
+    ],
+    "newRendered": [
+      "lily",
+      "lotus",
+      "orchid",
+      "sunflower"
+    ],
+    "attemptedBlankOnly": [
+      "hoya"
+    ],
+    "counts": {
+      "totalCatalog": 87,
+      "renderedDistinct": 6,
+      "attemptedBlankOnly": 1,
+      "unattempted": 80
+    },
+    "unattemptedRule": "Every base catalog slug outside existingRendered, newRendered and attemptedBlankOnly remains unattempted. Do not relabel these as unavailable or unrenderable."
+  },
+  "omissions": [
+    "Eighty catalog species remain unattempted; no rendering impossibility is inferred.",
+    "All six rendered species retain incomplete requested back/overhead, anatomy, 25%/75%, raw-linear and live-motion coverage. Seven tile labels do not imply full R2 coverage.",
+    "The initial Lotus image is partial-framing and not a complete board. Lotus/Orchid/Sunflower macros crop lower anatomy or touch panel bounds; not whole-plant macro evidence.",
+    "Hoya blank and Lily blank preserve unsuccessful observations without a diagnosed cause. Lily reload shows visible render, not a proven bug fix.",
+    "No new CPU, renderer, Playwright, GPU, motion or production-build run is contained here. Base CPU evidence is unchanged."
+  ],
+  "laterHoyaRetry": {
+    "dateUTC": "2026-12-10",
+    "kind": "operator-report-only",
+    "outcome": "An isolated browser tab reported Interactive 3D is unavailable. One reload reset controls; after reselecting Hoya/Standard and one explicit retry, unavailable remained. Native screenshot capture was unavailable; no new PNG produced.",
+    "newImage": null,
+    "newSpeciesCounted": 0,
+    "causeVerified": false
+  },
+  "claims": {
+    "fullCatalogVisualCoverage": false,
+    "matchedRuntimeCaptureSettings": false,
+    "renderingBugFixed": false,
+    "speciesUnrenderable": false,
+    "playwrightPass": false,
+    "gpuPass": false,
+    "scientificRealismPass": false,
+    "issueAcceptance": false,
+    "qaM0Signoff": false
+  }
+}

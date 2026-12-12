@@ -1,0 +1,104 @@
+import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const paths = new Map([
+  ["living-colors", "."],
+  ["@lc/core", "packages/core"],
+  ["@lc/workspace-consumer-fixture", "examples/workspace-consumer"],
+]);
+const compiler = "npm:typescript@7.0.2";
+
+function required(ok, message) {
+  if (!ok) throw new Error(message);
+}
+
+function one(record, name, value) {
+  return record && Object.keys(record).length === 1 && record[name] === value;
+}
+
+export function validateManifests(root, core, consumer) {
+  for (const [manifest, [name]] of [root, core, consumer].map((x, i) => [
+    x,
+    [...paths][i],
+  ])) {
+    required(
+      manifest.name === name && manifest.private === true,
+      `invalid private workspace identity: ${name}`,
+    );
+  }
+  const scopes = ["dependencies", "optionalDependencies", "peerDependencies"];
+  for (const scope of scopes) {
+    required(
+      Object.keys(core[scope] ?? {}).length === 0,
+      `unexpected core runtime or peer dependency (${scope})`,
+    );
+    required(
+      !Object.keys(root[scope] ?? {}).some((name) => name.startsWith("@lc/")),
+      "V1 application must not depend on the workspace preview",
+    );
+  }
+  required(
+    one(consumer.dependencies, "@lc/core", "workspace:*") &&
+      !Object.keys(consumer.optionalDependencies ?? {}).length &&
+      !Object.keys(consumer.peerDependencies ?? {}).length,
+    "unexpected consumer runtime edge or non-workspace resolution",
+  );
+  for (const manifest of [core, consumer]) {
+    required(
+      one(manifest.devDependencies, "@typescript/native", compiler),
+      "preview must use only its pinned local compiler",
+    );
+  }
+  const preview = core.exports?.["./preview"];
+  required(
+    core.type === "module" &&
+      Object.keys(core.exports ?? {}).length === 1 &&
+      Object.keys(preview ?? {}).join(",") === "types,import" &&
+      preview.types === "./dist/index.d.ts" &&
+      preview.import === "./dist/index.js" &&
+      !["main", "module", "types", "imports"].some((key) =>
+        Object.hasOwn(core, key),
+      ),
+    "core must retain the exact preview export and no implicit entrypoint",
+  );
+  return {
+    edges: [["@lc/workspace-consumer-fixture", "@lc/core"]],
+    export: "@lc/core/preview",
+  };
+}
+
+if (
+  process.argv[1] &&
+  pathToFileURL(resolve(process.argv[1])).href === import.meta.url
+) {
+  const root = fileURLToPath(new URL("../../", import.meta.url));
+  const inventory = JSON.parse(readFileSync(0, "utf8"));
+  required(
+    Array.isArray(inventory) && inventory.length === paths.size,
+    "unexpected pnpm workspace membership",
+  );
+  for (const [name, directory] of paths) {
+    const matches = inventory.filter((entry) => entry.name === name);
+    required(
+      matches.length === 1 &&
+        matches[0].private === true &&
+        realpathSync(matches[0].path) ===
+          realpathSync(resolve(root, directory)),
+      `invalid pnpm workspace member: ${name}`,
+    );
+    if (directory !== ".")
+      required(
+        !existsSync(resolve(root, directory, "pnpm-lock.yaml")),
+        "package-local lockfile is not allowed",
+      );
+  }
+  required(
+    existsSync(resolve(root, "pnpm-lock.yaml")),
+    "missing shared root lockfile",
+  );
+  const manifests = [...paths.values()].map((directory) =>
+    JSON.parse(readFileSync(resolve(root, directory, "package.json"), "utf8")),
+  );
+  console.log(JSON.stringify(validateManifests(...manifests)));
+}

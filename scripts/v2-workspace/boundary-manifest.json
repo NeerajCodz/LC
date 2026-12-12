@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "units": [
+    {
+      "id": "core",
+      "role": "core",
+      "root": "packages/core",
+      "entries": ["src/index.ts"]
+    },
+    {
+      "id": "workspace-consumer",
+      "role": "cli",
+      "root": "examples/workspace-consumer",
+      "entries": ["src/index.ts"]
+    }
+  ],
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ES2022",
+    "lib": ["es2022"],
+    "types": []
+  }
+}

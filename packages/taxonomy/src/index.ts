@@ -2531,3 +2531,637 @@ export function validateOrganCorrectionTransition(
   }
   return after;
 }
+
+/** Private persistence bridge. V1 envelopes and all typed evidence retain their own versions. */
+export const IDENTITY_REGISTER_SCHEMA = "lc-taxonomy-identity-register/2";
+
+type FormalRank =
+  "family" | "genus" | "species" | "subspecies" | "variety" | "form";
+interface RankCitation {
+  readonly literal: string;
+  readonly source: TaxonSource;
+  readonly provenance: string;
+  readonly locus: string;
+}
+export type RegisterRank =
+  | { readonly status: "unknown"; readonly reason: string }
+  | (RankCitation & { readonly status: "known"; readonly value: FormalRank })
+  | (RankCitation & { readonly status: "unmapped" });
+
+type EditionKind = "dataset-release" | "reviewed-as-of" | "synthetic-release";
+type BackboneRole =
+  "pinned-inventory" | "separately-cited" | "synthetic-fixture";
+export interface TreatmentDeclaration {
+  readonly id: string;
+  readonly source: TaxonSource;
+  readonly provenance: string;
+  readonly backbone: BackboneRole;
+  readonly edition: { readonly kind: EditionKind; readonly value: string };
+  readonly rank: RegisterRank;
+}
+interface LegacyTreatment {
+  readonly backbone: "legacy-unclassified";
+  readonly edition: "not-recorded";
+  readonly rank: "not-recorded";
+}
+const unclassified: LegacyTreatment = Object.freeze({
+  backbone: "legacy-unclassified",
+  edition: "not-recorded",
+  rank: "not-recorded",
+} as const);
+export interface RegisterTreatmentLink {
+  readonly ownerId: string;
+  readonly treatmentId: string | null;
+  readonly assertionId: string | null;
+  readonly source: TaxonSource;
+  readonly provenance: string;
+  readonly baseline: LegacyTreatment;
+  readonly declarations: readonly TreatmentDeclaration[];
+}
+
+interface RouteDecision {
+  readonly id: string;
+  readonly alias: string;
+  readonly provenance: string;
+}
+export type RegisterRouteAlias = RouteDecision &
+  (
+    | { readonly status: "resolved"; readonly specimenId: string }
+    | { readonly status: "ambiguous"; readonly candidates: readonly string[] }
+  );
+export type IdentityRouteResult =
+  | { readonly status: "canonical" | "resolved"; readonly specimenId: string }
+  | { readonly status: "ambiguous"; readonly candidates: readonly string[] }
+  | { readonly status: "not-found" };
+
+type RegisterAliases =
+  | { readonly status: "not-recorded" }
+  | {
+      readonly status: "declared";
+      readonly rows: readonly RegisterRouteAlias[];
+    };
+type RegisterAttachment =
+  SpecimenRoleBundle | TraitEvidenceLedger | OrganCorrectionArchive;
+export interface IdentityRegister {
+  readonly schema: typeof IDENTITY_REGISTER_SCHEMA;
+  readonly records: readonly IdentityEnvelope[];
+  readonly treatmentLinks: readonly RegisterTreatmentLink[];
+  readonly aliases: RegisterAliases;
+  readonly attachments: readonly RegisterAttachment[];
+}
+
+function ownerId(e: IdentityEnvelope): string {
+  return e.kind === "authored-specimen" ? e.history.specimen.id : e.id;
+}
+
+/** No spelling match, authority election, or rank inference. Null links are target-only. */
+function legacyTreatments(records: readonly IdentityEnvelope[]) {
+  const rows: { link: RegisterTreatmentLink; meaning: SourceVersionMeaning }[] =
+    [];
+  for (const e of records) {
+    const append = (
+      t: QualifiedNameTreatment,
+      treatmentId: string | null,
+      assertionId: string | null,
+    ) => {
+      rows.push({
+        link: {
+          ownerId: ownerId(e),
+          treatmentId,
+          assertionId,
+          source: t.source,
+          provenance: t.provenance,
+          baseline: unclassified,
+          declarations: [],
+        },
+        meaning: t.versionMeaning,
+      });
+    };
+    if (e.kind === "taxonomy-target") append(e.treatment, null, null);
+    else for (const t of e.treatments) append(t, t.id, t.assertion);
+  }
+  return rows;
+}
+
+function formalRank(literal: string): literal is FormalRank {
+  return [
+    "family",
+    "genus",
+    "species",
+    "subspecies",
+    "variety",
+    "form",
+  ].includes(literal);
+}
+
+function declaredRank(
+  input: unknown,
+  link: RegisterTreatmentLink,
+  path: string,
+): RegisterRank {
+  const status = dataTag(input, "status", path);
+  if (status === "unknown") {
+    const r = record(input, ["status", "reason"], path);
+    return Object.freeze({ status, reason: text(r.reason, path) });
+  }
+  requireValue(
+    status === "known" || status === "unmapped",
+    path,
+    "unknown rank disposition",
+  );
+  const fields = ["status", "literal", "source", "provenance", "locus"];
+  if (status === "known") fields.push("value");
+  const r = record(input, fields, path);
+  const literal = text(r.literal, path);
+  requireValue(
+    sameSource(source(r.source, path), link.source) &&
+      r.provenance === link.provenance,
+    path,
+    "rank citation does not match the source treatment",
+  );
+  const cited = {
+    literal,
+    source: link.source,
+    provenance: link.provenance,
+    locus: text(r.locus, path),
+  };
+  if (status === "unmapped") {
+    requireValue(
+      !formalRank(literal),
+      path,
+      "recognized rank cannot be unmapped",
+    );
+    return Object.freeze({ ...cited, status });
+  }
+  requireValue(
+    formalRank(literal) && r.value === literal,
+    path,
+    "expected an explicit matching formal rank",
+  );
+  return Object.freeze({ ...cited, status, value: literal });
+}
+
+/** Restricted roles for this bridge, not a universal mapping from release dates to backbones. */
+const editionRoles: Readonly<
+  Record<SourceVersionMeaning, readonly [EditionKind, BackboneRole]>
+> = {
+  "dataset-release": ["dataset-release", "pinned-inventory"],
+  "repository-documented-review-date": ["reviewed-as-of", "separately-cited"],
+  "synthetic-release": ["synthetic-release", "synthetic-fixture"],
+};
+function declarationRow(
+  input: unknown,
+  link: RegisterTreatmentLink,
+  meaning: SourceVersionMeaning,
+  path: string,
+): TreatmentDeclaration {
+  const r = record(
+    input,
+    ["id", "source", "provenance", "backbone", "edition", "rank"],
+    path,
+  );
+  const edition = record(r.edition, ["kind", "value"], path);
+  const [kind, backbone] = editionRoles[meaning];
+  requireValue(
+    sameSource(source(r.source, path), link.source) &&
+      r.provenance === link.provenance,
+    path,
+    "declaration source mismatch",
+  );
+  requireValue(
+    r.backbone === backbone &&
+      edition.kind === kind &&
+      edition.value === link.source.version,
+    path,
+    "edition meaning, value or backbone role mismatch",
+  );
+  return Object.freeze({
+    id: text(r.id, path),
+    source: link.source,
+    provenance: link.provenance,
+    backbone,
+    edition: Object.freeze({ kind, value: link.source.version }),
+    rank: declaredRank(r.rank, link, path),
+  });
+}
+
+function linkKey(owner: string, treatment: string | null): string {
+  return JSON.stringify([owner, treatment]);
+}
+function registerLinks(
+  records: readonly IdentityEnvelope[],
+  input: unknown,
+): readonly RegisterTreatmentLink[] {
+  const pending = new Map(
+    legacyTreatments(records).map((row) => [
+      linkKey(row.link.ownerId, row.link.treatmentId),
+      row,
+    ]),
+  );
+  const links = list(
+    input,
+    (item, path) => {
+      const r = record(
+        item,
+        [
+          "ownerId",
+          "treatmentId",
+          "assertionId",
+          "source",
+          "provenance",
+          "baseline",
+          "declarations",
+        ],
+        path,
+      );
+      const key = linkKey(
+        text(r.ownerId, path),
+        r.treatmentId === null ? null : text(r.treatmentId, path),
+      );
+      const expected = pending.get(key);
+      requireValue(expected, path, "unknown or repeated treatment link");
+      pending.delete(key);
+      const { link, meaning } = expected;
+      requireValue(
+        r.assertionId === link.assertionId &&
+          sameSource(source(r.source, path), link.source) &&
+          r.provenance === link.provenance,
+        path,
+        "source, provenance or assertion does not match original",
+      );
+      const baseline = record(
+        r.baseline,
+        ["backbone", "edition", "rank"],
+        path,
+      );
+      requireValue(
+        sameRoleData(baseline, unclassified),
+        path,
+        "legacy baseline cannot be reclassified",
+      );
+      const declarations = list(
+        r.declarations,
+        (v, p) => declarationRow(v, link, meaning, p),
+        path + ".declarations",
+      );
+      requireValue(
+        declarations.length <= 1,
+        path,
+        "competing declarations require a new treatment",
+      );
+      return Object.freeze({ ...link, declarations });
+    },
+    "register.treatmentLinks",
+  );
+  requireValue(
+    pending.size === 0,
+    "register.treatmentLinks",
+    "missing treatment link",
+  );
+  return links;
+}
+
+function routeSpelling(value: unknown, path: string): string {
+  const s = text(value, path);
+  requireValue(
+    s !== "." &&
+      s !== ".." &&
+      !/[\s\\/%?#]/u.test(s) &&
+      !Array.from(s).some(
+        (c) => c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127,
+      ),
+    path,
+    "expected a literal single route segment",
+  );
+  return s;
+}
+function routeDecisions(
+  input: unknown,
+  owners: ReadonlyMap<string, IdentityEnvelope>,
+): RegisterAliases {
+  const path = "register.aliases";
+  const status = dataTag(input, "status", path);
+  if (status === "not-recorded") {
+    record(input, ["status"], path);
+    return Object.freeze({ status });
+  }
+  requireValue(status === "declared", path, "unsupported alias state");
+  const obj = record(input, ["status", "rows"], path);
+  const rows = list(
+    obj.rows,
+    (item, p): RegisterRouteAlias => {
+      const state = dataTag(item, "status", p);
+      requireValue(
+        state === "resolved" || state === "ambiguous",
+        p,
+        "unsupported alias decision",
+      );
+      const r = record(
+        item,
+        [
+          "id",
+          "alias",
+          "provenance",
+          "status",
+          state === "resolved" ? "specimenId" : "candidates",
+        ],
+        p,
+      );
+      const common = {
+        id: text(r.id, p),
+        alias: routeSpelling(r.alias, p),
+        provenance: text(r.provenance, p),
+      };
+      const authored = (id: string) =>
+        owners.get(id)?.kind === "authored-specimen";
+      if (state === "resolved") {
+        const specimenId = text(r.specimenId, p);
+        requireValue(
+          authored(specimenId),
+          p,
+          "unknown or target-only specimen",
+        );
+        return Object.freeze({ ...common, status: state, specimenId });
+      }
+      const candidates = uniqueLinks(r.candidates, p);
+      requireValue(
+        candidates.length >= 2 && candidates.every(authored),
+        p,
+        "expected distinct authored candidates",
+      );
+      return Object.freeze({ ...common, status: state, candidates });
+    },
+    path + ".rows",
+  );
+  requireValue(rows.length > 0, path, "empty alias declaration");
+  return Object.freeze({ status, rows });
+}
+
+function registerAttachment(value: unknown, path: string): RegisterAttachment {
+  switch (dataTag(value, "schema", path)) {
+    case SPECIMEN_ROLE_SCHEMA:
+      return readSpecimenRoleBundle(value);
+    case TRAIT_EVIDENCE_SCHEMA:
+      return readTraitEvidenceLedger(value);
+    case CORRECTION_EVIDENCE_SCHEMA:
+      return readOrganCorrectionArchive(value);
+    default:
+      throw new TypeError(path + ": unsupported attachment format");
+  }
+}
+function attachmentRoles(item: RegisterAttachment): SpecimenRoleBundle {
+  if (item.schema === SPECIMEN_ROLE_SCHEMA) return item;
+  return item.schema === TRAIT_EVIDENCE_SCHEMA ? item.roles : item.ledger.roles;
+}
+function aliasRows(a: RegisterAliases): readonly RegisterRouteAlias[] {
+  return a.status === "declared" ? a.rows : [];
+}
+
+/** Check all namespaces together, independent of order. Source-local identifiers stay scoped. */
+function registerNamespaces(
+  register: IdentityRegister,
+  owners: ReadonlyMap<string, IdentityEnvelope>,
+) {
+  const seen = new Set<string>();
+  function reserve(key: string) {
+    requireValue(
+      !seen.has(key),
+      "register",
+      "duplicate ID, canonical slug or route alias: " + key,
+    );
+    seen.add(key);
+  }
+  function reserveRows(rows: readonly { readonly id: string }[]) {
+    for (const r of rows) reserve(r.id);
+  }
+  for (const e of register.records) {
+    reserve(ownerId(e));
+    if (e.kind === "authored-specimen") {
+      reserve(routeSpelling(e.history.specimen.slug, "register.slug"));
+      for (const rows of [
+        e.history.assertions,
+        e.history.conflicts,
+        e.history.assets,
+        e.treatments,
+      ])
+        reserveRows(rows);
+    }
+  }
+  const formalRanks = new Map<string, FormalRank>();
+  for (const link of register.treatmentLinks) {
+    reserveRows(link.declarations);
+    const rank = link.declarations[0]?.rank;
+    if (rank?.status === "known")
+      formalRanks.set(linkKey(link.ownerId, link.treatmentId), rank.value);
+  }
+  for (const row of aliasRows(register.aliases)) {
+    reserve(row.id);
+    reserve(row.alias);
+  }
+  const attached = new Set<string>();
+  for (const item of register.attachments) {
+    const roles = attachmentRoles(item),
+      id = ownerId(roles.envelope);
+    requireValue(
+      !attached.has(id) && sameRoleData(owners.get(id), roles.envelope),
+      "register.attachments",
+      "unknown, changed or multiply attached envelope",
+    );
+    attached.add(id);
+    // A botanical designation is not authority to populate a missing rank.
+    // Compare explicit assertions only for the same owner and treatment.
+    for (const designation of roles.designations) {
+      if (designation.kind !== "botanical-variety") continue;
+      const rank = formalRanks.get(linkKey(id, designation.treatment));
+      requireValue(
+        rank === undefined || rank === designation.rank,
+        "register.attachments",
+        "botanical variety contradicts its declared treatment rank",
+      );
+    }
+    // assetDetails references the same historical IDs; it does not mint new ones.
+    for (const rows of [
+      roles.references,
+      roles.designations,
+      roles.variants,
+      roles.observedIndividuals,
+    ])
+      reserveRows(rows);
+    if (item.schema !== SPECIMEN_ROLE_SCHEMA) {
+      const ledger = item.schema === TRAIT_EVIDENCE_SCHEMA ? item : item.ledger;
+      reserveRows(ledger.claims);
+      reserveRows(ledger.references);
+    }
+    if (item.schema === CORRECTION_EVIDENCE_SCHEMA) {
+      reserveRows(item.sources);
+      reserveRows(item.corrections);
+    }
+  }
+}
+
+/** Read this exact aggregate version only. Evidence remains a detached, typed sidecar. */
+export function readIdentityRegister(input: unknown): IdentityRegister {
+  const r = record(
+    input,
+    ["schema", "records", "treatmentLinks", "aliases", "attachments"],
+    "register",
+  );
+  requireValue(
+    r.schema === IDENTITY_REGISTER_SCHEMA,
+    "register.schema",
+    "unsupported register version",
+  );
+  const records = list(r.records, readIdentityEnvelope, "register.records");
+  requireValue(
+    records.length > 0,
+    "register.records",
+    "at least one v1 envelope required",
+  );
+  const owners = new Map(records.map((e) => [ownerId(e), e]));
+  requireValue(
+    owners.size === records.length,
+    "register.records",
+    "duplicate owner ID",
+  );
+  const register: IdentityRegister = Object.freeze({
+    schema: IDENTITY_REGISTER_SCHEMA,
+    records,
+    treatmentLinks: registerLinks(records, r.treatmentLinks),
+    aliases: routeDecisions(r.aliases, owners),
+    attachments: list(
+      r.attachments,
+      registerAttachment,
+      "register.attachments",
+    ),
+  });
+  registerNamespaces(register, owners);
+  return register;
+}
+
+/** Explicit N-1 bridge for one persisted envelope or a dense batch; never an unversioned snapshot. */
+export function migrateIdentityEnvelopeV1(input: unknown): IdentityRegister {
+  const records = Array.isArray(input)
+    ? list(input, readIdentityEnvelope, "migration.records")
+    : [readIdentityEnvelope(input)];
+  return readIdentityRegister({
+    schema: IDENTITY_REGISTER_SCHEMA,
+    records,
+    treatmentLinks: legacyTreatments(records).map((row) => row.link),
+    aliases: { status: "not-recorded" },
+    attachments: [],
+  });
+}
+
+/** Exact local slug/alias lookup. No normalization, redirects, synonym expansion or tie-breaking. */
+export function lookupIdentityRoute(
+  input: unknown,
+  route: unknown,
+): IdentityRouteResult {
+  const r = readIdentityRegister(input);
+  const name = text(route, "route");
+  for (const e of r.records)
+    if (e.kind === "authored-specimen" && e.history.specimen.slug === name)
+      return Object.freeze({
+        status: "canonical",
+        specimenId: e.history.specimen.id,
+      });
+  const alias = aliasRows(r.aliases).find((a) => a.alias === name);
+  if (!alias) return Object.freeze({ status: "not-found" });
+  return alias.status === "ambiguous"
+    ? Object.freeze({ status: "ambiguous", candidates: alias.candidates })
+    : Object.freeze({ status: "resolved", specimenId: alias.specimenId });
+}
+
+/** A valid current snapshot alone does not prove that a previous one was retained. */
+export function validateIdentityRegisterTransition(
+  previous: unknown,
+  current: unknown,
+): IdentityRegister {
+  const before = readIdentityRegister(previous),
+    after = readIdentityRegister(current);
+  const owners = new Map(after.records.map((e) => [ownerId(e), e]));
+  for (const e of before.records) {
+    const next = owners.get(ownerId(e));
+    requireValue(
+      next && next.kind === e.kind,
+      "register.transition",
+      "missing or retyped identity",
+    );
+    if (sameRoleData(e, next)) continue;
+    requireValue(
+      e.kind === "authored-specimen",
+      "register.transition",
+      "target was rewritten",
+    );
+    validateIdentityEnvelopeTransition(e, next);
+  }
+  const links = new Map(
+    after.treatmentLinks.map((l) => [linkKey(l.ownerId, l.treatmentId), l]),
+  );
+  for (const l of before.treatmentLinks) {
+    const next = links.get(linkKey(l.ownerId, l.treatmentId));
+    // The envelope validators retain the linked source and assertion. The legacy baseline is fixed.
+    requireValue(
+      next &&
+        (!l.declarations.length ||
+          sameRoleData(l.declarations, next.declarations)),
+      "register.transition",
+      "historical classification removed or changed",
+    );
+  }
+  const routes = new Map(aliasRows(after.aliases).map((row) => [row.id, row]));
+  for (const row of aliasRows(before.aliases))
+    requireValue(
+      sameRoleData(row, routes.get(row.id)),
+      "register.transition",
+      "historical route decision removed or changed",
+    );
+  const children = new Map(
+    after.attachments.map((item) => [
+      ownerId(attachmentRoles(item).envelope),
+      item,
+    ]),
+  );
+  for (const item of before.attachments) {
+    const next = children.get(ownerId(attachmentRoles(item).envelope));
+    requireValue(
+      next && next.schema === item.schema,
+      "register.transition",
+      "attachment lost or changed format",
+    );
+    if (sameRoleData(item, next)) continue;
+    switch (item.schema) {
+      case SPECIMEN_ROLE_SCHEMA:
+        validateSpecimenRoleTransition(item, next);
+        break;
+      case TRAIT_EVIDENCE_SCHEMA:
+        validateTraitEvidenceTransition(item, next);
+        break;
+      case CORRECTION_EVIDENCE_SCHEMA:
+        validateOrganCorrectionTransition(item, next);
+        break;
+    }
+  }
+  return after;
+}
+
+// JSON.stringify alone changes a valid legacy role value of -0 to +0. Only walk validated plain data.
+function persistedValue(value: unknown): string {
+  if (Object.is(value, -0)) return "-0";
+  if (Array.isArray(value))
+    return "[" + value.map(persistedValue).join(",") + "]";
+  if (value !== null && typeof value === "object")
+    return (
+      "{" +
+      Object.entries(value)
+        .map(([k, v]) => JSON.stringify(k) + ":" + persistedValue(v))
+        .join(",") +
+      "}"
+    );
+  return JSON.stringify(value);
+}
+
+/** Stable JSON text in reader field order, preserving declared row order and signed zeros. */
+export function serializeIdentityRegister(input: unknown): string {
+  return persistedValue(readIdentityRegister(input));
+}

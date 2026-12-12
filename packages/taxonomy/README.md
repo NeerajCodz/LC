@@ -388,3 +388,72 @@ Keep pinned input bytes unchanged (including LF endings). See the
 and [provenance](../../tests/evidence/tickets/TAX-001/organ-corrections/provenance.json).
 No workspace registration, production evaluator, general recovery service,
 approval, public grant or TAX-001 closure is implied.
+
+## Private identity register: exact v1 to v2 bridge
+
+The [four persisted envelopes](tests/fixtures/source-qualified-records.json)
+are the previous version for this **fixture** migration. They use
+`lc-taxonomy-identity-envelope/1`. The original unversioned history API
+in the draft is not that format and is never guessed to be v1. No production
+database, taxonomy inventory or application route is migrated.
+
+1. Pass one v1 envelope or a nonempty, dense array to
+   `migrateIdentityEnvelopeV1`. For the fixture, select
+   `examples.map(example => example.envelope)`, not the surrounding report.
+   The new `lc-taxonomy-identity-register/2` retains the v1 records, their
+   histories and spellings. Every existing treatment has an exact owner,
+   source and provenance link. Only a target has null treatment/assertion
+   IDs. Missing classifications remain explicitly unrecorded. Missing route
+   decisions are not aliases inferred from taxonomic synonyms.
+2. Add separately cited classifications, aliases or typed evidence only by
+   supplying a new register to `validateIdentityRegisterTransition` with its
+   predecessor. Existing treatment links retain their unclassified baseline;
+   they can acquire one declaration, not a succession of silent overwrites.
+   Further source decisions need new treatments. This bridge recognizes
+   pinned inventory releases, separately cited reviews and synthetic releases.
+   Other dispositions stay unclassified. A known rank requires the literal
+   matching formal value and a source, provenance and locus. Unknown rank
+   requires a reason. Unmapped rank retains its literal. Readers check
+   correspondence, **not** whether the source actually makes that claim.
+3. Stable local row IDs, canonical specimen slugs and alias spellings must
+   not collide in the register. Source identifiers stay scoped to their
+   authority and edition. `lookupIdentityRoute` compares exact, case-sensitive
+   single-segment spellings. It distinguishes canonical slugs, resolved
+   aliases, ambiguity without a winner, and misses. Only authored IDs can be
+   targets. A target-only concept cannot be promoted in place. No URL
+   decoding, router redirects, tie-breaking, repointing or implicit renames.
+4. Each optional attachment is one typed role bundle, trait ledger or
+   correction archive with the **identical** authored envelope. Attach the
+   outermost layer only. Existing attachments keep their schema and use
+   their own revision validators. A botanical variety and a known formal
+   rank on the **same specimen and treatment** must agree. A missing, unknown
+   or unmapped rank is never filled from a designation. Separate treatments
+   may retain conflicting ranks without choosing a winner. Cultivars and
+   observed individuals do not dictate the formal rank.
+   `readIdentityRegister` validates an exact
+   v2 snapshot, not continuity with a previous one.
+5. Persist with `serializeIdentityRegister` and read with
+   `readIdentityRegister(JSON.parse(text))`. The encoder fixes key order but
+   retains array order. Plain `JSON.stringify` alone loses a valid signed
+   zero in older role data; this encoder preserves it. Neutral correction
+   declarations still reject negative zero. Inputs are plain parsed data,
+   not live objects, and duplicate JSON object keys cannot be detected after
+   parsing.
+
+The [supplement](tests/fixtures/identity-register.json) leaves Rose and Lily
+unresolved. Both Tuberose treatments remain in conflict, without a known
+rank. October 13, 2026 is a dossier review date, not a POWO release. All
+positive rank, route and nested evidence examples are synthetic.
+
+```sh
+node --test packages/taxonomy/tests/identity-register.test.mjs
+npm --prefix packages/taxonomy run build
+LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/identity-register.test.mjs
+```
+
+See the [schema](../../tests/evidence/tickets/TAX-001/identity-register/identity-schema-check.json),
+[checks](../../tests/evidence/tickets/TAX-001/identity-register/contract-test-results.json)
+and [source comparison](../../tests/evidence/tickets/TAX-001/identity-register/provenance-review.json).
+These are scoped records, not the ticket-level acceptance reports. No
+workspace registration, biological adjudication, permission grant, public
+package or whole-issue acceptance is implied.

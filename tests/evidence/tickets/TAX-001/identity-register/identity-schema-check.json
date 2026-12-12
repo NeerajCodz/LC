@@ -1,0 +1,13 @@
+{
+  "scope": "TAX-001 AC1/AC5 register fixture only; not the ticket-level acceptance report.",
+  "input": "lc-taxonomy-identity-envelope/1",
+  "output": "lc-taxonomy-identity-register/2",
+  "inputSelection": "Four examples[].envelope entries in the exact prior fixture. Not the draft’s unversioned history API or an operational store.",
+  "agreement": "Reject a known non-variety rank only for an attached botanical variety on the exact owner and treatment. No inference or arbitration across authorities.",
+  "migration": "Explicit read only. Preserve all v1 records and exact source links; initial backbone legacy-unclassified, rank, edition and aliases not-recorded, attachments empty. No automatic taxon, rank, alias, ID or authorization.",
+  "treatments": "Exactly one owner/treatment/assertion link per treatment; target-only links have null treatment and assertion IDs. Original source triple and provenance must match. One optional declaration; distinguish pinned inventory release, separately reported review and synthetic release. Unmapped rank preserves its literal.",
+  "namespace": "Local stable row IDs, authored specimen slugs and explicit route spellings are unique in this register. Exact case-sensitive, no alias normalization, no winner for an ambiguous route, at least two distinct authored candidates. Source-specific IDs are not route targets.",
+  "continuity": "Revalidate retained envelope and attachment history through existing APIs. No record removal, target promotion, reclassification of prior declarations, alias repointing, silent tie resolution or attachment downgrade.",
+  "persistence": "Deterministic JSON for the normalized field order and the original row order. Preserve legacy role -0; reject -0 in AC4 neutral declarations.",
+  "limits": "Schema-level continuity only. No global registry, external source verification, legal grant, production migration, workspace integration, new runtime or acceptance decision."
+}

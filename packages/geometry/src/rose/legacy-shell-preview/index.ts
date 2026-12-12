@@ -1,7 +1,8 @@
 /**
- * Isolated GEO-001 shell-kernel preview, derived from LC 6c3604f (MIT).
+ * Isolated GEO-001 shell-kernel preview, derived from LC 6c3604f.
  * Six authored source profiles, NOT a Rose graph, evaluator, plant or 42 placements.
  * Coordinates retain unknown legacy units. No renderer/DOM or accepted core-ID binding.
+ * DEC-004 (#59): Frozen-source inbound rights are unresolved; release on hold.
  */
 export type LegacyRoseShellQuality =
   "overview" | "low" | "medium" | "high" | "ultra";

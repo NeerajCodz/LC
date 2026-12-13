@@ -8,6 +8,8 @@ Living Colors is an ever-growing collection whose mission is to bring every flow
 - [Botanical references](botanical-references.md): the collection's source overview, anatomical decisions and authored simplifications.
 - [Global flower inventory](FLOWERS.md): generated target inventory and coverage information. Search specific names rather than reading the whole file. An inventory entry does not establish implementation or scientific validation.
 
+- [Capture protocol](capture/protocol.md): rights-checked field dictionary and blank evidence record (CAP-001); no specimens captured or released.
+
 ## Flower documentation
 
 | Directory                | Purpose                                                                                                                                                   |

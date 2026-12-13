@@ -1,0 +1,15 @@
+{
+  "ticket": "CAP-001 #28",
+  "baseCommit": "b7577531c9dc0f55f91bed28803308c50b015464",
+  "record": "docs/capture/record-template.json",
+  "status": "illustrative schema coverage only; no capture, rights or scientific approval",
+  "acceptanceCriteria": {
+    "AC1": ["permissions.access", "permissions.photography", "permissions.measurement", "permissions.collection", "permissions.retention", "permissions.attribution", "permissions.distribution"],
+    "AC2": ["specimen", "acquisition.scale", "acquisition.camera", "acquisition.lighting", "acquisition.polarization", "acquisition.colorChart", "acquisition.rawImageIds", "acquisition.processingLineage", "acquisition.macro", "acquisition.stereo", "acquisition.structuredLight", "acquisition.microscopy"],
+    "AC3": ["scenes[neutral-diffuse]", "scenes[front-directional]", "scenes[side-directional]", "scenes[grazing-raking]", "scenes[backlight]", "scenes[outdoor-sun-sky]", "scenes[overcast]", "scenes[low-key]", "scenes[dry]", "scenes[wet]", "scenes[animation-fixed]"],
+    "AC4": ["board.comparison", "board.views"],
+    "AC5": ["claims[].provenance", "claims[].evidenceGrade", "claims[].value", "claims[].applicability", "claims[].evidence"],
+    "AC6": ["rubric.axes[].capabilityLevel", "rubric.axes[].evidenceGrade", "rubric.axes[].criticalFailure", "rubric.proposedPass"]
+  },
+  "verification": "Node structural tests and manual review required; full evidence/rights acceptance outside this ticket"
+}

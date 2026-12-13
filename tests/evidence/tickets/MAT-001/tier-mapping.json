@@ -1,0 +1,554 @@
+{
+  "schemaVersion": "lc.tissue/1",
+  "implementationState": "contract-only; no renderer adapter, texture producer, or export installed",
+  "tiers": {
+    "cycles": "Blender Cycles material contract",
+    "realtime": "LC Three.js WebGL2 custom tissue adapter (proposed)",
+    "gltfCore": "glTF 2.0 core metallic-roughness only; no optional extensions assumed"
+  },
+  "externalToTissue": [
+    "lighting",
+    "exposure",
+    "toneMapping",
+    "camera",
+    "viewerTheme"
+  ],
+  "fieldMappings": {
+    "pigment.baseRGB": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "linear RGB base-color input",
+        "requires": [
+          "region mask or vertex color"
+        ],
+        "limitation": "RGB proxy, not a measured spectrum",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "representable",
+        "representation": "linear RGB diffuse input",
+        "requires": [
+          "region mask or vertex color"
+        ],
+        "limitation": "proposed adapter, not implemented",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "approximate",
+        "representation": "baseColorFactor or baseColorTexture",
+        "requires": [
+          "separate region texture or primitives"
+        ],
+        "limitation": "RGB PBR base color is not spectral",
+        "fallback": ""
+      }
+    },
+    "pigment.variationAmplitude": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "authored organ-UV color variation",
+        "requires": [
+          "seeded local UV map"
+        ],
+        "limitation": "requires MAT-002 map producer",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "representable",
+        "representation": "authored organ-UV color variation",
+        "requires": [
+          "seeded local UV map"
+        ],
+        "limitation": "requires MAT-002 map producer",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "approximate",
+        "representation": "baked baseColorTexture",
+        "requires": [
+          "MAT-002 baked map"
+        ],
+        "limitation": "no procedural seed in glTF core",
+        "fallback": "omit only with explicit variation loss"
+      }
+    },
+    "pigment.variationFrequency": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "organ-UV map scale",
+        "requires": [
+          "seeded local UV map"
+        ],
+        "limitation": "not a world-space or camera effect",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "representable",
+        "representation": "organ-UV map scale",
+        "requires": [
+          "seeded local UV map"
+        ],
+        "limitation": "not a world-space or camera effect",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "approximate",
+        "representation": "baked baseColorTexture",
+        "requires": [
+          "MAT-002 baked map"
+        ],
+        "limitation": "frequency not reconstructible from glTF core",
+        "fallback": "omit only with explicit variation loss"
+      }
+    },
+    "absorption.coefficientRGB": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "volume absorption approximation",
+        "requires": [
+          "closed thickness/path geometry"
+        ],
+        "limitation": "Beer-Lambert absorption only for stated homogeneous path; scattering and reflectance separate",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "approximate",
+        "representation": "custom thickness-weighted diffuse transmission",
+        "requires": [
+          "thickness map",
+          "custom shader"
+        ],
+        "limitation": "not equivalent to volume transport",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "unsupported",
+        "representation": "none in glTF core",
+        "requires": [],
+        "limitation": "core PBR cannot encode per-tissue absorption coefficient",
+        "fallback": "retain opaque base color; no physical-absorption claim"
+      }
+    },
+    "scattering.coefficientRGB": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "volume scattering input",
+        "requires": [
+          "closed thickness/path geometry"
+        ],
+        "limitation": "separate from transmission and specular",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "approximate",
+        "representation": "custom subsurface response",
+        "requires": [
+          "thickness map",
+          "custom shader"
+        ],
+        "limitation": "not measured transport",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "unsupported",
+        "representation": "none in glTF core",
+        "requires": [],
+        "limitation": "no scattering coefficient or SSS in core",
+        "fallback": "opaque base color; declare lost SSS"
+      }
+    },
+    "scattering.anisotropy": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "volume phase anisotropy",
+        "requires": [
+          "volume scattering setup"
+        ],
+        "limitation": "not surface roughness",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "approximate",
+        "representation": "custom directional scattering",
+        "requires": [
+          "custom shader"
+        ],
+        "limitation": "planned approximation only",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "unsupported",
+        "representation": "none in glTF core",
+        "requires": [],
+        "limitation": "no scattering phase function in core",
+        "fallback": "omit and declare directional-scattering loss"
+      }
+    },
+    "thickness.meters": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "physical path-length input",
+        "requires": [
+          "closed mesh or thickness attribute"
+        ],
+        "limitation": "unknown thickness cannot be replaced by shader gain",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "representable",
+        "representation": "thickness map in metres",
+        "requires": [
+          "geometry or map",
+          "custom shader"
+        ],
+        "limitation": "proposed adapter",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "unsupported",
+        "representation": "none in glTF core",
+        "requires": [],
+        "limitation": "core glTF lacks physical tissue-thickness slot; optional volume extensions are not assumed",
+        "fallback": "opaque material; retain thickness only as separate metadata"
+      }
+    },
+    "surface.ior": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "surface IOR input",
+        "requires": [
+          "surface material"
+        ],
+        "limitation": "reflectance separate from absorption",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "representable",
+        "representation": "Fresnel IOR input",
+        "requires": [
+          "custom shader"
+        ],
+        "limitation": "proposed adapter",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "unsupported",
+        "representation": "core dielectric IOR fixed by core model",
+        "requires": [],
+        "limitation": "KHR_materials_ior optional and not assumed",
+        "fallback": "use core dielectric default; declare IOR loss"
+      }
+    },
+    "roughness.perceptual": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "surface roughness input",
+        "requires": [
+          "surface material"
+        ],
+        "limitation": "",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "representable",
+        "representation": "surface roughness input",
+        "requires": [
+          "PBR shader"
+        ],
+        "limitation": "",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "representable",
+        "representation": "metallicRoughnessTexture green channel or roughnessFactor",
+        "requires": [
+          "PBR material"
+        ],
+        "limitation": "",
+        "fallback": ""
+      }
+    },
+    "cuticle.coverage": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "separate wax/coat layer coverage",
+        "requires": [
+          "layer mask"
+        ],
+        "limitation": "not emission or glass",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "approximate",
+        "representation": "custom coated-surface layer",
+        "requires": [
+          "coat mask",
+          "custom shader"
+        ],
+        "limitation": "proposed adapter",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "unsupported",
+        "representation": "no clearcoat in glTF core",
+        "requires": [],
+        "limitation": "KHR_materials_clearcoat optional and not assumed",
+        "fallback": "retain base roughness; declare cuticle-layer loss"
+      }
+    },
+    "cuticle.roughness": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "coat-layer roughness",
+        "requires": [
+          "coat layer"
+        ],
+        "limitation": "distinct from substrate roughness",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "approximate",
+        "representation": "coat-lobe roughness",
+        "requires": [
+          "custom shader"
+        ],
+        "limitation": "proposed adapter",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "unsupported",
+        "representation": "no separate coat roughness in glTF core",
+        "requires": [],
+        "limitation": "KHR_materials_clearcoat optional and not assumed",
+        "fallback": "retain substrate roughness"
+      }
+    },
+    "microNormals.strength": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "tangent-space normal input",
+        "requires": [
+          "normal map",
+          "tangent basis"
+        ],
+        "limitation": "map production owned by MAT-002",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "representable",
+        "representation": "tangent-space normal input",
+        "requires": [
+          "normal map",
+          "tangent basis"
+        ],
+        "limitation": "map production owned by MAT-002",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "approximate",
+        "representation": "normalTexture scale",
+        "requires": [
+          "normal map",
+          "tangent basis"
+        ],
+        "limitation": "normal strength approximates relief, not actual geometry",
+        "fallback": ""
+      }
+    },
+    "veins.reliefMeters": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "vein displacement or bump",
+        "requires": [
+          "vein map or geometry"
+        ],
+        "limitation": "bump does not create silhouette",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "approximate",
+        "representation": "vein normal or bump response",
+        "requires": [
+          "vein map or geometry"
+        ],
+        "limitation": "no silhouette when normal-only",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "approximate",
+        "representation": "normalTexture or explicit mesh relief",
+        "requires": [
+          "vein normal map or geometry"
+        ],
+        "limitation": "no numeric relief-metre property in glTF core",
+        "fallback": ""
+      }
+    },
+    "sides.upperRGB": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "front-facing tissue color",
+        "requires": [
+          "side-aware material or split mesh"
+        ],
+        "limitation": "independent upper/lower only if specified",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "representable",
+        "representation": "front-facing tissue color",
+        "requires": [
+          "side-aware shader or split mesh"
+        ],
+        "limitation": "proposed adapter",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "unsupported",
+        "representation": "single glTF core material has no independent front/back base color",
+        "requires": [],
+        "limitation": "doubleSided does not encode two colors",
+        "fallback": "split oriented geometry into two primitives/materials"
+      }
+    },
+    "sides.lowerRGB": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "back-facing tissue color",
+        "requires": [
+          "side-aware material or split mesh"
+        ],
+        "limitation": "independent upper/lower only if specified",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "representable",
+        "representation": "back-facing tissue color",
+        "requires": [
+          "side-aware shader or split mesh"
+        ],
+        "limitation": "proposed adapter",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "unsupported",
+        "representation": "single glTF core material has no independent front/back base color",
+        "requires": [],
+        "limitation": "doubleSided does not encode two colors",
+        "fallback": "split oriented geometry into two primitives/materials"
+      }
+    },
+    "hydrationAge.hydrationFraction": {
+      "cycles": {
+        "capability": "approximate",
+        "representation": "authored state modulation",
+        "requires": [
+          "authored state map"
+        ],
+        "limitation": "not measured water content or physiology",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "approximate",
+        "representation": "authored state modulation",
+        "requires": [
+          "authored state map"
+        ],
+        "limitation": "no physiological simulation",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "unsupported",
+        "representation": "no semantic hydration slot in glTF core",
+        "requires": [],
+        "limitation": "baked appearance is one state, not reversible hydration",
+        "fallback": "export labelled state-specific texture if authored"
+      }
+    },
+    "hydrationAge.ageFraction": {
+      "cycles": {
+        "capability": "approximate",
+        "representation": "authored state modulation",
+        "requires": [
+          "authored state map"
+        ],
+        "limitation": "not biological age inference",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "approximate",
+        "representation": "authored state modulation",
+        "requires": [
+          "authored state map"
+        ],
+        "limitation": "no lifecycle model",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "unsupported",
+        "representation": "no semantic age slot in glTF core",
+        "requires": [],
+        "limitation": "baked appearance is one labelled state",
+        "fallback": "export labelled state-specific texture if authored"
+      }
+    },
+    "pollen.coverage": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "surface mask or explicit pollen organ",
+        "requires": [
+          "mask or geometry"
+        ],
+        "limitation": "pollen color belongs to pollen role",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "representable",
+        "representation": "coverage mask or explicit pollen organ",
+        "requires": [
+          "mask or geometry"
+        ],
+        "limitation": "proposed adapter",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "approximate",
+        "representation": "separate pollen geometry or baked region mask",
+        "requires": [
+          "geometry or authored map"
+        ],
+        "limitation": "coverage numeric not preserved in core",
+        "fallback": ""
+      }
+    },
+    "trichomes.density": {
+      "cycles": {
+        "capability": "representable",
+        "representation": "hair/geometry distribution",
+        "requires": [
+          "authored distribution or geometry"
+        ],
+        "limitation": "count density not evidence without source",
+        "fallback": ""
+      },
+      "realtime": {
+        "capability": "approximate",
+        "representation": "instanced trichome geometry",
+        "requires": [
+          "authored distribution or geometry"
+        ],
+        "limitation": "proposed adapter",
+        "fallback": ""
+      },
+      "gltfCore": {
+        "capability": "approximate",
+        "representation": "explicit hair mesh geometry",
+        "requires": [
+          "geometry"
+        ],
+        "limitation": "density numeric not preserved in core",
+        "fallback": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "status": "draft-preview-not-acceptance",
+  "base": "f25e73cdada35d0ab07df4b7457a590feceb7b10",
+  "reviewedOracleRevision": "1a0eb4d75e31cfe26774cef90f5c807ec8dcce96",
+  "checkedAt": "2026-12-09T23:06:57.597048+00:00",
+  "node": "v24.22.3",
+  "typescript": "7.0.2",
+  "prettier": "3.9.6",
+  "scoped": {
+    "command": "node --test packages/math/test/*.test.mjs",
+    "tests": 38,
+    "passed": 38,
+    "failed": 0,
+    "typecheck": "tsc -p packages/math/tsconfig.json: pass (cached repository compiler)",
+    "lint": "eslint --config <cached-repository>/eslint.config.mjs packages/math: exit 0; React-version-detection warning (React absent)",
+    "format": "prettier --check packages/math: pass",
+    "syntax": "node --check packages/math/src/index.mts: pass",
+    "tdd": "27 original behavior controls failed against identity-return stub before implementation"
+  },
+  "rootAttempts": {
+    "npm test": "blocked: tsx not found",
+    "npm run lint": "blocked: eslint not found",
+    "npm run typecheck": "blocked: tsc not found"
+  },
+  "notRun": [
+    "full repository suite",
+    "production core/SDK import",
+    "app integration",
+    "browser/GPU",
+    "production build",
+    "visual/specimen validation"
+  ],
+  "limitations": [
+    "Private synthetic source preview only; no stable ABI, publication, namespace reservation or root-workspace edits",
+    "General basis/unit adapters, binary schemas, RNG and hierarchy are not implemented",
+    "M0 and #52/#53 remain pending; #54 acceptance not assessed"
+  ],
+  "sha256": {
+    "packages/math/README.md": "970aceb1ec9af02dfe1a5fd2396c5627d53ccca501f8c01c06fca1be333d1d5f",
+    "packages/math/package.json": "4aa438a413562b82fdd4bac8726d26734b287c56caed541b7a73fda5306094f2",
+    "packages/math/src/index.mts": "587f25a7272a7a71bc48740c977ed8ad256fc230013e0e622ce55d1151044888",
+    "packages/math/test/consumer.test.mjs": "a033c4236846ca4ae48c4d4f1d31d3ffb4e85e2e819a1b98d7610c4e3c663437",
+    "packages/math/test/coordinates.test.mjs": "28bb2846682109bef9949f1efafe38ed04615b915e86574fced765a68290c9ac",
+    "packages/math/tsconfig.json": "c7d03acac844c120df26f0649d35b8b4edd3d39b7782458964d2ae3631423568"
+  },
+  "initialImplementationRevision": "396e101620ed565078d1e6cefe084d1739bde329",
+  "reviewCorrection": {
+    "review": 6270831748,
+    "comment": 4864985729,
+    "parentRevision": "2ac6334c8cd27ed6e12fdaae3d0bb5f1bac2f1ab",
+    "before": "30/33 coordinate tests pass; exact-singular and scaled-singular controls wrongly accepted; cancellation-domain diagnostic control failed",
+    "after": "38/38 scoped tests pass including isolated source import and renderer-negative control",
+    "implementation": "Outward-rounded interval sign check for exact-input determinant; reject zero-containing or nonfinite intervals and cofactor-sign disagreement",
+    "retainedDomain": "Rounded-cofactor absolute determinant threshold >= 1e-12 unchanged; uniformly scaled well-conditioned positive controls include 1e-4 and 5e102",
+    "controls": "BigInt exact singularity, power-of-two scales/reflections, 128 independent row-dependent integer fixtures, nearby nonsingular integer fixture, conservative exact-nonzero cancellation rejection, signed zero/subnormals, mixed scales",
+    "sharedOracleHazard": "#591 original evaluator shares cancellation weakness; that separately owned draft was not changed",
+    "rootSuite": "not rerun for this correction; previously recorded clean-checkout dependency blockers remain",
+    "revisionBinding": "Correction parent above and exact file SHA-256 below; resulting commit is identified in the PR review reply"
+  }
+}

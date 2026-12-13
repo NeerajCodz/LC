@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Private LC V2 synthetic math preview; no stable ABI or publication",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

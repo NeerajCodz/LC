@@ -10,6 +10,7 @@ on:
       - "pnpm-workspace.yaml"
       - "tsconfig*.json"
       - "packages/core/**"
+      - "packages/math/**"
       - "examples/workspace-consumer/**"
       - "scripts/v2-boundaries/**"
       - "scripts/v2-workspace/**"
@@ -35,5 +36,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run v2:typecheck
       - run: pnpm run v2:test
+      - run: pnpm exec tsc -p packages/math/tsconfig.json
+      - run: node --test packages/math/test/*.test.mjs
       - run: pnpm run v2:boundaries
-      - run: node --test scripts/v2-boundaries/tests/*.test.mts
+      - run: node --test --test-concurrency=1 scripts/v2-boundaries/tests/*.test.mts

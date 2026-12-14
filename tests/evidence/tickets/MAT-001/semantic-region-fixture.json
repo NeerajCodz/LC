@@ -1,0 +1,1881 @@
+{
+  "schemaVersion": "lc.tissue/1",
+  "purpose": "synthetic fixture: authored RGB proxies and roughness only; no sampled, calibrated, or biological optical data",
+  "records": [
+    {
+      "id": "petal-root-upper",
+      "organId": "synthetic-petal-01",
+      "role": "petal",
+      "region": "root",
+      "side": "upper",
+      "seed": 2401,
+      "coordinateFrame": "anatomical-organ-uv",
+      "sampleUV": [
+        0.5,
+        0.08
+      ],
+      "fields": {
+        "pigment.baseRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.49,
+            0.07,
+            0.08
+          ]
+        },
+        "pigment.variationAmplitude": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.025
+        },
+        "pigment.variationFrequency": {
+          "state": "known",
+          "unit": "cycles/organ-uv",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 6
+        },
+        "absorption.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.anisotropy": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "thickness.meters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "surface.ior": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "roughness.perceptual": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.61
+        },
+        "cuticle.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "cuticle.roughness": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "microNormals.strength": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "veins.reliefMeters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "sides.upperRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.49,
+            0.07,
+            0.08
+          ]
+        },
+        "sides.lowerRGB": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.hydrationFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.ageFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pollen.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "trichomes.density": {
+          "state": "unknown",
+          "unit": "count/m2",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        }
+      }
+    },
+    {
+      "id": "petal-body-upper",
+      "organId": "synthetic-petal-01",
+      "role": "petal",
+      "region": "body",
+      "side": "upper",
+      "seed": 2401,
+      "coordinateFrame": "anatomical-organ-uv",
+      "sampleUV": [
+        0.5,
+        0.5
+      ],
+      "fields": {
+        "pigment.baseRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.67,
+            0.12,
+            0.16
+          ]
+        },
+        "pigment.variationAmplitude": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.025
+        },
+        "pigment.variationFrequency": {
+          "state": "known",
+          "unit": "cycles/organ-uv",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 6
+        },
+        "absorption.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.anisotropy": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "thickness.meters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "surface.ior": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "roughness.perceptual": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.61
+        },
+        "cuticle.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "cuticle.roughness": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "microNormals.strength": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "veins.reliefMeters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "sides.upperRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.67,
+            0.12,
+            0.16
+          ]
+        },
+        "sides.lowerRGB": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.hydrationFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.ageFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pollen.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "trichomes.density": {
+          "state": "unknown",
+          "unit": "count/m2",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        }
+      }
+    },
+    {
+      "id": "petal-tip-upper",
+      "organId": "synthetic-petal-01",
+      "role": "petal",
+      "region": "tip",
+      "side": "upper",
+      "seed": 2401,
+      "coordinateFrame": "anatomical-organ-uv",
+      "sampleUV": [
+        0.5,
+        0.92
+      ],
+      "fields": {
+        "pigment.baseRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.76,
+            0.2,
+            0.23
+          ]
+        },
+        "pigment.variationAmplitude": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.025
+        },
+        "pigment.variationFrequency": {
+          "state": "known",
+          "unit": "cycles/organ-uv",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 6
+        },
+        "absorption.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.anisotropy": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "thickness.meters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "surface.ior": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "roughness.perceptual": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.61
+        },
+        "cuticle.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "cuticle.roughness": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "microNormals.strength": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "veins.reliefMeters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "sides.upperRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.76,
+            0.2,
+            0.23
+          ]
+        },
+        "sides.lowerRGB": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.hydrationFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.ageFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pollen.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "trichomes.density": {
+          "state": "unknown",
+          "unit": "count/m2",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        }
+      }
+    },
+    {
+      "id": "petal-basal-mark-upper",
+      "organId": "synthetic-petal-01",
+      "role": "petal",
+      "region": "basal-mark",
+      "side": "upper",
+      "seed": 2401,
+      "coordinateFrame": "anatomical-organ-uv",
+      "sampleUV": [
+        0.5,
+        0.17
+      ],
+      "fields": {
+        "pigment.baseRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.32,
+            0.06,
+            0.16
+          ]
+        },
+        "pigment.variationAmplitude": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.025
+        },
+        "pigment.variationFrequency": {
+          "state": "known",
+          "unit": "cycles/organ-uv",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 6
+        },
+        "absorption.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.anisotropy": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "thickness.meters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "surface.ior": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "roughness.perceptual": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.61
+        },
+        "cuticle.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "cuticle.roughness": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "microNormals.strength": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "veins.reliefMeters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "sides.upperRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.32,
+            0.06,
+            0.16
+          ]
+        },
+        "sides.lowerRGB": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.hydrationFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.ageFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pollen.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "trichomes.density": {
+          "state": "unknown",
+          "unit": "count/m2",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        }
+      }
+    },
+    {
+      "id": "petal-vein-upper",
+      "organId": "synthetic-petal-01",
+      "role": "petal",
+      "region": "vein",
+      "side": "upper",
+      "seed": 2401,
+      "coordinateFrame": "anatomical-organ-uv",
+      "sampleUV": [
+        0.28,
+        0.6
+      ],
+      "fields": {
+        "pigment.baseRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.59,
+            0.1,
+            0.17
+          ]
+        },
+        "pigment.variationAmplitude": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.025
+        },
+        "pigment.variationFrequency": {
+          "state": "known",
+          "unit": "cycles/organ-uv",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 6
+        },
+        "absorption.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.anisotropy": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "thickness.meters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "surface.ior": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "roughness.perceptual": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.61
+        },
+        "cuticle.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "cuticle.roughness": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "microNormals.strength": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "veins.reliefMeters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "sides.upperRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.59,
+            0.1,
+            0.17
+          ]
+        },
+        "sides.lowerRGB": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.hydrationFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.ageFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pollen.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "trichomes.density": {
+          "state": "unknown",
+          "unit": "count/m2",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        }
+      }
+    },
+    {
+      "id": "petal-nectar-guide-upper",
+      "organId": "synthetic-petal-01",
+      "role": "petal",
+      "region": "nectar-guide",
+      "side": "upper",
+      "seed": 2401,
+      "coordinateFrame": "anatomical-organ-uv",
+      "sampleUV": [
+        0.72,
+        0.32
+      ],
+      "fields": {
+        "pigment.baseRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.82,
+            0.53,
+            0.12
+          ]
+        },
+        "pigment.variationAmplitude": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.025
+        },
+        "pigment.variationFrequency": {
+          "state": "known",
+          "unit": "cycles/organ-uv",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 6
+        },
+        "absorption.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.anisotropy": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "thickness.meters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "surface.ior": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "roughness.perceptual": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.61
+        },
+        "cuticle.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "cuticle.roughness": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "microNormals.strength": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "veins.reliefMeters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "sides.upperRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.82,
+            0.53,
+            0.12
+          ]
+        },
+        "sides.lowerRGB": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.hydrationFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.ageFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pollen.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "trichomes.density": {
+          "state": "unknown",
+          "unit": "count/m2",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        }
+      }
+    },
+    {
+      "id": "petal-body-lower",
+      "organId": "synthetic-petal-01",
+      "role": "petal",
+      "region": "body",
+      "side": "lower",
+      "seed": 2401,
+      "coordinateFrame": "anatomical-organ-uv",
+      "sampleUV": [
+        0.5,
+        0.5
+      ],
+      "fields": {
+        "pigment.baseRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.45,
+            0.11,
+            0.15
+          ]
+        },
+        "pigment.variationAmplitude": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.025
+        },
+        "pigment.variationFrequency": {
+          "state": "known",
+          "unit": "cycles/organ-uv",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 6
+        },
+        "absorption.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.anisotropy": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "thickness.meters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "surface.ior": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "roughness.perceptual": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.61
+        },
+        "cuticle.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "cuticle.roughness": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "microNormals.strength": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "veins.reliefMeters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "sides.upperRGB": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "sides.lowerRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.45,
+            0.11,
+            0.15
+          ]
+        },
+        "hydrationAge.hydrationFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.ageFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pollen.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "trichomes.density": {
+          "state": "unknown",
+          "unit": "count/m2",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        }
+      }
+    },
+    {
+      "id": "petaloid-sepal-upper",
+      "organId": "synthetic-sepal-01",
+      "role": "petaloid-sepal",
+      "region": "body",
+      "side": "upper",
+      "seed": 2408,
+      "coordinateFrame": "anatomical-organ-uv",
+      "sampleUV": [
+        0.5,
+        0.5
+      ],
+      "fields": {
+        "pigment.baseRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.52,
+            0.25,
+            0.42
+          ]
+        },
+        "pigment.variationAmplitude": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pigment.variationFrequency": {
+          "state": "unknown",
+          "unit": "cycles/organ-uv",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "absorption.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.anisotropy": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "thickness.meters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "surface.ior": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "roughness.perceptual": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.61
+        },
+        "cuticle.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "cuticle.roughness": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "microNormals.strength": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "veins.reliefMeters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "sides.upperRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.52,
+            0.25,
+            0.42
+          ]
+        },
+        "sides.lowerRGB": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.hydrationFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.ageFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pollen.coverage": {
+          "state": "not-applicable",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "Field does not apply to this anatomical role."
+        },
+        "trichomes.density": {
+          "state": "unknown",
+          "unit": "count/m2",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        }
+      }
+    },
+    {
+      "id": "calyx-upper",
+      "organId": "synthetic-calyx-01",
+      "role": "calyx",
+      "region": "body",
+      "side": "upper",
+      "seed": 2409,
+      "coordinateFrame": "anatomical-organ-uv",
+      "sampleUV": [
+        0.5,
+        0.5
+      ],
+      "fields": {
+        "pigment.baseRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.08,
+            0.23,
+            0.07
+          ]
+        },
+        "pigment.variationAmplitude": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pigment.variationFrequency": {
+          "state": "unknown",
+          "unit": "cycles/organ-uv",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "absorption.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.anisotropy": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "thickness.meters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "surface.ior": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "roughness.perceptual": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.72
+        },
+        "cuticle.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "cuticle.roughness": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "microNormals.strength": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "veins.reliefMeters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "sides.upperRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.08,
+            0.23,
+            0.07
+          ]
+        },
+        "sides.lowerRGB": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.hydrationFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.ageFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pollen.coverage": {
+          "state": "not-applicable",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "Field does not apply to this anatomical role."
+        },
+        "trichomes.density": {
+          "state": "unknown",
+          "unit": "count/m2",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        }
+      }
+    },
+    {
+      "id": "stigma-none",
+      "organId": "synthetic-stigma-01",
+      "role": "stigma",
+      "region": "surface",
+      "side": "none",
+      "seed": 2410,
+      "coordinateFrame": "anatomical-organ-uv",
+      "sampleUV": [
+        0.5,
+        0.5
+      ],
+      "fields": {
+        "pigment.baseRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.34,
+            0.15,
+            0.08
+          ]
+        },
+        "pigment.variationAmplitude": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pigment.variationFrequency": {
+          "state": "unknown",
+          "unit": "cycles/organ-uv",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "absorption.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.anisotropy": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "thickness.meters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "surface.ior": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "roughness.perceptual": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.72
+        },
+        "cuticle.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "cuticle.roughness": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "microNormals.strength": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "veins.reliefMeters": {
+          "state": "not-applicable",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "Field does not apply to this anatomical role."
+        },
+        "sides.upperRGB": {
+          "state": "not-applicable",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "Field does not apply to this anatomical role."
+        },
+        "sides.lowerRGB": {
+          "state": "not-applicable",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "Field does not apply to this anatomical role."
+        },
+        "hydrationAge.hydrationFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.ageFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pollen.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "trichomes.density": {
+          "state": "not-applicable",
+          "unit": "count/m2",
+          "encoding": "scalar",
+          "reason": "Field does not apply to this anatomical role."
+        }
+      }
+    },
+    {
+      "id": "pollen-none",
+      "organId": "synthetic-pollen-01",
+      "role": "pollen",
+      "region": "surface",
+      "side": "none",
+      "seed": 2411,
+      "coordinateFrame": "anatomical-organ-uv",
+      "sampleUV": [
+        0.5,
+        0.5
+      ],
+      "fields": {
+        "pigment.baseRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.71,
+            0.38,
+            0.05
+          ]
+        },
+        "pigment.variationAmplitude": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pigment.variationFrequency": {
+          "state": "unknown",
+          "unit": "cycles/organ-uv",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "absorption.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.anisotropy": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "thickness.meters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "surface.ior": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "roughness.perceptual": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.72
+        },
+        "cuticle.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "cuticle.roughness": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "microNormals.strength": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "veins.reliefMeters": {
+          "state": "not-applicable",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "Field does not apply to this anatomical role."
+        },
+        "sides.upperRGB": {
+          "state": "not-applicable",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "Field does not apply to this anatomical role."
+        },
+        "sides.lowerRGB": {
+          "state": "not-applicable",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "Field does not apply to this anatomical role."
+        },
+        "hydrationAge.hydrationFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.ageFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pollen.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "trichomes.density": {
+          "state": "not-applicable",
+          "unit": "count/m2",
+          "encoding": "scalar",
+          "reason": "Field does not apply to this anatomical role."
+        }
+      }
+    },
+    {
+      "id": "leaf-upper",
+      "organId": "synthetic-leaf-01",
+      "role": "leaf",
+      "region": "body",
+      "side": "upper",
+      "seed": 2412,
+      "coordinateFrame": "anatomical-organ-uv",
+      "sampleUV": [
+        0.5,
+        0.5
+      ],
+      "fields": {
+        "pigment.baseRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.07,
+            0.25,
+            0.05
+          ]
+        },
+        "pigment.variationAmplitude": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pigment.variationFrequency": {
+          "state": "unknown",
+          "unit": "cycles/organ-uv",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "absorption.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.anisotropy": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "thickness.meters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "surface.ior": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "roughness.perceptual": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.72
+        },
+        "cuticle.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "cuticle.roughness": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "microNormals.strength": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "veins.reliefMeters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "sides.upperRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.07,
+            0.25,
+            0.05
+          ]
+        },
+        "sides.lowerRGB": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.hydrationFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.ageFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pollen.coverage": {
+          "state": "not-applicable",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "Field does not apply to this anatomical role."
+        },
+        "trichomes.density": {
+          "state": "unknown",
+          "unit": "count/m2",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        }
+      }
+    },
+    {
+      "id": "leaf-lower",
+      "organId": "synthetic-leaf-01",
+      "role": "leaf",
+      "region": "body",
+      "side": "lower",
+      "seed": 2413,
+      "coordinateFrame": "anatomical-organ-uv",
+      "sampleUV": [
+        0.5,
+        0.5
+      ],
+      "fields": {
+        "pigment.baseRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.13,
+            0.3,
+            0.09
+          ]
+        },
+        "pigment.variationAmplitude": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pigment.variationFrequency": {
+          "state": "unknown",
+          "unit": "cycles/organ-uv",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "absorption.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.coefficientRGB": {
+          "state": "unknown",
+          "unit": "1/m",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "scattering.anisotropy": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "thickness.meters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "surface.ior": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "roughness.perceptual": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "scalar",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": 0.72
+        },
+        "cuticle.coverage": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "cuticle.roughness": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "microNormals.strength": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "veins.reliefMeters": {
+          "state": "unknown",
+          "unit": "m",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "sides.upperRGB": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "sides.lowerRGB": {
+          "state": "known",
+          "unit": "1",
+          "encoding": "linear-sRGB-D65",
+          "evidence": "authored",
+          "source": "synthetic-fixture:MAT-001",
+          "value": [
+            0.13,
+            0.3,
+            0.09
+          ]
+        },
+        "hydrationAge.hydrationFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "hydrationAge.ageFraction": {
+          "state": "unknown",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        },
+        "pollen.coverage": {
+          "state": "not-applicable",
+          "unit": "1",
+          "encoding": "scalar",
+          "reason": "Field does not apply to this anatomical role."
+        },
+        "trichomes.density": {
+          "state": "unknown",
+          "unit": "count/m2",
+          "encoding": "scalar",
+          "reason": "No tissue-specific evidence in this synthetic contract fixture."
+        }
+      }
+    }
+  ]
+}

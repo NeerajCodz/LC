@@ -1,0 +1,22 @@
+{
+  "recipe": "lc.tissue.cpu/1",
+  "surface": "petal-upper",
+  "seed": 1234,
+  "width": 31,
+  "height": 53,
+  "intent": "preview",
+  "extentMeters": [0.012, 0.023],
+  "featureMeters": 0.001,
+  "srgb": true,
+  "probes": {
+    "normalTS": [0, 0.6, 0.8],
+    "displacementMeters": -0.0000125,
+    "thicknessMeters": 0.000095,
+    "opacity": 0.93,
+    "transmission": 0.125,
+    "metallic": 0,
+    "sheen": 0.18,
+    "coat": 0.08,
+    "ao": 0.81
+  }
+}

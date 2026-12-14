@@ -1,0 +1,24 @@
+{
+  "identity": "lc.v1.tissue-fallback/1",
+  "source": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "path": "lib/gpu/tissue-fallback.ts",
+  "gitBlob": "0ca35b64c3e70555a53aa3ddab0944e9a0900505",
+  "hashOffset": 93,
+  "sample": "(i + 0.5) / size",
+  "storage": "linear RGBA8 noise (8x8, 11x18, 340x340, opaque), rows +v",
+  "comparison": "exact SHA-256 of existing bytes; not a GPU comparison or a V2 pigment oracle",
+  "sha256BySize": {
+    "1": "81fe10062827056683a6255fb7f1c130e91e7c909e1154347b1b849cb6d4314e",
+    "2": "ac6d9a95f0fb4672673740b7c9d40c4bf040d5f9a9b6d9b6dc4afa0ff80c33ae",
+    "3": "db4d93967a543300aced71fbca94ea3582efdab57fac69a0b1d62b8d67b6df7a",
+    "5": "525b4d990a6e81f18e06f7bd91fc24fd16a6d7d047d43e75daee7192e7031447",
+    "7": "d4b970ccb3a6d878b862038f4f7ed129809a4084beae2ba11844b5554c90255b",
+    "32": "74495d29bbe08b9cd76f48ebbceaa12ae2d821e5734701ec31eea22246298269",
+    "64": "06ba4614c6039d98fabeb5989c6f5517126bf6cb3bc459d0209425626620a45f",
+    "127": "e48826e26793e03597ed04d5a2081c8f1ce79cb7ef6d994a4fe0a47f54cd9ab6",
+    "256": "c829dee025aa5ab1cbe083313e764c4cbbf970271198a18feed4ae087b2b20fa",
+    "511": "be9c5bd79d6d3085078770fe92b3e5210706ff386549de40453ae0a87771e881",
+    "512": "e3a6d302ef57d31fe398e449063d565a483b99757272974d9833f50dd8e4c1d9",
+    "1024": "09771994bf339a598a969df69c2d255370db7b5c7ef0ee1d3b0c544ec8eda96d"
+  }
+}

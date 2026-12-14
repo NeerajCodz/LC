@@ -18,7 +18,7 @@ const mapping = load('tier-mapping');
 const petal = fixture.records.find((record: { id: string }) => record.id === 'petal-body-upper');
 
 type MutableRecord = { fields: Record<string, Record<string, unknown>>; [key: string]: unknown };
-function rejected(mutator: (record: MutableRecord) => void, message?: RegExp) {
+function rejected(mutator: (record: MutableRecord) => void, message: RegExp) {
   const record = copy(petal);
   mutator(record);
   assert.throws(() => validateTissueRecord(record, schema), message);

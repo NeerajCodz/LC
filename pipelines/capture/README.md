@@ -1,6 +1,6 @@
 # CAP-003: private reference partition preview
 
-This offline tool seals declared development and held-out reference membership before fitting, then checks a declared fitting-input ledger against a separately pinned seal. It is metadata-only: no file access, media processing, network calls, downloads, package distribution, or access decisions. It does not complete [CAP-003 #30](https://github.com/NeerajCodz/LC/issues/30). The [CAP-001 protocol](../../docs/capture/protocol.md) still governs the separately reviewed records and rights.
+This offline tool seals declared development and held-out reference membership before fitting, then checks a declared fitting-input ledger against a separately pinned seal. An optional check hashes only byte views supplied by a trusted observer. Neither mode opens files, decodes media, makes network calls, distributes packages, or grants access. It does not complete [CAP-003 #30](https://github.com/NeerajCodz/LC/issues/30). The [CAP-001 protocol](../../docs/capture/protocol.md) still governs the separately reviewed records and rights.
 
 ## Run the synthetic checks
 
@@ -8,7 +8,7 @@ This offline tool seals declared development and held-out reference membership b
 node --test pipelines/capture/reference-partition.test.mjs tests/evidence/tickets/CAP-001/check.test.mjs
 ```
 
-The two module exports accept plain parsed JSON data. They do not change the inputs. Invalid input returns `{ ok: false, errors: [{ path, code }, ...] }` with fixed codes and schema paths, not arbitrary keys, source IDs or values. This is a preview schema, not a public SDK or permanent API.
+The seal and declared-digest verifier accept plain parsed JSON. The optional byte verifier accepts plain data with byte views. They do not change the inputs. Invalid input returns `{ ok: false, errors: [{ path, code }, ...] }` with fixed codes and schema paths, not arbitrary keys, source IDs or values. This is a preview schema, not a public SDK or permanent API.
 
 ## Make a private seal
 
@@ -44,3 +44,25 @@ On success, `sealed.payload` gives the exact entries, candidate ID arrays `devel
 Give `verifyFittingInputs(sealed, expectedDigest, ledger)` the parsed reviewer-only envelope `{ payload, digest }`, the digest the reviewer independently pinned before fitting, and a ledger with exactly `fittingStartedAt` and `inputContentSha256s`. The time must have the same UTC format and be strictly after the declared freeze; the digest array must be nonempty and duplicate-free. It may be a subset of the known development content digests. Passing the envelope's own digest as the independent pin defeats the check.
 
 Verification rebuilds the canonical receipt, including omissions and fixed flags, before comparing the attached and independently pinned digests. A not-ready receipt, edited membership, held-out, withheld, or unlisted input is rejected. A success means only `ledger-matches-declared-plan`. Keep the full receipt with the reviewer, not the fitting worker. A caller must independently bind the exact metadata to lawful custody, retain the external pin and evidence, restrict actual access, and observe fitting reads. No timestamp authority, clock attestation, hidden-access detection, proof of the supplied ancestry, calibration, scientific review, rights grant, or release is provided here. Actual capture conditions, protected holdout custody, measured comparisons and the full review board are still separate work.
+
+## Bind observed input bytes (opt-in)
+
+Use `verifyFittingByteInputs(sealed, expectedDigest, ledger)` with exactly
+`fittingStartedAt` and a plain `inputBytes` array from a trusted fitting
+observer. Use `Buffer` or `Uint8Array` views over fixed, non-shared,
+non-detached backing buffers. Each SHA-256 covers only the view's byte range,
+not bytes outside it. Digests are computed synchronously, without copying the
+byte payloads or accepting declared hashes. The canonical seal, independent pin
+and freeze time must pass before any supplied bytes are hashed. The same
+nonempty membership and duplicate rules apply.
+
+To bound synchronous preview work, submit at most 256 views, each at most
+16 MiB, with at most 64 MiB across all views. Repeated and overlapping ranges
+count each time they are supplied. A limit violation rejects the whole ledger
+before hashing any view. These execution limits do not qualify material or
+change the capture protocol.
+
+A success means only `supplied-bytes-match-declared-plan`; it does not prove
+that the observer saw every input, bind reads after this check, authorize
+access, or allow release. Keep held-out and withheld material out of the fitting
+worker. The return value contains no byte payloads, digests or source IDs.

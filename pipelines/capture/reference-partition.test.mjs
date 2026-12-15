@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
+import { createHash, Hash } from "node:crypto";
 import { test } from "node:test";
 
-import {
-  freezeReferencePartition,
-  verifyFittingInputs,
-} from "./reference-partition.mjs";
+import * as partition from "./reference-partition.mjs";
+
+const { freezeReferencePartition, verifyFittingInputs } = partition;
 
 const version = "lc-capture-partition-preview/1";
 const frozenAt = "2026-02-03T04:05:06.789Z";
@@ -960,4 +959,303 @@ test("independently reconstructs membership, order, review-required and release-
       "NONCANONICAL_RECEIPT",
     );
   }
+});
+
+// Fabricated bytes only; the independent seal remains a separate input.
+const inputBytes = (tag) => Buffer.from("CAP-003 synthetic unit test: " + tag);
+const byteLedger = (...inputs) => ({
+  fittingStartedAt: later,
+  inputBytes: inputs,
+});
+const verifiedBytes = {
+  ok: true,
+  result: "supplied-bytes-match-declared-plan",
+  requiresIndependentReview: true,
+  releaseAllowed: false,
+};
+
+function verifyBytes(
+  value,
+  { receipt = accepted().sealed, pin = receipt.digest } = {},
+) {
+  return partition.verifyFittingByteInputs(receipt, pin, value);
+}
+
+test("binds admitted bytes, not a stale digest declared after a one-bit change", () => {
+  const { sealed } = accepted();
+  const input = inputBytes("dev content");
+  const changed = Buffer.from(input);
+  changed[0] ^= 1;
+  assert.notEqual(digest(changed), digest(input));
+  assert.equal(
+    verifyFittingInputs(sealed, sealed.digest, ledger(digest(input))).ok,
+    true,
+    "the metadata-only entry still checks only its declared digest",
+  );
+  rejected(
+    verifyBytes(byteLedger(changed)),
+    "$.ledger.inputBytes[0]",
+    "UNKNOWN_INPUT",
+  );
+  assert.deepEqual(verifyBytes(byteLedger(input)), verifiedBytes);
+});
+
+test("hashes only the supplied offset view for Buffer and Uint8Array", () => {
+  const input = inputBytes("dev content");
+  const padded = Buffer.concat([
+    Buffer.from([0xf4]),
+    input,
+    Buffer.from([0x08]),
+  ]);
+  const subrange = padded.subarray(1, -1);
+  assert.deepEqual(verifyBytes(byteLedger(subrange)), verifiedBytes);
+  const view = new Uint8Array(
+    subrange.buffer,
+    subrange.byteOffset,
+    subrange.byteLength,
+  );
+  assert.deepEqual(verifyBytes(byteLedger(view)), verifiedBytes);
+  rejected(
+    verifyBytes(byteLedger(padded)),
+    "$.ledger.inputBytes[0]",
+    "UNKNOWN_INPUT",
+  );
+});
+
+test("uses intrinsic view fields without invoking caller-controlled properties", () => {
+  class ShadowedBytes extends Uint8Array {
+    get buffer() {
+      throw new Error("custom buffer getter");
+    }
+    get byteLength() {
+      throw new Error("custom byteLength getter");
+    }
+    get byteOffset() {
+      throw new Error("custom byteOffset getter");
+    }
+    [Symbol.iterator]() {
+      throw new Error("custom iterator");
+    }
+  }
+  assert.deepEqual(
+    verifyBytes(byteLedger(new ShadowedBytes(inputBytes("dev content")))),
+    verifiedBytes,
+  );
+});
+
+test("preserves independent seal and ordered membership checks for supplied bytes", () => {
+  for (const [tag, code] of [
+    ["held content", "HELD_OUT_INPUT"],
+    ["withheld content", "WITHHELD_INPUT"],
+    ["absent", "UNKNOWN_INPUT"],
+  ]) {
+    rejected(
+      verifyBytes(byteLedger(inputBytes(tag))),
+      "$.ledger.inputBytes[0]",
+      code,
+    );
+  }
+  const admitted = byteLedger(
+    inputBytes("dev content"),
+    inputBytes("dev content"),
+  );
+  rejected(verifyBytes(admitted), "$.ledger.inputBytes[1]", "DUPLICATE_DIGEST");
+  const input = byteLedger(inputBytes("dev content"));
+  rejected(
+    verifyBytes(input, { pin: synthetic("other seal") }),
+    "$.expectedDigest",
+    "PIN_MISMATCH",
+  );
+  rejected(
+    verifyBytes(input, { pin: "" }),
+    "$.expectedDigest",
+    "INVALID_DIGEST",
+  );
+  rejected(
+    verifyBytes({ ...input, fittingStartedAt: frozenAt }),
+    "$.ledger.fittingStartedAt",
+    "FITTING_NOT_AFTER_FREEZE",
+  );
+});
+
+test("byte-ledger validates shapes without leaking caller-supplied keys or running getters", () => {
+  const poison = () => {
+    throw new Error("caller getter");
+  };
+  rejected(
+    verifyBytes(
+      Object.defineProperty({}, "inputBytes", {
+        enumerable: true,
+        get: poison,
+      }),
+    ),
+    "$.ledger",
+    "INVALID_RECORD",
+  );
+  rejected(
+    verifyBytes({ ...byteLedger(), sourceIdentifier: "restricted fixture" }),
+    "$.ledger",
+    "UNEXPECTED_FIELD",
+  );
+  rejected(
+    verifyBytes({
+      fittingStartedAt: later,
+      inputContentSha256s: [synthetic("dev content")],
+    }),
+    "$.ledger",
+    "UNEXPECTED_FIELD",
+  );
+  const array = Object.defineProperty([], "0", {
+    enumerable: true,
+    get: poison,
+  });
+  rejected(
+    verifyBytes({ fittingStartedAt: later, inputBytes: array }),
+    "$.ledger.inputBytes",
+    "INVALID_ARRAY",
+  );
+  rejected(
+    verifyBytes({ fittingStartedAt: "tomorrow", inputBytes: [] }),
+    "$.ledger.fittingStartedAt",
+    "INVALID_TIMESTAMP",
+  );
+  rejected(verifyBytes(byteLedger()), "$.ledger.inputBytes", "EMPTY_LIST");
+});
+
+test("rejects non-byte, shared, resizable, detached and proxied views", () => {
+  const detached = new Uint8Array([13]);
+  structuredClone(detached.buffer, { transfer: [detached.buffer] });
+  const resizable = new ArrayBuffer(4, { maxByteLength: 8 });
+  const outOfBounds = new Uint8Array(resizable, 2, 2);
+  resizable.resize(1);
+  const invalid = [
+    "not bytes",
+    [1],
+    new ArrayBuffer(2),
+    new Uint8ClampedArray(2),
+    new Int8Array(2),
+    new DataView(new ArrayBuffer(2)),
+    new Uint8Array(new SharedArrayBuffer(2)),
+    new Uint8Array(resizable),
+    outOfBounds,
+    detached,
+    new Proxy(new Uint8Array(2), {
+      get() {
+        throw new Error("caller proxy");
+      },
+    }),
+  ];
+  for (const input of invalid) {
+    rejected(
+      verifyBytes(byteLedger(input)),
+      "$.ledger.inputBytes[0]",
+      "INVALID_BYTE_VIEW",
+    );
+  }
+});
+
+test("does not conflate an actual empty fixed-size view with a detached buffer", () => {
+  const fixture = plan();
+  const row = fixture.entries[2];
+  row.contentSha256 = digest(new Uint8Array(0));
+  row.review.contentSha256 = row.contentSha256;
+  const { sealed: receipt } = accepted(fixture);
+  assert.deepEqual(
+    verifyBytes(byteLedger(new Uint8Array(0)), { receipt }),
+    verifiedBytes,
+  );
+  const detached = new Uint8Array(0);
+  structuredClone(detached.buffer, { transfer: [detached.buffer] });
+  rejected(
+    verifyBytes(byteLedger(detached), { receipt }),
+    "$.ledger.inputBytes[0]",
+    "INVALID_BYTE_VIEW",
+  );
+});
+
+// Spy only on byte updates and give them a tiny stand-in; canonical JSON still
+// uses actual crypto. These tests must not hash large fabricated buffers.
+function watchByteHashUpdates(context) {
+  const sizes = [];
+  const update = Hash.prototype.update;
+  context.mock.method(Hash.prototype, "update", function (value, ...args) {
+    if (typeof value !== "string") {
+      sizes.push(value.byteLength);
+      return update.call(this, Uint8Array.of(sizes.length));
+    }
+    return update.call(this, value, ...args);
+  });
+  return sizes;
+}
+
+test("validates the pinned seal and freeze before any fitting byte hashes", (context) => {
+  const sizes = watchByteHashUpdates(context);
+  const input = byteLedger(inputBytes("dev content"));
+  rejected(
+    verifyBytes(input, { pin: synthetic("wrong seal") }),
+    "$.expectedDigest",
+    "PIN_MISMATCH",
+  );
+  rejected(
+    verifyBytes({ ...input, fittingStartedAt: frozenAt }),
+    "$.ledger.fittingStartedAt",
+    "FITTING_NOT_AFTER_FREEZE",
+  );
+  assert.deepEqual(sizes, []);
+});
+
+test("limits ledger count before examining byte entries", (context) => {
+  const sizes = watchByteHashUpdates(context);
+  const oversized = new Array(257);
+  Object.defineProperty(oversized, "0", {
+    enumerable: true,
+    get() {
+      throw new Error("entry inspected");
+    },
+  });
+  rejected(
+    verifyBytes({ fittingStartedAt: later, inputBytes: oversized }),
+    "$.ledger.inputBytes",
+    "BYTE_INPUT_COUNT_LIMIT",
+  );
+  assert.deepEqual(sizes, []);
+
+  const exact = Array.from({ length: 256 }, () => Uint8Array.of(1));
+  verifyBytes(byteLedger(...exact));
+  assert.deepEqual(sizes, Array(256).fill(1));
+});
+
+test("limits individual view size and measures the view, not the backing buffer", (context) => {
+  const sizes = watchByteHashUpdates(context);
+  const viewLimit = 16 * 1024 * 1024;
+  const bytes = new Uint8Array(viewLimit + 1);
+  rejected(
+    verifyBytes(byteLedger(Uint8Array.of(1), bytes)),
+    "$.ledger.inputBytes[1]",
+    "BYTE_VIEW_SIZE_LIMIT",
+  );
+  assert.deepEqual(sizes, []);
+
+  rejected(
+    verifyBytes(byteLedger(bytes.subarray(1))),
+    "$.ledger.inputBytes[0]",
+    "UNKNOWN_INPUT",
+  );
+  assert.deepEqual(sizes, [viewLimit]);
+});
+
+test("limits aggregate hash work even when byte views overlap", (context) => {
+  const sizes = watchByteHashUpdates(context);
+  const viewLimit = 16 * 1024 * 1024;
+  const repeated = new Uint8Array(viewLimit);
+  const exact = [repeated, repeated, repeated, repeated];
+  rejected(
+    verifyBytes(byteLedger(...exact, repeated.subarray(0, 1))),
+    "$.ledger.inputBytes[4]",
+    "BYTE_INPUT_TOTAL_LIMIT",
+  );
+  assert.deepEqual(sizes, []);
+
+  verifyBytes(byteLedger(...exact));
+  assert.deepEqual(sizes, Array(4).fill(viewLimit));
 });

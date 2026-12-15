@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { isProxy } from "node:util/types";
+import { isArrayBuffer, isProxy, isUint8Array } from "node:util/types";
 
 const VERSION = "lc-capture-partition-preview/1";
 const PLAN_KEYS = ["schemaVersion", "partitionId", "frozenAt", "entries"];
@@ -87,11 +87,17 @@ function plainRecord(value) {
   return Object.fromEntries(properties);
 }
 
+function isPlainArray(value) {
+  return (
+    !isProxy(value) &&
+    Array.isArray(value) &&
+    Object.getPrototypeOf(value) === Array.prototype
+  );
+}
+
 function plainArray(value) {
   if (
-    isProxy(value) ||
-    !Array.isArray(value) ||
-    Object.getPrototypeOf(value) !== Array.prototype ||
+    !isPlainArray(value) ||
     Reflect.ownKeys(value).length !== value.length + 1
   )
     return null;
@@ -477,9 +483,7 @@ function sameCanonical(expected, value) {
   );
 }
 
-/** Check a declared ledger against a digest pinned outside the fitting worker's receipt. */
-export function verifyFittingInputs(sealed, expectedDigest, ledger) {
-  const errors = [];
+function readFittingSeal(sealed, expectedDigest, errors) {
   requireValue(
     validDigest(expectedDigest),
     "$.expectedDigest",
@@ -502,36 +506,20 @@ export function verifyFittingInputs(sealed, expectedDigest, ledger) {
     if (supplied)
       exactFields(supplied, PAYLOAD_KEYS, "$.sealed.payload", errors);
   }
-  const declaration = readRecord(ledger, "$.ledger", errors);
-  let used = null;
-  if (
-    declaration &&
-    exactFields(
-      declaration,
-      ["fittingStartedAt", "inputContentSha256s"],
-      "$.ledger",
-      errors,
-    )
-  ) {
-    requireValue(
-      exactUtc(declaration.fittingStartedAt),
-      "$.ledger.fittingStartedAt",
-      "INVALID_TIMESTAMP",
-      errors,
-    );
-    used = digestList(
-      declaration.inputContentSha256s,
-      "$.ledger.inputContentSha256s",
-      errors,
-    );
-  }
-  if (errors.length !== 0) return fail(errors);
+  return { envelope, supplied };
+}
 
+function verifyFittingSeal(
+  { envelope, supplied },
+  expectedDigest,
+  fittingStartedAt,
+  errors,
+) {
   const payload = buildPayload(supplied, "$.sealed.payload", errors);
-  if (!payload) return fail(errors);
+  if (!payload) return null;
   if (!sameCanonical(payload, supplied)) {
     invalid(errors, "$.sealed.payload", "NONCANONICAL_RECEIPT");
-    return fail(errors);
+    return null;
   }
   const computed = sum(JSON.stringify(payload));
   if (envelope.digest !== computed)
@@ -540,13 +528,14 @@ export function verifyFittingInputs(sealed, expectedDigest, ledger) {
     invalid(errors, "$.expectedDigest", "PIN_MISMATCH");
   else if (payload.status !== "ready-for-independent-review")
     invalid(errors, "$.sealed.payload", "PARTITION_NOT_READY");
-  else if (
-    Date.parse(declaration.fittingStartedAt) <= Date.parse(payload.frozenAt)
-  ) {
+  else if (Date.parse(fittingStartedAt) <= Date.parse(payload.frozenAt)) {
     invalid(errors, "$.ledger.fittingStartedAt", "FITTING_NOT_AFTER_FREEZE");
   }
-  if (errors.length !== 0) return fail(errors);
+  if (errors.length !== 0) return null;
+  return payload;
+}
 
+function matchFittingDigests(payload, used, inputPath, errors) {
   const labels = new Map();
   const developmentIds = new Set(payload.development);
   const heldOutIds = new Set(payload.heldOut);
@@ -566,11 +555,170 @@ export function verifyFittingInputs(sealed, expectedDigest, ledger) {
     if (labels.get(hash) === null) return;
     invalid(
       errors,
-      "$.ledger.inputContentSha256s[" + i + "]",
+      inputPath + "[" + i + "]",
       labels.get(hash) ?? "UNKNOWN_INPUT",
     );
   });
+}
+
+/** Check a declared ledger against a digest pinned outside the fitting worker's receipt. */
+export function verifyFittingInputs(sealed, expectedDigest, ledger) {
+  const errors = [];
+  const seal = readFittingSeal(sealed, expectedDigest, errors);
+  const declaration = readRecord(ledger, "$.ledger", errors);
+  let used = null;
+  if (
+    declaration &&
+    exactFields(
+      declaration,
+      ["fittingStartedAt", "inputContentSha256s"],
+      "$.ledger",
+      errors,
+    )
+  ) {
+    requireValue(
+      exactUtc(declaration.fittingStartedAt),
+      "$.ledger.fittingStartedAt",
+      "INVALID_TIMESTAMP",
+      errors,
+    );
+    used = digestList(
+      declaration.inputContentSha256s,
+      DECLARED_DIGESTS,
+      errors,
+    );
+  }
+  if (errors.length !== 0) return fail(errors);
+
+  const payload = verifyFittingSeal(
+    seal,
+    expectedDigest,
+    declaration.fittingStartedAt,
+    errors,
+  );
+  if (!payload) return fail(errors);
+  matchFittingDigests(payload, used, DECLARED_DIGESTS, errors);
   return errors.length === 0
     ? { ok: true, result: "ledger-matches-declared-plan", ...REVIEW_REQUIRED }
+    : fail(errors);
+}
+
+const typedArrayPrototype = Object.getPrototypeOf(Uint8Array.prototype);
+const viewBuffer = Object.getOwnPropertyDescriptor(
+  typedArrayPrototype,
+  "buffer",
+).get;
+const viewOffset = Object.getOwnPropertyDescriptor(
+  typedArrayPrototype,
+  "byteOffset",
+).get;
+const viewLength = Object.getOwnPropertyDescriptor(
+  typedArrayPrototype,
+  "byteLength",
+).get;
+const bufferResizable = Object.getOwnPropertyDescriptor(
+  ArrayBuffer.prototype,
+  "resizable",
+)?.get;
+const INPUT_BYTES = "$.ledger.inputBytes";
+const DECLARED_DIGESTS = "$.ledger.inputContentSha256s";
+// Offline preview work bounds, not capture, publication or rights rules.
+const MAX_BYTE_INPUTS = 256;
+const MAX_VIEW_BYTES = 16 * 1024 * 1024;
+const MAX_TOTAL_BYTES = 64 * 1024 * 1024;
+
+function fixedByteView(input) {
+  if (!isUint8Array(input)) return null;
+  const buffer = viewBuffer.call(input);
+  // Only a fixed ordinary ArrayBuffer can be hashed here. Do not read a
+  // caller's view properties or copy its backing storage.
+  if (!isArrayBuffer(buffer) || bufferResizable?.call(buffer)) return null;
+  try {
+    return new Uint8Array(
+      buffer,
+      viewOffset.call(input),
+      viewLength.call(input),
+    );
+  } catch {
+    // Constructing a view on a detached buffer throws even for length zero.
+    return null;
+  }
+}
+
+/** Bind a trusted observer's supplied byte views, not the completeness of its observations. */
+export function verifyFittingByteInputs(sealed, expectedDigest, ledger) {
+  const errors = [];
+  const supplied = readRecord(ledger, "$.ledger", errors);
+  if (
+    !supplied ||
+    !exactFields(
+      supplied,
+      ["fittingStartedAt", "inputBytes"],
+      "$.ledger",
+      errors,
+    )
+  )
+    return fail(errors);
+  if (!exactUtc(supplied.fittingStartedAt)) {
+    invalid(errors, "$.ledger.fittingStartedAt", "INVALID_TIMESTAMP");
+    return fail(errors);
+  }
+
+  const seal = readFittingSeal(sealed, expectedDigest, errors);
+  if (errors.length !== 0) return fail(errors);
+  const payload = verifyFittingSeal(
+    seal,
+    expectedDigest,
+    supplied.fittingStartedAt,
+    errors,
+  );
+  if (!payload) return fail(errors);
+
+  const source = supplied.inputBytes;
+  if (isPlainArray(source) && source.length > MAX_BYTE_INPUTS) {
+    invalid(errors, INPUT_BYTES, "BYTE_INPUT_COUNT_LIMIT");
+    return fail(errors);
+  }
+  const inputs = plainArray(source);
+  if (inputs === null) {
+    invalid(errors, INPUT_BYTES, "INVALID_ARRAY");
+    return fail(errors);
+  }
+
+  const views = [];
+  let total = 0;
+  for (const [i, input] of inputs.entries()) {
+    const path = INPUT_BYTES + "[" + i + "]";
+    const view = fixedByteView(input);
+    if (view === null) {
+      invalid(errors, path, "INVALID_BYTE_VIEW");
+      return fail(errors);
+    }
+    const length = viewLength.call(view);
+    if (length > MAX_VIEW_BYTES) {
+      invalid(errors, path, "BYTE_VIEW_SIZE_LIMIT");
+      return fail(errors);
+    }
+    total += length; // Each view is hashed, even where supplied ranges overlap.
+    if (total > MAX_TOTAL_BYTES) {
+      invalid(errors, path, "BYTE_INPUT_TOTAL_LIMIT");
+      return fail(errors);
+    }
+    views.push(view);
+  }
+
+  const used = digestList(
+    views.map((view) => createHash("sha256").update(view).digest("hex")),
+    INPUT_BYTES,
+    errors,
+  );
+  if (errors.length !== 0) return fail(errors);
+  matchFittingDigests(payload, used, INPUT_BYTES, errors);
+  return errors.length === 0
+    ? {
+        ok: true,
+        result: "supplied-bytes-match-declared-plan",
+        ...REVIEW_REQUIRED,
+      }
     : fail(errors);
 }

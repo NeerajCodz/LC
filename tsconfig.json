@@ -30,6 +30,7 @@
     "scripts/v2-boundaries",
     "examples/workspace-consumer",
     "packages/core/dist",
+    "packages/taxonomy/dist",
     "tests/evidence/tickets/CORE-001/evaluation-contract"
   ]
 }

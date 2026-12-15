@@ -1,9 +1,20 @@
 {
+  "name": "@lc/taxonomy",
+  "version": "0.0.0-preview.1",
   "private": true,
   "type": "module",
+  "exports": {
+    "./preview/catalog": {
+      "types": "./dist/catalog.d.ts",
+      "import": "./dist/catalog.js"
+    }
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "node --test tests/*.test.mjs",
     "test:plan": "node --test tests/plan/*.test.mjs"
+  },
+  "devDependencies": {
+    "@typescript/native": "npm:typescript@7.0.2"
   }
 }

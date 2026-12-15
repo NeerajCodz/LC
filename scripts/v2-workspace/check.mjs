@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const paths = new Map([
   ["living-colors", "."],
   ["@lc/core", "packages/core"],
+  ["@lc/taxonomy", "packages/taxonomy"],
   ["@lc/workspace-consumer-fixture", "examples/workspace-consumer"],
 ]);
 const compiler = "npm:typescript@7.0.2";
@@ -17,11 +18,10 @@ function one(record, name, value) {
   return record && Object.keys(record).length === 1 && record[name] === value;
 }
 
-export function validateManifests(root, core, consumer) {
-  for (const [manifest, [name]] of [root, core, consumer].map((x, i) => [
-    x,
-    [...paths][i],
-  ])) {
+export function validateManifests(root, core, taxonomy, consumer) {
+  for (const [manifest, [name]] of [root, core, taxonomy, consumer].map(
+    (x, i) => [x, [...paths][i]],
+  )) {
     required(
       manifest.name === name && manifest.private === true,
       `invalid private workspace identity: ${name}`,
@@ -34,17 +34,27 @@ export function validateManifests(root, core, consumer) {
       `unexpected core runtime or peer dependency (${scope})`,
     );
     required(
+      Object.keys(taxonomy[scope] ?? {}).length === 0,
+      `unexpected taxonomy runtime or peer dependency (${scope})`,
+    );
+  }
+  for (const scope of [...scopes, "devDependencies"]) {
+    required(
       !Object.keys(root[scope] ?? {}).some((name) => name.startsWith("@lc/")),
       "V1 application must not depend on the workspace preview",
     );
   }
+  const consumerEdges = ["@lc/core", "@lc/taxonomy"];
   required(
-    one(consumer.dependencies, "@lc/core", "workspace:*") &&
+    Object.keys(consumer.dependencies ?? {}).length === consumerEdges.length &&
+      consumerEdges.every(
+        (name) => consumer.dependencies[name] === "workspace:*",
+      ) &&
       !Object.keys(consumer.optionalDependencies ?? {}).length &&
       !Object.keys(consumer.peerDependencies ?? {}).length,
     "unexpected consumer runtime edge or non-workspace resolution",
   );
-  for (const manifest of [core, consumer]) {
+  for (const manifest of [core, taxonomy, consumer]) {
     required(
       one(manifest.devDependencies, "@typescript/native", compiler),
       "preview must use only its pinned local compiler",
@@ -71,11 +81,29 @@ export function validateManifests(root, core, consumer) {
       ),
     "core must retain the exact preview exports and no implicit entrypoint",
   );
+  const taxonomyEntry = taxonomy.exports?.["./preview/catalog"];
+  required(
+    taxonomy.type === "module" &&
+      Object.keys(taxonomy.exports ?? {}).length === 1 &&
+      Object.keys(taxonomyEntry ?? {}).join(",") === "types,import" &&
+      taxonomyEntry.types === "./dist/catalog.d.ts" &&
+      taxonomyEntry.import === "./dist/catalog.js" &&
+      !["main", "module", "types", "imports", "publishConfig"].some((key) =>
+        Object.hasOwn(taxonomy, key),
+      ),
+    "taxonomy must retain its exact metadata preview export and no implicit entrypoint or publish configuration",
+  );
   return {
-    edges: [["@lc/workspace-consumer-fixture", "@lc/core"]],
-    exports: [...allowedExports.keys()].map(
-      (subpath) => "@lc/core" + subpath.slice(1),
-    ),
+    edges: consumerEdges.map((name) => [
+      "@lc/workspace-consumer-fixture",
+      name,
+    ]),
+    exports: [
+      ...[...allowedExports.keys()].map(
+        (subpath) => "@lc/core" + subpath.slice(1),
+      ),
+      "@lc/taxonomy/preview/catalog",
+    ],
   };
 }
 

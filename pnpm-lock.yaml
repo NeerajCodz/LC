@@ -87,12 +87,21 @@ importers:
       '@lc/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@lc/taxonomy':
+        specifier: workspace:*
+        version: link:../../packages/taxonomy
     devDependencies:
       '@typescript/native':
         specifier: npm:typescript@7.0.2
         version: typescript@7.0.2
 
   packages/core:
+    devDependencies:
+      '@typescript/native':
+        specifier: npm:typescript@7.0.2
+        version: typescript@7.0.2
+
+  packages/taxonomy:
     devDependencies:
       '@typescript/native':
         specifier: npm:typescript@7.0.2

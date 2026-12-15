@@ -5,8 +5,8 @@ package-local preview implements bounded identity-history and source-qualified
 record preparation for R1/R2/R5. CORE-001 #51, DEC-002 #57 and QA-M0 are
 completed. This narrow taxonomy increment still requires independent review;
 full #189 acceptance and production core/taxonomy integration are not claimed.
-This increment neither wires taxonomy into the workspace nor moves the legacy
-app, claims issue completion or publishes a package.
+This identity-history increment does not move the legacy app, expose a public
+package entry, or claim issue completion.
 
 ## What runs
 
@@ -67,10 +67,12 @@ console.log(first.revision, second.revision, second.specimen.slug); // 1 2 demo-
 JS
 ```
 
-The package manifest is private and intentionally has no npm name, scope,
-release version, publication configuration or root workspace wiring. `dist/` is
-an ignored local build output with JavaScript and declarations. Source imports
-in the Node CPU tests use the pinned Node 24 runtime's TypeScript stripping.
+The package is wired into the local pnpm workspace as private
+`@lc/taxonomy`. Only `@lc/taxonomy/preview/catalog` is exposed, for
+renderer-free authored metadata in the workspace consumer fixture. The
+identity and evidence modules below remain package-local. This is not an
+npm publication or public SDK export. `dist/` is an ignored build output
+with JavaScript and declarations. Source tests use Node 24.
 
 ## Pinned plan inputs, not approvals
 
@@ -78,6 +80,15 @@ in the Node CPU tests use the pinned Node 24 runtime's TypeScript stripping.
   `8e143fbc5531ed5df3953d2fdfc14bc9f54ef710`](https://github.com/NeerajCodz/LC/pull/586).
 - DEC-002 proposal [#578 at
   `735e106c0383d36c0fe98ae2ae90a6f6f2b0a922`](https://github.com/NeerajCodz/LC/pull/578).
+
+A depth-one checkout also needs both public evidence commits for the regular
+taxonomy suite. The workspace CPU workflow fetches only these two commits:
+
+```sh
+git fetch --no-tags --depth=1 origin \
+  6c3604f3b660f96d1cb708fa9261b44c0e8a78d5 \
+  8e143fbc5531ed5df3953d2fdfc14bc9f54ef710
+```
 
 The optional compatibility test consumes the original synthetic conflict-history
 JSON directly from its pinned Git object, rather than duplicating its fixture or

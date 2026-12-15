@@ -9,7 +9,8 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@lc/core": "workspace:*"
+    "@lc/core": "workspace:*",
+    "@lc/taxonomy": "workspace:*"
   },
   "devDependencies": {
     "@typescript/native": "npm:typescript@7.0.2"

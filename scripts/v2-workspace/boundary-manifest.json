@@ -13,10 +13,20 @@
       ]
     },
     {
+      "id": "taxonomy",
+      "role": "taxonomy",
+      "root": "packages/taxonomy",
+      "entries": ["src/catalog.ts"]
+    },
+    {
       "id": "workspace-consumer",
       "role": "cli",
       "root": "examples/workspace-consumer",
-      "entries": ["src/index.ts", "src/authored-proof.ts"]
+      "entries": [
+        "src/index.ts",
+        "src/authored-proof.ts",
+        "src/taxonomy-proof.ts"
+      ]
     }
   ],
   "compilerOptions": {

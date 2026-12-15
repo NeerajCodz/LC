@@ -308,11 +308,169 @@ test("one side's original content used as the other side's ancestor is detected 
     [2, 0],
   ]) {
     const input = plan();
+    const original = input.entries[ancestorSide];
+    original.rawSha256s = [original.contentSha256];
+    original.review = reviewFor(original, "original");
     const derivative = input.entries[derivativeSide];
-    derivative.rawSha256s.push(input.entries[ancestorSide].contentSha256);
+    derivative.rawSha256s.push(original.contentSha256);
     derivative.review = reviewFor(derivative, "review");
     rejected(freezeReferencePartition(input), "$.entries", "SHARED_ORIGINAL");
   }
+});
+
+for (const state of ["unknown", "restricted", "denied"]) {
+  for (const [directSide, disguisedSide] of [
+    [2, 0],
+    [0, 2],
+  ]) {
+    test(
+      state +
+        " intermediate cannot hide shared ancestry in the " +
+        plan().entries[disguisedSide].role +
+        " role",
+      () => {
+        for (const requestedRole of ["development", "held-out"]) {
+          const input = plan();
+          const direct = input.entries[directSide];
+          const disguised = input.entries[disguisedSide];
+          const intermediate = input.entries[1];
+          direct.rawSha256s = [direct.rawSha256s[0]];
+          direct.review = reviewFor(direct, "direct ancestor");
+          intermediate.role = requestedRole;
+          intermediate.review.state = state;
+          intermediate.rawSha256s = [...direct.rawSha256s];
+          disguised.rawSha256s = [intermediate.contentSha256];
+          disguised.review = reviewFor(disguised, "disguised");
+          const result = freezeReferencePartition(input);
+          assert.equal(
+            result.ok,
+            false,
+            "A withheld intermediate cannot be an admitted original",
+          );
+          rejected(
+            result,
+            "$.entries[" + disguisedSide + "].rawSha256s",
+            "NONTERMINAL_ORIGINAL",
+          );
+        }
+      },
+    );
+  }
+}
+
+test("an admitted source row can also be a known intermediate, including within the same role", () => {
+  const input = plan();
+  const derived = inputRow(
+    "ref-3",
+    "development",
+    0.25,
+    "same-role descendant",
+    ["dev content"],
+    true,
+  );
+  input.entries.push(derived);
+  const result = freezeReferencePartition(input);
+  assert.equal(result.ok, false);
+  rejected(result, "$.entries[3].rawSha256s", "NONTERMINAL_ORIGINAL");
+});
+
+test("reports each admitted row that reuses the same contradictory intermediate", () => {
+  const input = plan();
+  const intermediate = input.entries[1];
+  intermediate.rawSha256s = [synthetic("dev raw a")];
+  const held = input.entries[0];
+  held.rawSha256s = [intermediate.contentSha256];
+  held.review = reviewFor(held, "first descendant");
+  input.entries.push(
+    inputRow(
+      "ref-3",
+      "held-out",
+      0.25,
+      "second descendant",
+      ["withheld content"],
+      true,
+    ),
+  );
+  const result = freezeReferencePartition(input);
+  assert.equal(result.ok, false);
+  assert.deepEqual(result.errors, [
+    { path: "$.entries[0].rawSha256s", code: "NONTERMINAL_ORIGINAL" },
+    { path: "$.entries[3].rawSha256s", code: "NONTERMINAL_ORIGINAL" },
+  ]);
+});
+
+test("a claimed original cannot also cite other originals for its own bytes, even if withheld", () => {
+  const input = plan();
+  input.entries[1].rawSha256s.push(input.entries[1].contentSha256);
+  const result = freezeReferencePartition(input);
+  assert.equal(result.ok, false);
+  rejected(result, "$.entries[1].rawSha256s", "CONTRADICTORY_SELF_LINEAGE");
+});
+
+test("duplicate content cannot switch a known intermediate to a terminal declaration", () => {
+  const input = plan();
+  const falseTerminal = inputRow(
+    "ref-3",
+    "held-out",
+    null,
+    "withheld",
+    [],
+    false,
+  );
+  falseTerminal.rawSha256s = [falseTerminal.contentSha256];
+  input.entries.push(falseTerminal);
+  rejected(
+    freezeReferencePartition(input),
+    "$.entries[3].contentSha256",
+    "DUPLICATE_CONTENT",
+  );
+});
+
+test("a singleton self-original can be shared within a role without attesting external source hashes", () => {
+  const input = plan();
+  const terminal = input.entries[2];
+  terminal.rawSha256s = [terminal.contentSha256];
+  terminal.review = reviewFor(terminal, "terminal declaration");
+  const descendant = inputRow(
+    "ref-3",
+    "development",
+    null,
+    "terminal sibling",
+    ["dev content", "unlisted raw"],
+    true,
+  );
+  input.entries.push(descendant);
+  const {
+    sealed: { payload },
+  } = accepted(input);
+  assert.deepEqual(payload.development, ["ref-10", "ref-3"]);
+  assert.deepEqual(payload.heldOut, ["ref-2"]);
+  assert.deepEqual(
+    payload.entries[2].rawSha256s,
+    [terminal.contentSha256, synthetic("unlisted raw")].sort(),
+  );
+  assert.equal(payload.requiresIndependentReview, true);
+  assert.equal(payload.releaseAllowed, false);
+});
+
+test("an old receipt with unflattened lineage fails even when its declared digest matches the pin", () => {
+  const { sealed } = accepted();
+  const [dev, held, intermediate] = sealed.payload.entries;
+  intermediate.rawSha256s = [dev.rawSha256s[0]];
+  held.rawSha256s = [intermediate.contentSha256];
+  held.review.rawSha256s = [...held.rawSha256s];
+  sealed.digest = digest(JSON.stringify(sealed.payload));
+  const result = verifyFittingInputs(
+    sealed,
+    sealed.digest,
+    ledger(dev.contentSha256),
+  );
+  assert.equal(result.ok, false);
+  rejected(
+    result,
+    "$.sealed.payload.entries[1].rawSha256s",
+    "NONTERMINAL_ORIGINAL",
+  );
 });
 
 test("a role mismatch cannot imply a protected fitting grant", () => {

@@ -355,15 +355,42 @@ function buildPayload(input, path, errors) {
   if (errors.length !== 0) return null;
 
   const ids = new Set();
-  const content = new Set();
+  const rawByContent = new Map();
   entries.forEach((row, i) => {
     const at = path + ".entries[" + i + "]";
     if (ids.has(row.id)) invalid(errors, at + ".id", "DUPLICATE_ID");
     ids.add(row.id);
     if (row.contentSha256 !== null) {
-      if (content.has(row.contentSha256))
+      if (rawByContent.has(row.contentSha256))
         invalid(errors, at + ".contentSha256", "DUPLICATE_CONTENT");
-      content.add(row.contentSha256);
+      rawByContent.set(row.contentSha256, row.rawSha256s);
+      if (
+        row.rawSha256s?.length > 1 &&
+        row.rawSha256s.includes(row.contentSha256)
+      )
+        invalid(errors, at + ".rawSha256s", "CONTRADICTORY_SELF_LINEAGE");
+    }
+  });
+  if (errors.length !== 0) return null;
+
+  // Omitted rows still disprove a claim that their known derivative bytes are original.
+  // Do not expand or repair ancestry: the submitted flattened list is bound to the review.
+  entries.forEach((row, i) => {
+    if (omissionReasons(row).length !== 0) return;
+    if (
+      row.rawSha256s.some((hash) => {
+        const knownLineage = rawByContent.get(hash);
+        return (
+          knownLineage != null &&
+          (knownLineage.length !== 1 || knownLineage[0] !== hash)
+        );
+      })
+    ) {
+      invalid(
+        errors,
+        path + ".entries[" + i + "].rawSha256s",
+        "NONTERMINAL_ORIGINAL",
+      );
     }
   });
   if (errors.length !== 0) return null;

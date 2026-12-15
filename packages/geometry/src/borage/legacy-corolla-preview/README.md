@@ -1,7 +1,7 @@
 # Borage corolla: isolated renderer-free V2 preview
 
 Refs #76. **Draft extraction, not the completed neutral Borage evaluator.**
-QA-M1 (#148) and architecture/contract gates remain pending. Nothing here is
+The foundation tickets (#148, #53, #56) are closed. Nothing here is
 wired into the application or a package export; this is not a published SDK,
 whole-plant migration, specimen signoff, or a reason to change issue acceptance.
 
@@ -66,17 +66,33 @@ path is the independent test oracle, with no pose texture, pressure, or hinge.
 This establishes sampled local CPU morph equivalence, **not shader/GPU equality**
 and not the separately caged/detailed-physics rendering path.
 
+## Static head-local placement
+
+`evaluateBorageCymePreview(quality, bloom)` places those six surfaces once,
+under source cluster 1. `firstCorolla.surfaces` contains evaluated Float32
+positions and unit normals in **Borage head space**, not world space. The local
+preview above remains available separately, including its folded/open endpoints.
+
+The seven frames are the cyme origin (0), four mature and two young placements.
+`basis` holds the three scaled XYZ rotation columns; add `position` after
+multiplying. Rotation is in radians. Nod and delay are metadata, not simulated
+motion. The axis and six pedicels are ordered **control points and radii**, not
+meshes. Roots sample the authored curve at `axisT`, not its nine-point polyline.
+All stalks belong to cluster 0; each pedicel ends at its `tipClusterId` origin.
+IDs like `borage-preview/cluster/1` retain frozen source slots within this
+preview, not a public graph identity. Buffers and points belong to the caller.
+
 ## Deliberately absent
 
-Other mature flowers and young buds; cluster transforms and graph identity;
-cyme, pedicels, faucal scales, calyx, reproductive organs, stem, leaves, hairs;
+Surfaces for the other five placements, bracts, stalk meshes, world transforms,
+faucal scales, calyx, reproductive organs, stem, leaves, hairs;
 attachments, contact/cage metadata and simulation; pressure states; materials,
 optics, textures and GPU work; measured scale; exporting and engine adapters.
 The full issue's AC1–AC3 remain unmet. No species-wide parity is claimed.
 
 ## Source and verification
 
-The runtime consists only of `index.mts`, `samples.mts`, and `shell.mts`.
+The runtime consists of `index.mts`, `cyme.mts`, `samples.mts`, and `shell.mts`.
 The local `tsconfig.json` emits `.mjs` and declarations without DOM/Node or
 renderer types. No root configuration, dependencies, lockfile, or package
 manifests are changed.

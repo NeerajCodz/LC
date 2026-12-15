@@ -1,7 +1,7 @@
 # Borage corolla preview verification
 
-Refs #76. The implementation is a bounded, unintegrated preview; #148 and
-architecture gates remain pending. All checks here are CPU-only.
+Refs #76. This remains a bounded, unintegrated CPU preview even after the
+foundation tickets (#148, #53 and #56) closed.
 
 ## Independent oracle
 
@@ -60,6 +60,22 @@ passed. New morph/input tests then showed 37 failures with the original six
 still passing; implementing those behaviors produced 43 passes. Subsequent
 invariant/negative-control tests raised the total to 51.
 
+## Static cyme verification
+
+`cyme.test.mts` uses the same guarded oracle. It checks all seven frames
+against `specimenClusterPoint` (absolute basis tolerance 1e-14) and the axis
+and six pedicel records against `BORAGE_STALKS` (exact points and radii;
+incoming unit-direction distance <1e-13). It verifies the single placed
+corolla's evaluated positions and normals against Three's transform and
+inverse-transpose normal matrix at all five qualities and bloom 0, 0.5 and 1
+(exact Float32 arrays; normal length error ≤1e-6). Invalid IDs, swapped
+placements, axis/order/scale changes and shared buffers are negative controls.
+The emitted smoke consumes both APIs without a renderer or DOM.
+
+These are frozen transform comparisons, not repairs for the previously
+reported [local shell intersections and normal inversions](https://github.com/NeerajCodz/LC/pull/605#issuecomment-7649371253).
+They do not establish contact-free motion or visual acceptance.
+
 ## Reproduce from repository root
 
 Use the existing pinned install. Do not add a dependency to the preview.
@@ -69,7 +85,7 @@ Use the existing pinned install. Do not add a dependency to the preview.
 corepack pnpm exec tsx --test packages/geometry/tests/borage-corolla-preview/preview.test.mts
 
 # IPC-independent source run
-node --import tsx --test packages/geometry/tests/borage-corolla-preview/preview.test.mts
+node --import tsx --test packages/geometry/tests/borage-corolla-preview/*.test.mts
 
 # Focused runtime compile; use a new temporary output directory
 node node_modules/@typescript/native/bin/tsc \
@@ -80,7 +96,7 @@ node node_modules/@typescript/native/bin/tsc \
 
 # Same independent oracle tests, now exercising the compiled implementation
 BORAGE_PREVIEW_MODULE=file:///tmp/lc-borage-corolla-emitted/index.mjs \
-  node --import tsx --test packages/geometry/tests/borage-corolla-preview/preview.test.mts
+  node --import tsx --test packages/geometry/tests/borage-corolla-preview/*.test.mts
 
 # No tsx/renderer imports in the emitted runtime (Node 24 registerHooks)
 BORAGE_PREVIEW_MODULE=file:///tmp/lc-borage-corolla-emitted/index.mjs \

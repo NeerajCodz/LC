@@ -1,3 +1,4 @@
+import { borageFrames, placeSurface } from "./cyme.mjs";
 import { lobe, tube } from "./samples.mjs";
 import { shell } from "./shell.mjs";
 
@@ -92,5 +93,50 @@ export function evaluateBorageCorollaPreview(
         evaluatedNormal,
       };
     }),
+  };
+}
+
+/** Static, head-local preview. Only cluster 1 owns evaluated corolla surfaces. */
+export function evaluateBorageCymePreview(
+  quality: BoragePreviewQuality,
+  bloom: number,
+) {
+  const local = evaluateBorageCorollaPreview(quality, bloom);
+  const frames = borageFrames();
+  const owner = frames.clusters[1];
+  const surfaces = local.surfaces.map(
+    ({
+      sourceSurfaceOrdinal,
+      name,
+      role,
+      index,
+      uv,
+      color,
+      tissueSide,
+      evaluatedPosition: position,
+      evaluatedNormal: normal,
+    }) => {
+      placeSurface(owner, position, normal);
+      return {
+        id: "borage-preview/surface/" + sourceSurfaceOrdinal,
+        sourceSurfaceOrdinal,
+        name,
+        role,
+        index,
+        uv,
+        color,
+        tissueSide,
+        position,
+        normal,
+      };
+    },
+  );
+  return {
+    coordinateSpace: "borage-head-local" as const,
+    units: local.units,
+    quality,
+    bloom,
+    ...frames,
+    firstCorolla: { clusterId: owner.id, surfaces },
   };
 }

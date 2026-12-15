@@ -1,0 +1,47 @@
+WEB-001 frozen V1 HTTP draft preparation, observed 2026-12-09 UTC.
+
+SOURCE
+  exact commit: 6c3604f3b660f96d1cb708fa9261b44c0e8a78d5
+  unchanged tracked files before/after capture
+  source pnpm-lock.yaml byte-matched installed node_modules/.pnpm/lock.yaml
+  copied matching dependency tree; no new clean-install claim
+  Node v24.22.3 / pnpm 10.28.2 / Next 16.3.4
+
+BUILD
+  Environment pnpm 11.25.0 wrapper: failed before build with
+  ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY (dependency replacement check).
+  Verified pinned pnpm 10.28.2 executable, run build: exit 0.
+  Next compiled, typechecked and generated 94/94 pages.
+  No app/config/lock mutation. Selected artifact hashes are in receipt.json.
+
+HTTP
+  Each capture starts its own production process on 127.0.0.1:1607,
+  then observes requests in that process namespace and stops the group.
+  Initial probes from a separate command namespace could not connect;
+  these are not claimed as application failures or successful observations.
+  A preflight TIME_WAIT collision was fixed with SO_REUSEADDR; live listening
+  sockets still fail the preflight rather than reusing an unknown service.
+  Two full captures each passed 87 specimens / 270 cases / 531 responses.
+  Normalized JSON bytes matched:
+  SHA256 4fc3b94c8fc3e9078fd0057550874475c468a1fb2db6da2ad7699f550534c58f
+  Raw HTML bytes are not compared or committed.
+
+CONTROLS
+  Initial no-op helper failed 7 of 8 tests as expected.
+  Real gallery bailout marker exposed a missing baseline expectation;
+  new regression failed before the scoped validator correction.
+  Final helper suite: 11 tests passed.
+  Offline committed receipt validation: passed.
+  Includes missing/duplicate cases, wrong specimen title, dropped streamed
+  redirect/error markers, wrong target/extra hop, external target rejection,
+  array-query behavior, missing gallery bailout and non-HTML controls.
+
+REPOSITORY CPU CHECKS
+  npm test: failed before cases, tsx IPC listen EPERM; not a product failure.
+  node --import tsx --test tests/*.test.ts: exit 0; 906 passed, 0 failed,
+  0 skipped. This is supplemental loader evidence, not the exact npm command.
+
+NOT RUN / NOT CLAIMED
+  Browser, Playwright, GPU, pixels, hydration, interactive inspection,
+  development server, V2 routes/packages or migration acceptance.
+  QA-M9 and WEB-001 remain open. No deploy, publication or rights clearance.

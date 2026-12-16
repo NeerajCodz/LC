@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.runtime.json",
+  "compilerOptions": {
+    "module": "Node16",
+    "types": ["node"],
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["test/*.ts"]
+}

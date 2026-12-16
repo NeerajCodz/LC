@@ -1,0 +1,112 @@
+{
+  "schema": "lc.geo003.legacy-three-deltas/v1",
+  "sourceCommit": "0414825e51f87a0537221383953e617b5c6773e7",
+  "sourceTree": "b11bd8f3169447e03a65b1bc18b5c77750bd6710",
+  "scope": "Scoped CPU evidence on exact draft source; #77 remains open.",
+  "run": "publicCpuSourceReplay",
+  "oracleCommit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "three": "0.185.0",
+  "comparisonScope": "Matched generic fixture source, not species or import/runtime parity.",
+  "closedOrFoldedWeights": [0, 0.25, 0.5, 0.75, 1],
+  "organicTube": {
+    "witness": "tests/geometry/organic-tube/reference.test.mts",
+    "metrics": "Ordered bytes in position/normal/RGB/index. Frame delta is a separate F64 12-scalar-per-ring comparison. The unit-length bound is asserted; an observed maximum is not emitted.",
+    "limits": {
+      "differingBytes": 0,
+      "maxAbsFrameDelta": 1e-12,
+      "maxAbsUnitNormalErrorAsserted": 0.000001
+    },
+    "cases": {
+      "columns": ["id", "vertices", "triangles", "indexBits", "differingBytes", "maxAbsFrameDelta"],
+      "rows": [
+        ["axial-default", 292, 580, 16, 0, 0],
+        ["bent-roll", 182, 360, 16, 0, 0],
+        ["reverse-roll", 470, 936, 16, 0, 0],
+        ["tie-axis", 8, 12, 16, 0, 0],
+        ["ramp", 338, 672, 16, 0, 0],
+        ["below-width-step", 65319, 130634, 16, 0, 0],
+        ["first-32", 65536, 131068, 32, 0, 0]
+      ]
+    },
+    "stress": {
+      "seed": 229,
+      "cases": 64,
+      "admitted": 63,
+      "comparedBytes": 901368,
+      "differingBytes": 0,
+      "held": [
+        {"id":"short-curve-16","ring":22,"absoluteDot":3.3018174305787795e-10}
+      ],
+      "maxAbsTangentNormalDot": 1e-10,
+      "policy": "One out-of-budget frame is correctly refused by this sampler, not a defect verdict on V1."
+    }
+  },
+  "parametricShell": {
+    "witness": "tests/geometry/parametric-shell/parity.test.mts",
+    "fixture": "tests/geometry/parametric-shell/controls.mts",
+    "metrics": "Byte comparisons across index/P/N/UV/RGB/closed P/closed N, actual Mesh CPU position and separately normalized weighted normal direction. Unit error is measured at endpoints only.",
+    "limits": {
+      "differingBytes": 0,
+      "maxAbsPositionDelta": 1e-12,
+      "maxAbsNormalDirectionDelta": 1e-12,
+      "maxAbsEndpointUnitError": 0.000001
+    },
+    "cases": {
+      "columns": ["id", "vertices", "triangles", "indexBits", "differingBytes", "maxAbsPositionDelta", "maxAbsNormalDirectionDelta", "maxAbsEndpointUnitError"],
+      "rows": [
+        ["petal-strip", 96, 188, 16, 0, 0, 3.3306690738754696e-16, 3.8809422342467315e-8],
+        ["lobed-closed-cuff", 224, 448, 16, 0, 0, 3.3306690738754696e-16, 4.011214538301999e-8]
+      ]
+    }
+  },
+  "sealedPetal": {
+    "witness": "tests/geometry/sealed-petal/parity.test.mts",
+    "metrics": "Seven ordered typed arrays by Object.is, including signed zeros; actual legacy Mesh CPU position and separately normalized weighted direction.",
+    "limits": {
+      "differingTypedValues": 0,
+      "maxAbsPositionDelta": 1e-12,
+      "maxAbsNormalDirectionDelta": 0.000001
+    },
+    "cases": {
+      "columns": ["id", "vertices", "triangles", "indexBits", "differingTypedValues", "maxAbsPositionDelta", "maxAbsNormalDirectionDelta"],
+      "rows": [
+        ["narrow", 754, 1504, 16, 0, 0, 0],
+        ["narrow-variant", 754, 1504, 16, 0, 0, 0],
+        ["broad", 2790, 5576, 16, 0, 0, 0],
+        ["toothed", 1540, 3076, 16, 0, 0, 0],
+        ["cup", 4160, 8316, 16, 0, 0, 0],
+        ["cup-overview", 224, 444, 16, 0, 0, 0],
+        ["cup-u32", 65778, 131552, 32, 0, 0, 0]
+      ]
+    }
+  },
+  "adapter": {
+    "witness": "tests/geometry/three-neutral/neutral-buffer-geometry.test.mts",
+    "fixture": "tests/geometry/three-neutral/controls.mts",
+    "metrics": "Actual neutral producer versus copied Three.js buffers. Separate position-only weighted CPU comparison; not a second V1 oracle.",
+    "copiedControls": {
+      "columns": ["id", "vertices", "triangles", "indexBits", "comparedAttributeAndIndexBytes", "differingBytes"],
+      "rows": [
+        ["test-axial/tube", 46, 88, 16, 2184, 0],
+        ["test-bent-roll/tube", 156, 308, 16, 7464, 0],
+        ["test-wide-index/tube", 65536, 131068, 32, 3932112, 0],
+        ["test-strip/shell", 234, 464, 16, 18696, 0],
+        ["test-lobed-cuff/shell", 660, 1320, 16, 52800, 0],
+        ["test-spread", 754, 1504, 16, 60296, 0],
+        ["test-wrapped", 2250, 4496, 16, 179976, 0]
+      ]
+    },
+    "morphControls": {
+      "columns": ["id", "weightCount", "maxAbsPositionDelta", "relativeModeNegative"],
+      "rows": [
+        ["test-strip/shell", 5, 0, "detected"],
+        ["test-lobed-cuff/shell", 5, 0, "detected"],
+        ["test-spread", 5, 0, "detected"],
+        ["test-wrapped", 5, 0, "detected"]
+      ]
+    },
+    "normalMorphPositionDistinction": "The bridge copies absolute normal endpoints. The bridge's Mesh position loop does not evaluate shader normals.",
+    "copiedAttributeAndIndexBytes": 4253528,
+    "cpuSampledVertexWeights": 19490
+  }
+}

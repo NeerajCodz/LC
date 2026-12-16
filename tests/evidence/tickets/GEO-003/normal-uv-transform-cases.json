@@ -1,0 +1,62 @@
+{
+  "schema": "lc.geo003.normal-uv-transform-cases/v1",
+  "sourceCommit": "0414825e51f87a0537221383953e617b5c6773e7",
+  "sourceTree": "b11bd8f3169447e03a65b1bc18b5c77750bd6710",
+  "scope": "Scoped CPU evidence on exact draft source; #77 remains open.",
+  "coverage": {
+    "indexedPerimeter": {
+      "status": "passed-scoped",
+      "witness": "tests/geometry/parametric-shell/topology.test.mts",
+      "fixture": "tests/geometry/parametric-shell/controls.mts",
+      "sampledEndpoints": ["open", "closed"],
+      "facts": "Opposed front/back skin winding, matched directed edges, no invented seam vertices; each zero UV area is a wall face, not permission for zero 3D area.",
+      "cases": [
+        {"id":"petal-strip","vertices":96,"indexedEdges":282,"triangles":188,"euler":2,"zeroUvFaces":48,"wrapSkinFaces":0,"indexBits":16},
+        {"id":"lobed-closed-cuff","vertices":224,"indexedEdges":672,"triangles":448,"euler":0,"zeroUvFaces":64,"wrapSkinFaces":24,"indexBits":16}
+      ]
+    },
+    "normalAndFoldedBasis": {
+      "status": "passed-scoped",
+      "witnesses": ["tests/geometry/parametric-shell/parity.test.mts", "tests/geometry/sealed-petal/parity.test.mts", "tests/geometry/three-neutral/neutral-buffer-geometry.test.mts"],
+      "scope": "Actual corresponding endpoint directions and sampled absolute CPU weights. Normals are separately normalized on the producer parity tests; bridge verifies byte transfer for the normal target and CPU positions at sampled weights.",
+      "deltas": "legacy-three-deltas.json"
+    },
+    "sourceCoordinatePolicy": {
+      "status": "identity-only",
+      "witness": "tests/geometry/organic-tube/validation.test.mts",
+      "scope": "A shifted source-origin metadata control was refused by the actual neutral validator. This tests the unsupported boundary, not a world/affine conversion."
+    }
+  },
+  "negativeReproduction": {
+    "scope": "Fresh in-memory calls matching the referenced generic test fixtures and mutations; no corpus or generated arrays stored. All rejected before returning a usable mesh in the indicated layer.",
+    "environment": "Node 24.24.0, tsx 4.23.13, Three 0.185.0; same source tree as publicCpuSourceReplay.",
+    "handoff": "The neutral producer/validator and the adapter are distinct. Canonical topology, winding and degenerate-face rejections below belong to neutral validation, not the structural adapter guard."
+  },
+  "negativeCases": [
+    {"id":"tube-nonfinite-position","layer":"neutral-validator","witness":"tube-validation","mesh":"test.stem/tube","mutation":"position[5] = NaN","errorClass":"RangeError","message":"test.stem/tube position[5]: invalid sample"},
+    {"id":"tube-source-matrix","layer":"neutral-validator","witness":"tube-validation","mesh":"test.stem/tube","mutation":"set sourceToLocal column-major translation X to 2","errorClass":"RangeError","message":"test.stem/tube metadata: unknown source transform, ownership or layout"},
+    {"id":"shell-infinite-closed-sample","layer":"neutral-sampler","witness":"shell-validation","mesh":"bad/shell","mutation":"closed plane sample returns Infinity for Z","errorClass":"RangeError","message":"bad/shell closedPosition[0]: expected finite xyz"},
+    {"id":"shell-collapsed-closed-face","layer":"neutral-validator","witness":"shell-validation","mesh":"petal/shell","mutation":"copy strip closed vertex 0 to vertex 1","errorClass":"RangeError","message":"petal/shell closedPosition[0]: triangle zero area or non-finite"},
+    {"id":"shell-wrong-position-layout","layer":"neutral-validator","witness":"shell-validation","mesh":"petal/shell","mutation":"remove the first packed position triple","errorClass":"RangeError","message":"petal/shell position: buffer layout mismatch"},
+    {"id":"shell-collapsed-sampled-weight","layer":"neutral-sampler","witness":"shell-validation","mesh":"twist/shell","mutation":"opposed valid XY endpoints; linear morph collapses at 0.5","errorClass":"RangeError","message":"twist/shell position weight 0.5[0]: triangle zero area or non-finite"},
+    {"id":"petal-escaped-index","layer":"neutral-validator","witness":"petal-validation","mesh":"study.panel/study.blade","mutation":"set index[7] to vertex count","errorClass":"RangeError","message":"study.panel/study.blade: index[7]: changed topology"},
+    {"id":"petal-degenerate-face","layer":"neutral-validator","witness":"petal-validation","mesh":"study.panel/study.blade","mutation":"copy the first open vertex to the second","errorClass":"RangeError","message":"study.panel/study.blade: open triangle 0: degenerate surface"},
+    {"id":"adapter-escaped-index","layer":"adapter-structure","witness":"bridge-validation","mesh":"test-axial/tube","mutation":"set index[1] to vertex count","errorClass":"RangeError","message":"test-axial/tube index[1]: outside vertex range"},
+    {"id":"adapter-nonfinite-folded-normal","layer":"adapter-structure","witness":"bridge-validation","mesh":"test-wrapped","mutation":"foldedNormal[3] = Infinity","errorClass":"RangeError","message":"test-wrapped foldedNormal[3]: non-finite"},
+    {"id":"adapter-resizable-owner","layer":"adapter-structure","witness":"bridge-validation","mesh":"test-axial/tube","mutation":"back the color view by a real resizable ArrayBuffer","errorClass":"RangeError","message":"test-axial/tube color: wrong Float32Array count or dense buffer layout"}
+  ],
+  "heldOrNotRun": [
+    {"id":"nonuniform-normal-transform","status":"not-run","gap":"No supported nonidentity transform through this source; inverse-transpose and weighted normal order not tested in a consuming implementation."},
+    {"id":"mirrored-transform-winding","status":"not-run","gap":"Identity validation cannot prove negative-determinant winding or inverse-transpose behavior."},
+    {"id":"tangent-ready-mirrored-uv","status":"not-run","gap":"Existing wrap and intentional wall UV degeneracies are not a tangent chart; no tangent/rechart/UV change operation is implemented."},
+    {"id":"material-boundaries","status":"not-run","gap":"A source material identifier is not a material split; no groups/material assignment is provided by the bridge."},
+    {"id":"continuous-motion-and-global-contact","status":"outside-scope","gap":"Five sampled weights and local canonical topology do not prove all-time nondegeneracy or contact clearance."},
+    {"id":"whole-ticket-acceptance","status":"hold","gap":"No transform/tangent/material-boundary implementation or evidence as required by AC3; no renderer, package or biological acceptance."}
+  ],
+  "negativeWitnesses": {
+    "tube-validation": "tests/geometry/organic-tube/validation.test.mts",
+    "shell-validation": "tests/geometry/parametric-shell/validation.test.mts",
+    "petal-validation": "tests/geometry/sealed-petal/validation.test.mts",
+    "bridge-validation": "tests/geometry/three-neutral/neutral-buffer-geometry.test.mts"
+  }
+}

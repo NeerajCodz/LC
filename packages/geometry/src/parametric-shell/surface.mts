@@ -1,6 +1,7 @@
 import { invalid, type Description, type Grid } from "./grid.mjs";
 
 type XYZ = readonly [number, number, number];
+const XYZ_LANES: readonly [0, 1, 2] = [0, 1, 2];
 export interface ShellOptions extends Grid {
   /** Trusted, deterministic and regular. A periodic sampler must extend below u=0. */
   sample: (u: number, v: number, open: number) => [number, number, number];
@@ -77,7 +78,7 @@ export function surface(
     const distance = expected * 0.5;
     const scale = 1 / length;
     const unit: XYZ = [axis[0] * scale, axis[1] * scale, axis[2] * scale];
-    for (let k = 0; k < 3; k++) {
+    for (const k of XYZ_LANES) {
       const d = unit[k] * distance;
       const j = 3 * i + k;
       out[j] = p[k] + d;
@@ -89,8 +90,8 @@ export function surface(
     // Use the differential before rounding to measure the actual separation
     // along the authored through-thickness direction. Tangential rounding
     // cannot substitute for loss of that separation.
-    const front = xyz(out, i),
-      inner = xyz(out, i + vertices / 2);
+    const front = xyz(out, i, meshId, name),
+      inner = xyz(out, i + vertices / 2, meshId, name);
     const gap = delta(front, inner);
     if (dot(gap, gap) === 0)
       invalid(meshId, name + "[" + i + "]", "collapsed Float32 offset");
@@ -116,8 +117,18 @@ export function surface(
   return out;
 }
 
-function xyz(p: Float32Array | Float64Array, i: number): XYZ {
-  return [p[3 * i], p[3 * i + 1], p[3 * i + 2]];
+function xyz(
+  p: Float32Array | Float64Array,
+  i: number,
+  meshId: string,
+  name: string,
+): XYZ {
+  const x = p[3 * i],
+    y = p[3 * i + 1],
+    z = p[3 * i + 2];
+  if (x === undefined || y === undefined || z === undefined)
+    invalid(meshId, name + "[" + i + "]", "missing packed xyz");
+  return [x, y, z];
 }
 
 // Local triangle quality, not an intersection/biological certificate. Reject
@@ -133,9 +144,10 @@ function inspectTriangles(
   const { meshId, vertices, columns, rows } = grid;
   const back = vertices / 2;
   const skinEnd = 12 * columns * rows;
+  const normalName = name === "closedPosition" ? "closedNormal" : "normal";
   let lastWall: XYZ | undefined;
   for (let i = 0; i < back; i++) {
-    const span = delta(xyz(p, i), xyz(p, i + back));
+    const span = delta(xyz(p, i, meshId, name), xyz(p, i + back, meshId, name));
     if (!(dot(span, span) > 0))
       invalid(meshId, name + "[" + i + "]", "collapsed wall or invalid offset");
   }
@@ -143,9 +155,11 @@ function inspectTriangles(
     const a = index[j],
       b = index[j + 1],
       c = index[j + 2];
-    const va = xyz(p, a),
-      vb = xyz(p, b),
-      vc = xyz(p, c);
+    if (a === undefined || b === undefined || c === undefined)
+      invalid(meshId, "index[" + j / 3 + "]", "missing packed triangle index");
+    const va = xyz(p, a, meshId, name),
+      vb = xyz(p, b, meshId, name),
+      vc = xyz(p, c, meshId, name);
     const cb = delta(vc, vb),
       ab = delta(va, vb),
       ac = delta(va, vc);
@@ -159,7 +173,12 @@ function inspectTriangles(
     if (j < skinEnd) {
       const offset = j < skinEnd / 2 ? back : -back;
       for (const v of [a, b, c]) {
-        if (dot(area, delta(xyz(p, v + offset), xyz(p, v))) >= 0)
+        if (
+          dot(
+            area,
+            delta(xyz(p, v + offset, meshId, name), xyz(p, v, meshId, name)),
+          ) >= 0
+        )
           fail("opposed skin winding");
       }
     } else if (j % 6 === 0) {
@@ -170,7 +189,17 @@ function inspectTriangles(
     // Preserve the reference's Float32 accumulator, including addition order.
     if (accumulator)
       for (const v of [a, b, c])
-        for (let k = 0; k < 3; k++) accumulator[3 * v + k] += area[k];
+        for (const k of XYZ_LANES) {
+          const slot = 3 * v + k;
+          const previous = accumulator[slot];
+          if (previous === undefined)
+            invalid(
+              meshId,
+              normalName + "[" + slot + "]",
+              "missing packed scalar",
+            );
+          accumulator[slot] = previous + area[k];
+        }
   }
 }
 
@@ -183,16 +212,13 @@ export function normals(
   const { meshId, vertices } = grid;
   const n = new Float32Array(p.length);
   inspectTriangles(grid, index, p, open ? "position" : "closedPosition", n);
+  const name = open ? "normal" : "closedNormal";
   for (let i = 0; i < vertices; i++) {
-    const v = xyz(n, i);
+    const v = xyz(n, i, meshId, name);
     const length = Math.sqrt(dot(v, v));
     if (!(length > 0) || !Number.isFinite(length))
-      invalid(
-        meshId,
-        (open ? "normal" : "closedNormal") + "[" + i + "]",
-        "invalid accumulated area",
-      );
-    for (let k = 0; k < 3; k++) n[3 * i + k] *= 1 / length;
+      invalid(meshId, name + "[" + i + "]", "invalid accumulated area");
+    for (const k of XYZ_LANES) n[3 * i + k] = v[k] * (1 / length);
   }
   return n;
 }
@@ -207,17 +233,21 @@ export function checkCorrespondence(
   normal: Float32Array,
   closedNormal: Float32Array,
 ) {
+  const { meshId, vertices } = grid;
   for (const p of [position, closedPosition]) {
-    for (let i = 0; i < grid.vertices / 2; i++) {
-      const a = xyz(p, i),
-        b = xyz(p, i + grid.vertices / 2);
+    const name = p === position ? "position" : "closedPosition";
+    for (let i = 0; i < vertices / 2; i++) {
+      const a = xyz(p, i, meshId, name),
+        b = xyz(p, i + vertices / 2, meshId, name);
       const gap = delta(a, b);
       const expected = taper(
         grid.thickness,
         Math.floor(i / grid.stride) / grid.rows,
       );
       const r = gapRounding(a, b);
-      const [x, y, z] = gap.map(Math.abs);
+      const x = Math.abs(gap[0]),
+        y = Math.abs(gap[1]),
+        z = Math.abs(gap[2]);
       // Once the callback's differential is gone, bound the possible
       // Euclidean width from the three actual coordinate rounding cells.
       // Clamp that allowance with the same relative gate as the sampler.
@@ -243,15 +273,24 @@ export function checkCorrespondence(
   }
   const mixed = new Float64Array(position.length);
   for (const w of [0.25, 0.5, 0.75]) {
-    for (let j = 0; j < mixed.length; j++)
-      mixed[j] = position[j] + w * (closedPosition[j] - position[j]);
+    for (let j = 0; j < mixed.length; j++) {
+      const start = position[j];
+      const end = closedPosition[j];
+      if (start === undefined)
+        invalid(meshId, "position[" + j + "]", "missing packed scalar");
+      if (end === undefined)
+        invalid(meshId, "closedPosition[" + j + "]", "missing packed scalar");
+      mixed[j] = start + w * (end - start);
+    }
     inspectTriangles(grid, index, mixed, "position weight " + w);
   }
   // Linear blending of unit endpoint normals is singular for antipodes.
   for (let j = 0; j < normal.length; j += 3) {
-    const x = normal[j] + closedNormal[j],
-      y = normal[j + 1] + closedNormal[j + 1],
-      z = normal[j + 2] + closedNormal[j + 2];
+    const a = xyz(normal, j / 3, meshId, "normal"),
+      b = xyz(closedNormal, j / 3, meshId, "closedNormal");
+    const x = a[0] + b[0],
+      y = a[1] + b[1],
+      z = a[2] + b[2];
     if (x * x + y * y + z * z <= 2 ** -40)
       invalid(
         grid.meshId,

@@ -101,6 +101,7 @@ function fails(call, exit, code, cwd) {
     !call.stderr.includes(cwd),
     "local filename must not reach diagnostic output",
   );
+  return details.error;
 }
 
 test("search returns deterministic authored-only results from all four labels", (t) => {
@@ -333,7 +334,7 @@ test("help reads nothing and unsupported operations and malformed options fail u
   assert.equal(help.stderr, "");
   const invalidArgs = [
     ["--help", "--help"],
-    ["info", "rose"],
+    ["inspect", "rose"],
     ["search", "  "],
     ["search", "rose\n"],
     ["search", "x".repeat(257)],
@@ -399,4 +400,277 @@ test("no path or pin fallback even when a default-looking cache file exists", (t
   ]);
   assert.deepEqual(readdirSync(seemingDefault), ["catalog.json"]);
   assert.deepEqual(readFileSync(join(seemingDefault, "catalog.json")), f.bytes);
+});
+
+test("info returns one exact authored row with explicitly unresolved fields", (t) => {
+  const f = fixture(t);
+  const run = f.pinned(["info", "rose", "--offline", "--json"]);
+  const expected = {
+    schemaVersion: 1,
+    command: "info",
+    mode: "catalog",
+    source: { kind: "caller-pinned-local-authored-metadata", sha256: f.pin },
+    entry: {
+      kind: "authored",
+      slug: "rose",
+      name: "Rose",
+      authoredScientificLabel: "Rosa × hybrida",
+      authoredFamilyLabel: "Rosaceae",
+    },
+    unresolved: {
+      acceptedTaxon: "not-present-in-authored-metadata",
+      identityCertainty: "not-present-in-authored-metadata",
+      references: "not-present-in-authored-metadata",
+      license: "not-present-in-authored-metadata",
+      formats: "not-present-in-authored-metadata",
+      profiles: "not-present-in-authored-metadata",
+      qualityCapabilities: "not-present-in-authored-metadata",
+      artifactVersion: "not-present-in-authored-metadata",
+      artifactHashes: "not-present-in-authored-metadata",
+    },
+  };
+  assert.deepEqual(success(run), expected);
+  assert.equal(run.stdout, JSON.stringify(expected, null, 2) + "\n");
+  assert.equal(f.pinned(["info", "  rOsE  "]).stdout, run.stdout);
+  assert.equal(f.pinned(["info", "--slug", "rose"]).stdout, run.stdout);
+
+  const named = f.pinned(["info", " CHERRY BLOSSOM "]);
+  assert.deepEqual(success(named).entry, {
+    kind: "authored",
+    slug: "cherry-blossom",
+    name: "Cherry Blossom",
+    authoredScientificLabel: "Prunus serrulata",
+    authoredFamilyLabel: "Rosaceae",
+  });
+  assert.equal(
+    f.pinned(["info", "--slug", "cherry-blossom"]).stdout,
+    named.stdout,
+  );
+  assert.deepEqual(readdirSync(f.cwd), ["authored catalog.json"]);
+  assert.deepEqual(readFileSync(f.input), f.bytes);
+});
+
+test("info does not promote partial names, scientific names, or family matches", (t) => {
+  const f = fixture(t);
+  for (const selector of [
+    "rosa × hybrida",
+    "Cher",
+    "Rosaceae",
+    "CHERRY-BLOSSOM",
+  ]) {
+    const run = f.pinned(["info", selector]);
+    const error = fails(run, 1, "SPECIMEN_NOT_FOUND", f.cwd);
+    assert.deepEqual(Object.keys(error), ["code", "message"]);
+    assert.match(error.message, /search|slug/u);
+    assert.ok(!run.stderr.includes(selector));
+  }
+  assert.deepEqual(
+    success(f.pinned(["search", "rosa × hybrida"])).entries.map(
+      (/** @type {{slug: string}} */ row) => row.slug,
+    ),
+    ["rose"],
+  );
+});
+
+test("info rejects cross-record slug/name collisions in snapshot order", (t) => {
+  const f = fixture(t);
+  const bytes = snapshot([
+    { ...rows[0], slug: "rose-study" },
+    { ...rows[0], name: "Old Garden Rose" },
+  ]);
+  const pin = digest(bytes);
+  writeFileSync(f.input, bytes);
+  const sameWord = f.pinned(["info", "rose"], pin);
+  const error = fails(sameWord, 1, "SPECIMEN_AMBIGUOUS", f.cwd);
+  assert.deepEqual(Object.keys(error), ["code", "message", "details"]);
+  assert.match(error.message, /--slug/u);
+  assert.deepEqual(error.details, {
+    candidateSlugs: ["rose-study", "rose"],
+    totalCandidates: 2,
+    truncated: false,
+  });
+  assert.deepEqual(success(f.pinned(["info", "--slug", "rose"], pin)).entry, {
+    kind: "authored",
+    slug: "rose",
+    name: "Old Garden Rose",
+    authoredScientificLabel: "Rosa × hybrida",
+    authoredFamilyLabel: "Rosaceae",
+  });
+  assert.equal(
+    success(f.pinned(["info", "--slug", "rose-study"], pin)).entry.name,
+    "Rose",
+  );
+  assert.equal(
+    success(f.pinned(["info", "Old Garden Rose"], pin)).entry.slug,
+    "rose",
+  );
+});
+
+test("info bounds duplicate display-name candidates without lexical reordering", (t) => {
+  const f = fixture(t);
+  const slugs = [
+    "z-last",
+    "b-first",
+    "q-name",
+    "x-name",
+    "d-name",
+    "m-name",
+    "r-name",
+    "u-name",
+    "a-outside",
+    "k-outside",
+  ];
+  const bytes = snapshot(
+    slugs.map((slug, i) => ({
+      ...rows[0],
+      slug,
+      name: i % 2 ? "Shared Display Label" : "shared display label",
+    })),
+  );
+  const pin = digest(bytes);
+  writeFileSync(f.input, bytes);
+  const run = f.pinned(["info", " ShArEd DiSpLaY LaBeL "], pin);
+  const error = fails(run, 1, "SPECIMEN_AMBIGUOUS", f.cwd);
+  assert.deepEqual(error.details, {
+    candidateSlugs: [
+      "z-last",
+      "b-first",
+      "q-name",
+      "x-name",
+      "d-name",
+      "m-name",
+      "r-name",
+      "u-name",
+    ],
+    totalCandidates: 10,
+    truncated: true,
+  });
+  assert.equal(
+    f.pinned(["info", "shared display label"], pin).stderr,
+    run.stderr,
+  );
+  assert.ok(!run.stderr.includes("Shared Display Label"));
+  assert.equal(
+    success(f.pinned(["info", "--slug", "k-outside"], pin)).entry.slug,
+    "k-outside",
+  );
+});
+
+test("info admits exact boundary lengths without Unicode normalization beyond casing", (t) => {
+  const f = fixture(t);
+  const slug = "a".repeat(128);
+  const name = "x".repeat(256);
+  const bytes = snapshot([
+    { ...rows[0], slug, name },
+    { ...rows[0], slug: "cafe", name: "Café" },
+  ]);
+  const pin = digest(bytes);
+  writeFileSync(f.input, bytes);
+  assert.equal(
+    success(f.pinned(["info", "--slug", slug], pin)).entry.name,
+    name,
+  );
+  assert.equal(
+    success(f.pinned(["info", name.toUpperCase()], pin)).entry.slug,
+    slug,
+  );
+  assert.equal(success(f.pinned(["info", "CAFÉ"], pin)).entry.slug, "cafe");
+  fails(f.pinned(["info", "Cafe\u0301"], pin), 1, "SPECIMEN_NOT_FOUND", f.cwd);
+});
+
+test("info rejects mixed, malformed, and unrelated options, with help before IO", (t) => {
+  const f = fixture(t);
+  const help = f.launch([
+    "info",
+    "--help",
+    "--metadata",
+    "deliberately-missing.json",
+  ]);
+  assert.equal(help.status, 0, help.stderr);
+  assert.equal(help.stderr, "");
+  assert.match(help.stdout, /info.*--slug/su);
+  assert.match(help.stdout, /not.*registry/su);
+
+  for (const args of [
+    ["info"],
+    ["info", "rose", "cherry-blossom"],
+    ["info", "rose", "--slug", "rose"],
+    ["info", "--slug", "rose", "rose"],
+    ["info", "--slug", "rose", "--slug", "cherry-blossom"],
+    ["info", "--slug", "ROSE"],
+    ["info", "--slug", "rose "],
+    ["info", "--slug", "rose\n"],
+    ["info", "--slug", "rose/twig"],
+    ["info", "--slug", "a".repeat(129)],
+    ["info", "  "],
+    ["info", "rose\u0007"],
+    ["info", "x".repeat(257)],
+    ["info", "rose", "--family", "Rosaceae"],
+    ["info", "rose", "--limit", "1"],
+    ["info", "rose", "--offset", "0"],
+    ["info", "rose", "--catalog"],
+    ["info", "rose", "--installed"],
+    ["info", "rose", "--cached"],
+    ["info", "rose", "--taxonomy"],
+    ["info", "rose", "--registry", "example"],
+    ["info", "rose", "--version", "1"],
+    ["info", "rose", "--unsupported"],
+    ["search", "rose", "--slug", "rose"],
+    ["list", "--catalog", "--slug", "rose"],
+  ]) {
+    fails(f.pinned(args), 2, "USAGE", f.cwd);
+  }
+  fails(
+    f.launch(["info", "rose", "--metadata", "authored catalog.json"]),
+    2,
+    "USAGE",
+    f.cwd,
+  );
+  fails(f.launch(["info", "rose", "--sha256", f.pin]), 2, "USAGE", f.cwd);
+  fails(f.pinned(["info", "rose"], "a".repeat(63)), 2, "USAGE", f.cwd);
+});
+
+test("info cannot report not-found until the selected snapshot is verified", (t) => {
+  const f = fixture(t);
+  const defaultLooking = join(f.cwd, "dist", "taxonomy");
+  mkdirSync(defaultLooking, { recursive: true });
+  writeFileSync(join(defaultLooking, "catalog.json"), f.bytes);
+  const missing = f.pinned(
+    ["info", "rose"],
+    f.pin,
+    "private-missing-catalog.json",
+  );
+  fails(missing, 1, "METADATA_CACHE_MISS", f.cwd);
+  assert.ok(!missing.stderr.includes("private-missing-catalog.json"));
+
+  const malformed = Buffer.from("not a catalog\n");
+  writeFileSync(f.input, malformed);
+  fails(
+    f.pinned(["info", "private unmatched selector"]),
+    1,
+    "METADATA_INTEGRITY_MISMATCH",
+    f.cwd,
+  );
+  fails(
+    f.pinned(["info", "private unmatched selector"], digest(malformed)),
+    1,
+    "METADATA_INVALID",
+    f.cwd,
+  );
+
+  const empty = snapshot([]);
+  writeFileSync(f.input, empty);
+  const noMatch = f.pinned(
+    ["info", "private unmatched selector"],
+    digest(empty),
+  );
+  const error = fails(noMatch, 1, "SPECIMEN_NOT_FOUND", f.cwd);
+  assert.ok(!Object.hasOwn(error, "details"));
+  assert.ok(!noMatch.stderr.includes("private unmatched selector"));
+  assert.deepEqual(readdirSync(f.cwd).sort(), [
+    "authored catalog.json",
+    "dist",
+  ]);
+  assert.deepEqual(readFileSync(f.input), empty);
+  assert.deepEqual(readFileSync(join(defaultLooking, "catalog.json")), f.bytes);
 });

@@ -5,7 +5,36 @@ import {
   MAX_ROWS,
 } from "../catalog/local-metadata.mjs";
 
-/** @typedef {{command: "search" | "list", metadata: string, sha256: string, query?: string, family?: string, limit: number, offset: number}} CatalogOptions */
+/** @typedef {{metadata: string, sha256: string}} CatalogInput */
+/** @typedef {CatalogInput & {command: "search" | "list", query?: string, family?: string, limit: number, offset: number}} PagedCatalogOptions */
+/** @typedef {CatalogInput & {command: "info", selector: {kind: "exact" | "slug", value: string}}} InfoCatalogOptions */
+/** @typedef {PagedCatalogOptions | InfoCatalogOptions} CatalogOptions */
+/** @typedef {import("../catalog/local-metadata.mjs").CatalogRow} CatalogRow */
+
+const candidateLimit = 8;
+
+export class SpecimenSelectionError extends Error {
+  /** @param {CatalogRow[]} candidates */
+  constructor(candidates) {
+    const totalCandidates = candidates.length;
+    const ambiguous = totalCandidates > 1;
+    super(
+      ambiguous
+        ? "More than one authored row matches. Use --slug to choose an exact row."
+        : "No authored row matches. Use search to find a record or check the exact slug.",
+    );
+    this.code = ambiguous ? "SPECIMEN_AMBIGUOUS" : "SPECIMEN_NOT_FOUND";
+    this.details = ambiguous
+      ? {
+          candidateSlugs: candidates
+            .slice(0, candidateLimit)
+            .map(({ slug }) => slug),
+          totalCandidates,
+          truncated: totalCandidates > candidateLimit,
+        }
+      : undefined;
+  }
+}
 
 /** @param {string} value @param {number} minimum @param {number} maximum */
 function decimal(value, minimum, maximum) {
@@ -30,12 +59,13 @@ export function parseCatalogArgs(args) {
   if (helpCount > 1) throw new CatalogError("USAGE");
 
   const [command, ...rest] = args;
-  if (command !== "search" && command !== "list")
+  if (command !== "search" && command !== "list" && command !== "info")
     throw new CatalogError("USAGE");
 
   let metadata;
   let sha256;
   let query;
+  let exactSlug;
   let family;
   let limit = 25;
   let offset = 0;
@@ -44,7 +74,7 @@ export function parseCatalogArgs(args) {
     const arg = rest[index];
     if (arg === undefined) throw new CatalogError("USAGE");
     if (!arg.startsWith("-")) {
-      if (command !== "search" || query !== undefined)
+      if (command === "list" || query !== undefined || exactSlug !== undefined)
         throw new CatalogError("USAGE");
       query = queryText(arg);
       continue;
@@ -69,10 +99,22 @@ export function parseCatalogArgs(args) {
         sha256 = value;
         break;
       case "--limit":
+        if (command === "info") throw new CatalogError("USAGE");
         limit = decimal(value, 1, 100);
         break;
       case "--offset":
+        if (command === "info") throw new CatalogError("USAGE");
         offset = decimal(value, 0, MAX_ROWS);
+        break;
+      case "--slug":
+        if (
+          command !== "info" ||
+          query !== undefined ||
+          value.length > 128 ||
+          !/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(value)
+        )
+          throw new CatalogError("USAGE");
+        exactSlug = value;
         break;
       case "--family":
         if (command !== "list" || queryText(value) !== value)
@@ -93,6 +135,18 @@ export function parseCatalogArgs(args) {
   )
     throw new CatalogError("USAGE");
 
+  if (command === "info") {
+    const value = exactSlug ?? query;
+    if (value === undefined) throw new CatalogError("USAGE");
+    return {
+      help: false,
+      command,
+      metadata,
+      sha256,
+      selector: { kind: exactSlug === undefined ? "exact" : "slug", value },
+    };
+  }
+
   return {
     help: false,
     command,
@@ -105,8 +159,56 @@ export function parseCatalogArgs(args) {
   };
 }
 
+/** @param {InfoCatalogOptions} options @param {import("../catalog/local-metadata.mjs").VerifiedCatalog} catalog */
+function infoReport(options, catalog) {
+  const { kind, value } = options.selector;
+  const displayLabel = kind === "exact" ? value.toLowerCase() : undefined;
+  // Count matching rows, not matching fields. A name on a different
+  // row must not be overridden by an otherwise exact slug.
+  const candidates = catalog.entries.filter(
+    ({ slug, name }) =>
+      slug === value ||
+      (displayLabel !== undefined && name.toLowerCase() === displayLabel),
+  );
+  const [entry] = candidates;
+  if (entry === undefined || candidates.length !== 1) {
+    throw new SpecimenSelectionError(candidates);
+  }
+  const unavailable = "not-present-in-authored-metadata";
+
+  return {
+    schemaVersion: 1,
+    command: "info",
+    mode: "catalog",
+    source: {
+      kind: "caller-pinned-local-authored-metadata",
+      sha256: catalog.sha256,
+    },
+    entry: {
+      kind: "authored",
+      slug: entry.slug,
+      name: entry.name,
+      authoredScientificLabel: entry.scientificName,
+      authoredFamilyLabel: entry.family,
+    },
+    unresolved: {
+      acceptedTaxon: unavailable,
+      identityCertainty: unavailable,
+      references: unavailable,
+      license: unavailable,
+      formats: unavailable,
+      profiles: unavailable,
+      qualityCapabilities: unavailable,
+      artifactVersion: unavailable,
+      artifactHashes: unavailable,
+    },
+  };
+}
+
 /** @param {CatalogOptions} options @param {import("../catalog/local-metadata.mjs").VerifiedCatalog} catalog */
 export function catalogReport(options, catalog) {
+  if (options.command === "info") return infoReport(options, catalog);
+
   const { command, offset, limit } = options;
   const query = options.query?.toLowerCase();
   const family = options.family?.toLowerCase();

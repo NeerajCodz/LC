@@ -1,0 +1,40 @@
+# Cumulative lower Rose opt-in verifier
+
+Run from the checkout root on little-endian Linux. This source-only verifier
+uses Python 3.12.16, Node 24.24.0 and the one tracked vegetation generator used
+by the [P1 verifier](../rose_p1/README.md). No third-party packages are needed.
+
+Choose an explicit prefix and mode:
+
+```sh
+python3 -B -ES -m scripts.rose_lower_v1 p5 local
+python3 -B -ES -m scripts.rose_lower_v1 p5 sweep
+python3 -B -ES -m scripts.rose_lower_v1 p5 bvh
+python3 -B -ES -m unittest discover -s tests/species -p 'test_rose*.py' -v
+```
+
+- p5: P1 → P5
+
+Local mode replays the specific cut/graft receipts and cumulative indexed
+join. Sweep and BVH also replay the complete ordered contact partition in both
+the exact rational and independently rounded binary32 geometry. The two
+broad phases share the same exact narrow predicates. Run the full modes
+sequentially on one CPU and compare their outputs byte for byte. Compact
+UTF-8 JSON plus one LF is written to stdout; progress is on stderr. There is
+no input override or automatic execution. Keep derived reports out of Git.
+
+| Prefix | Local bytes | Local SHA-256 | Bytes per full mode | Full SHA-256 |
+| --- | ---: | --- | ---: | --- |
+| p5 | 208,793 | 151e2d4a19eadd08ad4022198757a264bee8fa01bad0a0d2a1146799265da077 | 2,780,609 | c919ee3d12d6b75fdfdbce3265f0ee95de05a0e7ed7a711e6e93e54c656f1b25 |
+
+The original receipt IDs and hashes are kept for lineage; they are not Git
+IDs of this port. The fixed port implementation digests are checked before
+donor evaluation. The P5 cut now calls the public pinned one-read donor and
+shares the unchanged cut primitives, so it does not pretend to be byte
+identical to the original standalone P5 module.
+
+The selected lower joins are static evidence only. All other original
+crossings are retained; P5's visual quality stays on HOLD. This does not bind
+UVs, normals, materials or motion, change the application or SDK, render
+anything, publish an asset, or sign off a flower or release. No new license
+rights are implied. See the [code-only rights decision](../../tests/evidence/tickets/DEC-004/rights-policy-decision.md).

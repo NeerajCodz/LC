@@ -1,0 +1,30 @@
+"""Explicit entry point for cumulative lower Rose receipts."""
+from argparse import ArgumentParser
+from importlib import import_module
+
+from ._source_lock import check_sources
+
+
+STAGES = {
+    "p5": ('serial_join', 'serial_contact', 'main', ()),
+}
+
+
+def main(argv=None):
+    parser = ArgumentParser(description="Replay a cumulative static lower Rose prefix.")
+    parser.add_argument("stage", choices=tuple(STAGES))
+    parser.add_argument("mode", choices=("local", "sweep", "bvh"))
+    args = parser.parse_args(argv)
+    check_sources(args.stage)
+    local, complete, method, pin = STAGES[args.stage]
+    if args.mode == "local":
+        report = import_module("." + local, __package__).local_report()
+    else:
+        verify = getattr(import_module("." + complete, __package__), method)
+        report = verify(args.mode, *pin)
+    from ..rose_p1.lower_p1 import serialize
+    print(serialize(report))
+
+
+if __name__ == "__main__":
+    main()

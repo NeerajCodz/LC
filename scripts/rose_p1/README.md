@@ -12,10 +12,14 @@ the application, SDK, default test runner or CI.
 python3 -B -ES -m unittest discover -s tests/species -p 'test_rose_p1_*.py' -v
 python3 -B -ES -m scripts.rose_p1.lower_p1
 python3 -B -ES -m scripts.rose_p1.graft
+python3 -B -ES -m scripts.rose_p1.p1_contact sweep
+python3 -B -ES -m scripts.rose_p1.p1_contact bvh
 ```
 
 Each explicit verifier command emits JSON on stdout. Keep any derived output
-outside the repository. Use one CPU for reproducible resource use. Coordinates
+outside the repository. Run the two contact checks sequentially on one CPU
+and compare their JSON output byte for byte. They use two broad phases and
+the same exact pair-classification predicates. Coordinates
 use a scale of 2^85 units per metre, with rational values represented as
 integer numerator and denominator pairs; do not read them as JavaScript
 numbers when verifying exactness.

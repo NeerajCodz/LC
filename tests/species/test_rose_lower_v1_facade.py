@@ -20,12 +20,14 @@ LOCAL = {
     "p2": (132382, "e876892c88b1fa9f229667156060e82a8a2a2e5652493faabe5a3ab1eb389496"),
     "p0": (148792, "bea59aa0dbdd1529be56d44131134b989153f4a0ba9a506d53981d1d3b9f164f"),
     "p3": (161097, "a7d08e5ee2f25b9f809cd070e87036b19ea3d327759a085dbb10ccadd30b45a5"),
+    "p4b": (160046, "cfeb40c1aad550c9c4404cc2a7f80d535ad91e73e73c88cc679b4ac09cdf12e1"),
 }
 DISPATCH = {
     "p5": ("serial_join", "serial_contact", "main", ()),
     "p2": ('serial_p2', 'serial_contact_p2', 'main', ('e876892c88b1fa9f229667156060e82a8a2a2e5652493faabe5a3ab1eb389496',)),
     "p0": ('serial_p0', 'serial_contact_p0', 'replay', ('bea59aa0dbdd1529be56d44131134b989153f4a0ba9a506d53981d1d3b9f164f',)),
     "p3": ("serial_p3", "serial_contact_p3", "replay", ("a7d08e5ee2f25b9f809cd070e87036b19ea3d327759a085dbb10ccadd30b45a5",)),
+    "p4b": ("serial_p4", "serial_contact_p4", "replay", ("cfeb40c1aad550c9c4404cc2a7f80d535ad91e73e73c88cc679b4ac09cdf12e1",)),
 }
 
 
@@ -62,7 +64,8 @@ class Facade(unittest.TestCase):
     def test_invalid_cli_arguments_stop_before_loading_sources(self):
         from scripts.rose_lower_v1 import __main__ as port
 
-        for args in ([], ["q", "local"], ["p5", "bad"], ["p5", "local", "decoy.mjs"]):
+        for args in ([], ["q", "local"], ["p5", "bad"], ["p5", "local", "decoy.mjs"], ["p4", "local"], ["p4b", "both"],
+                     ["p4b", "sweep", "output.json"]):
             with self.subTest(args=args), patch.object(port, "check_sources") as lock, \
                     patch.object(port, "import_module") as load, redirect_stderr(StringIO()) as err:
                 with self.assertRaises(SystemExit) as raised:
@@ -113,6 +116,24 @@ class Facade(unittest.TestCase):
             self.assertEqual(invalid, event)
             with self.assertRaisesRegex(ValueError, why):
                 site.verify_cut(NoGeometryRead(), (invalid, *events[1:]))
+
+    def test_p4b_rejects_equal_foreign_event_and_sector_types(self):
+        from scripts.rose_lower_v1 import serial_p4 as serial
+        from scripts.rose_p1 import lower_p1 as foreign
+
+        site = serial.p4
+        sector = site.Sector((0, 1), ((), ()))
+        events = tuple(site.Event(pid, (0, 0, 0), (0, 1), (sector, sector))
+                       for pid in serial.LABELS)
+        serial.typed(events)
+        event = events[0]
+        for invalid, why in (
+            (foreign.Event(*event), "P4 event identity type"),
+            (event._replace(sectors=(foreign.Sector(*sector), sector)), "P4 donor identity type"),
+        ):
+            self.assertEqual(invalid, event)
+            with self.assertRaisesRegex(ValueError, why):
+                serial.typed((invalid, *events[1:]))
 
     def test_actual_local_receipts_match_the_sealed_bytes(self):
         for stage, (size, pin) in LOCAL.items():

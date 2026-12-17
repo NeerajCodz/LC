@@ -41,11 +41,21 @@ P3 = {
     "rose_lower_v1/serial_contact_p3.py": "a43a69d23c4ce42775dd615c1584c9190944420d592e5efeef9d055f7909410e",
 }
 
+# The isolated lower_p4 loader SHA-256 was 535b8bf09198a1800c3f19a67d2951ff717b39ada0163acf3e4cff7e99573029.
+# The donor now uses the public one-read source bridge; the live pin is below.
+P4B = {
+    "rose_lower_v1/lower_p4.py": "4e61cfa251260d95ffaca8206fc61248d960e1d73d09451ba9731ed44e72ff01",
+    "rose_lower_v1/graft_p4.py": "c0deed25af0b455626bb2db389207a27465cb9a8a0f8fbeeb449ca91356e8845",
+    "rose_lower_v1/serial_p4.py": "dd97e05d86a294ce8f37acf5d72bb75aaa14d478dd9a8395ac658c9179bde31e",
+    "rose_lower_v1/serial_contact_p4.py": "12b0d1ead5d33b86de1e1165af863d1944bc0a8d7926782f972806194160d5f1",
+}
+
 CLOSURES = {
     "p5": (P1, P5),
     "p2": (P1, P5, P2),
     "p0": (P1, P5, P2, P0),
     "p3": (P1, P5, P2, P0, P3),
+    "p4b": (P1, P5, P2, P0, P3, P4B),
 }
 
 # Explicit, counted import/default reversals keep the isolated source
@@ -82,6 +92,10 @@ LEGACY = {
     "rose_lower_v1/graft_p3.py": ("fd0654e94b55cbc0d025bdc693d1fa7c439ae2163637cac04a7e91b604d53607", (
         (b'from . import lower_p3 as p\n', b'import lower_p3 as p\n', 1),
         (b'from .lower_p3 import ', b'from lower_p3 import ', 1),
+    )),
+    "rose_lower_v1/graft_p4.py": ("09b20735bac01a9261dd99a8c0b3e2dbfeee05c8f3d3a0dfdbc14aa503ada91f", (
+        (b'from . import lower_p4 as p\n', b'import lower_p4 as p\n', 1),
+        (b'from .lower_p4 import ', b'from lower_p4 import ', 1),
     )),
 }
 

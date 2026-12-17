@@ -17,6 +17,7 @@ python3 -B -ES -m unittest discover -s tests/species -p 'test_rose*.py' -v
 - p2: P1 → P5 → P2
 - p0: P1 → P5 → P2 → P0
 - p3: P1 → P5 → P2 → P0 → P3
+- p4b: P1 → P5 → P2 → P0 → P3 → resampled P4 (view B only)
 
 Local mode replays the specific cut/graft receipts and cumulative indexed
 join. Sweep and BVH also replay the complete ordered contact partition in both
@@ -32,6 +33,7 @@ no input override or automatic execution. Keep derived reports out of Git.
 | p2 | 132,382 | e876892c88b1fa9f229667156060e82a8a2a2e5652493faabe5a3ab1eb389496 | 2,729,584 | ea840049394da710daf432a3d4f01790d1c6d8c2f4c6fbfd19be6690358a9537 |
 | p0 | 148,792 | bea59aa0dbdd1529be56d44131134b989153f4a0ba9a506d53981d1d3b9f164f | 2,678,162 | f8d1240a239343285a2643eb5800234df57c3bc1ef0737823a12cce4238b74a0 |
 | p3 | 161,097 | a7d08e5ee2f25b9f809cd070e87036b19ea3d327759a085dbb10ccadd30b45a5 | 2,625,911 | f246762f519dd613137df69f6f5f64c3db7d35357ff633745023a55fcf0e3202 |
+| p4b | 160,046 | cfeb40c1aad550c9c4404cc2a7f80d535ad91e73e73c88cc679b4ac09cdf12e1 | 3,565,065 | 0fceceb2733bac98888419249c12e459f9e4ec00b2386beeb2743db91713c210 |
 
 The original receipt IDs and hashes are kept for lineage; they are not Git
 IDs of this port. The fixed port implementation digests are checked before
@@ -46,6 +48,15 @@ and separate two-region and notch joins. The original P4 HOLD remains.
 P3 checks its two continuous throat bounds and reconstructs the sealed
 four-join physical parent in both domains. It retains the original
 P4 HOLD and the P3/P5 visual holds.
+
+The six-join prefix explicitly selects the resampled P4 view B. It derives
+B in memory from the same pinned public vegetation: one synthetic
+source vertex (5487) changes and retires. Original view A is unchanged
+and remains on HOLD; there is no mode to weld A. The live compact slot
+5487 is not that source vertex. Both A/B contact stencils, the old
+five-join output, the protected suffix and the P3/P4/P5 visual holds
+are preserved. No input override, file-path argument or output-directory
+mode is part of this verifier.
 
 The selected lower joins are static evidence only. All other original
 crossings are retained; P5's visual quality stays on HOLD. This does not bind

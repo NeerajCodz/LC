@@ -19,11 +19,13 @@ LOCAL = {
     "p5": (208793, "151e2d4a19eadd08ad4022198757a264bee8fa01bad0a0d2a1146799265da077"),
     "p2": (132382, "e876892c88b1fa9f229667156060e82a8a2a2e5652493faabe5a3ab1eb389496"),
     "p0": (148792, "bea59aa0dbdd1529be56d44131134b989153f4a0ba9a506d53981d1d3b9f164f"),
+    "p3": (161097, "a7d08e5ee2f25b9f809cd070e87036b19ea3d327759a085dbb10ccadd30b45a5"),
 }
 DISPATCH = {
     "p5": ("serial_join", "serial_contact", "main", ()),
     "p2": ('serial_p2', 'serial_contact_p2', 'main', ('e876892c88b1fa9f229667156060e82a8a2a2e5652493faabe5a3ab1eb389496',)),
     "p0": ('serial_p0', 'serial_contact_p0', 'replay', ('bea59aa0dbdd1529be56d44131134b989153f4a0ba9a506d53981d1d3b9f164f',)),
+    "p3": ("serial_p3", "serial_contact_p3", "replay", ("a7d08e5ee2f25b9f809cd070e87036b19ea3d327759a085dbb10ccadd30b45a5",)),
 }
 
 
@@ -88,6 +90,29 @@ class Facade(unittest.TestCase):
                 port.main(["p5", "local"])
             load.assert_not_called()
             self.assertEqual(out.getvalue(), "")
+
+    def test_p3_rejects_equal_foreign_event_and_sector_types(self):
+        from scripts.rose_lower_v1 import lower_p3 as site
+        from scripts.rose_p1 import lower_p1 as foreign
+
+        class NoGeometryRead:
+            @property
+            def tri(self):
+                raise AssertionError("the P3 metadata gate should decide before reading geometry")
+
+        sector = site.Sector((0, 1), ((), ()))
+        events = tuple(site.Event(pid, (0, 0, 0), (0, 1), (sector, sector))
+                       for pid in site.SEAM_LABELS)
+        with self.assertRaisesRegex(AssertionError, "should decide before"):
+            site.verify_cut(NoGeometryRead(), events)
+        event = events[0]
+        for invalid, why in (
+            (foreign.Event(*event), "seam label"),
+            (event._replace(sectors=(foreign.Sector(*sector), sector)), "seam original face label"),
+        ):
+            self.assertEqual(invalid, event)
+            with self.assertRaisesRegex(ValueError, why):
+                site.verify_cut(NoGeometryRead(), (invalid, *events[1:]))
 
     def test_actual_local_receipts_match_the_sealed_bytes(self):
         for stage, (size, pin) in LOCAL.items():

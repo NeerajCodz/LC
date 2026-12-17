@@ -16,6 +16,7 @@ python3 -B -ES -m unittest discover -s tests/species -p 'test_rose*.py' -v
 - p5: P1 → P5
 - p2: P1 → P5 → P2
 - p0: P1 → P5 → P2 → P0
+- p3: P1 → P5 → P2 → P0 → P3
 
 Local mode replays the specific cut/graft receipts and cumulative indexed
 join. Sweep and BVH also replay the complete ordered contact partition in both
@@ -30,6 +31,7 @@ no input override or automatic execution. Keep derived reports out of Git.
 | p5 | 208,793 | 151e2d4a19eadd08ad4022198757a264bee8fa01bad0a0d2a1146799265da077 | 2,780,609 | c919ee3d12d6b75fdfdbce3265f0ee95de05a0e7ed7a711e6e93e54c656f1b25 |
 | p2 | 132,382 | e876892c88b1fa9f229667156060e82a8a2a2e5652493faabe5a3ab1eb389496 | 2,729,584 | ea840049394da710daf432a3d4f01790d1c6d8c2f4c6fbfd19be6690358a9537 |
 | p0 | 148,792 | bea59aa0dbdd1529be56d44131134b989153f4a0ba9a506d53981d1d3b9f164f | 2,678,162 | f8d1240a239343285a2643eb5800234df57c3bc1ef0737823a12cce4238b74a0 |
+| p3 | 161,097 | a7d08e5ee2f25b9f809cd070e87036b19ea3d327759a085dbb10ccadd30b45a5 | 2,625,911 | f246762f519dd613137df69f6f5f64c3db7d35357ff633745023a55fcf0e3202 |
 
 The original receipt IDs and hashes are kept for lineage; they are not Git
 IDs of this port. The fixed port implementation digests are checked before
@@ -40,6 +42,10 @@ The P2 provenance comparison includes exactly one graft-import reversal
 and two reversals of the isolated delta default spelling.
 The P0 cut uses the same bridge and preserves its typed ID/slot checks
 and separate two-region and notch joins. The original P4 HOLD remains.
+
+P3 checks its two continuous throat bounds and reconstructs the sealed
+four-join physical parent in both domains. It retains the original
+P4 HOLD and the P3/P5 visual holds.
 
 The selected lower joins are static evidence only. All other original
 crossings are retained; P5's visual quality stays on HOLD. This does not bind

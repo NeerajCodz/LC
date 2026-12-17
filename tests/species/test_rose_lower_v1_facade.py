@@ -17,9 +17,11 @@ MODULE = "scripts.rose_lower_v1"
 PY = [sys.executable, "-B", "-ES"]
 LOCAL = {
     "p5": (208793, "151e2d4a19eadd08ad4022198757a264bee8fa01bad0a0d2a1146799265da077"),
+    "p2": (132382, "e876892c88b1fa9f229667156060e82a8a2a2e5652493faabe5a3ab1eb389496"),
 }
 DISPATCH = {
     "p5": ("serial_join", "serial_contact", "main", ()),
+    "p2": ('serial_p2', 'serial_contact_p2', 'main', ('e876892c88b1fa9f229667156060e82a8a2a2e5652493faabe5a3ab1eb389496',)),
 }
 
 

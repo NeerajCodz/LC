@@ -18,8 +18,16 @@ P5 = {
     "rose_lower_v1/serial_contact.py": "3d1751da6e0875a40befadb29b747087a934712fb03d69e1c3c3459226529e32",
 }
 
+P2 = {
+    "rose_lower_v1/lower_p2.py": "59638565fc8e208c09bbacde6c0da7bb0d69de78d98ab3f14adae0c8ac13d9c9",
+    "rose_lower_v1/graft_p2.py": "e9100cc5cb4d3369c3d03b91056af88d5291b17172b8c2014a4448c56332bc89",
+    "rose_lower_v1/serial_p2.py": "b003bf2604ce543e1565a5ae04dad7449a9674f7ddb3906f2765b2aaccb4b400",
+    "rose_lower_v1/serial_contact_p2.py": "2acfcb4be34c0dd79d05448d6405ad9b99e203828783db456cf3e9f856b6c24e",
+}
+
 CLOSURES = {
     "p5": (P1, P5),
+    "p2": (P1, P5, P2),
 }
 
 # Explicit, counted import/default reversals keep the isolated source
@@ -37,6 +45,17 @@ LEGACY = {
     "rose_lower_v1/graft_p5.py": ("268c49e9f3d473bcb067d6886f981643c8c2750493a855755c27fda9057e8e02", (
         (b'from . import lower_p5 as p\n', b'import lower_p5 as p\n', 1),
         (b'from .lower_p5 import ', b'from lower_p5 import ', 1),
+    )),
+    "rose_lower_v1/lower_p2.py": ("bd20bdb55483f2c6a36dc800d942907cab147ebe7eca994299e0d963b818050e", (
+        (b'from ..rose_p1 import lower_p1 as src\n', b'import lower_p1 as src\n', 1),
+        (b'from . import graft_p2 as g\n', b'import graft as g\n', 1),
+        (b'from ..rose_p1 import p1_contact as c\n', b'import p1_contact as c\n', 1),
+        (b'from ..rose_p1.lower_p1 import ', b'from lower_p1 import ', 1),
+    )),
+    "rose_lower_v1/graft_p2.py": ("035097e4da1da395f9c333555141993ffa5a2bce7038990e9724404a8c60f3b9", (
+        (b'from ..rose_p1 import lower_p1 as p\n', b'import lower_p1 as p\n', 1),
+        (b'from ..rose_p1.lower_p1 import ', b'from lower_p1 import ', 1),
+        (b'delta=B >> 28', b'delta=p.DELTA', 2),
     )),
 }
 

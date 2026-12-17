@@ -7,6 +7,7 @@ from ._source_lock import check_sources
 
 STAGES = {
     "p5": ('serial_join', 'serial_contact', 'main', ()),
+    "p2": ('serial_p2', 'serial_contact_p2', 'main', ('e876892c88b1fa9f229667156060e82a8a2a2e5652493faabe5a3ab1eb389496',)),
 }
 
 

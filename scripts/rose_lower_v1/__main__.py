@@ -11,6 +11,7 @@ STAGES = {
     "p0": ('serial_p0', 'serial_contact_p0', 'replay', ('bea59aa0dbdd1529be56d44131134b989153f4a0ba9a506d53981d1d3b9f164f',)),
     "p3": ('serial_p3', 'serial_contact_p3', "replay", ('a7d08e5ee2f25b9f809cd070e87036b19ea3d327759a085dbb10ccadd30b45a5',)),
     "p4b": ('serial_p4', 'serial_contact_p4', "replay", ('cfeb40c1aad550c9c4404cc2a7f80d535ad91e73e73c88cc679b4ac09cdf12e1',)),
+    "w": ("serial_w", "serial_contact_w", "full_report", ("29628256abc6bcc9e1ce522da0f23b2bda288b56ac924636de2fe65e3e937232",)),
 }
 
 

@@ -21,6 +21,7 @@ LOCAL = {
     "p0": (148792, "bea59aa0dbdd1529be56d44131134b989153f4a0ba9a506d53981d1d3b9f164f"),
     "p3": (161097, "a7d08e5ee2f25b9f809cd070e87036b19ea3d327759a085dbb10ccadd30b45a5"),
     "p4b": (160046, "cfeb40c1aad550c9c4404cc2a7f80d535ad91e73e73c88cc679b4ac09cdf12e1"),
+    "w": (350911, "29628256abc6bcc9e1ce522da0f23b2bda288b56ac924636de2fe65e3e937232"),
 }
 DISPATCH = {
     "p5": ("serial_join", "serial_contact", "main", ()),
@@ -28,6 +29,7 @@ DISPATCH = {
     "p0": ('serial_p0', 'serial_contact_p0', 'replay', ('bea59aa0dbdd1529be56d44131134b989153f4a0ba9a506d53981d1d3b9f164f',)),
     "p3": ("serial_p3", "serial_contact_p3", "replay", ("a7d08e5ee2f25b9f809cd070e87036b19ea3d327759a085dbb10ccadd30b45a5",)),
     "p4b": ("serial_p4", "serial_contact_p4", "replay", ("cfeb40c1aad550c9c4404cc2a7f80d535ad91e73e73c88cc679b4ac09cdf12e1",)),
+    "w": ("serial_w", "serial_contact_w", "full_report", ("29628256abc6bcc9e1ce522da0f23b2bda288b56ac924636de2fe65e3e937232",)),
 }
 
 
@@ -65,7 +67,7 @@ class Facade(unittest.TestCase):
         from scripts.rose_lower_v1 import __main__ as port
 
         for args in ([], ["q", "local"], ["p5", "bad"], ["p5", "local", "decoy.mjs"], ["p4", "local"], ["p4b", "both"],
-                     ["p4b", "sweep", "output.json"]):
+                     ["p4b", "sweep", "output.json"], ["w", "both"], ["w", "bvh", "output.json"]):
             with self.subTest(args=args), patch.object(port, "check_sources") as lock, \
                     patch.object(port, "import_module") as load, redirect_stderr(StringIO()) as err:
                 with self.assertRaises(SystemExit) as raised:
@@ -143,5 +145,52 @@ class Facade(unittest.TestCase):
                     cwd=ROOT, capture_output=True,
                 )
                 self.assertEqual(run.returncode, 0, run.stderr.decode())
-                self.assertEqual(run.stderr, b"")
+                # Some inherited local prefixes classify one physical bin in
+                # both methods. Progress belongs only on stderr.
+                for line in run.stderr.splitlines():
+                    self.assertRegex(line, rb"^(sweep|bvh): [0-9]+ bins, [0-9]+ candidates$")
                 self.assertEqual((len(run.stdout), sha256(run.stdout).hexdigest()), (size, pin))
+
+
+class WBoundary(unittest.TestCase):
+    def test_w_stage_has_explicit_stdout_dispatch_and_anchored_closure(self):
+        from scripts.rose_lower_v1 import __main__ as port, _source_lock as lock
+
+        pin = "29628256abc6bcc9e1ce522da0f23b2bda288b56ac924636de2fe65e3e937232"
+        self.assertIn("w", port.STAGES)
+        self.assertEqual(port.STAGES["w"], ("serial_w", "serial_contact_w", "full_report", (pin,)))
+        self.assertEqual(lock.CLOSURES["w"][:-1], lock.CLOSURES["p4b"])
+        self.assertIn("rose_lower_v1/w_receipt_codec.py", lock.CLOSURES["w"][-1])
+        with patch.dict(lock.CLOSURES["w"][-1], {"rose_lower_v1/serial_w.py": "0" * 64}), \
+                patch.object(port, "import_module") as load:
+            with self.assertRaisesRegex(ValueError, "source pin.*rose_lower_v1/serial_w.py"):
+                port.main(["w", "local"])
+            load.assert_not_called()
+
+
+    def test_w_rejects_equal_foreign_site_records_before_geometry(self):
+        from scripts.rose_lower_v1 import lower_wyx as site, lower_p3 as foreign
+
+        donor = site.Donor({}, {}, ())
+        self.assertEqual(foreign.Donor(*donor), donor)
+        with self.assertRaisesRegex(ValueError, "organ identity"):
+            site.lock(foreign.Donor(*donor))
+        edge = (site.S(0), site.S(1))
+        weights = (Fraction(1), Fraction(0), Fraction(0))
+        sector = site.Sector((site.S(0), site.R(0)), (weights, weights))
+        event = site.Event(site.E(0), (Fraction(0),) * 3, edge, (sector, sector))
+        for invalid in (foreign.Event(*event),
+                        event._replace(sectors=(foreign.Sector(*sector), sector))):
+            self.assertEqual(invalid, event)
+            with self.assertRaisesRegex(ValueError, "cut structure or ID type"):
+                site.verify_cut(None, (invalid,) * 46)
+
+    def test_w_checks_actual_local_digest_before_replay(self):
+        from scripts.rose_lower_v1 import serial_contact_w as whole
+
+        wire = {"checks": {"volume6HexV1": [["5", "3"], ["0", "1"]]}}
+        local = ((), wire)
+        with patch.object(whole.s, "local_packet", return_value=local),                 patch.object(whole, "replay") as replay:
+            with self.assertRaisesRegex(ValueError, "expected canonical W"):
+                whole.full_report("sweep", "0" * 64)
+            replay.assert_not_called()

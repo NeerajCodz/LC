@@ -50,12 +50,25 @@ P4B = {
     "rose_lower_v1/serial_contact_p4.py": "12b0d1ead5d33b86de1e1165af863d1944bc0a8d7926782f972806194160d5f1",
 }
 
+# Isolated W donor loader before the one-read bridge:
+# af8c3da1c047787342a97a3ee06d4f61b890e21e0cb9376184320f4a03ddb852
+W = {
+    "rose_lower_v1/lower_wyx.py": "62fccdf5d9d73b62b3ba96789891c4810ecfae7bd4d7dd657946958f71f2be42",
+    "rose_lower_v1/graft_w.py": "bde3cbfba9a670fabbd318d03704eb058fadd2e0526cb6d1c62fd77924c90b58",
+    "rose_lower_v1/wyx_contact.py": "b814fb7070058ecbef41c261c1a980c5461358446e082ddef8100c15a732978a",
+    "rose_lower_v1/w_receipt_codec.py": "908f91bca6da09136a0fca05800e6bea3df817906ee0358e8771fa9cee8048a4",
+    "rose_lower_v1/serial_w.py": "70d6d1f39a61d1cc3721e81b0e1ce95dbdd45debe53bce1b40ed918a4f6d114c",
+    "rose_lower_v1/serial_contact_w.py": "1b16258ed787d229f3f1cac2ca2efa81feb7aa3198de10f9f55e5ac81f832447",
+}
+
+
 CLOSURES = {
     "p5": (P1, P5),
     "p2": (P1, P5, P2),
     "p0": (P1, P5, P2, P0),
     "p3": (P1, P5, P2, P0, P3),
     "p4b": (P1, P5, P2, P0, P3, P4B),
+    "w": (P1, P5, P2, P0, P3, P4B, W),
 }
 
 # Explicit, counted import/default reversals keep the isolated source
@@ -96,6 +109,15 @@ LEGACY = {
     "rose_lower_v1/graft_p4.py": ("09b20735bac01a9261dd99a8c0b3e2dbfeee05c8f3d3a0dfdbc14aa503ada91f", (
         (b'from . import lower_p4 as p\n', b'import lower_p4 as p\n', 1),
         (b'from .lower_p4 import ', b'from lower_p4 import ', 1),
+    )),
+    "rose_lower_v1/graft_w.py": ("476f1032af64b358c0ce4354a67d71924a86123d5e71ee3e5b1fcedae1b4b19d", (
+        (b'from . import lower_wyx as p\n', b'import lower_wyx as p\n', 1),
+        (b'from .lower_wyx import ', b'from lower_wyx import ', 1),
+    )),
+    "rose_lower_v1/wyx_contact.py": ("d66e8b500a40e46209e03669a04e8a1e627fe359779916008cc1c4dccbc6cdd2", (
+        (b'from . import graft_w as g\n', b'import graft as g\n', 1),
+        (b'from . import lower_wyx as p\n', b'import lower_wyx as p\n', 1),
+        (b'from .lower_wyx import ', b'from lower_wyx import ', 1),
     )),
 }
 

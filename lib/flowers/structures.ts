@@ -4,6 +4,11 @@ import { gloriosaStructure } from "../../components/flowers/gloriosa/Gloriosa";
 import { kangarooPawStructure } from "../../components/flowers/kangaroo-paw/KangarooPaw";
 import { nigellaStructure } from "../../components/flowers/nigella/Nigella";
 import { batFlowerStructure } from "../../components/flowers/bat-flower/BatFlower";
+import { trilliumStructure } from "../../components/flowers/trillium/Trillium";
+import { daturaStructure } from "../../components/flowers/datura/Datura";
+import { alliumStructure } from "../../components/flowers/allium/Allium";
+import { grevilleaStructure } from "../../components/flowers/grevillea/Grevillea";
+import { calceolariaStructure } from "../../components/flowers/calceolaria/Calceolaria";
 import { gazaniaStructure } from "../../components/flowers/gazania/Gazania";
 import { salviaStructure } from "../../components/flowers/salvia/Salvia";
 import { nicotianaStructure } from "../../components/flowers/nicotiana/Nicotiana";
@@ -80,7 +85,6 @@ import { magnoliaStructure } from "../../components/flowers/magnolia/Magnolia";
 import { gardeniaStructure } from "../../components/flowers/gardenia/Gardenia";
 import { nasturtiumStructure } from "../../components/flowers/nasturtium/Nasturtium";
 import { cosmosStructure } from "../../components/flowers/cosmos/Cosmos";
-/** Authored anatomy shared by planting layout and geometry verification. */
 import { ranunculusStructure } from "../../components/flowers/ranunculus/Ranunculus";
 import { pansyStructure } from "../../components/flowers/pansy/Pansy";
 import { africanVioletStructure } from "../../components/flowers/african-violet/AfricanViolet";
@@ -102,12 +106,19 @@ import { ixoraStructure } from "../../components/flowers/ixora/Ixora";
 import { pentasStructure } from "../../components/flowers/pentas/Pentas";
 import { lobeliaStructure } from "../../components/flowers/lobelia/Lobelia";
 import { toreniaStructure } from "../../components/flowers/torenia/Torenia";
+
+/** Authored anatomy shared by planting layout and geometry verification. */
 export const FLOWER_STRUCTURES: Record<FlowerType, FlowerStructure> = {
   "jade-vine": jadeVineStructure,
   borage: borageStructure,
   gloriosa: gloriosaStructure,
   "kangaroo-paw": kangarooPawStructure,
   nigella: nigellaStructure,
+  trillium: trilliumStructure,
+  datura: daturaStructure,
+  allium: alliumStructure,
+  grevillea: grevilleaStructure,
+  calceolaria: calceolariaStructure,
   gazania: gazaniaStructure,
   salvia: salviaStructure,
   nicotiana: nicotianaStructure,

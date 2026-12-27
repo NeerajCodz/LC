@@ -5,6 +5,11 @@ import { Gloriosa } from "./gloriosa/Gloriosa";
 import { KangarooPaw } from "./kangaroo-paw/KangarooPaw";
 import { Nigella } from "./nigella/Nigella";
 import { BatFlower } from "./bat-flower/BatFlower";
+import { Trillium } from "./trillium/Trillium";
+import { Datura } from "./datura/Datura";
+import { Allium } from "./allium/Allium";
+import { Grevillea } from "./grevillea/Grevillea";
+import { Calceolaria } from "./calceolaria/Calceolaria";
 import { Gazania } from "./gazania/Gazania";
 import { Salvia } from "./salvia/Salvia";
 import { Nicotiana } from "./nicotiana/Nicotiana";
@@ -94,6 +99,11 @@ const SPECIES = {
   "kangaroo-paw": KangarooPaw,
   nigella: Nigella,
   "bat-flower": BatFlower,
+  trillium: Trillium,
+  datura: Datura,
+  allium: Allium,
+  grevillea: Grevillea,
+  calceolaria: Calceolaria,
   gazania: Gazania,
   salvia: Salvia,
   nicotiana: Nicotiana,

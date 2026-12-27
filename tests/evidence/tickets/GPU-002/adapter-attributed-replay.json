@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "ticket": "GPU-002",
+  "captureDateUtc": "2026-12-27",
+  "captureKind": "adapter-attributed-replay",
+  "source": {
+    "baseline": "BAS-001",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "tree": "45c9666a11dc78126da860bbe083c381940292fa",
+    "hashReceipt": "source-hashes.json"
+  },
+  "toolchain": {
+    "platform": "win32",
+    "architecture": "x64",
+    "nodeVersion": "24.16.0",
+    "bas001ObservedNodeVersion": "24.22.3",
+    "pnpmVersion": "10.28.2",
+    "pnpmLauncher": "Corepack with explicit pnpm@10.28.2",
+    "installedVgpu": "0.4.1",
+    "adapterPackage": "@vgpu/adapter-node@0.4.1",
+    "dawnBinding": "stock webgpu@0.4.0",
+    "verification": "The Node and pinned pnpm version commands returned these versions. The observer armed only in identified Windows x64 Node 24.16.0 children with no Dawn binary override."
+  },
+  "invocation": {
+    "command": "pnpm check:shaders",
+    "workingDirectory": "frozen BAS-001 checkout root",
+    "manifestScript": "vgpu check lib/gpu/shaders/petal-tissue.wgsl --require-validation && vgpu check lib/gpu/shaders/studio-lighting.wgsl --require-validation",
+    "exitCode": 0,
+    "exitRecord": {
+      "capture": "check-shaders.exit",
+      "capturedBytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "stdout": {
+      "capture": "check-shaders.stdout",
+      "capturedBytes": 4250,
+      "sha256": "809a0d2a5bca7ff48887a911d0f5c97b52ef18408e467e3831219422d181186d",
+      "matchingRedactedOutput": "check-shaders.stdout.txt",
+      "comparison": "The replay banner and both JSON records match the existing uninstrumented public output after redacting the checkout path and generated WGSL. The public file is not a raw copy of this replay."
+    },
+    "stderr": {
+      "capture": "check-shaders.stderr",
+      "capturedBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rawCaptureRetention": "Outside Git; SHA-256 values are of the exact raw captured bytes."
+  },
+  "observer": {
+    "source": "observe-adapter.mjs",
+    "sourceSha256": "2377bc10089bc367ce6f96d727f0d12fb667a9e2a9a69e0f23dfb7c30cc58afc",
+    "adapterSourceSha256": "fa5bcad7ce2cf41bdb6638a0c0e34294c045f10d0a9a04d678da77f60f05bea2",
+    "hashMethod": "SHA-256 of the observer file as loaded and of the installed adapter source pinned by both armed records."
+  },
+  "programs": [
+    {
+      "entry": "lib/gpu/shaders/petal-tissue.wgsl",
+      "validation": { "mode": "require", "attempted": true, "ok": true },
+      "diagnostics": [],
+      "status": "device-validation-passed",
+      "observer": {
+        "pid": 51412,
+        "capture": "petal-tissue.wgsl-51412.jsonl",
+        "capturedBytes": 838,
+        "sha256": "fc9a2294f0df1cf312c73916ad8678bfd33dca8aa9bd2084a7a00c6eec23f1ae",
+        "events": ["armed", "adapter-selected", "device-created"]
+      }
+    },
+    {
+      "entry": "lib/gpu/shaders/studio-lighting.wgsl",
+      "validation": { "mode": "require", "attempted": true, "ok": true },
+      "diagnostics": [],
+      "status": "device-validation-passed",
+      "observer": {
+        "pid": 15132,
+        "capture": "studio-lighting.wgsl-15132.jsonl",
+        "capturedBytes": 847,
+        "sha256": "8ce3b8d852b6f8db3c61abf0a052810b26ba6f0292008a73a46df98f1f43ddb4",
+        "events": ["armed", "adapter-selected", "device-created"]
+      }
+    }
+  ],
+  "adapterAttribution": {
+    "observedIn": "Matching adapter-selected and device-created records in each shader process, with the same fields in both processes.",
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "device": "nvidia-geforce-rtx-3050-6gb-laptop-gpu",
+      "description": "D3D12 driver version 32.0.16.2124",
+      "isFallbackAdapter": false
+    },
+    "hostReport": "https://github.com/NeerajCodz/LC/blob/88e0a04e46c6a74daa6e7907002e0618dcb6d897/tests/evidence/tickets/GPU-001/windows-observation/adapter-report.json",
+    "hostMatch": "Dawn fields match the separate GPU-001 report. The Windows inventory lists NVIDIA GeForce RTX 3050 6GB Laptop GPU with driver 32.0.16.2124.",
+    "limitation": "The device creation and matching model and driver support hardware attribution without relying on the fallback flag alone. No explicit adapter type or hardware serial was captured. This attribution is for the replay only."
+  },
+  "priorRuns": {
+    "originalUninstrumented": {
+      "receipt": "shader-results.json",
+      "adapterAttribution": "not-established"
+    },
+    "firstAttributionAttempt": {
+      "captureDateUtc": "2026-12-27",
+      "exitCode": 0,
+      "adapterAttribution": "not-established",
+      "observerError": "debugger-worker-exited"
+    }
+  },
+  "scope": "Required native device validation for the two frozen shaders only. No numerical parity, visual quality, browser, performance, renderer adoption, or GPU-G0 / QA-G0 signoff claim."
+}

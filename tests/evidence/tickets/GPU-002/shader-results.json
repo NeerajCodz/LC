@@ -1,6 +1,9 @@
 {
   "schemaVersion": 1,
   "ticket": "GPU-002",
+  "captureDateUtc": "2026-12-27",
+  "captureKind": "original-uninstrumented-run",
+  "adapterAttributedReplay": "adapter-attributed-replay.json",
   "source": {
     "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
     "tree": "45c9666a11dc78126da860bbe083c381940292fa",

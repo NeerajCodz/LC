@@ -1,5 +1,5 @@
 // Renderer-independent, three-pose cut-stem design study. No scene, I/O or registry.
-import { head, crownBase, axis } from "./head.mjs";
+import { head, headWithFixedBasalRims, crownBase, axis } from "./head.mjs";
 import { vegetation } from "./vegetation.mjs";
 import { buildGraph } from "./graph.mjs";
 
@@ -58,19 +58,19 @@ function bound(mesh) {
   return { ...mesh, material: mesh.role, bounds: { min, max } };
 }
 
-/**
- * Generate one deterministic, independently owned set of arrays per invocation.
- * Coordinates are already in the cut-base frame. Subtract each world anchor
- * before applying its graph frame; do not translate the baked vertices twice.
- * @param {{bloom?: 0 | 0.5 | 1, seed?: 1234}} [options]
- */
-export function evaluateRose(options = {}) {
+/** @typedef {{bloom?: 0 | 0.5 | 1, seed?: 1234}} RoseOptions */
+
+/** @param {RoseOptions} options @param {typeof head} buildHead */
+function evaluate(options, buildHead) {
   if (!options || typeof options !== "object" || Array.isArray(options))
     throw new TypeError("Expected rose study options");
   const { seed = 1234, bloom = 1 } = options;
   if (seed !== 1234 || ![0, 0.5, 1].includes(bloom))
     throw new RangeError("Use seed 1234 and bloom 0, 0.5 or 1");
-  const organs = [...vegetation({ seed, bloom }), ...head({ seed, bloom })];
+  const organs = [
+    ...vegetation({ seed, bloom }),
+    ...buildHead({ seed, bloom }),
+  ];
   const anchors = new Map(organs.map((m) => [m.id, m.anchor]));
   const meshes = organs.map((m) => {
     const parent = m.parent === null ? [0, 0, 0] : anchors.get(m.parent);
@@ -92,4 +92,19 @@ export function evaluateRose(options = {}) {
     meshes,
   };
   return { ...sample, graph: buildGraph(sample) };
+}
+
+/**
+ * Generate one deterministic, independently owned set of arrays per invocation.
+ * Subtract each world anchor before using graph frames; the cut-base positions
+ * already include the head tilt.
+ * @param {RoseOptions} [options]
+ */
+export function evaluateRose(options = {}) {
+  return evaluate(options, head);
+}
+
+/** Separate authored correction for static review. @param {RoseOptions} [options] */
+export function evaluateRoseFixedBasalRims(options = {}) {
+  return evaluate(options, headWithFixedBasalRims);
 }

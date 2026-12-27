@@ -2,7 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { parseOrganGraph } from "../../packages/core/src/index.ts";
-import { evaluateRose } from "../../packages/species/src/rose/index.mjs";
+import {
+  evaluateRose,
+  evaluateRoseFixedBasalRims,
+} from "../../packages/species/src/rose/index.mjs";
 
 const poses = [0, 0.5, 1];
 const bytes = (a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength);
@@ -109,6 +112,45 @@ function checkGeometry(m) {
     }
   }
 }
+
+test("fixed basal rims lock both physical skins without altering the rest pose or topology", () => {
+  const reference = evaluateRose({ bloom: 0.5 });
+  for (const bloom of poses) {
+    let rootPoints = 0;
+    let changed = 0;
+    const original = evaluateRose({ bloom });
+    const corrected = evaluateRoseFixedBasalRims({ bloom });
+    assert.deepEqual(corrected.graph, original.graph);
+    for (const [i, mesh] of corrected.meshes.entries()) {
+      const base = original.meshes[i];
+      const donor = reference.meshes[i];
+      assert.equal(mesh.id, base.id);
+      assert.deepEqual(mesh.indices, base.indices);
+      assert.deepEqual(mesh.uv, base.uv);
+      const moving = mesh.role === "sepal" || mesh.role === "petal";
+      for (let k = 0; k < mesh.positions.length; k += 3) {
+        const root = moving && mesh.uv[(k / 3) * 2 + 1] === 0;
+        const expected = root ? donor : base;
+        assert.equal(mesh.positions[k], expected.positions[k], mesh.id);
+        assert.equal(mesh.positions[k + 1], expected.positions[k + 1], mesh.id);
+        assert.equal(mesh.positions[k + 2], expected.positions[k + 2], mesh.id);
+        if (root) {
+          rootPoints++;
+          if (
+            base.positions[k] !== expected.positions[k] ||
+            base.positions[k + 1] !== expected.positions[k + 1] ||
+            base.positions[k + 2] !== expected.positions[k + 2]
+          )
+            changed++;
+        }
+      }
+      if (moving) checkGeometry(mesh);
+      else assert.deepEqual(mesh.normals, base.normals);
+    }
+    assert.equal(rootPoints, 4306);
+    assert.equal(changed === 0, bloom === 0.5);
+  }
+});
 
 test("three closed-shell samples have stable identity, graph and parameterization", () => {
   let reference;

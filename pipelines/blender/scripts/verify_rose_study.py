@@ -70,6 +70,7 @@ def verify(input_dir):
         parent = expected["parent"]
         require(obj.parent == (None if parent is None else objects[parent]), f"{id_}: parent link")
         require(obj["lc_role"] == expected["role"], f"{id_}: organ role")
+        require(obj["lc_lineage"] == expected["lineage"], f"{id_}: authored/correction lineage")
         require(mesh.users == 1 and mesh.library is None and not obj.modifiers and mesh.shape_keys is None,
                 f"{id_}: independent editable static mesh")
         require(len(mesh.materials) == 1 and mesh.materials[0] is not None, f"{id_}: material slot")

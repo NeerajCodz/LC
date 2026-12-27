@@ -1,27 +1,38 @@
 import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { evaluateRose } from "../../../packages/species/src/rose/index.mjs";
+import {
+  evaluateRose,
+  evaluateRoseFixedBasalRims,
+} from "../../../packages/species/src/rose/index.mjs";
 import { evaluateRoseStudyDraw } from "../../../packages/species/src/rose/study-draw.mjs";
 
 function argumentsForStudy(args) {
   if (
-    args.length !== 4 ||
+    (args.length !== 4 &&
+      (args.length !== 5 || args[4] !== "--fixed-basal-rims")) ||
     args[0] !== "--bloom" ||
     args[2] !== "--output" ||
     !["0", "0.5", "1"].includes(args[1]) ||
     !args[3]
   ) {
     throw new Error(
-      "Usage: pack_rose_study.mjs --bloom <0|0.5|1> --output <new-directory>",
+      "Usage: pack_rose_study.mjs --bloom <0|0.5|1> --output <new-directory> [--fixed-basal-rims]",
     );
   }
-  return { bloom: Number(args[1]), output: args[3] };
+  return {
+    bloom: Number(args[1]),
+    output: args[3],
+    fixedBasalRims: args.length === 5,
+  };
 }
 
 async function main() {
-  const { bloom, output } = argumentsForStudy(process.argv.slice(2));
-  const source = evaluateRose({ seed: 1234, bloom });
+  const { bloom, output, fixedBasalRims } = argumentsForStudy(
+    process.argv.slice(2),
+  );
+  const evaluate = fixedBasalRims ? evaluateRoseFixedBasalRims : evaluateRose;
+  const source = evaluate({ seed: 1234, bloom });
   const draw = evaluateRoseStudyDraw({ seed: 1234, bloom });
   const drawings = new Map(draw.meshes.map((mesh) => [mesh.id, mesh]));
   const nodes = new Map(source.graph.nodes.map((node) => [node.id, node]));
@@ -83,7 +94,10 @@ async function main() {
       parent: mesh.parent,
       translation: node.frame.translation,
       attachment: node.attachment,
-      lineage: node.lineage,
+      lineage:
+        fixedBasalRims && (mesh.role === "petal" || mesh.role === "sepal")
+          ? `${node.lineage}; fixed basal rims from bloom 0.5 (revision 1)`
+          : node.lineage,
       ...(node.symmetry ? { symmetry: node.symmetry } : {}),
       buffers,
     };

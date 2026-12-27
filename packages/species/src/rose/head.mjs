@@ -9,6 +9,8 @@ export const axis = Object.freeze([
   sin(0.44),
 ]);
 const collarId = "hwlptqr";
+const petalColumns = 48;
+const sepalColumns = 18;
 const whorls = [
   "hmgrasv lclqwze ooycvut pnltnwj strykfj wrgptou ytbaagc",
   "viiwvsm knxqsva prdyjka awtyljp zjlrflf fcxhqtv kqolfsf zhrlwkw",
@@ -206,7 +208,7 @@ function petal(id, whorl, slot, seed, bloom) {
   }
   return shell(
     { id, parent: collarId, role: "petal", whorl, slot },
-    48,
+    petalColumns,
     38,
     point,
     (s, v) => 0.119 + 0.125 * (1 - v) ** 2 + 0.018 * (1 - s * s),
@@ -236,7 +238,7 @@ function sepal(id, slot, seed, bloom) {
   }
   return shell(
     { id, parent: collarId, role: "sepal", slot },
-    18,
+    sepalColumns,
     32,
     point,
     (s, t) => 0.145 + 0.17 * (1 - s * s) * (1 - t),
@@ -289,4 +291,27 @@ export function head({ seed = 1234, bloom = 1 } = {}) {
       ids.map((id, i) => petal(id, w, i, seed, bloom)),
     ),
   ];
+}
+
+// Fix both skins to the same authored half-open basal row, not just the
+// midsurface attachment point. This is a static edit, not a collision solver.
+export function headWithFixedBasalRims(options) {
+  const organs = head(options);
+  if (options.bloom === 0.5) return organs;
+  const donors = head({ seed: options.seed, bloom: 0.5 });
+  for (const [i, organ] of organs.entries()) {
+    const { positions, indices, role } = organ;
+    if (role === "collar") continue;
+    const donor = donors[i].positions;
+    const columns = role === "petal" ? petalColumns : sepalColumns;
+    const scalarsPerRow = 3 * (columns + 1);
+    const reverseSkin = positions.length / 2;
+    positions.set(donor.subarray(0, scalarsPerRow));
+    positions.set(
+      donor.subarray(reverseSkin, reverseSkin + scalarsPerRow),
+      reverseSkin,
+    );
+    organ.normals = Float32Array.from(normals(positions, indices, true));
+  }
+  return organs;
 }

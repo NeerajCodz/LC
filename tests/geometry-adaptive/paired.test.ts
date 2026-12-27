@@ -16,6 +16,168 @@ import {
 import { makeGrid, checkGrid, emit, verifyStage, type Grid } from "./grid";
 import { compare, interpolate, normal, projection, protocol } from "./measure";
 
+const reportRequested = process.argv.includes("--geo006-report", 2);
+
+function test(name: string, check: () => void) {
+  if (reportRequested) check();
+  else nodeTest(name, check);
+}
+
+function packageVersion(name: string) {
+  const manifest = findPackageJSON(name, import.meta.url);
+  assert.ok(manifest, "missing package manifest: " + name);
+  const metadata: unknown = JSON.parse(readFileSync(manifest, "utf8"));
+  assert.ok(
+    metadata &&
+      typeof metadata === "object" &&
+      "version" in metadata &&
+      typeof metadata.version === "string",
+    "missing package version: " + name,
+  );
+  return metadata.version;
+}
+
+function reportContext() {
+  const evaluatorFiles = [
+    "source.ts",
+    "pinned-git.ts",
+    "grid.ts",
+    "measure.ts",
+    "paired.test.ts",
+  ];
+  return {
+    schema: "GEO-006/paired-cpu/v1",
+    run: {
+      recordedAtUtc: new Date().toISOString(),
+      entry: "tests/geometry-adaptive/paired.test.ts",
+      nodeOptions: process.execArgv,
+      args: process.argv.slice(2),
+      node: process.version,
+      typescript: packageVersion("typescript"),
+      tsx: packageVersion("tsx"),
+      three: packageVersion("three"),
+      platform: process.platform,
+      release: release(),
+      architecture: process.arch,
+      endianness: endianness(),
+      cpu: cpus()[0]?.model ?? null,
+    },
+    inputs: {
+      baselineCommit: "d0d365e56b837539a27552d880d9fbaa3a5e09e8",
+      roseLayoutCommit: "80ebe6ab172f152fc0486e2028834d9051b38ac1",
+      pinnedSources: Object.fromEntries(
+        Object.entries(pins).map(([name, [path, sha256]]) => [
+          name,
+          { path, sha256 },
+        ]),
+      ),
+      evaluatorSha256: Object.fromEntries(
+        evaluatorFiles.map((path) => [
+          path,
+          sha(readFileSync(new URL(path, import.meta.url))),
+        ]),
+      ),
+      fixtures: {
+        "rose/layer0/petal0/seed1234": {
+          family: "radial",
+          seed: 1234,
+          source:
+            "low-quality legacy shell, layer 0/petal 0 placement and continuous stage callback from pinned #609",
+          locked: {
+            "u=0,1": "petal side margins",
+            "u=0.5": "semantic petal centerline, not a verified vein",
+            "v=0,1": "root and tip-end rows",
+          },
+          pressure: "not-run: no pressure evaluator in the experiment input",
+        },
+        "borage/cluster1/surface1/lobe0": {
+          family: "dedicated",
+          seed: null,
+          source:
+            "deterministic BORAGE_MODEL surface 1; lobe index 0 of cluster 1",
+          locked: {
+            "u=0,1": "lobe side margins",
+            "u=0.5": "authored midrib",
+            "v=0,1": "root and tip-end rows",
+            "v=0.25,0.35": "shoulder and acumen-profile stations",
+          },
+          pressure: "not-run: selected surface has no pressure callback",
+        },
+        "borage/cluster1/surface0/tube": {
+          family: "dedicated",
+          seed: null,
+          source: "deterministic BORAGE_MODEL surface 0 of cluster 1",
+          locked: {
+            "u=0": "physical periodic seam; u=1 is evaluated for closure only",
+            "u=0,0.2,0.4,0.6,0.8":
+              "five lobe-facing angular stations; not an attachment fit check",
+            "v=0,1": "basal and mouth boundary rings",
+          },
+          pressure: "not-run: selected surface has no pressure callback",
+        },
+      },
+    },
+    protocol,
+    checks: {
+      sampledStages: {
+        closed: 0,
+        partial: 0.5,
+        open: 1,
+        unseenPartial: holdout,
+      },
+      stageCorrespondence:
+        "Per sampler, digest binds fixture ID, UV axes, UV64, UV32 and indices at every sampled stage; position hashes are native-endian Float32 bytes.",
+      analyticSeamLimit: {
+        fixture: "borage/cluster1/surface0/tube",
+        xyz: 1e-15,
+        rationale:
+          "Allows trigonometric roundoff at 0 versus 2π, not a geometric crack.",
+      },
+      conformingBorders:
+        "One shared tensor lattice per fixture, canonical triangle indices and opposite edge incidence; no independent patch or organ joins evaluated.",
+      landmarkCoverage:
+        "Locked node error is separate from line-probe error. Teeth, additional veins, pressure zones and fit to a carrier/adjacent lobe are not tested.",
+      holdout:
+        "Direct 5/16 sample scored independently; compare its vertices with the 0/.5 key blend. The tube's source is linear in stage, unlike the two petal inputs.",
+    },
+    comparisons: {
+      equalOutput: {
+        status: "measured",
+        basis: "paired meshes emit the same vertex/triangle counts",
+      },
+      equalEvaluationWork: {
+        status: "not-run",
+        reason: "adaptive scouting adds source calls at the same output size",
+      },
+      higherDetail: {
+        status: "not-run",
+        reason: "no additional-detail comparison or work justification",
+      },
+      workBasis:
+        "planPlusEmit; see per-fixture budgets plus common frame, validation and oracle costs",
+      recommendation: "retain uniform",
+    },
+    scale: {
+      source:
+        "Retain the authored representation independently of derivative tessellation.",
+      wholePlantLeafStem: "not-run: no habit, leaf or stem comparison",
+      inflorescenceCluster:
+        "not-run: not an assembly, cluster or organ-count comparison",
+      organ:
+        "Measured geometric contour/fold approximation of one petal, one corolla lobe and one fused tube midsurface only.",
+      fineFeatures:
+        "Only named landmarks in these fixtures; no added subdivision, synthetic microstructure or textures.",
+      subpixel: "not-run: no optical, subpixel or rendered image claim",
+    },
+    notRun: [
+      "topology-changing growth: separate representation, outside standard morphs",
+      "independent LOD and stable identity across LOD transitions",
+      "sealed shell thickness, lumen clearance and inter-organ attachment fit",
+      "visual review, renderer runtime, optimization, export and import validation",
+    ],
+  };
+}
+
 test("the authored first-cast grids, pre-thickness doubles and continuous-stage inputs are real", () => {
   assert.equal(checkRoseMid(roseMid), 609);
   // A plausible mesh reconstruction is not an exact pre-thickness oracle.

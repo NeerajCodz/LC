@@ -65,6 +65,39 @@ The AABB frame is sampled on the training poses, not a bound over all
 continuous poses. Projected error uses orthographic XY/ZY at 80% of a
 1024×1024 viewport per fixture, not macro-camera or rendered-image evidence.
 
+## Offline visual review
+
+After provisioning the same pins, save a diagnostic SVG outside the worktree:
+
+```sh
+TSX_DISABLE_CACHE=1 node --import tsx tests/geometry-adaptive/paired.test.ts --geo006-review-svg > "${TMPDIR:-/tmp}/geo006-review.svg"
+```
+
+This flag is separate from `--geo006-report`. The SVG is written to stdout
+only after the same assertions pass and the re-emitted topology and
+first-cast position hashes match the scored meshes. The SVG stores those
+hashes on each panel's path; the visualization calls are outside the
+measured work ledger. Keep the saved SVG local.
+
+Open the sheet offline. For each fixture, compare the equal-output uniform
+grid and the adaptive grid, then compare the adaptive grid against uniform
+at the shared work cap. The lobe reuses the same uniform grid in both
+comparisons. Each stage (closed, partial, open, and direct held-out 5/16,
+not the key blend) has XY and ZY wireframes, with identical centering and
+magnification within each fixture. Look for differences in contour, fold
+and sample distribution in both views and consult the JSON scores for
+error and work. All triangle edges are shown through the midsurface, so
+projected overlap does not itself establish a crack or a join. The sheet
+does not show shell thickness, whole plants or independent neighbor
+patches. Teeth and pressure poses are absent from the tested inputs.
+
+This diagnostic is not a replacement for the authored flower models or
+evidence of rendered fidelity. Record manual observations separately from
+the automated JSON receipt, with the reviewer, date, fixture, stage, view,
+comparison and any limitations. The recorded Windows receipt predates
+this opt-in and does not record a visual review. Generating the sheet is
+not a review or completion of issue #80.
+
 ## What the checks establish
 
 - Rose uses the authored first radial petal (layer 0, seed 1234); dedicated
@@ -120,6 +153,13 @@ microstructure, new texture resolutions or subpixel claims.
 The [Windows replay receipt](../evidence/tickets/GEO-006/windows-study.json)
 records the sampled errors, work and numerical slacks. No adaptive candidate
 qualified at the shared work cap, so retain uniform for the tested inputs.
+The paired XY/ZY wireframe review covered all four samples of all three
+fixtures. It showed the nonuniform row concentration on the Rose and lobe
+and clear strips of coarse spacing in the adaptive tube. The two uniform
+lobe columns match because the work-cap arm reuses the station-preserving
+grid. The visual review supports the scope of the mesh comparisons; it does
+not establish shell or assembly conformity. The reviewed SVG SHA-256 is
+`f3d21edcf0e69838946c895bf5b5a71b260998dedd4ab739adc960ea892f56a9`.
 See [the §15.2 guardrail dispositions](../evidence/tickets/GEO-006/optimization-guardrails.json)
 for the distinction between experiment assertions and downstream compiler
 requirements. Neither record is a production or fidelity approval.

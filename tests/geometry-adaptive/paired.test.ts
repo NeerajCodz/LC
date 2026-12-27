@@ -15,11 +15,17 @@ import {
 } from "./source";
 import { makeGrid, checkGrid, emit, verifyStage, type Grid } from "./grid";
 import { compare, interpolate, normal, projection, protocol } from "./measure";
+import { reviewSamples } from "./review-samples";
 
 const reportRequested = process.argv.includes("--geo006-report", 2);
+const reviewRequested = process.argv.includes("--geo006-review-svg", 2);
+assert.ok(
+  !(reportRequested && reviewRequested),
+  "choose either the GEO-006 JSON report or the review SVG",
+);
 
 function test(name: string, check: () => void) {
-  if (reportRequested) check();
+  if (reportRequested || reviewRequested) check();
   else nodeTest(name, check);
 }
 
@@ -44,6 +50,7 @@ function reportContext() {
     "grid.ts",
     "measure.ts",
     "paired.test.ts",
+    "review-samples.ts",
   ];
   return {
     schema: "GEO-006/paired-cpu/v2",
@@ -171,11 +178,16 @@ function reportContext() {
         "Only named landmarks in these fixtures; no added subdivision, synthetic microstructure or textures.",
       subpixel: "not-run: no optical, subpixel or rendered image claim",
     },
+    visualReview: {
+      status: "not-run",
+      reason: "This automated receipt does not record manual observations.",
+      diagnosticArgument: "--geo006-review-svg",
+    },
     notRun: [
       "topology-changing growth: separate representation, outside standard morphs",
       "independent LOD and stable identity across LOD transitions",
       "sealed shell thickness, lumen clearance and inter-organ attachment fit",
-      "visual review, renderer runtime, optimization, export and import validation",
+      "visual review, renderer runtime, optimization, production export and import validation",
     ],
   };
 }
@@ -414,4 +426,5 @@ test("same-source CPU comparison reports every stage, holds back 5/16, and count
     process.stdout.write(
       JSON.stringify({ ...reportContext(), results: reports }) + "\n",
     );
+  else if (reviewRequested) process.stdout.write(reviewSamples(reports));
 });

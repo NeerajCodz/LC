@@ -37,14 +37,22 @@ The [adapter report](windows-observation/adapter-report.json) and
 checkout with pnpm 10.28.2, Node 24.16.0, and installed `vgpu` 0.4.1. The
 doctor exited zero after its 16×16 smoke render. The separate Dawn query
 returned an NVIDIA GeForce RTX 3050 6GB Laptop GPU adapter and reported
-`timestamp-query`. No LC shader, application fallback, browser suite, or
-performance result was observed by this capture.
+`timestamp-query`. This collector did not run LC shaders, the application,
+or the browser suite.
 
 The [public diagnostic](windows-observation/vgpu-doctor.stdout.redacted.txt)
 replaces only the two absolute local paths on the `binary-resolution` line.
 The original streams and exit records named in the adapter report were
-retained outside Git. The other three output streams were empty. The doctor's
-adapter type and the unprobed target classes remain explicitly unverified.
+retained outside Git. The unedited doctor stdout SHA-256 is
+`fa8bb670ff539b466b73cc5624bcf3c6bbbcd4799abf18c8fc7a9c682982ea26`.
+The other three output streams were empty. The doctor's adapter type and the
+unprobed target classes remain explicitly unverified.
+
+In a separate [frozen browser observation](windows-observation/fallback-observation.json),
+production trace snapshots show both tissue and lighting selecting `webgl`
+when the existing test disabled `navigator.gpu`. Both cases failed their
+later frame or pixel checks. This establishes fallback selection, not
+successful flower rendering or a Playwright pass.
 
 ## Handling public copies
 

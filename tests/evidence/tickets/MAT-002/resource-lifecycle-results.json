@@ -1,0 +1,106 @@
+{
+  "scope": "isolated WebGL2 tissue texture lifetime; no sampling or GPU parity",
+  "node": "v24.16.0",
+  "three": "0.185.0",
+  "playwright": "1.65.0-alpha-2026-10-08",
+  "recipeSha256": "96d2a3df2303ea0961eef913031c0807dfac9d270aa181664a1a30a0e31c96dc",
+  "adapterSha256": "8852ecde1aa13581e41177cc3817e1caa6c61ee4d23fb7d58b6d1708ffd0e244",
+  "supportedPlanes": [
+    "pigment",
+    "roughness",
+    "regionId",
+    "mask-1",
+    "mask-2",
+    "mask-3",
+    "mask-4",
+    "mask-5",
+    "mask-6",
+    "pigmentSrgb",
+    "normalTS",
+    "opacity",
+    "transmission",
+    "metallic",
+    "sheen",
+    "coat",
+    "ao"
+  ],
+  "cpuOnlyPlanes": [
+    "displacementMeters",
+    "thicknessMeters"
+  ],
+  "authoredMipLevels": 6,
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "lifecycle": {
+        "allocated": [
+          {
+            "three": 17,
+            "native": 17
+          },
+          {
+            "three": 17,
+            "native": 17
+          }
+        ],
+        "aWithSecondLeases": {
+          "three": 17,
+          "native": 17
+        },
+        "aReleased": {
+          "three": 0,
+          "native": 0
+        },
+        "bAfterARelease": {
+          "three": 17,
+          "native": 17
+        },
+        "bAfterALoss": {
+          "three": 17,
+          "native": 17
+        },
+        "bReleased": {
+          "three": 0,
+          "native": 0
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "lifecycle": {
+        "allocated": [
+          {
+            "three": 17,
+            "native": 17
+          },
+          {
+            "three": 17,
+            "native": 17
+          }
+        ],
+        "aWithSecondLeases": {
+          "three": 17,
+          "native": 17
+        },
+        "aReleased": {
+          "three": 0,
+          "native": 0
+        },
+        "bAfterARelease": {
+          "three": 17,
+          "native": 17
+        },
+        "bAfterALoss": {
+          "three": 17,
+          "native": 17
+        },
+        "bReleased": {
+          "three": 0,
+          "native": 0
+        }
+      }
+    }
+  ]
+}

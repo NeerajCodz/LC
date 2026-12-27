@@ -10,7 +10,9 @@ performance, certify a flower, approve a release, or close issue #80.
 
 Use the repository's locked dependencies: Node 24, tsx 4.23.13 and Three
 0.185.0. The test uses Git objects, not branch names or a copy of another PR's
-code. It does not fetch objects, write report files or modify the worktree.
+code. Imported worktree sources must match the pinned blob exactly or use its
+Git-converted CRLF representation. The test does not fetch objects, write
+report files or modify the worktree.
 
 From the repository root, provision any **missing** pins yourself. The PR
 ref is public but can move. If its tip differs from the pinned commit,

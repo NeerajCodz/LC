@@ -58,8 +58,18 @@ function source(key: keyof typeof pins) {
   const file = pins[key][0];
   const preview = key === "layout" || key === "kernel";
   const bytes = readPinnedBlob(preview ? "rose609" : "main", file);
-  if (!preview) checkPin(key, readWorktreeFile(file));
-  return checkPin(key, bytes);
+  const text = checkPin(key, bytes);
+  if (!preview) {
+    const checkout = readWorktreeFile(file);
+    // Accept Git's Windows checkout representation, not arbitrary source edits.
+    if (
+      !checkout.equals(bytes) &&
+      !checkout.equals(Buffer.from(text.replaceAll("\n", "\r\n")))
+    ) {
+      checkPin(key, checkout);
+    }
+  }
+  return text;
 }
 assertPinnedCommits();
 for (const key of ["noise", "profile", "borage", "floors", "domain"] as const)

@@ -29,5 +29,6 @@
       ]
     }
   ],
-  "interpretation": "Assertions are transcribed from the frozen fixtures; the test runner reports pass/fail, not observed maxima, actual peak, or readback pixels. The separately captured GPU-001 environment report does not identify the adapter used by these test processes."
+  "interpretation": "Assertions are transcribed from the frozen fixtures; the test runner reports pass/fail, not observed maxima, actual peak, or readback pixels. The separately captured GPU-001 environment report does not identify the adapter used by the uninstrumented test processes.",
+  "attributedReplay": "adapter-attributed-replay.json records a separate observer-instrumented replay in which both fixtures passed the same assertions and each process selected and created a device using the recorded adapter. It does not retroactively attribute the uninstrumented run."
 }

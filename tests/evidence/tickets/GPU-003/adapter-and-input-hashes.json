@@ -26,6 +26,7 @@
     "branch": "codz/gpu-001-adapter-inventory",
     "url": "https://github.com/NeerajCodz/LC/tree/codz/gpu-001-adapter-inventory/tests/evidence/tickets/GPU-001",
     "nativeQuery": {"status": "adapter-present", "vendor": "nvidia", "architecture": "ampere", "device": "nvidia-geforce-rtx-3050-6gb-laptop-gpu", "description": "D3D12 driver version 32.0.16.2124", "isFallbackAdapter": false, "adapterKind": "not-established"},
-    "bindingLimit": "Separate environment query; the test output does not identify the adapter selected by either fixture."
-  }
+    "bindingLimit": "Separate environment query; the uninstrumented test output does not identify the adapter selected by either fixture."
+  },
+  "attributedReplay": "adapter-attributed-replay.json records the observer identity, original-byte replay artifact hashes and per-process adapter attribution for a separate replay of these frozen inputs."
 }

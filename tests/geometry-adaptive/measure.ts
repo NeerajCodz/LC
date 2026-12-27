@@ -44,7 +44,9 @@ export const protocol = {
   relativeTolerance:
     "The pair can differ by up to twice the profile's XYZ cast bound from rounding alone; normalize by its reference diagonal or scale to projected pixels. Normal-angle slack is numerical, not a visual threshold.",
   decision:
-    "reject regression in any key or holdout maximum/RMS spatial, view, angle or landmark error; require strict spatial improvement at no greater plan+emit calls or retain uniform. No higher work justified here.",
+    "Reject regression beyond numerical slack in any key or holdout maximum/RMS spatial, view, angle or landmark error, or any change in normal coverage. Require worst-stage maximum spatial improvement beyond slack. At equal output, adaptive is eligible for review only at no greater observed plan+emit calls. At a shared cap, quality eligibility does not imply equal observed work or justify extra work.",
+  equalBudget:
+    "Use adaptive plan+emit as a shared cap. Keep U fixed and take the largest uniform V segment count within the cap that exactly contains every locked V station; keep the original grid if none larger qualifies. Do not spend residual calls or include oracle/verification in the cap.",
   morph:
     "5/16 vs key interpolation of emitted 0 and .5 nodes with fraction .625, reported independently of spatial error",
   work: "counts direct source UV evaluations, not time. Planning memoizes training stations only. Each side freshly emits and verifies all stages; shared view-frame calls counted once. Each score probe uses one position and four finite-difference source calls. Hash parity, harness checks, fixed #609 shell construction and four cached pose callbacks are outside the paired measurement.",
@@ -181,8 +183,8 @@ function score(s: Fixture, g: Grid, stage: Stage, uvs: UV[], diag: number) {
     ),
   };
 }
-function evaluate(s: Fixture, g: Grid, uvs: UV[], diag: number) {
-  const topology = checkGrid(s, g);
+function evaluate(s: Fixture, g: Grid, uvs: UV[], diag: number, rows: number) {
+  const topology = checkGrid(s, g, rows);
   const frames = stages.map((t) => emit(s, g, t));
   const checks = frames.map((m, i) =>
     verifyStage(s, g, topology, m, stages[i]),
@@ -237,6 +239,30 @@ function evaluate(s: Fixture, g: Grid, uvs: UV[], diag: number) {
     },
   };
 }
+function compareQuality(
+  adaptive: ReturnType<typeof evaluate>,
+  uniform: ReturnType<typeof evaluate>,
+  comparisonSlack: Record<"xyz" | "xy" | "zy" | "degrees", number>,
+) {
+  const regressions: string[] = [];
+  for (const [i, a] of adaptive.scores.entries()) {
+    const b = uniform.scores[i];
+    for (const stat of ["max", "rms"] as const) {
+      for (const metric of ["xyz", "xy", "zy", "degrees"] as const) {
+        if (a[metric][stat] > b[metric][stat] + comparisonSlack[metric])
+          regressions.push(a.t + ":" + metric + "." + stat);
+      }
+      for (const name of Object.keys(b.lines))
+        if (a.lines[name][stat] > b.lines[name][stat] + comparisonSlack.xyz)
+          regressions.push(a.t + ":" + name + "." + stat);
+    }
+    if (a.singular !== b.singular) regressions.push(a.t + ":normal coverage");
+  }
+  const gain =
+    adaptive.worstAll.xyz.max + comparisonSlack.xyz < uniform.worstAll.xyz.max;
+  return { regressions, gain };
+}
+
 export function compare(s: Fixture) {
   let calls = 0;
   const measured = {
@@ -259,6 +285,17 @@ export function compare(s: Fixture) {
   const uniformGrid = makeGrid(scout, false),
     adaptiveGrid = makeGrid(scout, true);
   assert.equal(calls, uniformGrid.scoutCalls + adaptiveGrid.scoutCalls);
+  const callsPerUniformRow = uniformGrid.u.length * stages.length;
+  const cap = adaptiveGrid.scoutCalls + adaptiveGrid.uv.length * stages.length;
+  const maxRows = Math.floor(cap / callsPerUniformRow) - 1;
+  let uniformRows = maxRows;
+  // Choose the closest grid from below without allocating rejected axes.
+  // Compare i/n directly with the stored station, not rounded products.
+  while (
+    uniformRows > s.rows &&
+    !s.fixedV.every((v) => Math.round(v * uniformRows) / uniformRows === v)
+  )
+    uniformRows--;
   const uvs = probes(s),
     lo = [Infinity, Infinity, Infinity],
     hi = lo.map((x) => -x);
@@ -271,16 +308,28 @@ export function compare(s: Fixture) {
     }
   const diag = Math.hypot(...hi.map((c, i) => c - lo[i]));
   assert.ok(diag > 0 && Number.isFinite(diag));
-  const uniform = evaluate(measured, uniformGrid, uvs, diag),
-    adaptive = evaluate(measured, adaptiveGrid, uvs, diag);
+  const uniform = evaluate(measured, uniformGrid, uvs, diag, s.rows),
+    adaptive = evaluate(measured, adaptiveGrid, uvs, diag, s.rows);
+  const reusesOriginal = uniformRows === s.rows;
+  const budgetUniform = reusesOriginal
+    ? uniform
+    : evaluate(
+        measured,
+        makeGrid(s, false, uniformRows),
+        uvs,
+        diag,
+        uniformRows,
+      );
+  const unused = cap - budgetUniform.budget.planPlusEmit;
+  assert.ok(unused >= 0, "uniform emission exceeds shared cap");
   assert.equal(
     calls,
     uvs.length * keys.length +
       uniform.budget.allExceptSharedFrame +
-      adaptive.budget.allExceptSharedFrame,
+      adaptive.budget.allExceptSharedFrame +
+      (reusesOriginal ? 0 : budgetUniform.budget.allExceptSharedFrame),
     "source call ledger",
   );
-  const regressions: string[] = [];
   const slack = 2 * s.castBudget,
     pixels = (protocol.pixels * protocol.fill) / diag;
   const comparisonSlack = {
@@ -289,20 +338,14 @@ export function compare(s: Fixture) {
     zy: pixels * slack,
     degrees: protocol.normalAngleComparisonSlackDegrees,
   };
-  for (const [i, a] of adaptive.scores.entries()) {
-    const b = uniform.scores[i];
-    for (const stat of ["max", "rms"] as const) {
-      for (const metric of ["xyz", "xy", "zy", "degrees"] as const) {
-        if (a[metric][stat] > b[metric][stat] + comparisonSlack[metric])
-          regressions.push(a.t + ":" + metric + "." + stat);
-      }
-      for (const name of Object.keys(b.lines))
-        if (a.lines[name][stat] > b.lines[name][stat] + slack)
-          regressions.push(a.t + ":" + name + "." + stat);
-    }
-    if (a.singular !== b.singular) regressions.push(a.t + ":normal coverage");
-  }
-  const gain = adaptive.worstAll.xyz.max + slack < uniform.worstAll.xyz.max;
+  const { regressions, gain } = compareQuality(
+    adaptive,
+    uniform,
+    comparisonSlack,
+  );
+  const budgetQuality = reusesOriginal
+    ? { regressions, gain }
+    : compareQuality(adaptive, budgetUniform, comparisonSlack);
   const extra = adaptive.budget.planPlusEmit - uniform.budget.planPlusEmit;
   const verdict =
     !regressions.length && gain && extra <= 0
@@ -331,6 +374,25 @@ export function compare(s: Fixture) {
     relativeSlack: slack / diag,
     uniform,
     adaptive,
+    equalBudget: {
+      cap,
+      callsPerUniformRow,
+      uniformRows,
+      maxRows,
+      unused,
+      exactWorkMatch: unused === 0,
+      reusesOriginal,
+      choice: reusesOriginal
+        ? "original grid is best uniform within budget"
+        : "largest station-preserving uniform grid within budget",
+      uniform: budgetUniform,
+      eligibility: {
+        ...budgetQuality,
+        adaptiveQualifiesAtCap:
+          budgetQuality.gain && !budgetQuality.regressions.length,
+        adaptiveUsesNoMoreCalls: unused === 0,
+      },
+    },
     regressions,
     gain,
     extra,

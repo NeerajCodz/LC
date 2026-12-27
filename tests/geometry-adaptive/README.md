@@ -1,9 +1,10 @@
 # GEO-006 paired CPU experiment
 
 This opt-in test compares uniform vs stage-aware axial sampling of one Rose
-petal and two Borage surfaces. It checks equal output counts, the full
-source-evaluation ledger, semantic UVs, periodic wrap, and direct held-out
-bloom geometry at 5/16. It does not measure physical dimensions or renderer
+petal and two Borage surfaces. It compares equal output and a shared
+planning-plus-emission budget, and checks the source-evaluation ledger,
+semantic UVs, periodic wrap, and direct held-out bloom geometry at 5/16.
+It does not measure physical dimensions or renderer
 performance, certify a flower, approve a release, or close issue #80.
 
 ## Run
@@ -55,8 +56,9 @@ TSX_DISABLE_CACHE=1 node --import tsx tests/geometry-adaptive/paired.test.ts --g
 This command does not write an evidence file. It emits the document only
 after the assertions complete. Read `inputs` and `protocol` for the pinned
 source and evaluator hashes, fixture settings, sampling and scoring method,
-and runtime versions. Each `results` entry contains both grids, per-stage
-errors and coverage, seam/landmark checks, topology and position hashes,
+and runtime versions. Each `results` entry contains the equal-output grids
+and the `equalBudget` uniform grid (compared with the same adaptive grid),
+per-stage errors and coverage, seam/landmark checks, topology and position hashes,
 held-out point correspondence, worst stage and UV by metric, the call
 ledger and the decision. `null` seam error means the fixture is not periodic.
 The AABB frame is sampled on the training poses, not a bound over all
@@ -68,9 +70,9 @@ continuous poses. Projected error uses orthographic XY/ZY at 80% of a
 - Rose uses the authored first radial petal (layer 0, seed 1234); dedicated
   Borage uses cluster 1's first lobe and periodic fused tube. The candidate
   changes V rows only. Floors (U × V segments) are 20 × 28 for Rose and
-  12 × 16 for both Borage surfaces; both samplers use 12 × 20 for the lobe
-  and 20 × 16 for the tube. The locked loci are listed by fixture in the
-  report. They include sides, root/tip-end rows and sampled midline or
+  12 × 16 for both Borage surfaces; at equal output both samplers use 12 × 20
+  for the lobe and 20 × 16 for the tube. The report lists locked loci by
+  fixture. They include sides, root/tip-end rows and sampled midline or
   midrib on the petal surfaces, lobe shoulder/acumen stations, and the
   tube's rings, five lobe-facing stations and periodic seam. They do not
   establish tooth or vein fidelity, pressure-zone behavior or attachment fit.
@@ -93,10 +95,21 @@ continuous poses. Projected error uses orthographic XY/ZY at 80% of a
 - Equal output size is not equal evaluation work. Adaptive scouting adds
   source calls; the comparison charges planning plus emission and itemizes
   probe/scoring, verification and shared view-frame costs separately.
-  Equal evaluation work and a separately justified higher-detail
-  comparison are `not-run`. Retain uniform unless an experiment shows
-  lower error at no greater measured work or justified better detail.
-  Retaining uniform does not certify its surface normals.
+  The shared-cap arm spends at most adaptive planning plus emission on
+  uniform emission, keeping U, the floors, exact locked V stations, all
+  stages and all score sites fixed. It takes the largest admissible uniform
+  V segment count. Uniform can reach 37 segments for Rose (69 calls unused)
+  and 20 for the tube (52 unused). The lobe can afford up to 31 segments
+  before the station constraint, but the next grid that contains both
+  0.25 and 0.35 needs 40. Its original 20-segment grid is the best uniform
+  within budget and its scores are reused (585 calls unused). No calls are
+  added to pad these residuals; none of the pairs has exactly equal work.
+  Score tables are separate from eligibility: adaptive must improve the
+  worst spatial maximum beyond roundoff slack without regressions beyond
+  slack or a normal-coverage change. Qualifying at the cap would not
+  establish an improvement at no greater observed work. A separately
+  justified higher-detail comparison is `not-run`. Retaining uniform does
+  not certify its surface normals. None of the counts is a GPU measurement.
 
 Preserve the authored source independently of target tessellation. These
 organ-midsurface checks address contour/fold approximation and selected
@@ -104,6 +117,9 @@ landmark curves, not whole-plant habit, leaf/stem structure, assembly or
 inflorescence fidelity. They do not justify added subdivision, random
 microstructure, new texture resolutions or subpixel claims.
 
+The [Windows replay receipt](../evidence/tickets/GEO-006/windows-study.json)
+records the sampled errors, work and numerical slacks. No adaptive candidate
+qualified at the shared work cap, so retain uniform for the tested inputs.
 See [the §15.2 guardrail dispositions](../evidence/tickets/GEO-006/optimization-guardrails.json)
 for the distinction between experiment assertions and downstream compiler
-requirements. The plan checklist is not a run receipt or release approval.
+requirements. Neither record is a production or fidelity approval.

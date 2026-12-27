@@ -46,7 +46,7 @@ function reportContext() {
     "paired.test.ts",
   ];
   return {
-    schema: "GEO-006/paired-cpu/v1",
+    schema: "GEO-006/paired-cpu/v2",
     run: {
       recordedAtUtc: new Date().toISOString(),
       entry: "tests/geometry-adaptive/paired.test.ts",
@@ -145,9 +145,10 @@ function reportContext() {
         status: "measured",
         basis: "paired meshes emit the same vertex/triangle counts",
       },
-      equalEvaluationWork: {
-        status: "not-run",
-        reason: "adaptive scouting adds source calls at the same output size",
+      equalBudget: {
+        status: "measured",
+        basis:
+          "shared adaptive plan+emit cap; per-fixture residual distinguishes shared budget from exact observed work",
       },
       higherDetail: {
         status: "not-run",
@@ -155,7 +156,8 @@ function reportContext() {
       },
       workBasis:
         "planPlusEmit; see per-fixture budgets plus common frame, validation and oracle costs",
-      recommendation: "retain uniform",
+      recommendation:
+        "See per-fixture eligibility. A shared cap alone does not justify adoption or extra work.",
     },
     scale: {
       source:
@@ -340,16 +342,56 @@ test("mesh interpolation returns every authored knot and wraps the physical seam
 
 test("same-source CPU comparison reports every stage, holds back 5/16, and counts adaptation", () => {
   const reports = fixtures.map(compare);
-  for (const result of reports) {
-    const { uniform: a, adaptive: b } = result;
+  for (const [i, result] of reports.entries()) {
+    const { uniform: a, adaptive: b, equalBudget } = result;
+    const { uniform: c } = equalBudget;
+    const fixture = fixtures[i];
+    assert.deepEqual(
+      [
+        equalBudget.cap,
+        equalBudget.maxRows,
+        equalBudget.uniformRows,
+        c.budget.planPlusEmit,
+        equalBudget.unused,
+      ],
+      [
+        [3261, 37, 37, 3192, 69],
+        [1677, 31, 20, 1092, 585],
+        [1732, 20, 20, 1680, 52],
+      ][i],
+    );
+    assert.equal(equalBudget.exactWorkMatch, false);
+    assert.equal(equalBudget.reusesOriginal, i === 1);
+    assert.ok(fixture.fixedV.every((v) => c.v.includes(v)));
+    assert.ok(fixture.fixedU.every((u) => c.u.includes(u)));
+    assert.deepEqual(
+      c.v,
+      c.v.map((_, row) => row / equalBudget.uniformRows),
+    );
+    assert.equal(c.budget.planning, 0);
+    assert.equal(c.budget.probes, b.budget.probes);
     assert.equal(a.budget.emitted, b.budget.emitted);
     assert.ok(b.budget.planPlusEmit > a.budget.planPlusEmit);
     assert.equal(a.budget.probes, b.budget.probes);
     assert.ok(a.budget.probes > 16000 * 4);
-    for (const m of [a, b]) {
+    for (const m of [a, b, c]) {
+      assert.deepEqual(
+        m.checks.map((check) => check.t),
+        stages,
+      );
+      assert.ok(
+        m.checks.every(
+          (check) =>
+            check.id === result.id && check.topology === m.topology.digest,
+        ),
+      );
       assert.deepEqual(
         m.scores.map((s) => s.t),
         stages,
+      );
+      assert.deepEqual(
+        m.scores.map((score) => score.xyz.n),
+        a.scores.map((score) => score.xyz.n),
       );
       for (const score of m.scores) {
         assert.equal(score.xyz.n, score.degrees.n + score.singular);

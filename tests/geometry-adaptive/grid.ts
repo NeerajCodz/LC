@@ -69,15 +69,19 @@ function planRows(s: Fixture) {
   return { v, scoutCalls };
 }
 
-export function makeGrid(s: Fixture, adaptive: boolean): Grid {
+export function makeGrid(
+  s: Fixture,
+  adaptive: boolean,
+  uniformRows = s.rows,
+): Grid {
   const u = axis(s.columns, s.periodic),
     stride = u.length;
   const { v, scoutCalls } = adaptive
     ? planRows(s)
-    : { v: axis(s.rows), scoutCalls: 0 };
+    : { v: axis(uniformRows), scoutCalls: 0 };
   const uv: UV[] = v.flatMap((y) => u.map((x) => [x, y] as UV));
   const indices: number[] = [];
-  for (let j = 0; j < s.rows; j++)
+  for (let j = 0; j < v.length - 1; j++)
     for (let i = 0; i < s.columns; i++) {
       const a = j * stride + i,
         b = j * stride + ((i + 1) % stride);
@@ -101,7 +105,7 @@ function signature(g: Grid) {
 
 // Check the emitted topology, not just the budgets: a single shared tensor
 // plus consistent hand and incidence rules out per-strip T-junctions.
-export function checkGrid(s: Fixture, g: Grid) {
+export function checkGrid(s: Fixture, g: Grid, rows = s.rows) {
   const { u, v, uv, indices } = g,
     stride = s.columns + Number(!s.periodic);
   assert.equal(s.id, g.id, "identity");
@@ -113,10 +117,10 @@ export function checkGrid(s: Fixture, g: Grid) {
     [u.length, v.length, uv.length, g.uv32.length, indices.length],
     [
       stride,
-      s.rows + 1,
-      stride * (s.rows + 1),
-      2 * stride * (s.rows + 1),
-      s.rows * s.columns * 6,
+      rows + 1,
+      stride * (rows + 1),
+      2 * stride * (rows + 1),
+      rows * s.columns * 6,
     ],
     "work budget",
   );
@@ -128,7 +132,7 @@ export function checkGrid(s: Fixture, g: Grid) {
   assert.deepEqual(u, axis(s.columns, s.periodic), "U axis");
   assert.ok(
     v[0] === 0 &&
-      v[s.rows] === 1 &&
+      v[rows] === 1 &&
       v.every((y, j) => !j || Math.fround(y) > Math.fround(v[j - 1])),
     "ordered V rows",
   );
@@ -179,8 +183,8 @@ export function checkGrid(s: Fixture, g: Grid) {
     if (rim) boundary++;
     if (s.periodic && x === 0 && X === 0) wrap++;
   }
-  assert.equal(boundary, 2 * (s.columns + (s.periodic ? 0 : s.rows)));
-  assert.equal(wrap, s.periodic ? s.rows : 0);
+  assert.equal(boundary, 2 * (s.columns + (s.periodic ? 0 : rows)));
+  assert.equal(wrap, s.periodic ? rows : 0);
   return {
     digest: signature(g),
     boundary,

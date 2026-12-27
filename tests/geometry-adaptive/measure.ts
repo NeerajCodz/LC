@@ -18,6 +18,7 @@ import {
 export const protocol = {
   keys,
   holdout,
+  stages,
   domain:
     "semantic u,v in [0,1]; one physical u=0 on tube; +1 only for seam audit",
   plan: "split max 3-key midpoint chord over quarter stations in U; exact ties first lower V; shared rows, fixed U; no held-out samples",
@@ -32,13 +33,21 @@ export const protocol = {
   fill: 0.8,
   output:
     "binary64 authored source, parameter location and scoring; first-cast binary32 xyz and checked UVs; physical indices with original diagonal",
+  units: {
+    xyz: "authored coordinate units, not calibrated physical units",
+    relative: "fraction of the common source AABB diagonal at training probes",
+    xy: "projected pixels in the XY orthographic view",
+    zy: "projected pixels in the ZY orthographic view",
+    degrees: "degrees between oriented triangle and source normals",
+  },
+  normalAngleComparisonSlackDegrees: 0.001,
   relativeTolerance:
-    "per-profile rounding only: at most twice its XYZ first-cast bound divided by its reference diagonal for paired position maxima or RMS; 0.001 degree numerical comparison slack, not a visual threshold",
+    "The pair can differ by up to twice the profile's XYZ cast bound from rounding alone; normalize by its reference diagonal or scale to projected pixels. Normal-angle slack is numerical, not a visual threshold.",
   decision:
     "reject regression in any key or holdout maximum/RMS spatial, view, angle or landmark error; require strict spatial improvement at no greater plan+emit calls or retain uniform. No higher work justified here.",
   morph:
     "5/16 vs key interpolation of emitted 0 and .5 nodes with fraction .625, reported independently of spatial error",
-  work: "counts direct source UV evaluations, not time. Planning memoizes training stations only. Each side freshly emits and verifies all stages; frame calls shared once. Hash parity, harness checks, fixed #609 shell construction and four cached pose callbacks are outside the paired measurement.",
+  work: "counts direct source UV evaluations, not time. Planning memoizes training stations only. Each side freshly emits and verifies all stages; shared view-frame calls counted once. Each score probe uses one position and four finite-difference source calls. Hash parity, harness checks, fixed #609 shell construction and four cached pose callbacks are outside the paired measurement.",
 };
 const h = protocol.h;
 const unit = (v: Vec3) => {
@@ -217,6 +226,7 @@ function evaluate(s: Fixture, g: Grid, uvs: UV[], diag: number) {
     budget: {
       vertices: g.uv.length,
       triangles: g.indices.length / 3,
+      indexEntries: g.indices.length,
       emitted,
       planning: g.scoutCalls,
       planPlusEmit,
@@ -273,17 +283,17 @@ export function compare(s: Fixture) {
   const regressions: string[] = [];
   const slack = 2 * s.castBudget,
     pixels = (protocol.pixels * protocol.fill) / diag;
+  const comparisonSlack = {
+    xyz: slack,
+    xy: pixels * slack,
+    zy: pixels * slack,
+    degrees: protocol.normalAngleComparisonSlackDegrees,
+  };
   for (const [i, a] of adaptive.scores.entries()) {
     const b = uniform.scores[i];
     for (const stat of ["max", "rms"] as const) {
       for (const metric of ["xyz", "xy", "zy", "degrees"] as const) {
-        const tol =
-          metric === "degrees"
-            ? 0.001
-            : metric === "xyz"
-              ? slack
-              : pixels * slack;
-        if (a[metric][stat] > b[metric][stat] + tol)
+        if (a[metric][stat] > b[metric][stat] + comparisonSlack[metric])
           regressions.push(a.t + ":" + metric + "." + stat);
       }
       for (const name of Object.keys(b.lines))
@@ -300,6 +310,15 @@ export function compare(s: Fixture) {
       : "retain uniform";
   return {
     id: s.id,
+    profile: {
+      columns: s.columns,
+      rows: s.rows,
+      floor: s.floor,
+      periodic: s.periodic,
+      fixedU: s.fixedU,
+      fixedV: s.fixedV,
+      firstCastPositionLimit: s.castBudget,
+    },
     diag,
     lo,
     hi,
@@ -307,6 +326,8 @@ export function compare(s: Fixture) {
     sharedFrameCalls: uvs.length * keys.length,
     sites: uvs.length,
     probeHash: sha(JSON.stringify(uvs)),
+    pixelsPerSourceUnit: pixels,
+    comparisonSlack,
     relativeSlack: slack / diag,
     uniform,
     adaptive,

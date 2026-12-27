@@ -44,6 +44,66 @@ stop rather than testing a replacement.
 ```
 
 The nested entry is not selected by the default `tests/*.test.ts` glob.
-Keep uniform as the baseline if a candidate trades away quality or spends
-more work. Equal sample counts alone are not equal work. In particular,
-retaining uniform does not certify its surface normals.
+The normal test run does not print measurement data. After provisioning the
+pins, opt in to one JSON document on stdout with the same assertions and
+comparison, without the Node test reporter:
+
+```sh
+TSX_DISABLE_CACHE=1 node --import tsx tests/geometry-adaptive/paired.test.ts --geo006-report
+```
+
+This command does not write an evidence file. It emits the document only
+after the assertions complete. Read `inputs` and `protocol` for the pinned
+source and evaluator hashes, fixture settings, sampling and scoring method,
+and runtime versions. Each `results` entry contains both grids, per-stage
+errors and coverage, seam/landmark checks, topology and position hashes,
+held-out point correspondence, worst stage and UV by metric, the call
+ledger and the decision. `null` seam error means the fixture is not periodic.
+The AABB frame is sampled on the training poses, not a bound over all
+continuous poses. Projected error uses orthographic XY/ZY at 80% of a
+1024×1024 viewport per fixture, not macro-camera or rendered-image evidence.
+
+## What the checks establish
+
+- Rose uses the authored first radial petal (layer 0, seed 1234); dedicated
+  Borage uses cluster 1's first lobe and periodic fused tube. The candidate
+  changes V rows only. Floors (U × V segments) are 20 × 28 for Rose and
+  12 × 16 for both Borage surfaces; both samplers use 12 × 20 for the lobe
+  and 20 × 16 for the tube. The locked loci are listed by fixture in the
+  report. They include sides, root/tip-end rows and sampled midline or
+  midrib on the petal surfaces, lobe shoulder/acumen stations, and the
+  tube's rings, five lobe-facing stations and periodic seam. They do not
+  establish tooth or vein fidelity, pressure-zone behavior or attachment fit.
+- Each sampler keeps its own shared UV/index lattice and fixture ID at
+  closed (0), partial (1/2), open (1), and withheld partial (5/16). The
+  tensor-grid and incidence assertions check conformity within each surface,
+  not between separately modeled organs. At 5/16 a fresh source sample is
+  scored, and the vertex interpolation from 0 to 1/2 is compared separately.
+  The tube's direct stage trajectory is linear; it does not establish
+  nonlinear interpolation fidelity. Pressure poses, topology-changing
+  growth and distinct LOD transitions are `not-run`. Do not force
+  topology-changing growth into these standard morph sequences.
+- The XYZ first-cast bounds are `2e-7`, `1e-7` and `2e-8` in fixture order,
+  in authored units. These are numerical roundoff limits scaled to the
+  inputs, not visual or tissue-thickness limits. Paired comparisons allow
+  twice each cast bound for both sides' rounding, normalized by the
+  fixture's reference diagonal or converted to pixels as appropriate.
+  The `0.001°` angle slack is numerical only, and the Borage tube's
+  `1e-15` seam check allows trigonometric roundoff at one full turn.
+- Equal output size is not equal evaluation work. Adaptive scouting adds
+  source calls; the comparison charges planning plus emission and itemizes
+  probe/scoring, verification and shared view-frame costs separately.
+  Equal evaluation work and a separately justified higher-detail
+  comparison are `not-run`. Retain uniform unless an experiment shows
+  lower error at no greater measured work or justified better detail.
+  Retaining uniform does not certify its surface normals.
+
+Preserve the authored source independently of target tessellation. These
+organ-midsurface checks address contour/fold approximation and selected
+landmark curves, not whole-plant habit, leaf/stem structure, assembly or
+inflorescence fidelity. They do not justify added subdivision, random
+microstructure, new texture resolutions or subpixel claims.
+
+See [the §15.2 guardrail dispositions](../evidence/tickets/GEO-006/optimization-guardrails.json)
+for the distinction between experiment assertions and downstream compiler
+requirements. The plan checklist is not a run receipt or release approval.

@@ -1,11 +1,16 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { readFileSync } from "node:fs";
+import { findPackageJSON } from "node:module";
+import { cpus, endianness, release } from "node:os";
+import nodeTest from "node:test";
 import {
   fixtures,
   holdout,
   checkPin,
   checkRoseMid,
+  pins,
   roseMid,
+  sha,
   stages,
 } from "./source";
 import { makeGrid, checkGrid, emit, verifyStage, type Grid } from "./grid";
@@ -200,15 +205,9 @@ test("same-source CPU comparison reports every stage, holds back 5/16, and count
     }
     assert.equal(result.verdict, "retain uniform");
   }
-  for (const r of reports)
-    console.log(
-      JSON.stringify({
-        id: r.id,
-        peakUniform: r.uniform.worstAll,
-        peakAdaptive: r.adaptive.worstAll,
-        extra: r.extra,
-        verdict: r.verdict,
-      }),
-    );
   assert.equal(protocol.holdout, holdout);
+  if (reportRequested)
+    process.stdout.write(
+      JSON.stringify({ ...reportContext(), results: reports }) + "\n",
+    );
 });

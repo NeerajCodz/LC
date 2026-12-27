@@ -1,0 +1,14 @@
+
+> living-colors@1.0.0 test:gpu [local checkout path redacted]
+> tsx --test tests/gpu/*.test.mts
+
+✔ vgpu HDR lighting preserves radiance and matches the WebGL fallback (803.0808ms)
+✔ real vgpu tissue pixels match the WebGL field at all three detail scales (909.9523ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2181.7434

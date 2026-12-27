@@ -1,0 +1,7 @@
+# GPU-003 numerical readback evidence
+
+The coordinator ran `pnpm test:gpu` on the clean frozen BAS-001 source revision `6c3604f3b660f96d1cb708fa9261b44c0e8a78d5` (tree `45c9666a11dc78126da860bbe083c381940292fa`) with Node 24.16.0, pnpm 10.28.2 and vgpu 0.4.1 on Windows x64. The command exited 0; stderr was empty. Both listed fixtures passed, with no failures, cancellations, skips or todos. `test-gpu.stdout.txt` preserves stdout except that the local checkout path is redacted. Empty stderr and the exit status are recorded here and in `readback-results.json`; no local paths or raw readback pixels are published.
+
+`adapter-and-input-hashes.json` identifies the frozen Git blob SHA-256 inputs and the separately captured GPU-001 environment report. That report's native query found an NVIDIA Ampere adapter with a D3D12 driver description, but neither test prints its selected adapter identity; the environment inventory cannot establish a per-fixture adapter binding. The GPU-001 report is at commit `88e0a04e46` on `codz/gpu-001-adapter-inventory`.
+
+`readback-results.json` distinguishes the runner's pass results from assertions declared by the frozen fixtures. The runner printed no readback values, actual peak, or measured error maxima; these are not supplied or inferred. The pass results support only those fixture assertions, not visual appearance, optical realism, anatomy, general WebGL parity, performance, or production readiness. Other test layers and release approval are outside this evidence.

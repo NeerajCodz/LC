@@ -48,6 +48,15 @@ retained outside Git. The unedited doctor stdout SHA-256 is
 The other three output streams were empty. The doctor's adapter type and the
 unprobed target classes remain explicitly unverified.
 
+A separate exact `pnpm exec vgpu doctor --pretty` invocation used the pinned
+installation and a deliberately empty relative `VGPU_CACHE_DIR` value
+(`lc-gpu-001-empty-cache`). It exited `0` with empty stderr and repeated the
+D3D12 smoke result. Its [unedited stdout](windows-observation/vgpu-doctor.stdout.txt)
+contains the frozen worktree install path, not a user-profile path. The
+SHA-256 is `7955688f4633f3c95eb27a8381edeefe05173d982364f899373c498115a2ba4c`.
+The original collector run and its distinct path-redacted public copy are
+unchanged.
+
 In a separate [frozen browser observation](windows-observation/fallback-observation.json),
 production trace snapshots show both tissue and lighting selecting `webgl`
 when the existing test disabled `navigator.gpu`. Both cases failed their

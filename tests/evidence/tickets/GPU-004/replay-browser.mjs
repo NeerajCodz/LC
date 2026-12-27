@@ -37,7 +37,14 @@ try {
       events.push({ kind, ...data, milliseconds: performance.now() });
     let sequence = 0;
     const presentations = [];
-    window.lcObservedBakes = { events, presentations, release: gate.resolve };
+    const inputs = [];
+    const studioTextures = new WeakMap();
+    window.lcObservedBakes = {
+      events,
+      presentations,
+      inputs,
+      release: gate.resolve,
+    };
     const diagnostics = new EventTarget();
     window.__THREE_DEVTOOLS__ = diagnostics;
     let rendererId = 0;
@@ -56,9 +63,21 @@ try {
       };
       const render = renderer.render;
       renderer.render = function (scene, ...args) {
+        const input = scene.material?.uniforms?.envMap?.value;
+        if (input?.name === "Botanical studio radiance") {
+          let state = studioTextures.get(input);
+          if (!state) {
+            state = { contexts: [], disposed: 0 };
+            studioTextures.set(input, state);
+            inputs.push(state);
+            input.addEventListener("dispose", () => state.disposed++);
+          }
+          if (!state.contexts.includes(context)) state.contexts.push(context);
+        }
         const seen = targets.get(scene.environment);
+        const result = render.call(this, scene, ...args);
         if (seen && !presentations.includes(seen)) presentations.push(seen);
-        return render.call(this, scene, ...args);
+        return result;
       };
     });
     if (!navigator.gpu) return;
@@ -185,6 +204,14 @@ try {
     assert.ok(
       presentations.some(
         ({ context, disposed }) => context !== first && disposed === 0,
+      ),
+    );
+    const inputs = await page.evaluate(() => window.lcObservedBakes.inputs);
+    receipt.studioSourceTextures = inputs;
+    assert.equal(inputs.length, 4);
+    assert.ok(
+      inputs.every(
+        ({ contexts, disposed }) => contexts.length === 1 && disposed === 1,
       ),
     );
     assert.deepEqual(receipt.errors, []);

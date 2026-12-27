@@ -29,7 +29,7 @@ export function Environment() {
       (studio) => {
         if (!mounted || !studio || gl.getContext().isContextLost()) return;
         apply(studio);
-        // A cached GPU field mustn't put its PMREM ahead of the first CPU frame.
+        // Give the renderer a chance to draw the CPU environment before a cached upgrade.
         upgradeFrame = requestAnimationFrame(() => {
           upgradeFrame = undefined;
           if (scene.environment !== installed) return;

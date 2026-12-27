@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createPetalMaterial } from "../lib/three/materials";
-import { tissueUniforms } from "../lib/gpu/tissue-atlas";
+import { prepareTissueAtlas, tissueUniforms } from "../lib/gpu/tissue-atlas";
+import { getOptionalBakeState } from "../lib/gpu/bake-queue";
 import { createTissueFallback } from "../lib/gpu/tissue-fallback";
 
 test("the first floral material has complete shared tissue before any asynchronous bake", () => {
@@ -19,4 +20,30 @@ test("the first floral material has complete shared tissue before any asynchrono
   assert.equal(texture.image.data, field);
   a.dispose();
   b.dispose();
+});
+
+test("a null adapter response retains the CPU tissue field and settles unsupported", async () => {
+  const descriptor = Object.getOwnPropertyDescriptor(navigator, "gpu");
+  let requests = 0;
+  Object.defineProperty(navigator, "gpu", {
+    configurable: true,
+    value: {
+      async requestAdapter() {
+        requests++;
+        return null;
+      },
+    },
+  });
+  try {
+    const prepare = prepareTissueAtlas();
+    const original = tissueUniforms.uTissueAtlas.value.image.data;
+    assert.equal(await prepare, "webgl");
+    assert.equal(getOptionalBakeState("tissue"), "unsupported");
+    assert.equal(prepareTissueAtlas(), prepare);
+    assert.equal(tissueUniforms.uTissueAtlas.value.image.data, original);
+    assert.equal(requests, 1);
+  } finally {
+    if (descriptor) Object.defineProperty(navigator, "gpu", descriptor);
+    else Reflect.deleteProperty(navigator, "gpu");
+  }
 });

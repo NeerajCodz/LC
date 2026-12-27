@@ -33,11 +33,20 @@
       { "renderer": 1, "targetDisposals": [1, 1] },
       { "renderer": 2, "targetDisposals": [0, 0] }
     ],
+    "studioSourceTextures": [
+      { "contexts": [1], "disposed": 1 },
+      { "contexts": [1], "disposed": 1 },
+      { "contexts": [2], "disposed": 1 },
+      { "contexts": [2], "disposed": 1 }
+    ],
     "extraWebGPURequestsOrReadbacksAfterRetry": 0,
+    "cachedRetry": "The replacement built its own PMREM targets from cached radiance without another bake. This does not guarantee a CPU fallback frame is displayed before the cached result.",
     "pageErrors": [],
-    "runSha256": "7e55cfa9439530e9b96870cd0cdc055ce47779f14f6178ef13e27e181893d8fe",
-    "firstPixelsSha256": "e58f41e995397f59d815edebb34b7c4efa122bf0cc0ce2861b5d1d62fa125452",
-    "separateHeadlessShellControl": "Both adapters were reported as NVIDIA Ampere, but requestDevice rejected with DynamicLib.Open: dxcompiler.dll Windows Error: 87. Actual WebGL remained usable; no GPU readback occurred."
+    "runSha256": "df3b2f4175e877cde192b7d4e509d9f89e9d2b14d84e5bc4df5a648515d6a7ff",
+    "firstPixelsSha256": "2ee755e25551897cc2f706c75cd016fdcade28578d9ff34a23b656d3e828ab12",
+    "upgradedPixelsSha256": "3c9eb2550f9026f6626fe6522a4931cc3bc0f679c21f49a12599369aa05fcc29",
+    "recoveredPixelsSha256": "56c132c4391b73f0539dd9fd37a07e22f8a9b6d0f6b13c97bab6b14857c06761",
+    "separateHeadlessShellControl": "In a separate, earlier run, both adapters were reported as NVIDIA Ampere, but requestDevice rejected with DynamicLib.Open: dxcompiler.dll Windows Error: 87. Actual WebGL remained usable; no GPU readback occurred."
   },
   "native": {
     "adapterDescription": "D3D12 driver version 32.0.16.2124",
@@ -53,28 +62,35 @@
     ],
     "replaySha256": "c5f99a77e526fa3794e06ac857ba27275de94c442fb9996aa53bd5332069dfd5"
   },
+  "adapterOutcomes": {
+    "nullAdapter": "unsupported",
+    "rejectedAdapterOrDeviceRequest": "failed"
+  },
   "checks": {
-    "targetedCpuTests": 28,
+    "targetedCpuTests": 29,
     "nativeShaderTests": 2,
-    "chromiumFallbackTests": 7,
+    "chromiumFallbackTests": 8,
     "productionBuild": "pass",
     "rootTypecheck": "pass",
+    "scopedLspDiagnostics": "pass",
     "scopedLint": "pass"
   },
+  "sourceSha256Basis": "Raw checkout file bytes as used for the run, with mixed line endings; not Git blob digests.",
   "sourceSha256": {
     "package.json": "bed47b6ccb17c29d750f53325408b2e56ee121d92ebf4eb94f1a9363adaf6eef",
     "pnpm-lock.yaml": "5adbff13afb34877f3c9445010c22af6e5e265848ede496fb5c883835239515e",
-    "lib/gpu/bake-queue.ts": "10a156fe2184c190aa33d258808c0118ccc3602f56408546a313cecb3a7b7852",
+    "lib/gpu/bake-device.ts": "6ff87166f5f37331b108cc17b3f44cfa86bc8c09362b5e96d6f85cb4644eb26d",
+    "lib/gpu/bake-queue.ts": "ba6365a08d88a97febd2c03b73e10766197f59a8b9b43ee6704c3b3d729cd34f",
     "lib/gpu/render-studio.ts": "2eb4aca264b1381ab20fcf1d012dc4c5f2ad35041a184faf6215fe190a6b4e93",
     "lib/gpu/render-tissue.ts": "9b9af3cf257927713f6032868c4b70a87502fb374056a4310ca571adead788ba",
-    "lib/gpu/tissue-atlas.ts": "57369c3d5cc578536d74bdf9b36f378504f43e3468281319a328b54dfe59d995",
+    "lib/gpu/tissue-atlas.ts": "2c4a381dcae7f8d9cf8b0e36012f62256f58776c291e7ccd9af040b1690e01bb",
     "lib/gpu/shaders/petal-tissue.wgsl": "ce21cf51fa3ab53e99c0a13b1b224287e6eecbecb773b01ba1085b913417fcac",
     "lib/gpu/shaders/studio-lighting.wgsl": "f5ee3e5f858d3a66330c3e0ce051efd90faa809ca9def5bb983efc3b81734101",
-    "lib/three/studio-environment.ts": "49272dda64559e961452bfd847fa1f13deed809d6d6b7d2311a73b709d7dcb49",
-    "components/scene/Environment.tsx": "d391a5bb0497f0f225ba9b927c9f8e810371cb3f7d8a2b5f02469be6ac90ddf7",
+    "lib/three/studio-environment.ts": "436136a11248f6c0706b0f64e46b35a062a4eff5d7e7ba04064407b8eec660ed",
+    "components/scene/Environment.tsx": "ed69a703e73a259b040049eb73aa05222055890bfdfcf97d3390860b889ccc8a",
     "components/scene/SurfaceDetail.tsx": "3490a3ddfefaf560e99d29bf5c201db921167d310dc3a9bad22a898a60467f09",
-    "tests/evidence/tickets/GPU-004/replay-browser.mjs": "b14ddf391dcfda983cd83f1d1943b5385552ce2975c565024fb5d17706af19d9",
+    "tests/evidence/tickets/GPU-004/replay-browser.mjs": "c09c05fd717ab5f17a6c87593f84274ef7a9a98f23918ec8a423d33e2d4223ed",
     "tests/evidence/tickets/GPU-004/replay-native.mjs": "899e074b1907e0c9156246ffb5666f4dbc7cffd61d7cf66f097bc08ce6bf20e3"
   },
-  "scope": "Optional GPU scheduling, WebGL fallback and sequential context recovery only. No cross-device coverage, independent concurrent-renderer PMREM certification, visual parity, FPS, renderer replacement, public assets, Playwright signoff or GPU-G1 signoff."
+  "scope": "Optional GPU scheduling, WebGL fallback and sequential context recovery only. No cross-device coverage, simultaneous multi-context or independent concurrent-renderer PMREM certification, visual parity, FPS or startup timing signoff, broader renderer replacement coverage, public assets, Playwright signoff or GPU-G1 signoff."
 }

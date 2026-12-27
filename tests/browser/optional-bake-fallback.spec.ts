@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { expectScreenshotFlower } from "./pixel-content";
 
-for (const mode of ["disabled", "rejected"] as const) {
+for (const mode of ["disabled", "no adapter", "rejected"] as const) {
   test(`first specimen pixels do not depend on ${mode} WebGPU`, async ({
     page,
   }, info) => {
@@ -22,6 +22,7 @@ for (const mode of ["disabled", "rejected"] as const) {
             : {
                 requestAdapter() {
                   attempts.push(performance.now());
+                  if (failure === "no adapter") return Promise.resolve(null);
                   if (attempts.length > 1)
                     return Promise.reject(
                       new Error("Controlled adapter rejection"),
@@ -50,6 +51,7 @@ for (const mode of ["disabled", "rejected"] as const) {
     await expect(canvas).toHaveAttribute("data-lighting-backend", "webgl");
     await expect(page.locator(".bloom-loader--overlay")).toHaveCount(0);
     if (mode === "rejected") await expect.poll(attempts).toBe(1);
+    if (mode === "no adapter") await expect.poll(attempts).toBe(2);
     const pixels = await canvas.screenshot();
     await expectScreenshotFlower(canvas, pixels, 0.01);
     await info.attach("fallback-first-frame", {

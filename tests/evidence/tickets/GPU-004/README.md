@@ -21,19 +21,33 @@ installed on a Windows NVIDIA/D3D11 host, run:
 node --import tsx tests/evidence/tickets/GPU-004/replay-browser.mjs "$PRIVATE_OUTPUT"
 ```
 
-Pass a new directory outside the checkout. The replay waits for actual
-specimen pixels while the first real adapter request is held. It then
-releases that request, observes one GPU readback and device destruction per
-bake, and uses the page's explicit retry after WebGL context loss. Observed
-PMREM targets are owned by the renderer that drew them: the lost renderer's
-two targets are released; the replacement renders using the cached CPU
-fields and then upgrades without submitting another GPU bake.
+Pass a new directory outside the checkout. In the recorded run, actual
+WebGL specimen pixels appeared while the first real adapter request was
+held. After release, each bake made one GPU readback and destroyed its
+device. The page then retried after WebGL context loss. The original
+renderer disposed both of its PMREM targets once; both replacement targets
+were live at the recovered observation. The four temporary source textures
+actually used for PMREM filtering (two per renderer) were each used in just
+one renderer and disposed once. The replacement built its own targets from
+cached radiance, with no new bake request or readback. A cached result does
+not guarantee a CPU fallback frame is displayed before the cached result.
 
-The [recorded result](service-lifecycle.json) binds the observed run, source,
-and private capture hashes. The same pinned **headless shell** denied device
-creation because DXC could not load; that run retained its WebGL fallback
-and is not counted as a GPU pass. The separate
+The [recorded result](service-lifecycle.json) binds the corrected physical
+run, native replay, and private capture hashes. Source hashes are based on
+the checkout's raw file bytes with mixed line endings, not Git blob digests.
+In a separate, earlier run, the pinned **headless shell** denied device
+creation because DXC could not load. WebGL remained usable, but that run
+produced no GPU readback and is not counted as a GPU pass.
+
+The separate
 [Playwright fallback checks](../../../browser/optional-bake-fallback.spec.ts)
-cover disabled capability and held/rejected requests, with actual recovery
-pixels. These observations are not startup timings, visual equivalence,
-cross-device coverage, or a requirement to enable WebGPU.
+cover disabled capability, a null adapter, and held or rejected requests,
+with actual WebGL recovery pixels. A null adapter means the bake is
+unsupported; a rejected adapter or device request is a failed bake. Neither
+blocks WebGL. Final targeted evidence: 29 CPU tests, 2 native shader tests,
+and 8 browser tests passed, along with the production build, root typecheck,
+scoped LSP diagnostics, and scoped lint.
+
+These sequential observations do not sign off on simultaneous contexts,
+visual parity, FPS, startup timing, cross-device behavior, or GPU-G1, and
+do not require WebGPU.

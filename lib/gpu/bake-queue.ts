@@ -8,8 +8,8 @@ export type OptionalBakeState =
 
 type BakeOptions<T> = {
   supported: () => boolean;
-  /** Return data only. Publish a complete result outside the queue. */
-  run: (signal: AbortSignal) => Promise<T>;
+  /** Return data, or null when adapter discovery finds no device to request. */
+  run: (signal: AbortSignal) => Promise<T | null>;
 };
 
 type BakeJob = {
@@ -79,7 +79,11 @@ export function createOptionalBakeQueue() {
         controller = new AbortController();
         // Cancellation settles the public promise but still awaits run's cleanup here.
         const value = await options.run(controller.signal);
-        finish({ state: "complete", value });
+        finish(
+          value === null
+            ? { state: "unsupported" }
+            : { state: "complete", value },
+        );
       } catch (error) {
         finish({ state: "failed", error });
       }

@@ -10,6 +10,7 @@ import {
   type WebGLRenderTarget,
 } from "three";
 import { queueOptionalBake } from "../gpu/bake-queue";
+import { withOptionalBakeDevice } from "../gpu/bake-device";
 import { studioRadiance } from "../gpu/studio-field";
 import { isConstrainedDevice } from "../performance";
 
@@ -28,8 +29,7 @@ interface EnvironmentCache {
   dispose(): void;
 }
 
-let cpuStudio: DataTexture | undefined;
-let gpuStudio: DataTexture | undefined;
+let cpuStudio: StudioPixels | undefined;
 let upgradeField: "pending" | "unavailable" | StudioPixels | undefined;
 const pendingUpgrades = new Set<(field: StudioPixels) => void>();
 
@@ -48,7 +48,7 @@ function textureFrom(data: Uint16Array, width: number, height: number) {
   return texture;
 }
 
-function prepareCpuStudio(): DataTexture {
+function prepareCpuStudio(): StudioPixels {
   // Preserve the same light positions, colors, and HDR range without WebGPU.
   const width = isConstrainedDevice() ? 256 : 512,
     height = width / 2,
@@ -62,31 +62,20 @@ function prepareCpuStudio(): DataTexture {
         data[offset + channel] = DataUtils.toHalfFloat(rgb[channel]);
       data[offset + 3] = alpha;
     }
-  return textureFrom(data, width, height);
+  return { data, width, height };
 }
 
-async function bakeGpuStudio(signal: AbortSignal): Promise<StudioPixels> {
-  signal.throwIfAborted();
-  // Load the WebGPU-only modules outside the WebGL startup path.
-  const { init } = await import("vgpu");
-  signal.throwIfAborted();
-  // init rejects without a device. Only a successful device can reach the shader.
-  const gpu = await init({ powerPreference: "low-power" });
-  try {
-    signal.throwIfAborted();
+function bakeGpuStudio(signal: AbortSignal) {
+  return withOptionalBakeDevice(signal, async (gpu) => {
     const [{ default: source }, { renderStudio }] = await Promise.all([
       import("../gpu/shaders/studio-lighting.wgsl"),
       import("../gpu/render-studio"),
     ]);
-    signal.throwIfAborted();
     const width = isConstrainedDevice() ? 256 : 1024;
     const height = width / 2;
     const data = await renderStudio(gpu, source, width, height, signal);
-    signal.throwIfAborted();
     return { data, width, height };
-  } finally {
-    gpu.dispose();
-  }
+  });
 }
 
 function reportUpgradeFailure(error: unknown) {
@@ -120,13 +109,17 @@ function requestUpgrade(publish: (field: StudioPixels) => void) {
 
 function filterStudio(
   gl: WebGLRenderer,
-  texture: DataTexture,
+  { data, width, height }: StudioPixels,
   backend: FilteredStudio["backend"],
 ): FilteredStudio {
   const pmrem = new PMREMGenerator(gl);
+  // Share the pixels, not a DataTexture that retains each renderer's GL
+  // upload and dispose listener. PMREM only needs the input during filtering.
+  const texture = textureFrom(data, width, height);
   try {
     return { target: pmrem.fromEquirectangular(texture), backend };
   } finally {
+    texture.dispose();
     pmrem.dispose();
   }
 }
@@ -143,12 +136,7 @@ function createEnvironment(gl: WebGLRenderer): EnvironmentCache {
     if (!subscribers.size || !isLive()) return;
     if (gpu === undefined) {
       try {
-        const texture = (gpuStudio ??= textureFrom(
-          field.data,
-          field.width,
-          field.height,
-        ));
-        const filtered = filterStudio(gl, texture, "vgpu");
+        const filtered = filterStudio(gl, field, "vgpu");
         if (!isLive()) {
           filtered.target.dispose();
           return;

@@ -1,6 +1,7 @@
 import { DataTexture, LinearFilter, LinearMipmapLinearFilter } from "three";
 import { isConstrainedDevice } from "../performance";
 import { queueOptionalBake } from "./bake-queue";
+import { withOptionalBakeDevice } from "./bake-device";
 import { createTissueFallback } from "./tissue-fallback";
 
 export type TissueBackend = "vgpu" | "webgl";
@@ -47,23 +48,15 @@ export function prepareTissueFallback(): boolean {
 }
 
 /** Bake once, read once, release WebGPU before handing the pixels to the caller. */
-async function bake(signal: AbortSignal) {
-  signal.throwIfAborted();
-  const [{ init }, { default: source }, { renderTissue }] = await Promise.all([
-    import("vgpu"),
-    import("./shaders/petal-tissue.wgsl"),
-    import("./render-tissue"),
-  ]);
-  signal.throwIfAborted();
-  const gpu = await init({ powerPreference: "low-power" });
-  try {
-    signal.throwIfAborted();
+function bake(signal: AbortSignal) {
+  return withOptionalBakeDevice(signal, async (gpu) => {
+    const [{ default: source }, { renderTissue }] = await Promise.all([
+      import("./shaders/petal-tissue.wgsl"),
+      import("./render-tissue"),
+    ]);
     const pixels = await renderTissue(gpu, source, atlasSize, signal);
-    signal.throwIfAborted();
     return { data: pixels, width: atlasSize, height: atlasSize };
-  } finally {
-    gpu.dispose();
-  }
+  });
 }
 
 export function prepareTissueAtlas(): Promise<TissueBackend> {

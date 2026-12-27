@@ -94,10 +94,14 @@ async function main() {
       parent: mesh.parent,
       translation: node.frame.translation,
       attachment: node.attachment,
-      lineage:
-        fixedBasalRims && (mesh.role === "petal" || mesh.role === "sepal")
-          ? `${node.lineage}; fixed basal rims from bloom 0.5 (revision 1)`
-          : node.lineage,
+      lineage: fixedBasalRims
+        ? node.lineage +
+          (mesh.role === "collar"
+            ? "; fitted collar insertion band (revision 2)"
+            : mesh.role === "petal" || mesh.role === "sepal"
+              ? "; fixed basal rims from bloom 0.5 (revision 2)"
+              : "")
+        : node.lineage,
       ...(node.symmetry ? { symmetry: node.symmetry } : {}),
       buffers,
     };

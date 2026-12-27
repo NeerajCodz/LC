@@ -244,7 +244,7 @@ function sepal(id, slot, seed, bloom) {
     (s, t) => 0.145 + 0.17 * (1 - s * s) * (1 - t),
   );
 }
-function collar() {
+function collar(seatRims = false) {
   const p = [],
     uv = [],
     q = [],
@@ -254,8 +254,14 @@ function collar() {
     for (let i = 0; i < cols; i++) {
       const t = j / rings,
         a = (i * tau) / cols;
+      const y = -11.7 + 13.6 * t;
+      // Edit only the narrow insertion band around the first petal whorl.
+      // This is an authored allowance in millimetres, not measured tissue.
+      const allowance = seatRims
+        ? 0.34 * Math.max(0, 1 - (y / 1.2) ** 2) ** 2
+        : 0;
       const r = cubic([2.1, 2.7, 8.5, 7.1], t) * (1 + 0.016 * sin(5 * a));
-      p.push(...polar(a, r, -11.7 + 13.6 * t));
+      p.push(...polar(a, r + allowance, y));
       uv.push(i / cols, t);
       if (j < rings) {
         const b = j * cols + i,
@@ -293,10 +299,11 @@ export function head({ seed = 1234, bloom = 1 } = {}) {
   ];
 }
 
-// Fix both skins to the same authored half-open basal row, not just the
-// midsurface attachment point. This is a static edit, not a collision solver.
+// Fix both skins to the same authored half-open basal row and seat them in
+// the collar. This is a static edit, not a weld or a collision solver.
 export function headWithFixedBasalRims(options) {
   const organs = head(options);
+  organs[0] = collar(true);
   if (options.bloom === 0.5) return organs;
   const donors = head({ seed: options.seed, bloom: 0.5 });
   for (const [i, organ] of organs.entries()) {

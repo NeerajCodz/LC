@@ -113,13 +113,84 @@ function checkGeometry(m) {
   }
 }
 
-test("fixed basal rims lock both physical skins without altering the rest pose or topology", () => {
+// Cast from the stem axis through the requested point using the actual
+// tessellated collar, not its smooth generator or a radius approximation.
+function collarProbe(collar, { axis, crownBase }) {
+  const transverse = cross(axis, [0, 0, 1]);
+  const length = Math.hypot(...transverse);
+  const right = transverse.map((v) => v / length);
+  const front = cross(right, axis);
+  const relative = (p, k) => crownBase.map((v, j) => p[k + j] - v);
+  const { positions, indices } = collar;
+  const local = new Float64Array(positions.length);
+  for (let i = 0; i < positions.length; i += 3) {
+    const d = relative(positions, i);
+    local[i] = dot(d, right);
+    local[i + 1] = dot(d, axis);
+    local[i + 2] = dot(d, front);
+  }
+  return (p, k) => {
+    const d = relative(p, k);
+    const h = dot(d, axis);
+    const x = dot(d, right),
+      z = dot(d, front);
+    const r = Math.hypot(x, z),
+      ux = x / r,
+      uz = z / r;
+    let hit = Infinity;
+    for (let i = 0; i < indices.length; i += 3) {
+      const a = indices[i] * 3,
+        b = indices[i + 1] * 3,
+        c = indices[i + 2] * 3;
+      const ah = local[a + 1],
+        bh = local[b + 1],
+        ch = local[c + 1];
+      if (h < Math.min(ah, bh, ch) || h > Math.max(ah, bh, ch)) continue;
+      // Solve the two barycentric constraints: height and lateral ray offset.
+      const ax = local[a] * uz - local[a + 2] * ux;
+      const bx = local[b] * uz - local[b + 2] * ux;
+      const cx = local[c] * uz - local[c + 2] * ux;
+      const du = bh - ah,
+        dv = ch - ah,
+        sx = bx - ax,
+        tx = cx - ax;
+      const det = du * tx - dv * sx;
+      if (det === 0) continue;
+      const u = ((h - ah) * tx + dv * ax) / det;
+      const v = (-du * ax - (h - ah) * sx) / det;
+      if (u < -1e-9 || v < -1e-9 || u + v > 1 + 1e-9) continue;
+      const rayX = local[a] * (1 - u - v) + local[b] * u + local[c] * v;
+      const rayZ =
+        local[a + 2] * (1 - u - v) + local[b + 2] * u + local[c + 2] * v;
+      const distance = rayX * ux + rayZ * uz;
+      if (distance > 0) hit = Math.min(hit, distance);
+    }
+    assert.ok(Number.isFinite(hit), "no collar surface along radial ray");
+    return hit - r;
+  };
+}
+
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
+
+test("fixed basal rims seat both physical skins without changing the lower collar or topology", () => {
   const reference = evaluateRose({ bloom: 0.5 });
+  const originalClearance = collarProbe(
+    reference.meshes.find((m) => m.role === "collar"),
+    reference,
+  );
+  let outsideOriginal = 0;
   for (const bloom of poses) {
     let rootPoints = 0;
     let changed = 0;
     const original = evaluateRose({ bloom });
     const corrected = evaluateRoseFixedBasalRims({ bloom });
+    const collar = corrected.meshes.find((m) => m.role === "collar");
+    const correctedClearance = collarProbe(collar, corrected);
     assert.deepEqual(corrected.graph, original.graph);
     for (const [i, mesh] of corrected.meshes.entries()) {
       const base = original.meshes[i];
@@ -127,6 +198,20 @@ test("fixed basal rims lock both physical skins without altering the rest pose o
       assert.equal(mesh.id, base.id);
       assert.deepEqual(mesh.indices, base.indices);
       assert.deepEqual(mesh.uv, base.uv);
+      if (mesh === collar) {
+        for (let k = 0; k < mesh.positions.length; k += 3) {
+          const h = dot(
+            mesh.anchor.map((v, j) => base.positions[k + j] - v),
+            corrected.axis,
+          );
+          if (Math.abs(h) >= 0.0012) {
+            for (let j = 0; j < 3; j++)
+              assert.equal(mesh.positions[k + j], base.positions[k + j]);
+          }
+        }
+        checkGeometry(mesh);
+        continue;
+      }
       const moving = mesh.role === "sepal" || mesh.role === "petal";
       for (let k = 0; k < mesh.positions.length; k += 3) {
         const root = moving && mesh.uv[(k / 3) * 2 + 1] === 0;
@@ -136,6 +221,9 @@ test("fixed basal rims lock both physical skins without altering the rest pose o
         assert.equal(mesh.positions[k + 2], expected.positions[k + 2], mesh.id);
         if (root) {
           rootPoints++;
+          if (bloom === 0.5 && originalClearance(expected.positions, k) < 0)
+            outsideOriginal++;
+          assert.ok(correctedClearance(mesh.positions, k) >= 0.00002, mesh.id);
           if (
             base.positions[k] !== expected.positions[k] ||
             base.positions[k + 1] !== expected.positions[k + 1] ||
@@ -150,6 +238,7 @@ test("fixed basal rims lock both physical skins without altering the rest pose o
     assert.equal(rootPoints, 4306);
     assert.equal(changed === 0, bloom === 0.5);
   }
+  assert.equal(outsideOriginal, 53);
 });
 
 test("three closed-shell samples have stable identity, graph and parameterization", () => {

@@ -18,6 +18,7 @@ VIEW_DIRECTIONS = {
     "side": (1, 0, 0),
     "three-quarter": (1, -1, 0.24),
     "macro": (0.60, -1, 0.45),
+    "insertion": (0.85, -1, -0.4),
 }
 LIGHT_DIRECTIONS = {
     # In the camera's horizontal frame: right, toward camera, up.
@@ -80,11 +81,13 @@ def frame_study(study, view):
     farthest = float("inf")
     head = Bounds()
     projected = Bounds()
+    framed_roles = {"collar"} if view == "insertion" else HEAD_ROLES if view == "macro" else None
     depsgraph = bpy.context.evaluated_depsgraph_get()
     for obj in study.all_objects:
         if obj.type != "MESH":
             continue
-        is_head = obj["lc_role"] in HEAD_ROLES
+        role = obj["lc_role"]
+        is_head = role in HEAD_ROLES
         evaluated = obj.evaluated_get(depsgraph)
         matrix = evaluated.matrix_world
         for vertex in evaluated.data.vertices:
@@ -94,12 +97,12 @@ def frame_study(study, view):
             farthest = min(farthest, depth)
             if is_head:
                 head.include(position)
-            if view != "macro" or is_head:
+            if framed_roles is None or role in framed_roles:
                 projected.include((position.dot(right), position.dot(up), depth))
     head_scale = head.extent.length
     center = projected.center
     extent = projected.extent
-    scale = max(extent.x, extent.y) * 1.12
+    scale = max(extent.x, extent.y) * (2.4 if view == "insertion" else 1.12)
     target = right * center.x + up * center.y + backward * center.z
     # Every vertex remains in front of the camera, even those cropped out of macro.
     distance = nearest - center.z + scale
@@ -167,7 +170,8 @@ def make_studio(source, study, args):
             "ortho_scale_m": camera_data.ortho_scale,
             "clip_m": [camera_data.clip_start, camera_data.clip_end],
             "depth_of_field": camera_data.dof.use_dof,
-            "framed_roles": sorted(HEAD_ROLES) if args.view == "macro" else "all",
+            "framed_roles": (["collar"] if args.view == "insertion"
+                             else sorted(HEAD_ROLES) if args.view == "macro" else "all"),
         },
         "key": {
             "type": light_data.type,

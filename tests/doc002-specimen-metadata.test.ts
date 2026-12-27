@@ -1,18 +1,50 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import type * as SpecimenMetadata from "../scripts/docs/specimen-metadata.mjs";
 
 const generator = new URL("../scripts/docs/specimen-metadata.mts", import.meta.url);
 const document = new URL("../docs/specimen-metadata.md", import.meta.url);
 const scriptPath = fileURLToPath(generator);
-const load = () =>
-  import(generator.href) as Promise<
-    typeof import("../scripts/docs/specimen-metadata.mjs")
-  >;
+const load = () => import(generator.href) as Promise<typeof SpecimenMetadata>;
+
+function checkedMarkdown() {
+  return readFileSync(document, "utf8").replaceAll("\r\n", "\n");
+}
+
+function launchGenerator(path: string, cwd: string, ...args: string[]) {
+  const result = spawnSync(
+    process.execPath,
+    [
+      "--experimental-strip-types",
+      "--disable-warning=ExperimentalWarning",
+      path,
+      ...args,
+    ],
+    {
+      cwd,
+      env: {
+        NODE_ENV: "test",
+        ...(process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {}),
+      },
+      encoding: "utf8",
+      timeout: 10_000,
+    },
+  );
+  assert.ifError(result.error);
+  return result;
+}
 
 function markdownRows(markdown: string, heading: string) {
   const section = markdown.split("\n## " + heading + "\n")[1]?.split("\n## ")[0];
@@ -220,8 +252,7 @@ test("an authored label cannot insert HTML, a link or a table column", async () 
 test("the source byte check rejects stale claims and noncanonical Markdown", async () => {
   const { assertCheckedMarkdown, readCheckoutInputs, renderSpecimenMetadata } = await load();
   const fresh = renderSpecimenMetadata(await readCheckoutInputs());
-  const bytes = readFileSync(document);
-  assert.doesNotThrow(() => assertCheckedMarkdown(bytes, fresh));
+  assert.doesNotThrow(() => assertCheckedMarkdown(Buffer.from(checkedMarkdown()), fresh));
   for (const corrupt of [
     fresh + "\n[GLB download](rose.glb)\n",
     fresh.replace("Not evidenced", "Verified renderer"),
@@ -237,29 +268,12 @@ test("the source byte check rejects stale claims and noncanonical Markdown", asy
 test("direct generator print and check are stable, offline and read-only from another cwd", (t) => {
   const cwd = mkdtempSync(join(tmpdir(), "lc-doc002-direct-"));
   t.after(() => rmSync(cwd, { force: true, recursive: true }));
-  function launch(...args: string[]) {
-    const nativeStrip = [
-      "--experimental-strip-types",
-      "--disable-warning=ExperimentalWarning",
-    ];
-    const result = spawnSync(
-      process.execPath,
-      [...nativeStrip, scriptPath, ...args],
-      {
-        cwd,
-        env: process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {},
-        encoding: "utf8",
-        timeout: 10_000,
-      },
-    );
-    assert.ifError(result.error);
-    return result;
-  }
+  const launch = (...args: string[]) => launchGenerator(scriptPath, cwd, ...args);
   const priorDoc = readFileSync(document);
   const first = launch();
   assert.equal(first.status, 0, first.stderr);
   assert.equal(first.stderr, "");
-  assert.equal(first.stdout, priorDoc.toString("utf8"));
+  assert.equal(first.stdout, checkedMarkdown());
   assert.equal(launch().stdout, first.stdout);
   const checked = launch("--check");
   assert.equal(checked.status, 0, checked.stderr);
@@ -272,6 +286,47 @@ test("direct generator print and check are stable, offline and read-only from an
   assert.doesNotMatch(bad.stderr, /private-unallowed-path/);
   assert.deepEqual(readFileSync(document), priorDoc);
   assert.deepEqual(readdirSync(cwd), []);
+});
+
+test("the CLI checks a CRLF checkout without allowing content changes to pinned inputs", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "lc-doc002-crlf-"));
+  t.after(() => rmSync(root, { force: true, recursive: true }));
+  const receipt = "tests/evidence/tickets/TAX-003/catalog-status-matrix.json";
+  for (const path of [
+    "scripts/docs/specimen-metadata.mts",
+    "docs/specimen-metadata.md",
+    "data/taxonomy/inventory.json",
+    "packages/taxonomy/src/catalog-views.ts",
+    "packages/taxonomy/src/catalog.ts",
+    "packages/taxonomy/src/index.ts",
+    "packages/taxonomy/src/generated/authored-catalog.ts",
+    receipt,
+  ]) {
+    const from = new URL("../" + path, import.meta.url);
+    const to = join(root, path);
+    mkdirSync(dirname(to), { recursive: true });
+    // The WFO inventory has an explicit LF attribute; the other tracked files
+    // are converted by Git when core.autocrlf is enabled.
+    writeFileSync(
+      to,
+      path === "data/taxonomy/inventory.json"
+        ? readFileSync(from)
+        : readFileSync(from, "utf8").replace(/\r?\n/g, "\r\n"),
+    );
+  }
+
+  const script = join(root, "scripts/docs/specimen-metadata.mts");
+  const checked = launchGenerator(script, root, "--check");
+  assert.equal(checked.status, 0, checked.stderr);
+  assert.equal(checked.stdout, "");
+
+  const receiptPath = join(root, receipt);
+  const receiptText = readFileSync(receiptPath, "utf8");
+  writeFileSync(receiptPath, receiptText.replace("\r\n", " \r\n"));
+  const changed = launchGenerator(script, root, "--check");
+  assert.equal(changed.status, 1, changed.stderr);
+  assert.equal(changed.stdout, "");
+  assert.match(changed.stderr, /pinned TAX-003 receipt bytes do not match/i);
 });
 
 test("the generated checkout view works without the synchronous module-hook API", () => {
@@ -308,7 +363,10 @@ test("the generated checkout view works without the synchronous module-hook API"
       catalogSource.href,
     ],
     {
-      env: process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {},
+      env: {
+        NODE_ENV: "test",
+        ...(process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {}),
+      },
       encoding: "utf8",
       timeout: 10_000,
     },
@@ -316,5 +374,5 @@ test("the generated checkout view works without the synchronous module-hook API"
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
-  assert.equal(result.stdout, readFileSync(document, "utf8"));
+  assert.equal(result.stdout, checkedMarkdown());
 });

@@ -71,7 +71,18 @@ function readFixedFile(url: URL, label: string): Buffer {
     if (bytes.length < 1 || bytes.length > maximumBytes) {
       throw new Error("invalid source length");
     }
-    return bytes;
+    if (!bytes.includes(0x0d)) return bytes;
+
+    // Git can check these tracked text files out as CRLF. Recover the
+    // canonical LF bytes before checking pins or comparing generated Markdown.
+    const text = new TextDecoder("utf-8", {
+      fatal: true,
+      ignoreBOM: true,
+    }).decode(bytes);
+    if (/\r(?!\n)|(?<!\r)\n/u.test(text)) {
+      throw new Error("invalid source line endings");
+    }
+    return Buffer.from(text.replaceAll("\r\n", "\n"), "utf8");
   } catch {
     throw new Error(label + ": expected the fixed local regular source file");
   }
@@ -283,7 +294,10 @@ function runNativeCatalog(
     process.execPath,
     ["--experimental-strip-types", "--input-type=module", "--eval", nativeProgram],
     {
-      env: process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {},
+      env: {
+        NODE_ENV: "production",
+        ...(process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {}),
+      },
       cwd: fileURLToPath(new URL("../../", import.meta.url)),
       input: JSON.stringify(envelope),
       encoding: "utf8",

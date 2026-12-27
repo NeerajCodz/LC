@@ -11,8 +11,12 @@ const manifest = JSON.parse(
 );
 for (const [path, expected] of Object.entries(manifest.sha256)) {
   const bytes = await readFile(new URL(path, root));
+  const digest = createHash("sha256").update(bytes).digest("hex");
+  if (digest === expected) continue;
+  const text = bytes.toString("utf8").replaceAll("\r\n", "\n");
+  const exactCrlf = bytes.equals(Buffer.from(text.replaceAll("\n", "\r\n")));
   assert.equal(
-    createHash("sha256").update(bytes).digest("hex"),
+    exactCrlf ? createHash("sha256").update(text).digest("hex") : digest,
     expected,
     `Frozen oracle drift: ${path}`,
   );

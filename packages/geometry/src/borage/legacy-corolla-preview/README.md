@@ -76,17 +76,18 @@ preview above remains available separately, including its folded/open endpoints.
 The seven frames are the cyme origin (0), four mature and two young placements.
 `basis` holds the three scaled XYZ rotation columns; add `position` after
 multiplying. Rotation is in radians. Nod and delay are metadata, not simulated
-motion. The axis and six pedicels are ordered **control points and radii**, not
-meshes. Roots sample the authored curve at `axisT`, not its nine-point polyline.
-All stalks belong to cluster 0; each pedicel ends at its `tipClusterId` origin.
+motion. The axis, six pedicels, and three bracts are ordered **control points
+and radii**, not meshes. Roots sample the authored curve at `axisT`, not its
+nine-point polyline. All stalks belong to cluster 0; each pedicel ends at its
+`tipClusterId` origin. Bracts retain independently owned roots and flattening.
 IDs like `borage-preview/cluster/1` retain frozen source slots within this
 preview, not a public graph identity. Buffers and points belong to the caller.
 
 ## Deliberately absent
 
-Surfaces for the other five placements, bracts, stalk meshes, world transforms,
+Surfaces for the other five placements, bract and stalk meshes, world transforms,
 faucal scales, calyx, reproductive organs, stem, leaves, hairs;
-attachments, contact/cage metadata and simulation; pressure states; materials,
+welds, contact/cage metadata and simulation; pressure states; materials,
 optics, textures and GPU work; measured scale; exporting and engine adapters.
 The full issue's AC1–AC3 remain unmet. No species-wide parity is claimed.
 

@@ -138,7 +138,30 @@ export function borageFrames() {
       };
     },
   );
-  return { clusters, axis, pedicels };
+  // The frozen source appends bracts at the first three pedicel roots only.
+  const bracts = Array.from({ length: 3 }, (_, i) => {
+    const { axisT, points } = pedicels[i];
+    const [x, y, z] = points[0];
+    const side = i === 1 ? -1 : 1;
+    const sourceStalkOrdinal = 7 + i;
+    const bractPoints: Vec[] = [
+      [x, y, z],
+      [x - 0.03 * side, y + 0.075, z - 0.035],
+      [x - 0.06 * side, y + 0.145, z - 0.07],
+    ];
+    return {
+      id: "borage-preview/stalk/" + sourceStalkOrdinal,
+      name: "leafy borage cyme bract",
+      sourceStalkOrdinal,
+      ownerId: origin.id,
+      axisT,
+      points: bractPoints,
+      radius: 0.026,
+      endRadius: 0.003,
+      flatten: 0.26,
+    };
+  });
+  return { clusters, axis, pedicels, bracts };
 }
 
 // Transform only fresh evaluated buffers. Uniform positive scale means the

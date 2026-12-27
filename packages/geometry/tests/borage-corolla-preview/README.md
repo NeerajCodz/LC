@@ -8,8 +8,9 @@ foundation tickets (#148, #53 and #56) closed.
 `frozen-sources.json` pins revision
 `6c3604f3b660f96d1cb708fa9261b44c0e8a78d5`, SHA-256 of all nine local runtime
 source dependencies of the legacy oracle, and Three.js `0.185.0`. The guard
-checks bytes and installed version **before importing the oracle** and fails on
-drift. It does not silently bless future changes or regenerate expected output
+checks source bytes and installed version **before importing the oracle** and
+fails on drift, allowing only Git's uniform CRLF checkout conversion. It does
+not silently bless future changes or regenerate expected output
 from the implementation under test. A changed main branch needs the frozen
 files restored in a separate test checkout, not relaxed hashes.
 
@@ -71,6 +72,16 @@ inverse-transpose normal matrix at all five qualities and bloom 0, 0.5 and 1
 (exact Float32 arrays; normal length error ≤1e-6). Invalid IDs, swapped
 placements, axis/order/scale changes and shared buffers are negative controls.
 The emitted smoke consumes both APIs without a renderer or DOM.
+
+The static preview previously omitted the three leafy cyme bracts in frozen
+`BORAGE_STALKS` slots 7–9, losing their axis attachments. Through the same
+guarded LC source, the regression compares all three ordered head-local
+control-point triples, their owner, radii and flattening exactly at overview
+bloom 0, 0.5 and 1. Each bract retains its root on the analytic axis at `0.14`,
+`0.30` or `0.46`, coincident with but independently owned from the matching
+pedicel root. The middle bract's opposite lateral offset is retained. These
+records do not create bract meshes, establish a welded attachment, or use
+original Borage readers or draft renders as evidence of V1 parity.
 
 These are frozen transform comparisons, not repairs for the previously
 reported [local shell intersections and normal inversions](https://github.com/NeerajCodz/LC/pull/605#issuecomment-7649371253).

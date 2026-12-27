@@ -105,6 +105,41 @@ test("axis and six pedicels keep every source point, analytic root and owned tip
   checkStalks(evaluate("overview", 0));
 });
 
+test("three authored bracts retain their exact axis attachment and pose at bud, half and open", () => {
+  const refs = BORAGE_STALKS.slice(7);
+  const times = [0.14, 0.3, 0.46];
+  assert.equal(refs.length, times.length);
+  for (const bloom of [0, 0.5, 1]) {
+    const p = evaluate("overview", bloom);
+    assert.equal(p.bracts.length, times.length);
+    for (const [i, ref] of refs.entries()) {
+      const bract = p.bracts[i];
+      const ordinal = 7 + i;
+      const id = "borage-preview/stalk/" + ordinal;
+      const pose = id + " at bloom " + bloom;
+      const owner = p.clusters[ref.cluster];
+      assert.equal(bract.id, id, pose);
+      assert.equal(bract.sourceStalkOrdinal, ordinal, pose);
+      assert.equal(bract.name, ref.name, pose);
+      assert.equal(bract.ownerId, owner.id, pose);
+      assert.equal(bract.axisT, times[i], pose);
+      assert.deepEqual(bract.points[0], borageCymeAxis(times[i]), pose);
+      assert.deepEqual(bract.points[0], p.pedicels[i].points[0], pose);
+      assert.notEqual(bract.points[0], p.pedicels[i].points[0], pose);
+      assert.deepEqual(
+        bract.points,
+        ref.points.map((point) =>
+          specimenClusterPoint(BORAGE_MODEL.clusters[ref.cluster], point),
+        ),
+        pose,
+      );
+      assert.equal(bract.radius, ref.radius, pose);
+      assert.equal(bract.endRadius, ref.endRadius, pose);
+      assert.equal(bract.flatten, ref.flatten, pose);
+    }
+  }
+});
+
 test("frame and join oracles reject swapped slots, wrong IDs, scale, axis and aliasing", () => {
   const p = evaluate("overview", 1);
   const c = p.clusters[1];
@@ -204,6 +239,7 @@ test("owned buffers and mutable placements never leak into another evaluation", 
   a.clusters[1].position[0] = 99;
   a.axis.points[0][1] = 99;
   a.pedicels[0].points[3][2] = 99;
+  a.bracts[1].points[0][0] = 99;
   assert.deepEqual(evaluate("overview", 0.5), b);
   assert.throws(() => evaluate("bad" as Quality, 0), RangeError);
   assert.throws(() => evaluate("overview", NaN), RangeError);

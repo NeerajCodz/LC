@@ -30,3 +30,39 @@ Open the `.blend` normally in Blender with automatic scripts disabled. In `LC Ro
 To review the fixed-rim correction, append `--fixed-basal-rims` to the pack command and use fresh paths. This holds the physical basal skin rows at the existing half-open positions at all three keys. A narrow radial adjustment to the collar seats the rows inside its actual triangulated surface. The corrected petals, sepals and collar record their revision in **Custom Properties → lc_lineage**. The original poses remain the default. Seating the rows is not a weld or proof of clearance: petal/sepal intersections, lower-stem contacts, the stem-to-crown joint, and interpolated motion remain open.
 
 The reopen verifier computes Blender tangent frames from `LC Chart` and checks length, orthogonality and orientation on each static pose. It does not establish UV padding, baked normal-map fidelity, animated tangents, or interchange. Render colors and response are authored. Visual review here does not establish botanical calibration, usable morphs, V1 parity, portable exports, or clearance for publication.
+
+### Static crown union and motion diagnostic
+
+With a seated pose as input, create a separate editable Blender revision:
+
+```sh
+"$BLENDER" --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
+  --python pipelines/blender/scripts/join_rose_crown.py -- \
+  --input "$WORK/rose-seated-open.blend" --output "$WORK/rose-joined-open.blend"
+```
+
+This unites only the stem axis and collar. Original operands remain inspectable in the hidden crown-joint source collection. Prickles and all remaining contacts stay separate. The Blender topology and intersection checks do not establish a production-grade joint, new chart quality, or exact-rational intersection certification. The neutral pack still describes separate stem and collar buffers, so do not run the unchanged-source verifier on a joined file.
+
+Run `node tests/species/rose-interpolation-audit.mjs` to inspect the original and seated neutral keys. Linear interpolation is a diagnostic only. It reverses some face/corner-normal relationships even though correspondence is stable, so interpolation and animation export remain disabled.
+
+### Static GLB interchange diagnostic
+
+Export from a seated `.blend` and its corresponding neutral input. The joined
+`.blend` has different topology and is not an input to this diagnostic.
+
+```sh
+"$BLENDER" --background --factory-startup --disable-autoexec "$WORK/rose-seated-open.blend" \
+  --threads 4 --python-exit-code 1 --python pipelines/blender/scripts/export_rose_study.py -- \
+  export --input "$WORK/seated-open-input" --output "$WORK/rose-seated-open.glb"
+"$BLENDER" --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
+  --python pipelines/blender/scripts/export_rose_study.py -- \
+  verify --input "$WORK/seated-open-input" --glb "$WORK/rose-seated-open.glb" \
+  --source-blend "$WORK/rose-seated-open.blend"
+node tests/species/rose-glb-replay.mjs \
+  --input "$WORK/seated-open-input" --glb "$WORK/rose-seated-open.glb"
+```
+
+Three validates the exported tangent sign against the stored chart; Blender
+reimport checks geometry but does not restore tangents. The GLB uses an
+opaque vertex-color material, not the Cycles tissue nodes. These checks do
+not approve a portable master, animation, material parity, or a release.

@@ -317,22 +317,28 @@ export function applySpecimenPins(
       ] = 0;
   }
 }
-export function specimenOrganGeometry(organ: SpecimenOrgan, quality: Quality) {
+export function specimenOrganGeometry(
+  organ: SpecimenOrgan,
+  quality: Quality,
+  compactCaps = false,
+) {
+  const overview = quality === "overview";
+  const sides = overview
+    ? (organ.overviewSides ?? 4)
+    : quality === "low"
+      ? 7
+      : 12;
   const options = {
     ...organ,
-    segments:
-      quality === "overview"
-        ? Math.max(2, organ.points.length - 1)
-        : quality === "low"
-          ? 10
-          : 24,
-    sides:
-      quality === "overview"
-        ? (organ.overviewSides ?? 4)
-        : quality === "low"
-          ? 7
-          : 12,
+    segments: overview
+      ? Math.max(2, organ.points.length - 1)
+      : quality === "low"
+        ? 10
+        : 24,
+    sides,
     grain: 0.025,
+    // At overview distance the cap needs a sealed end, not a shaded center.
+    compactCaps: compactCaps && overview && (sides === 3 || sides === 4),
   };
   const geometry = createOrganicTube(options);
   if (organ.foldedPoints) {
@@ -367,12 +373,18 @@ export function specimenOrganParts(
   cluster: number,
   quality: Quality,
   included: boolean,
+  compactCaps = false,
 ): { organ: SpecimenOrgan; geometry: BufferGeometry }[] {
   const parts = model.organs.flatMap((organ, i) =>
     organ.cluster === cluster &&
     specimenOrganFollowsBloom(organ) === included &&
     (!organ.fine || quality === "high" || quality === "ultra" || i % 3 === 0)
-      ? [{ organ, geometry: specimenOrganGeometry(organ, quality) }]
+      ? [
+          {
+            organ,
+            geometry: specimenOrganGeometry(organ, quality, compactCaps),
+          },
+        ]
       : [],
   );
   if (parts.some(({ geometry }) => geometry.morphAttributes.position?.length))

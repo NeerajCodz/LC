@@ -2,6 +2,27 @@
 
 Recorded 3 November 2026. [PR #10](https://github.com/NeerajCodz/LC/pull/10), open for review. [Plan](../plans/2026-11-02-five-distinct-floral-forms.md). Research and implementation companions: [Trillium](../research/trillium.md), [Datura](../research/datura.md), [Giant Allium](../research/allium.md), [Rosemary Grevillea](../research/grevillea.md) and [Yellow Slipperwort](../research/calceolaria.md).
 
+## Current-main port
+
+[PR #648](https://github.com/NeerajCodz/LC/pull/648) replays the five studies
+alongside the current catalog. The November results below are historical. On
+pinned Chromium 156.0.8078.4 with physical NVIDIA RTX 3050 D3D11, the initial
+port submitted 8,196,624 inputs for a constrained garden frame. The capped
+overview organ meshes now triangulate their existing three- and four-sided
+end rings without adding center vertices. Ring positions, bloom-stage
+correspondence and organ counts are unchanged; cap-interior tint and
+end-ring normal interpolation can differ. The focused geometry and standalone
+foliage tubes still use the original caps.
+
+The native browser observer now records **7,902,336 inputs and 1,781 draws**
+for that same view, down 294,288 inputs. Unchanged Chromium and emulated
+mobile WebKit checks pass for initial draw, resize and Rose close-up, with
+50 linked programs, no duplicate shader sources or losses of a live garden
+context, and at most one pending GPU fence. This is one constrained garden
+path on the named host, not a physical-phone measurement or frame-rate claim.
+The desktop specimen and collection cases passed before cap compaction;
+mobile specimen acceptance is tracked separately from the garden budget.
+
 ## Implementation and checks
 
 Dedicated geometry, foliage, attachments and typed catalog integration are implemented. Initial desktop specimen boards identified Grevillea’s cup-like perianth, Calceolaria’s broad opening and Trillium’s edge-on framing. These were corrected. A later Datura ray-visibility regression caught the macro camera looking through the wall rather than the mouth; revised framing now exposes the real lumen and included organs. All five have fresh specimen/overview seven-view boards in desktop Chromium and mobile WebKit, independently reviewed alongside Rose. No blocking anatomical or rendering defect was found in those sampled views. Overview Calceolaria pouches and Trillium leaf edges retain visible polygonal simplification in the diagnostic macro panel; focused views are smoother. Earlier boards remain before-change evidence.

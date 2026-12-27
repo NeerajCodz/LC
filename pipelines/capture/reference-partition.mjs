@@ -362,10 +362,19 @@ function buildPayload(input, path, errors) {
 
   const ids = new Set();
   const rawByContent = new Map();
+  const specimenByCaptureRecord = new Map();
   entries.forEach((row, i) => {
     const at = path + ".entries[" + i + "]";
     if (ids.has(row.id)) invalid(errors, at + ".id", "DUPLICATE_ID");
     ids.add(row.id);
+    // CAP-001 records describe one physical individual per visit.
+    if (row.captureRecordSha256 !== null && row.specimenId !== null) {
+      const knownSpecimen = specimenByCaptureRecord.get(row.captureRecordSha256);
+      if (knownSpecimen === undefined)
+        specimenByCaptureRecord.set(row.captureRecordSha256, row.specimenId);
+      else if (knownSpecimen !== row.specimenId)
+        invalid(errors, at + ".specimenId", "CAPTURE_RECORD_SPECIMEN_MISMATCH");
+    }
     if (row.contentSha256 !== null) {
       if (rawByContent.has(row.contentSha256))
         invalid(errors, at + ".contentSha256", "DUPLICATE_CONTENT");

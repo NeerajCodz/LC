@@ -294,6 +294,37 @@ test("duplicate bytes are rejected within a role and across roles, including wit
   );
 });
 
+test("one capture record can describe different views of the same specimen without resolving unknown IDs", () => {
+  const input = plan();
+  const [held, withheld, dev] = input.entries;
+  held.captureRecordSha256 = held.review.captureRecordSha256 =
+    dev.captureRecordSha256;
+  withheld.captureRecordSha256 = dev.captureRecordSha256;
+  withheld.specimenId = null;
+  const {
+    sealed: { payload },
+  } = accepted(input);
+  assert.deepEqual(payload.development, ["ref-10"]);
+  assert.deepEqual(payload.heldOut, ["ref-2"]);
+  assert.equal(payload.entries[2].specimenId, null);
+});
+
+test("a capture record cannot name two known specimens, even if one row is withheld", () => {
+  for (const index of [0, 1]) {
+    const input = plan();
+    const row = input.entries[index];
+    row.specimenId = "different-synthetic-specimen";
+    row.captureRecordSha256 = input.entries[2].captureRecordSha256;
+    if (row.review.state === "reviewed")
+      row.review.captureRecordSha256 = row.captureRecordSha256;
+    rejected(
+      freezeReferencePartition(input),
+      "$.entries[2].specimenId",
+      "CAPTURE_RECORD_SPECIMEN_MISMATCH",
+    );
+  }
+});
+
 test("different derivative bytes cannot launder a shared original into the held-out side", () => {
   const input = plan();
   input.entries[0].rawSha256s.push(synthetic("dev raw a"));
@@ -980,6 +1011,24 @@ function verifyBytes(
 ) {
   return partition.verifyFittingByteInputs(receipt, pin, value);
 }
+
+test("both fitting checks reject a previously pinned receipt with conflicting specimen IDs for the same capture record", () => {
+  const { sealed } = accepted();
+  const [dev, held] = sealed.payload.entries;
+  held.specimenId = "different-synthetic-specimen";
+  held.captureRecordSha256 = held.review.captureRecordSha256 =
+    dev.captureRecordSha256;
+  const pin = digest(JSON.stringify(sealed.payload));
+  sealed.digest = pin;
+  const path = "$.sealed.payload.entries[1].specimenId";
+  const code = "CAPTURE_RECORD_SPECIMEN_MISMATCH";
+  rejected(verifyFittingInputs(sealed, pin, ledger(dev.contentSha256)), path, code);
+  rejected(
+    verifyBytes(byteLedger(inputBytes("dev content")), { receipt: sealed, pin }),
+    path,
+    code,
+  );
+});
 
 test("binds admitted bytes, not a stale digest declared after a one-bit change", () => {
   const { sealed } = accepted();

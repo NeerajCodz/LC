@@ -1,6 +1,6 @@
 # MAT-002 · CPU tissue maps
 
-This is the **synthetic CPU reference and offline writer**, with a separate draft Three.js texture adapter. It uses all 13 authored MAT-001 records across eight organ sides. It does not replace the viewer atlas, claim optical calibration or classify any flower as migrated. Physical inputs, Blender projection, real WebGL context lifetime, GPU comparison and publication require their own evidence. No generated map is included here. The package scope and release hold do not change.
+This is the **synthetic CPU reference and offline writer**, with a separate draft Three.js texture adapter. It uses all 13 authored MAT-001 records across eight organ sides. It does not replace the viewer atlas, claim optical calibration or classify any flower as migrated. Physical inputs, Blender projection, GPU comparison and publication require their own evidence. No generated map is included here. The package scope and release hold do not change.
 
 ## Reproduce privately
 
@@ -55,10 +55,25 @@ With the repository dependencies installed, run the adapter and CPU tests togeth
 node --import tsx --test --test-concurrency=1 tests/tissue-map-resources.test.ts tests/material-tissue-maps.test.ts
 ```
 
-The adapter tests use actual Three `DataTexture` objects with an instrumented upload boundary in Node. They exercise lease ownership, upload errors and format selection, not real WebGL allocation, sampling, context loss/restoration, or GPU parity. Those hardware checks are not run by this command.
+The adapter tests use actual Three `DataTexture` objects with an instrumented upload boundary in Node. They exercise lease ownership, upload errors and format selection. They do not open a browser or a WebGL context.
+
+## Opt-in WebGL lifetime replay
+
+From the repository root, use Node 24 and the repository's lockfile-installed dependencies (Three `0.185.0` and Playwright `1.65.0-alpha-2026-10-08`). Install the matching Chromium and WebKit binaries if needed, then run:
+
+```sh
+corepack pnpm@10.28.2 exec playwright install chromium webkit
+node tests/evidence/tickets/MAT-002/verify-webgl.mjs
+```
+
+The replay is outside the normal unit and browser test globs. It generates the checked-in recipe in memory with the Node writer, strips only TypeScript types from the authored adapter, and loads the adapter and installed Three modules in fresh headless browsers. Playwright fulfills a fixed set of in-memory routes at a synthetic origin and aborts other requests. No app server, external page, private asset, or generated map file is needed. The host must support WebGL2 and `WEBGL_lose_context` in both browsers; the browser may use a software backend.
+
+In each browser, the replay requires 17 supported planes to allocate actual WebGL textures in each of two Three renderers. It checks that leases on one renderer share an allocation, releasing all of one renderer's leases leaves the other's textures live, and final release leaves no live tissue textures in either context. Both float64 metre planes must reject upload on a live renderer. The replay then induces loss on the already-released context, checks that this context rejects acquisition while the other remains live, and verifies that the float64 CPU bytes remain unchanged. Both browser runs must succeed for the command to print a JSON report with versions, input hashes and per-context texture counts. A missing capability or failed assertion exits nonzero rather than reporting a pass.
+
+This is browser resource plumbing only. It does not test texture sampling or rendered pixels, optical calibration, the viewer's CPU fallback, context restoration, CPU/GPU bake parity, or production app integration. The replay source is not a recorded browser result.
 
 ## Receipts and verification scope
 
 - `cpu-field-hashes.json`: two equal runs and one reseed, 19 channels × six levels, 114 planes, 208,162 bytes each. Only pigment and its optional derivative vary. Quantization can hide a small change, as it does in the last display mip. Source digest changes intentionally invalidate manifest pins; regenerate and review, do not silently relax tests.
 - `legacy-field-diff.json`: 12 exact size/hash pairs from the untouched V1 fallback. Its 1–1024 square domain, offset 93 and opaque RGBA8 noise are a separate baseline, **not** V2 color or a GPU oracle.
-- `tests/material-tissue-maps.test.ts` checks these receipts, schema identities, closed input ranges, precision, sRGB/data separation, tiny masks, repeat and tile invariance, copy isolation, altered metadata/bytes, a fresh Node process with browser globals and external modules forbidden, and refusal to overwrite output. Full repository integration and checks on independent WebGL contexts remain separate.
+- `tests/material-tissue-maps.test.ts` checks these receipts, schema identities, closed input ranges, precision, sRGB/data separation, tiny masks, repeat and tile invariance, copy isolation, altered metadata/bytes, a fresh Node process with browser globals and external modules forbidden, and refusal to overwrite output. Full repository integration remains separate from both the CPU checks and the opt-in WebGL replay.

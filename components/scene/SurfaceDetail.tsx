@@ -7,10 +7,14 @@ export function SurfaceDetail() {
   const gl = useThree((state) => state.gl);
   const invalidate = useThree((state) => state.invalidate);
   useEffect(() => {
+    const { dataset } = gl.domElement;
+    dataset.surfaceDetail ??= "webgl";
+
     let mounted = true;
     void prepareTissueAtlas().then((backend) => {
-      if (!mounted) return;
-      gl.domElement.dataset.surfaceDetail = backend;
+      if (!mounted || backend !== "vgpu" || dataset.surfaceDetail === backend)
+        return;
+      dataset.surfaceDetail = backend;
       invalidate();
     });
     return () => {

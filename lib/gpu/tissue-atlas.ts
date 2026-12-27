@@ -1,6 +1,6 @@
 import { DataTexture, LinearFilter, LinearMipmapLinearFilter } from "three";
 import { isConstrainedDevice } from "../performance";
-import { queueBake } from "./bake-queue";
+import { queueOptionalBake } from "./bake-queue";
 import { createTissueFallback } from "./tissue-fallback";
 
 export type TissueBackend = "vgpu" | "webgl";
@@ -9,7 +9,7 @@ export const TISSUE_SIZE = 1024;
 // One application-wide texture, shared by all species and WebGL contexts.
 // A valid neutral texel keeps samplers complete before the optional bake.
 const texture = new DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1);
-texture.name = "Botanical tissue · vgpu";
+texture.name = "Botanical tissue";
 texture.magFilter = LinearFilter;
 texture.minFilter = LinearMipmapLinearFilter;
 texture.generateMipmaps = true;
@@ -20,8 +20,10 @@ export const tissueUniforms = {
   uTissueReady: { value: false },
 };
 
+const CONSTRAINED_TISSUE_SIZE = 512;
 let pending: Promise<TissueBackend> | undefined;
 let fallbackAttempted = false;
+let atlasSize = CONSTRAINED_TISSUE_SIZE;
 
 /** Complete the shared field before the first material compiles or draws. */
 export function prepareTissueFallback(): boolean {
@@ -29,11 +31,11 @@ export function prepareTissueFallback(): boolean {
   if (fallbackAttempted) return false;
   fallbackAttempted = true;
   try {
-    const size = isConstrainedDevice() ? 512 : TISSUE_SIZE;
+    atlasSize = isConstrainedDevice() ? CONSTRAINED_TISSUE_SIZE : TISSUE_SIZE;
     texture.image = {
-      data: createTissueFallback(size),
-      width: size,
-      height: size,
+      data: createTissueFallback(atlasSize),
+      width: atlasSize,
+      height: atlasSize,
     };
     texture.needsUpdate = true;
     tissueUniforms.uTissueReady.value = true;
@@ -44,38 +46,47 @@ export function prepareTissueFallback(): boolean {
   }
 }
 
-/** Bake once, read once, release WebGPU. No GPU readback in the animation loop. */
-async function bake(): Promise<TissueBackend> {
-  const size = isConstrainedDevice() ? 512 : TISSUE_SIZE;
-  // Every renderer can sample the same complete field, including when WebGPU
-  // is absent or rejects startup. The procedural shader remains a safety net.
-  prepareTissueFallback();
-  if (typeof navigator === "undefined" || !navigator.gpu) return "webgl";
+/** Bake once, read once, release WebGPU before handing the pixels to the caller. */
+async function bake(signal: AbortSignal) {
+  signal.throwIfAborted();
   const [{ init }, { default: source }, { renderTissue }] = await Promise.all([
     import("vgpu"),
     import("./shaders/petal-tissue.wgsl"),
     import("./render-tissue"),
   ]);
+  signal.throwIfAborted();
   const gpu = await init({ powerPreference: "low-power" });
   try {
-    const pixels = await renderTissue(gpu, source, size);
-    // DataTexture does not flip rows. Row zero is sampled at v=0, preserving
-    // the numeric UV field produced by vgpu's top-origin effect coordinates.
-    texture.image = { data: pixels, width: size, height: size };
-    texture.needsUpdate = true;
-    tissueUniforms.uTissueReady.value = true;
-    return "vgpu";
+    signal.throwIfAborted();
+    const pixels = await renderTissue(gpu, source, atlasSize, signal);
+    signal.throwIfAborted();
+    return { data: pixels, width: atlasSize, height: atlasSize };
   } finally {
     gpu.dispose();
   }
 }
 
 export function prepareTissueAtlas(): Promise<TissueBackend> {
-  return (pending ??= queueBake(bake).catch((error: unknown) => {
-    // WebGPU may be disabled, unavailable, or lose its device. The CPU atlas
-    // stays available; the procedural GLSL field remains its final safety net.
-    if (process.env.NODE_ENV === "development")
-      console.info("Petal detail uses the WebGL shader:", error);
-    return "webgl";
-  }));
+  if (pending) return pending;
+
+  // Every renderer can sample the same field before the optional job runs.
+  prepareTissueFallback();
+  pending = queueOptionalBake("tissue", {
+    supported: () => typeof navigator !== "undefined" && !!navigator.gpu,
+    run: bake,
+  }).then((result): TissueBackend => {
+    if (result.state !== "complete") {
+      if (result.state === "failed" && process.env.NODE_ENV === "development")
+        console.info("Petal detail stays on WebGL:", result.error);
+      return "webgl";
+    }
+
+    // Only a completed job can replace the shared CPU data. DataTexture does
+    // not flip rows, so row zero stays at v=0 in the baked UV field.
+    texture.image = result.value;
+    texture.needsUpdate = true;
+    tissueUniforms.uTissueReady.value = true;
+    return "vgpu";
+  });
+  return pending;
 }

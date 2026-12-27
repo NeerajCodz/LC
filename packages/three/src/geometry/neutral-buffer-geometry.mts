@@ -1,4 +1,10 @@
-import { BufferAttribute, BufferGeometry } from "three";
+import {
+  BufferAttribute,
+  BufferGeometry,
+  Matrix3,
+  Matrix4,
+  Vector3,
+} from "three";
 import type { TubeMesh } from "../../../geometry/src/organic-tube/index.mjs";
 import type { ParametricShell } from "../../../geometry/src/parametric-shell/index.mjs";
 import type { Petal } from "../../../geometry/src/sealed-petal/index.mjs";
@@ -111,13 +117,114 @@ function attr(a: Float32Array, itemSize: 2 | 3) {
   return new BufferAttribute(new Float32Array(a), itemSize, false);
 }
 
+function affine(id: string, matrix: Matrix4) {
+  if (!(matrix instanceof Matrix4) || !matrix.elements.every(Number.isFinite))
+    fail(id, "transform", "expected a finite Matrix4");
+  const e = matrix.elements;
+  if (e[3] !== 0 || e[7] !== 0 || e[11] !== 0 || e[15] !== 1)
+    fail(id, "transform", "expected an affine Matrix4");
+  const normal = new Matrix3().setFromMatrix4(matrix);
+  const det = normal.determinant();
+  if (!Number.isFinite(det) || det === 0)
+    fail(id, "transform", "expected a nonsingular linear part");
+  normal.invert().transpose();
+  if (!normal.elements.every(Number.isFinite))
+    fail(id, "transform", "non-finite inverse transpose");
+  return { normal, reflected: det < 0 };
+}
+
+function bake(
+  id: string,
+  field: string,
+  src: Float32Array,
+  matrix: Matrix4 | Matrix3 | undefined,
+) {
+  if (!matrix) return new Float32Array(src);
+  const dst = new Float32Array(src.length);
+  const v = new Vector3();
+  const isNormal = matrix instanceof Matrix3;
+  for (let i = 0; i < src.length; i += 3) {
+    v.fromArray(src, i);
+    if (isNormal) v.applyMatrix3(matrix);
+    else v.applyMatrix4(matrix);
+    const x = (dst[i] = Math.fround(v.x));
+    const y = (dst[i + 1] = Math.fround(v.y));
+    const z = (dst[i + 2] = Math.fround(v.z));
+    if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z))
+      fail(id, field + "[" + i / 3 + "]", "non-finite transformed Float32 tuple");
+    if (isNormal && x === 0 && y === 0 && z === 0)
+      fail(id, field + "[" + i / 3 + "]", "zero transformed normal");
+  }
+  return dst;
+}
+
+function checkBakedFaces(
+  id: string,
+  field: string,
+  index: NeutralMesh["index"],
+  src: Float32Array,
+  dst: Float32Array,
+  normal: Matrix3,
+  reflected: boolean,
+  target?: Readonly<{ src: Float32Array; dst: Float32Array; weight: number }>,
+) {
+  const a = new Vector3();
+  const b = new Vector3();
+  const c = new Vector3();
+  const other = new Vector3();
+  const before = new Vector3();
+  const after = new Vector3();
+  function point(v: Vector3, base: Float32Array, i: number, end?: Float32Array) {
+    v.fromArray(base, i);
+    if (target && end) v.lerp(other.fromArray(end, i), target.weight);
+  }
+  function area(
+    out: Vector3,
+    xyz: Float32Array,
+    i: number,
+    j: number,
+    k: number,
+    end?: Float32Array,
+  ) {
+    point(a, xyz, i, end);
+    point(b, xyz, j, end);
+    point(c, xyz, k, end);
+    return out.crossVectors(b.sub(a), c.sub(a));
+  }
+  for (let i = 0; i < index.length; i += 3) {
+    const p = 3 * index[i]!;
+    const q = 3 * index[i + 1]!;
+    const r = 3 * index[i + 2]!;
+    // With reflected indices already accounted for, the ideal face area
+    // vector points along the inverse-transposed source area vector.
+    area(before, src, p, q, r, target?.src).applyMatrix3(normal);
+    area(after, dst, p, reflected ? r : q, reflected ? q : r, target?.dst);
+    const agreement = after.dot(before);
+    if (!Number.isFinite(agreement) || agreement <= 0)
+      fail(
+        id,
+        field + " triangle[" + i / 3 + "]",
+        "transformed Float32 face lost area or winding",
+      );
+  }
+}
+
 /**
- * Copy the exact in-memory, already-produced neutral streams into a fresh
- * Three BufferGeometry. Caller retains the source and its neutral sidecars,
- * and owns the returned geometry. This checks the transfer layout, not mesh
- * topology, provenance, coordinates, joint contact, or shading.
+ * Copy the in-memory neutral streams into an owned Three BufferGeometry.
+ * Without a transform this preserves the sampled bytes and checks only the
+ * transfer layout. An explicit affine matrix bakes both absolute poses from
+ * their sampled local coordinates; reflected transforms reverse each face.
+ * Endpoint normals retain inverse-transpose magnitudes so consumers can
+ * interpolate first and normalize the resulting direction, even under
+ * nonuniform scale. The transform path checks packed face orientation at the
+ * endpoints and the three sampled interior weights, not continuous contact.
+ * UVs are copied verbatim. Welded seams and collapsed rim UVs are not a
+ * tangent chart; no tangent attribute is inferred for either pose.
  */
-export function toNeutralBufferGeometry(mesh: NeutralMesh): BufferGeometry {
+export function toNeutralBufferGeometry(
+  mesh: NeutralMesh,
+  transform?: Matrix4,
+): BufferGeometry {
   const label = "neutral geometry";
   if (!mesh || typeof mesh !== "object")
     fail(label, "payload", "expected a sampler output");
@@ -268,17 +375,65 @@ export function toNeutralBufferGeometry(mesh: NeutralMesh): BufferGeometry {
     view(id, morph.normals, morph.normal, Float32Array, 3 * n, owners);
   }
 
-  const g = new BufferGeometry();
+  const frame = transform === undefined ? undefined : affine(id, transform);
+  const position = bake(id, "position", mesh.position, transform);
+  const normal = bake(id, "normal", mesh.normal, frame?.normal);
+  const target = morph && {
+    position: bake(id, morph.positions, morph.position, transform),
+    normal: bake(id, morph.normals, morph.normal, frame?.normal),
+  };
   const index = u16 ? new Uint16Array(mesh.index) : new Uint32Array(mesh.index);
+  if (frame) {
+    const { normal: basis, reflected } = frame;
+    checkBakedFaces(
+      id,
+      "position",
+      mesh.index,
+      mesh.position,
+      position,
+      basis,
+      reflected,
+    );
+    if (morph && target) {
+      checkBakedFaces(
+        id,
+        morph.positions,
+        mesh.index,
+        morph.position,
+        target.position,
+        basis,
+        reflected,
+      );
+      for (const weight of [0.25, 0.5, 0.75])
+        checkBakedFaces(
+          id,
+          "position weight " + weight,
+          mesh.index,
+          mesh.position,
+          position,
+          basis,
+          reflected,
+          { src: morph.position, dst: target.position, weight },
+        );
+    }
+    if (reflected)
+      for (let i = 0; i < index.length; i += 3) {
+        const b = index[i + 1]!;
+        index[i + 1] = index[i + 2]!;
+        index[i + 2] = b;
+      }
+  }
+
+  const g = new BufferGeometry();
   g.setIndex(new BufferAttribute(index, 1, false));
-  g.setAttribute("position", attr(mesh.position, 3));
-  g.setAttribute("normal", attr(mesh.normal, 3));
+  g.setAttribute("position", new BufferAttribute(position, 3, false));
+  g.setAttribute("normal", new BufferAttribute(normal, 3, false));
   g.setAttribute("color", attr(mesh.color, 3));
   g.morphTargetsRelative = false;
-  if (morph) {
+  if (morph && target) {
     g.setAttribute("uv", attr(morph.uv, 2));
-    g.morphAttributes.position = [attr(morph.position, 3)];
-    g.morphAttributes.normal = [attr(morph.normal, 3)];
+    g.morphAttributes.position = [new BufferAttribute(target.position, 3, false)];
+    g.morphAttributes.normal = [new BufferAttribute(target.normal, 3, false)];
   }
   return g;
 }

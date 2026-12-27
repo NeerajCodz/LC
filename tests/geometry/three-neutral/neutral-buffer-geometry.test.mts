@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   BufferAttribute,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   REVISION,
@@ -240,6 +241,166 @@ for (const generate of [strip, cuff, spread, wrapped] as const) {
     },
   );
 }
+
+for (const [generate, sx] of [
+  [bent, 3],
+  [cuff, -3],
+  [wrapped, -3],
+] as const) {
+  test(generate.name + " affine bake preserves winding and corresponding poses", () => {
+    const input = generate();
+    const closed = endpoint(input);
+    const reflected = sx < 0;
+    const matrix = new Matrix4().set(
+      sx, 1, 0, 0.25,
+      0, 2, 0, -0.5,
+      0, 0, 0.5, 2,
+      0, 0, 0, 1,
+    );
+    const transform = matrix.toArray();
+    const sources = Object.values(input).filter(ArrayBuffer.isView) as View[];
+    const saved = sources.map((a) => bytes(a).toString("hex"));
+    const geometry = toNeutralBufferGeometry(input, matrix);
+    const material = new MeshBasicMaterial();
+    const mesh = new Mesh(geometry, material);
+    const mix = (
+      base: Float32Array,
+      target: Float32Array | undefined,
+      vertex: number,
+      weight: number,
+    ) => {
+      const p = new Vector3().fromArray(base, 3 * vertex);
+      return target
+        ? p.lerp(new Vector3().fromArray(target, 3 * vertex), weight)
+        : p;
+    };
+    const covector = ({ x, y, z }: Vector3) =>
+      new Vector3(x / sx, (y - x / sx) / 2, 2 * z);
+    const actual = (vertex: number) =>
+      mesh.getVertexPosition(vertex, new Vector3());
+    try {
+      assert.equal(geometry.morphTargetsRelative, false);
+      const index = geometry.getIndex();
+      assert.ok(index);
+      assert.equal(index.array.constructor, input.index.constructor);
+      assert.notEqual(index.array.buffer, input.index.buffer);
+      const baseNormal = geometry.getAttribute("normal");
+      const endNormal = geometry.morphAttributes.normal?.[0];
+      assert.ok(baseNormal instanceof BufferAttribute);
+      if (closed) assert.ok(endNormal instanceof BufferAttribute);
+      else assert.equal(endNormal, undefined);
+      exact(geometry.getAttribute("color"), input.color, 3, "unchanged color");
+      if ("uv" in input)
+        exact(geometry.getAttribute("uv"), input.uv, 2, "unchanged UV");
+      else assert.equal(geometry.getAttribute("uv"), undefined);
+      assert.equal(geometry.getAttribute("tangent"), undefined);
+      assert.equal(Object.hasOwn(geometry.morphAttributes, "tangent"), false);
+
+      for (const w of closed ? [0, 0.25, 0.5, 0.75, 1] : [0]) {
+        if (closed) {
+          assert.ok(mesh.morphTargetInfluences);
+          mesh.morphTargetInfluences[0] = w;
+        }
+        for (let i = 0; i < input.metadata.vertices; i++) {
+          const { x, y, z } = mix(input.position, closed?.p, i, w);
+          const want = new Vector3(sx * x + y + 0.25, 2 * y - 0.5, 0.5 * z + 2);
+          assert.ok(actual(i).distanceTo(want) < 5e-7, `position ${i} at ${w}`);
+          const direction = new Vector3().fromBufferAttribute(baseNormal, i);
+          if (endNormal)
+            direction.lerp(new Vector3().fromBufferAttribute(endNormal, i), w);
+          const expected = covector(mix(input.normal, closed?.n, i, w));
+          assert.ok(direction.distanceTo(expected) < 2e-7, `normal ${i} at ${w}`);
+        }
+        for (let i = 0; i < index.count; i += 3) {
+          const a = input.index[i]!;
+          const b = input.index[i + 1]!;
+          const c = input.index[i + 2]!;
+          const j = index.getX(i + 1);
+          const k = index.getX(i + 2);
+          assert.equal(index.getX(i), a);
+          assert.equal(j, reflected ? c : b);
+          assert.equal(k, reflected ? b : c);
+          const origin = mix(input.position, closed?.p, a, w);
+          const outward = covector(
+            mix(input.position, closed?.p, b, w).sub(origin).cross(
+              mix(input.position, closed?.p, c, w).sub(origin),
+            ),
+          );
+          const p = actual(a);
+          const face = actual(j).sub(p).cross(actual(k).sub(p));
+          assert.ok(face.dot(outward) > 0, `triangle ${i / 3} at ${w}`);
+        }
+      }
+
+      if ("closedPosition" in input) {
+        // The periodic cuff is welded, not recharted. Its back skin and
+        // wrap triangles have signed UV areas; rim triangles have zero UV area.
+        const area = (a: number, b: number, c: number) => {
+          const u = input.uv[2 * a]!;
+          const v = input.uv[2 * a + 1]!;
+          return (
+            (input.uv[2 * b]! - u) * (input.uv[2 * c + 1]! - v) -
+            (input.uv[2 * b + 1]! - v) * (input.uv[2 * c]! - u)
+          );
+        };
+        let walls = 0;
+        let wrapSkin = 0;
+        let mirroredSkin = 0;
+        for (let i = 0; i < index.count; i += 3) {
+          const a = input.index[i]!;
+          const b = input.index[i + 1]!;
+          const c = input.index[i + 2]!;
+          const signed = area(a, b, c);
+          assert.equal(
+            Math.sign(area(index.getX(i), index.getX(i + 1), index.getX(i + 2))) || 0,
+            -Math.sign(signed) || 0,
+          );
+          if (signed === 0) walls++;
+          else {
+            if (signed < 0) mirroredSkin++;
+            const u = [a, b, c].map((j) => input.uv[2 * j]!);
+            if (Math.max(...u) - Math.min(...u) > 0.5) wrapSkin++;
+          }
+        }
+        assert.equal(walls, 4 * input.metadata.columns);
+        assert.equal(wrapSkin, 4 * input.metadata.rows);
+        assert.equal(mirroredSkin, 2 * input.metadata.columns * input.metadata.rows);
+      }
+      assert.deepEqual(sources.map((a) => bytes(a).toString("hex")), saved);
+      assert.deepEqual(matrix.toArray(), transform);
+    } finally {
+      material.dispose();
+      geometry.dispose();
+    }
+  });
+}
+
+test("rejects invalid and Float32-collapsing affine transforms with the failing field", () => {
+  const input = axial();
+  const projective = new Matrix4();
+  projective.elements[3] = 0.1;
+  for (const [matrix, error] of [
+    [new Matrix4().makeScale(1, 0, 1), /test-axial.*transform.*nonsingular/],
+    [projective, /test-axial.*transform.*affine/],
+    [new Matrix4().makeTranslation(0, Infinity, 0), /test-axial.*transform.*finite/],
+    [new Matrix4().makeTranslation(1e39, 0, 0), /test-axial.*position\[0\].*non-finite/],
+    [new Matrix4().makeTranslation(2 ** 30, 2 ** 30, 2 ** 30), /test-axial.*position triangle\[0\].*lost area/],
+  ] as const) {
+    assert.throws(() => toNeutralBufferGeometry(input, matrix), error);
+  }
+});
+
+test("rejects a degenerate folded triangle on the transform path", () => {
+  const input = wrapped();
+  const foldedPosition = input.foldedPosition.slice();
+  const a = 3 * input.index[0]!;
+  const b = 3 * input.index[1]!;
+  foldedPosition.copyWithin(b, a, a + 3);
+  assert.throws(
+    () => toNeutralBufferGeometry({ ...input, foldedPosition }, new Matrix4().makeScale(-2, 3, 4)),
+    /test-wrapped.*foldedPosition triangle\[0\].*lost area/,
+  );
+});
 
 interface Rejection {
   name: string;

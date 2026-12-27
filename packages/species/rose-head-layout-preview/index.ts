@@ -1,6 +1,6 @@
 /**
  * Branch-local partial GEO-001 (#75), derived from LC 6c3604f.
- * Authored Rose head-local placements only, not a V2 plant evaluator or schema.
+ * Authored Rose head-local topology and placements, not a V2 plant evaluator or schema.
  */
 import {
   createLegacyRoseShellPreview,
@@ -24,7 +24,12 @@ export interface LegacyRoseHeadPose {
   readonly foldedWeight: number;
 }
 export interface LegacyRoseHeadPlacement {
-  /** Ordered frozen source-array locators, NOT approved/stable organ IDs. */
+  readonly organId: PetalId;
+  readonly parentOrganId: WhorlId;
+  readonly role: "petal";
+  /** Local role of the source whorl's petal material, not a canonical material ID. */
+  readonly materialRole: "petal-surface";
+  /** Ordered frozen source-array locators, separate from organ identity. */
   readonly sourceLayerIndex: number;
   readonly sourcePetalIndex: number;
   readonly shellIndex: number;
@@ -39,12 +44,43 @@ export interface LegacyRoseHeadShell {
   readonly quality: LegacyRoseHeadQuality;
   readonly buffers: LegacyRoseShellBuffers;
 }
+interface LayerParameters {
+  readonly radius: number;
+  readonly height: number;
+  readonly angle: number;
+  readonly delay: number;
+  readonly offset: number;
+  /** Effective legacy variation, including the whorl default where omitted. */
+  readonly variation: number;
+}
+export interface LegacyRoseHeadGraphLayer extends LayerParameters {
+  readonly organId: WhorlId;
+  readonly parentOrganId: typeof HEAD_ID;
+  readonly role: "whorl";
+  /** Locates the frozen source layer and its profile in organGraph.sourcePath. */
+  readonly sourceLayerIndex: number;
+  readonly count: number;
+  readonly petalIds: readonly PetalId[];
+}
+export interface LegacyRoseHeadOrganGraph {
+  /** Schema version of this private preview subset only. */
+  readonly version: 1;
+  readonly sourceRevision: typeof SOURCE_REVISION;
+  readonly sourcePath: "components/flowers/rose/roseStructure.ts";
+  readonly root: {
+    readonly organId: typeof HEAD_ID;
+    readonly role: "head";
+  };
+  readonly layers: readonly LegacyRoseHeadGraphLayer[];
+}
 export interface LegacyRoseHeadLayoutPreview {
-  readonly sourceRevision: "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5";
+  readonly sourceRevision: typeof SOURCE_REVISION;
   readonly coordinateSpace: "head-local";
   readonly units: "legacy-unmeasured";
   readonly baseSeed: number;
   readonly quality: LegacyRoseHeadQuality;
+  /** Shared immutable topology; petalIds resolve to placements[].organId. */
+  readonly organGraph: LegacyRoseHeadOrganGraph;
   /** Six reusable buffers, indexed by placement.shellIndex; never 42 meshes. */
   readonly shells: readonly LegacyRoseHeadShell[];
   /** Source-layer major, then source-petal major order: 7,8,7,8,7,5. */
@@ -52,18 +88,19 @@ export interface LegacyRoseHeadLayoutPreview {
   /** Stateless no-motion sample in the same order; finite bloom in [0,1]. */
   sample(bloom: number): readonly LegacyRoseHeadPose[];
 }
-interface Layer {
-  count: number;
-  radius: number;
-  height: number;
-  angle: number;
-  delay: number;
-  offset: number;
-  variation: number;
+const SOURCE_REVISION = "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5";
+const HEAD_ID = "head";
+interface AuthoredLayer extends LayerParameters {
+  readonly organId: `${typeof HEAD_ID}/${string}`;
+  readonly petalSlots: readonly `h${number}`[];
 }
-const LAYERS: readonly Layer[] = [
+// Frozen source order; hNN is the original unjittered azimuth's nearest
+// clock hour (+Z = twelve, toward +X = three). These labels are authored
+// correspondences, never rounded or reassigned during evaluation.
+const LAYERS = [
   {
-    count: 7,
+    organId: "head/outer-low",
+    petalSlots: ["h12", "h02", "h04", "h06", "h07", "h09", "h11"],
     radius: 0.16,
     height: -0.11,
     angle: 1.29,
@@ -72,7 +109,8 @@ const LAYERS: readonly Layer[] = [
     variation: 0.14,
   },
   {
-    count: 8,
+    organId: "head/outer-high",
+    petalSlots: ["h01", "h03", "h04", "h06", "h07", "h09", "h10", "h12"],
     radius: 0.135,
     height: -0.025,
     angle: 1.05,
@@ -81,7 +119,8 @@ const LAYERS: readonly Layer[] = [
     variation: 0.1,
   },
   {
-    count: 7,
+    organId: "head/middle-low",
+    petalSlots: ["h12", "h02", "h04", "h05", "h07", "h09", "h10"],
     radius: 0.11,
     height: 0.065,
     angle: 0.8,
@@ -90,7 +129,8 @@ const LAYERS: readonly Layer[] = [
     variation: 0.15,
   },
   {
-    count: 8,
+    organId: "head/middle-high",
+    petalSlots: ["h01", "h02", "h04", "h05", "h07", "h08", "h10", "h11"],
     radius: 0.09,
     height: 0.1,
     angle: 0.58,
@@ -99,7 +139,8 @@ const LAYERS: readonly Layer[] = [
     variation: 0.15,
   },
   {
-    count: 7,
+    organId: "head/inner-low",
+    petalSlots: ["h12", "h02", "h04", "h05", "h07", "h09", "h10"],
     radius: 0.065,
     height: 0.16,
     angle: 0.34,
@@ -108,7 +149,8 @@ const LAYERS: readonly Layer[] = [
     variation: 0.15,
   },
   {
-    count: 5,
+    organId: "head/inner-high",
+    petalSlots: ["h01", "h03", "h05", "h08", "h10"],
     radius: 0.035,
     height: 0.2,
     angle: 0.1,
@@ -116,9 +158,39 @@ const LAYERS: readonly Layer[] = [
     offset: 0.3,
     variation: 0.15,
   },
-];
+] as const satisfies readonly AuthoredLayer[];
+
+type WhorlId = (typeof LAYERS)[number]["organId"];
+type PetalId = `${WhorlId}/${(typeof LAYERS)[number]["petalSlots"][number]}`;
+
+const ORGAN_GRAPH = Object.freeze<LegacyRoseHeadOrganGraph>({
+  version: 1,
+  sourceRevision: SOURCE_REVISION,
+  sourcePath: "components/flowers/rose/roseStructure.ts",
+  root: Object.freeze({ organId: HEAD_ID, role: "head" }),
+  layers: Object.freeze(
+    LAYERS.map(
+      (
+        { organId, petalSlots, ...parameters },
+        sourceLayerIndex,
+      ): LegacyRoseHeadGraphLayer =>
+        Object.freeze({
+          ...parameters,
+          organId,
+          parentOrganId: HEAD_ID,
+          role: "whorl",
+          sourceLayerIndex,
+          count: petalSlots.length,
+          petalIds: Object.freeze(
+            petalSlots.map((slot): PetalId => `${organId}/${slot}`),
+          ),
+        }),
+    ),
+  ),
+});
+
 interface Petal {
-  layer: Layer;
+  layer: LegacyRoseHeadGraphLayer;
   theta: number;
   length: number;
   width: number;
@@ -149,7 +221,8 @@ export function createLegacyRoseHeadLayoutPreview(
   const petals: Petal[] = [];
   const shells: LegacyRoseHeadShell[] = [];
   const placements: LegacyRoseHeadPlacement[] = [];
-  for (const [sourceLayerIndex, layer] of LAYERS.entries()) {
+  for (const layer of ORGAN_GRAPH.layers) {
+    const { sourceLayerIndex } = layer;
     const seed = (baseSeed + sourceLayerIndex * 127) >>> 0;
     shells.push({
       sourceLayerIndex,
@@ -179,6 +252,10 @@ export function createLegacyRoseHeadLayoutPreview(
       };
       petals.push(petal);
       placements.push({
+        organId: layer.petalIds[sourcePetalIndex],
+        parentOrganId: layer.organId,
+        role: "petal",
+        materialRole: "petal-surface",
         sourceLayerIndex,
         sourcePetalIndex,
         shellIndex: sourceLayerIndex,
@@ -188,11 +265,12 @@ export function createLegacyRoseHeadLayoutPreview(
     }
   }
   return {
-    sourceRevision: "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    sourceRevision: SOURCE_REVISION,
     coordinateSpace: "head-local",
     units: "legacy-unmeasured",
     baseSeed,
     quality,
+    organGraph: ORGAN_GRAPH,
     shells,
     placements,
     sample(bloom) {

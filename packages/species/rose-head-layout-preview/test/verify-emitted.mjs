@@ -62,13 +62,34 @@ try {
   for (const quality of ["overview", "low", "medium", "high", "ultra"]) {
     for (const seed of [undefined, 0, 1607, 0xffffffff]) {
       const actual = layout.createLegacyRoseHeadLayoutPreview(seed, quality);
+      const graph = actual.organGraph;
+      assert.equal(graph.version, 1);
+      assert.equal(graph.root.organId, "head");
+      assert.equal(graph.layers.length, 6);
+      assert.equal(actual.placements[0].organId, "head/outer-low/h12");
+      assert.equal(actual.placements[41].organId, "head/inner-high/h10");
+      let nextPlacement = 0;
+      for (const [layer, node] of graph.layers.entries()) {
+        assert.equal(node.parentOrganId, graph.root.organId);
+        assert.equal(node.sourceLayerIndex, layer);
+        for (const [local, id] of node.petalIds.entries()) {
+          const placement = actual.placements[nextPlacement++];
+          assert.equal(placement.organId, id);
+          assert.equal(placement.parentOrganId, node.organId);
+          assert.equal(placement.sourceLayerIndex, layer);
+          assert.equal(placement.sourcePetalIndex, local);
+        }
+      }
+      assert.equal(nextPlacement, actual.placements.length);
       for (const bloom of [0, 0.15, 0.5, 1]) {
         const oracle = evaluateFrozenHead(bloom, quality, seed);
         try {
           const poses = actual.sample(bloom);
           let global = 0;
           for (const [layer, whorl] of oracle.whorls.entries()) {
+            assert.equal(graph.layers[layer].petalIds.length, whorl.layer.count);
             for (let local = 0; local < whorl.layer.count; local++, global++) {
+              const placement = actual.placements[global];
               assert.deepEqual(
                 Float32Array.from(poses[global].matrix),
                 whorl.matrices.slice(local * 16, (local + 1) * 16),
@@ -78,7 +99,7 @@ try {
                 whorl.weights[local],
               );
               assert.deepEqual(
-                Float32Array.from(actual.placements[global].color),
+                Float32Array.from(placement.color),
                 whorl.colors.slice(local * 3, (local + 1) * 3),
               );
             }
@@ -124,9 +145,14 @@ createLegacyRoseHeadLayoutPreview("rose");
 createLegacyRoseHeadLayoutPreview(0, "maximum");
 // @ts-expect-error bloom is numeric
 layout.sample("half");
-// @ts-expect-error no approved organ ID exists in this preview
-const organId = layout.placements[0].organId;
-void [matrix, buffers, units, space, organId];
+const organId: string = layout.placements[0].organId;
+const parentId: string = layout.placements[0].parentOrganId;
+const materialRole: "petal-surface" = layout.placements[0].materialRole;
+const version: 1 = layout.organGraph.version;
+const layerId: string = layout.organGraph.layers[0].organId;
+// @ts-expect-error numeric source locators are not organ IDs
+const invalidId: typeof layout.placements[number]["organId"] = layout.placements[0].sourcePetalIndex;
+void [matrix, buffers, units, space, organId, parentId, materialRole, version, layerId, invalidId];
 `,
   );
   writeFileSync(

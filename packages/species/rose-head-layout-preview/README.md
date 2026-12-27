@@ -15,7 +15,10 @@ import { createLegacyRoseHeadLayoutPreview } from "./index";
 
 const head = createLegacyRoseHeadLayoutPreview(); // FNV("rose"), high quality
 const half = head.sample(0.5); // 42 ordered head-local TRS/matrix/weight records
-const placement = head.placements[0];
+const placement = head.placements[0]; // head/outer-low/h12
+const whorl = head.organGraph.layers.find(
+  (layer) => layer.organId === placement.parentOrganId,
+);
 const shell = head.shells[placement.shellIndex]; // one of SIX reusable shells
 const fullBloomRest = placement.rest;
 ```
@@ -26,8 +29,25 @@ const fullBloomRest = placement.rest;
 - Bloom: finite number in `[0,1]`; invalid inputs throw `RangeError`, not silent
   legacy coercion. This is a no-motion authored bloom sample, not an animation.
 - Six source whorls contain `[7, 8, 7, 8, 7, 5]` placements, **42 total**. Order is
-  source-layer first, then source-petal index. These are source locators, **not
-  stable or approved organ IDs**, botanical taxonomy or an accepted graph schema.
+  source-layer first, then source-petal index. `sourceLayerIndex`,
+  `sourcePetalIndex` and `shellIndex` are locators, not identities.
+- `organGraph` is an immutable, plain-data preview subset, version `1`. The
+  `head` root owns six named `whorl` records in source order. Each whorl's
+  ordered `petalIds` resolve to `placements[].organId`; each `petal` placement
+  names its whorl as `parentOrganId`. Its `rest` and the corresponding ordered
+  `sample(bloom)` entry supply head-local placement. The `petal-surface`
+  material role identifies the source whorl's petal material use, not a
+  material definition or canonical material ID.
+- Whorl names describe three outer-to-inner pairs by radius and low/high
+  position within each pair. The authored `hNN` slot labels mark the frozen
+  unjittered azimuth's nearest clock hour (`+Z` is twelve, `+X` is three).
+  Labels are fixed correspondences, not recalculated from source indices,
+  angle, seed or tessellation. These IDs belong only to this no-motion preview;
+  they are not taxonomy, assessed anatomy, or reviewed production IDs.
+- Whorl records expose count, radius, height, angle, delay, offset and effective
+  variation (including the legacy default). Profile data is not duplicated
+  from the shell kernel: the graph's `sourceRevision`, `sourcePath` and each
+  `sourceLayerIndex` locate the original `layers[sourceLayerIndex].profile`.
 - `shells` contains six distinct reusable buffer sets, keyed by source index,
   derived whorl seed and quality. Petal records reference them by `shellIndex`;
   no 42 duplicated geometries or renderer meshes are generated.
@@ -61,7 +81,9 @@ preview. Borage is untouched. A downstream adapter must deliberately compose any
 plant/head transforms and implement its own renderer ownership/disposal contract.
 There is no claimed unit, dynamic, GPU, browser, visual, silhouette, normal-under-
 placement or whole-plant parity, cross-engine bit stability, production readiness,
-performance guarantee or acceptance of #75/#77/#78.
+performance guarantee or acceptance of #75/#77/#78. The private QA-M1 signoff
+(#148) allows bounded internal neutral bridge work, not production IDs, a full
+organ/IR schema, calibrated units, canonical material bindings or release.
 
 ## Independent exact-source oracle
 
@@ -117,7 +139,7 @@ node node_modules/prettier/bin/prettier.cjs --check packages/species/rose-head-l
 node --import tsx --test packages/geometry/tests/rose-shell-preview/shell.test.ts
 ```
 
-Local evidence (2026-12-10):
+Historical evidence for the layout before the organ graph (2026-12-10):
 
 - TDD red: the initial builder-availability test failed; all 27 expanded runtime
   contracts then failed against the absent builder before its implementation.

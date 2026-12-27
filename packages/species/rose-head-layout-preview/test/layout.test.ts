@@ -43,7 +43,31 @@ function assertMatches(
   assert.equal(sampled.length, 42);
   let global = 0;
   for (const [layerIndex, whorl] of whorls.entries()) {
-    for (let local = 0; local < whorl.layer.count; local++, global++) {
+    const source = whorl.layer;
+    const layer = layout.organGraph.layers[layerIndex];
+    assert.ok("delay" in source && "offset" in source);
+    assert.deepEqual(
+      [
+        layer.count,
+        layer.radius,
+        layer.height,
+        layer.angle,
+        layer.delay,
+        layer.offset,
+        layer.variation,
+      ],
+      [
+        source.count,
+        source.radius,
+        source.height,
+        source.angle,
+        source.delay,
+        source.offset,
+        "variation" in source ? source.variation : 0.15,
+      ],
+      `authored whorl parameters for ${layer.organId}`,
+    );
+    for (let local = 0; local < source.count; local++, global++) {
       const placement = layout.placements[global],
         pose = sampled[global];
       assert.equal(placement.sourceLayerIndex, layerIndex);
@@ -68,6 +92,74 @@ function assertMatches(
   }
 }
 const blooms = [0, 0.15, 0.5, 1];
+
+test("authored organ IDs, parent links and source order survive seed and tessellation changes", () => {
+  // Independent identity fixture: these authored names are not in the legacy
+  // source and must not drift when a table is reordered or slots are renumbered.
+  const authored = [
+    ["head/outer-low", "12 02 04 06 07 09 11"],
+    ["head/outer-high", "01 03 04 06 07 09 10 12"],
+    ["head/middle-low", "12 02 04 05 07 09 10"],
+    ["head/middle-high", "01 02 04 05 07 08 10 11"],
+    ["head/inner-low", "12 02 04 05 07 09 10"],
+    ["head/inner-high", "01 03 05 08 10"],
+  ];
+  const baseline = build(1607, "overview");
+  const repeated = build(1607, "overview");
+  const reseeded = build(0, "overview");
+  const retessellated = build(1607, "low");
+  for (const layout of [baseline, repeated, reseeded, retessellated]) {
+    const graph = layout.organGraph;
+    assert.equal(graph.version, 1);
+    assert.equal(graph.sourceRevision, revision);
+    assert.equal(graph.sourcePath, "components/flowers/rose/roseStructure.ts");
+    assert.deepEqual(graph.root, { organId: "head", role: "head" });
+    assert.equal(graph.layers.length, authored.length);
+
+    const seen = new Set<string>([graph.root.organId]);
+    let placementIndex = 0;
+    for (const [sourceLayerIndex, [whorlId, hours]] of authored.entries()) {
+      const layer = graph.layers[sourceLayerIndex];
+      assert.equal(layer.organId, whorlId);
+      assert.equal(layer.parentOrganId, graph.root.organId, whorlId);
+      assert.equal(layer.role, "whorl", whorlId);
+      assert.equal(layer.sourceLayerIndex, sourceLayerIndex, whorlId);
+      const ids = hours.split(" ").map((hour) => `${whorlId}/h${hour}`);
+      assert.deepEqual(layer.petalIds, ids, whorlId);
+      seen.add(layer.organId);
+
+      for (const [sourcePetalIndex, id] of ids.entries()) {
+        const placement = layout.placements[placementIndex++];
+        assert.equal(placement.organId, id);
+        assert.equal(placement.parentOrganId, whorlId, id);
+        assert.equal(placement.role, "petal", id);
+        assert.equal(placement.materialRole, "petal-surface", id);
+        assert.equal(placement.sourceLayerIndex, sourceLayerIndex, id);
+        assert.equal(placement.sourcePetalIndex, sourcePetalIndex, id);
+        seen.add(placement.organId);
+      }
+    }
+    assert.equal(layout.placements.length, placementIndex);
+    assert.equal(seen.size, 1 + graph.layers.length + placementIndex);
+  }
+
+  for (const bloom of blooms) {
+    const poses = baseline.sample(bloom);
+    assert.deepEqual(repeated.sample(bloom), poses);
+    assert.deepEqual(retessellated.sample(bloom), poses);
+  }
+  assert.notDeepEqual(
+    reseeded.sample(0.5)[0].matrix,
+    baseline.sample(0.5)[0].matrix,
+  );
+  const shell = baseline.shells[0].buffers;
+  assert.notDeepEqual(reseeded.shells[0].buffers.positions, shell.positions);
+  assert.notEqual(
+    retessellated.shells[0].buffers.positions.length,
+    shell.positions.length,
+  );
+});
+
 for (const seed of [undefined, 0, 1607, 0xffffffff]) {
   for (const bloom of blooms) {
     test(`42 actual callback matrices/colors/weights: base=${seed ?? "FNV(rose)"}, bloom=${bloom}`, () => {
@@ -196,8 +288,13 @@ test("fresh outputs do not make later samples depend on caller mutations", () =>
   changed[0].matrix[0] = 99;
   layout.placements[0].rest.matrix[0] = 99;
   layout.shells[0].buffers.positions[0] = 99;
+  const layer = layout.organGraph.layers[0];
+  assert.equal(Reflect.set(layer, "radius", 99), false);
+  assert.equal(Reflect.set(layer.petalIds, 0, "wrong"), false);
   assert.deepEqual(layout.sample(0.5), expected);
-  assert.notEqual(build(1607, "overview").shells[0].buffers.positions[0], 99);
+  const fresh = build(1607, "overview");
+  assert.notEqual(fresh.shells[0].buffers.positions[0], 99);
+  assert.equal(fresh.placements[0].organId, "head/outer-low/h12");
 });
 test("bounded seed, quality and bloom reject malformed inputs without legacy coercion", () => {
   for (const seed of [-1, 2 ** 32, 1.5, NaN, Infinity, "1607", null]) {

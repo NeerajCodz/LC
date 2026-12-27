@@ -38,6 +38,14 @@ uses the real parser and checks topology, directed edge pairing, positive signed
 volume, corner normals, opposing petal and sepal skin distances, graph anchors,
 same-runtime determinism and isolation between calls.
 
+## Edit in Blender
+
+The [local Blender workflow](../../../../pipelines/blender/README.md) builds
+separate editable bud, half-open, and open `.blend` files from this authored
+geometry, then reopens and checks each file against its neutral input. It
+also provides CPU Cycles review views without changing the asset. These are
+static study files, not a signed-off master or a new source of specimen data.
+
 ## Evidence limits
 
 The shape, opening, millimetre-scale thickness and surface parameters are

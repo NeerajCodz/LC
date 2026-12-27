@@ -71,6 +71,33 @@ setting, not a clearance tolerance. The audit is read-only and does not
 classify penetration depth, whole-organ containment, nonadjacent contacts,
 sepals or continuous motion. Static crossings remain even at full bloom.
 
+### Local open-pose petal correction
+
+Try a bounded offset on one free-edge contact in the original open pose.
+Omit `--output` for an in-memory report. A refused candidate writes nothing;
+an accepted candidate can only be saved to a fresh local path.
+
+```sh
+"$BLENDER" --background --disable-autoexec "$WORK/rose-open.blend" \
+  --python-exit-code 1 --python pipelines/blender/scripts/relax_rose_contacts.py -- \
+  --input "$WORK/open-input" --output "$WORK/rose-open-contact-study-a.blend"
+```
+
+The local Blender run on `awtyljp` / `vjmggob` reduced 12 crossing and 14
+near triangle pairs to zero, with no ambiguous contacts. The maximum offset
+was 249.999755 µm across 64 vertices and 174 faces. The paired-skin thickness
+vectors were unchanged, the minimum face area ratio was 0.9767971, and the
+minimum face-normal cosine was 0.8977895, with no new corner-normal
+disagreements. Blender confirmed the original world anchors, organ links,
+sealed topology and corner UVs. The separate revision reopened and rendered
+in Cycles; the original file was unchanged.
+
+The comparison screened edited faces against 65 other organs, including
+sepals and nonadjacent petals. Eight pairs needed triangle-level checks;
+none had a conflict on the edited faces, and the self-contact check found
+none. This does not clear the other original contacts or establish
+containment, continuous motion, or release readiness.
+
 ### Static GLB interchange diagnostic
 
 Export from a seated `.blend` and its corresponding neutral input. The joined

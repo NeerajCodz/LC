@@ -1,0 +1,183 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { reconcile } from "./reconcile.mjs";
+
+function browserCase(id, project = "desktop") {
+  return { id, file: "experience.spec.ts", title: `experience: ${id}`, project };
+}
+
+function playwrightReport(testCase, {
+  status = "expected",
+  expectedStatus = "passed",
+  attempts = ["passed"],
+  attachments = [],
+  errors = [],
+  failOnFlakyTests = false,
+  workerIndex = 0,
+} = {}) {
+  return {
+    config: { failOnFlakyTests, rootDir: "/private/source-root" },
+    suites: [{ suites: [{ specs: [{
+      id: testCase.id,
+      title: testCase.title,
+      file: testCase.file,
+      tests: [{
+        projectName: testCase.project,
+        status,
+        expectedStatus,
+        results: attempts.map((outcome, retry) => ({
+          status: outcome,
+          retry,
+          workerIndex,
+          attachments: retry === 0 ? attachments : [],
+          stderr: [{ text: "private-standard-error" }],
+        })),
+      }],
+    }] }] }],
+    stats: { expected: 0, unexpected: 0, flaky: 0, skipped: 0, [status]: 1 },
+    errors,
+  };
+}
+
+function fixture(t, listing) {
+  const dir = mkdtempSync(join(tmpdir(), "pw002-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const listingPath = write("listing.json", listing);
+  function write(name, data) {
+    const location = join(dir, name);
+    writeFileSync(location, JSON.stringify(data));
+    return location;
+  }
+  function record(testCase, number, options, exit = 0) {
+    const name = `${testCase.project}-${String(number).padStart(3, "0")}.json`;
+    const report = write(name, playwrightReport(testCase, options));
+    return { ...testCase, report, exit };
+  }
+  return {
+    dir,
+    listingPath,
+    write,
+    record,
+    ledger: (rows) => reconcile(listingPath, write("summary.json", rows)),
+  };
+}
+
+test("partial CLI ledger joins by ID, ignores unlisted-on-summary reports and exposes only trace references", (t) => {
+  const first = browserCase("first");
+  const second = browserCase("second");
+  const mobile = browserCase("mobile", "mobile");
+  const f = fixture(t, [first, second, mobile]);
+  f.record(first, 1); // A report can be written before the runner updates summary.json.
+  const secondResult = f.record(second, 2, {
+    status: "unexpected",
+    attempts: ["failed"],
+    attachments: [
+      { name: "trace", contentType: "application/zip", path: join(f.dir, "desktop-002", "case", "trace.zip") },
+      { name: "trace", contentType: "application/zip", path: join(f.dir, "private-trace.zip") },
+      { name: "screenshot", contentType: "image/png", path: join(f.dir, "private-screenshot.png"), body: "private-image-bytes" },
+    ],
+  }, 1);
+  const before = readFileSync(secondResult.report, "utf8");
+  const summaryPath = f.write("summary.json", [secondResult]);
+  const cli = fileURLToPath(new URL("./reconcile.mjs", import.meta.url));
+  const result = spawnSync(process.execPath, [cli, "--listing", f.listingPath, "--summary", summaryPath], { encoding: "utf8" });
+  assert.equal(result.status, 2, result.stderr);
+  const ledger = JSON.parse(result.stdout);
+  assert.equal(ledger.status, "not-complete");
+  assert.deepEqual(ledger.cases.map(({ id, disposition }) => [id, disposition]), [
+    [first.id, "not-run"], [second.id, "fail"], [mobile.id, "not-run"],
+  ]);
+  assert.equal(ledger.cases[0].initial, null);
+  assert.equal(ledger.cases[1].initial.report, "desktop-002.json");
+  assert.deepEqual(ledger.cases[1].initial.attempts[0].traces, [
+    { path: "desktop-002/case/trace.zip" }, { path: null },
+  ]);
+  assert.equal(ledger.projects.desktop.fail, 1);
+  assert.equal(ledger.projects.mobile["not-run"], 1);
+  assert.doesNotMatch(result.stdout, /private-|rootDir|screenshot/);
+  assert.ok(!result.stdout.includes(JSON.stringify(f.dir).slice(1, -1)));
+  assert.equal(readFileSync(secondResult.report, "utf8"), before);
+});
+
+test("complete accounting retains failures, skips and flaky attempts alongside passes", (t) => {
+  const expectedFailure = browserCase("expected-failure");
+  const failed = browserCase("failed");
+  const skipped = browserCase("skipped", "mobile");
+  const flaky = browserCase("flaky", "mobile");
+  const f = fixture(t, [expectedFailure, failed, skipped, flaky]);
+  const results = [
+    f.record(flaky, 2, { status: "flaky", attempts: ["failed", "passed"], failOnFlakyTests: true }, 1),
+    f.record(skipped, 1, { status: "skipped", expectedStatus: "skipped", attempts: ["skipped"], workerIndex: -1 }),
+    f.record(failed, 2, { status: "unexpected", attempts: ["timedOut"] }, 1),
+    f.record(expectedFailure, 1, { expectedStatus: "failed", attempts: ["failed"] }),
+  ];
+  const ledger = f.ledger(results);
+  assert.equal(ledger.status, "complete");
+  assert.deepEqual(ledger.cases.map(({ disposition }) => disposition), ["pass", "fail", "skip", "flaky"]);
+  assert.deepEqual(ledger.cases[3].initial.attempts.map(({ retry, status }) => [retry, status]), [
+    [0, "failed"], [1, "passed"],
+  ]);
+  assert.deepEqual(ledger.cases.map(({ initial }) => initial.exit), [0, 1, 0, 1]);
+});
+
+test("reported cases without a started or completed attempt remain not-run", (t) => {
+  const blocked = browserCase("blocked");
+  const interrupted = browserCase("interrupted");
+  const f = fixture(t, [blocked, interrupted]);
+  const ledger = f.ledger([
+    f.record(blocked, 1, { status: "skipped", attempts: [], errors: [{ message: "private-server-error" }] }, 1),
+    f.record(interrupted, 2, { status: "skipped", attempts: ["interrupted"] }, 130),
+  ]);
+  assert.equal(ledger.status, "not-complete");
+  assert.deepEqual(ledger.cases.map(({ disposition }) => disposition), ["not-run", "not-run"]);
+  assert.equal(ledger.cases[0].initial.reportErrors, 1);
+  assert.equal(ledger.cases[1].initial.exit, 130);
+});
+
+test("rejects duplicate or foreign case IDs and duplicate or unavailable report names", (t) => {
+  const first = browserCase("first");
+  const second = browserCase("second");
+  const f = fixture(t, [first, second]);
+  const firstResult = f.record(first, 1);
+  const secondResult = f.record(second, 2);
+  assert.throws(() => f.ledger([firstResult, firstResult]), /duplicate initial result/);
+  assert.throws(() => f.ledger([{ ...firstResult, id: "foreign" }]), /foreign case ID/);
+  assert.throws(() => f.ledger([firstResult, { ...secondResult, report: firstResult.report }]), /duplicate report name/);
+  assert.throws(() => f.ledger([{ ...firstResult, report: undefined }]), /missing named report/);
+  assert.throws(() => f.ledger([{ ...firstResult, report: join(f.dir, "desktop-003.json") }]), /missing or unreadable JSON file/);
+  assert.throws(() => f.ledger([{ ...firstResult, report: join(f.dir, "elsewhere", "desktop-001.json") }]), /beside the summary/);
+  f.write("listing.json", [first, first]);
+  assert.throws(() => f.ledger([]), /duplicate case ID/);
+  f.write("listing.json", []);
+  assert.throws(() => f.ledger([]), /nonempty case array/);
+});
+
+test("rejects summary or report divergence even with a passing summary exit", (t) => {
+  const first = browserCase("first");
+  const f = fixture(t, [first]);
+  const result = f.record(first, 1);
+  assert.throws(() => f.ledger([{ ...result, title: "another title" }]), /summary identity/);
+  for (const patch of [
+    { id: "other" }, { file: "other.spec.ts" }, { title: "other" }, { project: "mobile" },
+  ]) {
+    f.write("desktop-001.json", playwrightReport({ ...first, ...patch }));
+    assert.throws(() => f.ledger([result]), /report identity/);
+  }
+  const report = playwrightReport(first);
+  f.write("desktop-001.json", { ...report, suites: [...report.suites, ...report.suites] });
+  assert.throws(() => f.ledger([result]), /exactly one reported case/);
+  f.write("desktop-001.json", { ...report, stats: { ...report.stats, unexpected: 1 } });
+  assert.throws(() => f.ledger([result]), /stats disagree/);
+  f.write("desktop-001.json", playwrightReport(first, { attempts: ["failed"] }));
+  assert.throws(() => f.ledger([result]), /stats disagree/);
+  f.write("desktop-001.json", playwrightReport(first, { status: "unexpected", attempts: ["failed"] }));
+  assert.throws(() => f.ledger([result]), /exit does not match/);
+  f.write("desktop-001.json", playwrightReport(first, { status: "flaky", attempts: ["failed", "passed"] }));
+  assert.equal(f.ledger([result]).cases[0].disposition, "flaky");
+  assert.throws(() => f.ledger([{ ...result, exit: 1 }]), /exit does not match/);
+});

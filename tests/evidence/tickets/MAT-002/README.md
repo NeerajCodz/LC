@@ -1,6 +1,6 @@
 # MAT-002 · CPU tissue maps
 
-This is the **synthetic CPU reference and offline writer only**. It uses all 13 authored MAT-001 records across eight organ sides. It does not replace the viewer atlas, claim optical calibration or classify any flower as migrated. Physical inputs, Blender projection, GPU comparison, context lifetime and publication require their own evidence. No generated map is included here. The package scope and release hold do not change.
+This is the **synthetic CPU reference and offline writer**, with a separate draft Three.js texture adapter. It uses all 13 authored MAT-001 records across eight organ sides. It does not replace the viewer atlas, claim optical calibration or classify any flower as migrated. Physical inputs, Blender projection, real WebGL context lifetime, GPU comparison and publication require their own evidence. No generated map is included here. The package scope and release hold do not change.
 
 ## Reproduce privately
 
@@ -43,8 +43,22 @@ The manifest records the source revision of the inputs, separate writer and eval
 
 The optional `probes` in the sample exercise **transport encodings only**. They are explicit constant synthetic values, not inferred surface properties or optical results. Use `probes: {}` to omit every probe. They never replace unknown MAT-001 fields. No measured normal, thickness, transmission or refractive index is implied. The GPU status stays `not-run`: any future identical-grid, uncompressed comparison must separately check absolute per-component differences (1e−6 linear, 1e−9 m, one sRGB code, exact IDs).
 
+## Draft Three.js adapter
+
+`acquireTissueMapTexture(renderer, maps, plane)` in `packages/three/src/materials/tissue-map-resources.mts` uploads one plane with its authored mip chain. A renderer shares one texture for the same CPU bundle object and plane while leases are outstanding. Another renderer gets its own texture and upload bytes. Call `release()` on each lease before disposing its renderer. Do not use that texture on another renderer or mutate, clone, or dispose it yourself. If a new upload fails, no lease is created; the CPU bundle remains usable and the upload can be retried. New uploads check the WebGL error flag before and after upload; a pending error is consumed and reported before any allocation.
+
+The adapter tags only the display derivative as sRGB. Linear pigment keeps its linear-sRGB tag; data textures have no color transfer. RGB and signed normal vectors use RGBA storage with opaque padding, not material alpha. Scalar float32 data use red float storage, and `regionId` uses unsigned integer red storage and needs an integer sampler. Float32 planes and IDs use nearest texel and mip sampling; no float filtering extension or driver-generated mip chain is required. The float64 metre planes remain CPU-only rather than losing precision.
+
+With the repository dependencies installed, run the adapter and CPU tests together:
+
+```sh
+node --import tsx --test --test-concurrency=1 tests/tissue-map-resources.test.ts tests/material-tissue-maps.test.ts
+```
+
+The adapter tests use actual Three `DataTexture` objects with an instrumented upload boundary in Node. They exercise lease ownership, upload errors and format selection, not real WebGL allocation, sampling, context loss/restoration, or GPU parity. Those hardware checks are not run by this command.
+
 ## Receipts and verification scope
 
 - `cpu-field-hashes.json`: two equal runs and one reseed, 19 channels × six levels, 114 planes, 208,162 bytes each. Only pigment and its optional derivative vary. Quantization can hide a small change, as it does in the last display mip. Source digest changes intentionally invalidate manifest pins; regenerate and review, do not silently relax tests.
 - `legacy-field-diff.json`: 12 exact size/hash pairs from the untouched V1 fallback. Its 1–1024 square domain, offset 93 and opaque RGBA8 noise are a separate baseline, **not** V2 color or a GPU oracle.
-- `tests/material-tissue-maps.test.ts` checks these receipts, schema identities, closed input ranges, precision, sRGB/data separation, tiny masks, repeat and tile invariance, copy isolation, altered metadata/bytes, a fresh Node process with browser globals and external modules forbidden, and refusal to overwrite output. Full repository integration and independent renderer ownership review are separate checks.
+- `tests/material-tissue-maps.test.ts` checks these receipts, schema identities, closed input ranges, precision, sRGB/data separation, tiny masks, repeat and tile invariance, copy isolation, altered metadata/bytes, a fresh Node process with browser globals and external modules forbidden, and refusal to overwrite output. Full repository integration and checks on independent WebGL contexts remain separate.

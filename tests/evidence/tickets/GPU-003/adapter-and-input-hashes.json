@@ -1,0 +1,32 @@
+{
+  "ticket": "GPU-003",
+  "source": {
+    "baseline": "BAS-001",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "tree": "45c9666a11dc78126da860bbe083c381940292fa",
+    "hashMethod": "SHA-256 of frozen Git blob contents, not platform checkout bytes",
+    "sha256": {
+      "package.json": "c0fef69393db63a9e8beb0ceb306ea91ad7d010e666f455c5fb67a6406ca0be0",
+      "pnpm-lock.yaml": "27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b",
+      "tests/gpu/tissue.test.mts": "589400840c5b9ea7fd7e8a5b7b721119a9d423acc0581cc79eabf1cd2bbb2f40",
+      "tests/gpu/studio.test.mts": "93e601e21b12a9f05f84580d77e39d61ca3a547287ac59453c17a8808853bd6c",
+      "lib/gpu/shaders/petal-tissue.wgsl": "95abbbccfa86c59564eb37dd4aa15c5a7583ba9fa5d31bd2f4e11d702160b30c",
+      "lib/gpu/shaders/studio-lighting.wgsl": "e5d8d1cb4eedac4dfda5d3b970c846f646713011846df34a2cb3ecf9f9f2d3ff",
+      "lib/gpu/render-tissue.ts": "21627222618b3f2b7062fb0863c3ae815cc71793587c03baa18c5ac6edbbc102",
+      "lib/gpu/render-studio.ts": "b1ab9c221f78b50089195313b6b39132543efacb99f3a13bb4b9351134e52532",
+      "lib/gpu/tissue-fallback.ts": "3bb8b5d9492d27e5f2edb78a41381ee7984b05f24810828a227d42af3e4b11af",
+      "lib/gpu/studio-field.ts": "ad38826336b7395dfca1d3577d7f36dddf1a09636b1bfef629095127741f8227",
+      "lib/three/studio-environment.ts": "40240db946ddd44242f722a8e1bffa931a07c9f7cdabd34e493734fd93f0bc86"
+    }
+  },
+  "runtime": {"node": "24.16.0", "pnpm": "10.28.2", "vgpu": "0.4.1", "platform": "win32", "architecture": "x64"},
+  "environmentReport": {
+    "ticket": "GPU-001",
+    "revision": "88e0a04e46",
+    "branch": "codz/gpu-001-adapter-inventory",
+    "url": "https://github.com/NeerajCodz/LC/tree/codz/gpu-001-adapter-inventory/tests/evidence/tickets/GPU-001",
+    "nativeQuery": {"status": "adapter-present", "vendor": "nvidia", "architecture": "ampere", "device": "nvidia-geforce-rtx-3050-6gb-laptop-gpu", "description": "D3D12 driver version 32.0.16.2124", "isFallbackAdapter": false, "adapterKind": "not-established"},
+    "bindingLimit": "Separate environment query; the uninstrumented test output does not identify the adapter selected by either fixture."
+  },
+  "attributedReplay": "adapter-attributed-replay.json records the observer identity, original-byte replay artifact hashes and per-process adapter attribution for a separate replay of these frozen inputs."
+}

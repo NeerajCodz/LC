@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   BufferAttribute,
+  Matrix3,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   Raycaster,
@@ -279,45 +281,194 @@ test("both forms of skin keep absolute Three CPU morph positions at every seam c
   }
 });
 
-test("Three r185 CPU raycasts select the explicit nontrivial wall and cap slots", (t) => {
-  const { geometry: g } = toRoleGroupedNeutralBufferGeometry(
-    axial(),
-    tubeOptions,
+function affine(sx: number) {
+  return new Matrix4().set(
+    sx,
+    1,
+    0,
+    0.25,
+    0,
+    2,
+    0,
+    -0.5,
+    0,
+    0,
+    0.5,
+    2,
+    0,
+    0,
+    0,
+    1,
   );
-  const materials = [0x0000ff, 0xff0000, 0xaaaaaa, 0x00ff00].map(
-    (color) => new MeshBasicMaterial({ color }),
-  );
-  try {
-    const mesh = new Mesh(g, materials);
-    assert.equal(mesh.material, materials);
-    const p = g.getAttribute("position"),
-      index = g.getIndex();
-    assert.ok(p instanceof BufferAttribute && index);
-    const position = (i: number) =>
-      new Vector3().fromBufferAttribute(p, index.getX(i));
-    const hits = g.groups.map(({ start }, role) => {
-      const a = position(start),
-        b = position(start + 1),
-        c = position(start + 2);
-      const n = b.clone().sub(a).cross(c.clone().sub(a)).normalize();
-      const midpoint = a.clone().add(b).add(c).divideScalar(3);
-      const ray = new Raycaster(
-        midpoint.addScaledVector(n, 0.002),
-        n.negate(),
-        0,
-        0.005,
+}
+
+for (const [generate, sx] of [
+  [bent, 3],
+  [cuff, -3],
+  [wrapped, -3],
+] as const) {
+  test(
+    generate.name +
+      " affine bake preserves draw roles, tuples, and pose bounds",
+    () => {
+      const a = generate();
+      const matrix = affine(sx);
+      const savedMatrix = matrix.toArray();
+      const input = Object.values(a).filter(
+        ArrayBuffer.isView,
+      ) as NumericView[];
+      const before = input.map((v) => Buffer.from(bytes(v)));
+      const unbaked = toRoleGroupedNeutralBufferGeometry(a, options(a));
+      const { geometry, sourceVertex } = toRoleGroupedNeutralBufferGeometry(
+        a,
+        options(a),
+        matrix,
       );
-      const hit = ray.intersectObject(mesh)[0];
-      assert.equal(hit?.faceIndex, start / 3);
-      assert.equal(hit?.face?.materialIndex, [3, 1, 0][role]);
-      return hit?.face?.materialIndex;
-    });
-    t.diagnostic(JSON.stringify({ revision: REVISION, slots: hits }));
-  } finally {
-    g.dispose();
-    for (const m of materials) m.dispose();
-  }
-});
+      const baked = toNeutralBufferGeometry(a, matrix);
+      const material = new MeshBasicMaterial();
+      try {
+        assert.deepEqual(geometry.groups, unbaked.geometry.groups);
+        assert.deepEqual(sourceVertex, unbaked.sourceVertex);
+        assert.equal(geometry.morphTargetsRelative, false);
+        assert.deepEqual(baked.groups, []);
+
+        const index = geometry.getIndex()?.array;
+        const localIndex = unbaked.geometry.getIndex()?.array;
+        assert.ok(
+          index instanceof Uint16Array && localIndex instanceof Uint16Array,
+        );
+        assert.equal(index.length, a.index.length);
+        for (let i = 0; i < index.length; i += 3) {
+          const b = i + (sx < 0 ? 2 : 1);
+          const c = i + (sx < 0 ? 1 : 2);
+          assert.equal(index[i], localIndex[i]);
+          assert.equal(index[i + 1], localIndex[b]);
+          assert.equal(index[i + 2], localIndex[c]);
+          assert.equal(sourceVertex[index[i]!], a.index[i]);
+          assert.equal(sourceVertex[index[i + 1]!], a.index[b]);
+          assert.equal(sourceVertex[index[i + 2]!], a.index[c]);
+        }
+
+        const owners: NumericView[] = [
+          ...input,
+          index,
+          sourceVertex,
+          floatCopy(geometry.getAttribute("color"), a.color, 3, sourceVertex),
+        ];
+        for (const name of ["position", "normal"] as const) {
+          const base = baked.getAttribute(name).array;
+          assert.ok(base instanceof Float32Array);
+          owners.push(
+            floatCopy(geometry.getAttribute(name), base, 3, sourceVertex),
+          );
+          if ("uv" in a) {
+            const target = baked.morphAttributes[name]?.[0]?.array;
+            assert.ok(target instanceof Float32Array);
+            const output = geometry.morphAttributes[name];
+            assert.equal(output?.length, 1);
+            owners.push(floatCopy(output?.[0], target, 3, sourceVertex));
+          }
+        }
+        if ("uv" in a) {
+          owners.push(
+            floatCopy(geometry.getAttribute("uv"), a.uv, 2, sourceVertex),
+          );
+        } else {
+          assert.equal(geometry.getAttribute("uv"), undefined);
+          assert.deepEqual(geometry.morphAttributes, {});
+        }
+        assert.equal(geometry.getAttribute("tangent"), undefined);
+        assert.equal(Object.hasOwn(geometry.morphAttributes, "tangent"), false);
+        assert.equal(new Set(owners.map((v) => v.buffer)).size, owners.length);
+
+        geometry.computeBoundingBox();
+        geometry.computeBoundingSphere();
+        baked.computeBoundingBox();
+        baked.computeBoundingSphere();
+        assert.ok(geometry.boundingBox && geometry.boundingSphere);
+        assert.deepEqual(geometry.boundingBox, baked.boundingBox);
+        assert.deepEqual(geometry.boundingSphere, baked.boundingSphere);
+
+        const mesh = new Mesh(geometry, material);
+        const reference = new Mesh(baked, material);
+        if ("uv" in a) {
+          assert.ok(
+            mesh.morphTargetInfluences && reference.morphTargetInfluences,
+          );
+          const p = new Vector3(),
+            q = new Vector3();
+          for (const weight of [0, 0.25, 0.5, 0.75, 1]) {
+            mesh.morphTargetInfluences[0] = reference.morphTargetInfluences[0] =
+              weight;
+            for (const [i, source] of sourceVertex.entries()) {
+              mesh.getVertexPosition(i, p);
+              reference.getVertexPosition(source, q);
+              assert.ok(p.equals(q), `position ${i} at ${weight}`);
+              assert.ok(geometry.boundingBox.distanceToPoint(p) <= 1e-12);
+              assert.ok(geometry.boundingSphere.distanceToPoint(p) <= 1e-12);
+            }
+          }
+        }
+        assert.deepEqual(input.map(bytes), before);
+        assert.deepEqual(matrix.toArray(), savedMatrix);
+      } finally {
+        material.dispose();
+        baked.dispose();
+        geometry.dispose();
+        unbaked.geometry.dispose();
+      }
+    },
+  );
+}
+
+for (const transform of [undefined, affine(-3)]) {
+  test(`Three r185 CPU raycasts select the wall and cap slots (${transform ? "reflected" : "local"})`, (t) => {
+    const input = axial();
+    const { geometry: g } = toRoleGroupedNeutralBufferGeometry(
+      input,
+      tubeOptions,
+      transform,
+    );
+    const materials = [0x0000ff, 0xff0000, 0xaaaaaa, 0x00ff00].map(
+      (color) => new MeshBasicMaterial({ color }),
+    );
+    try {
+      const mesh = new Mesh(g, materials);
+      assert.equal(mesh.material, materials);
+      const basis = transform && new Matrix3().getNormalMatrix(transform);
+      const position = (i: number) =>
+        new Vector3().fromArray(input.position, 3 * input.index[i]!);
+      const hits = g.groups.map(({ start }, role) => {
+        const a = position(start),
+          b = position(start + 1),
+          c = position(start + 2);
+        // Aim from the original outward side after transforming; using the
+        // output face normal here would let incorrect reflected winding pass.
+        const n = b.clone().sub(a).cross(c.clone().sub(a));
+        const midpoint = a.clone().add(b).add(c).divideScalar(3);
+        if (transform && basis) {
+          n.applyMatrix3(basis);
+          midpoint.applyMatrix4(transform);
+        }
+        n.normalize();
+        const ray = new Raycaster(
+          midpoint.addScaledVector(n, 0.002),
+          n.negate(),
+          0,
+          0.005,
+        );
+        const hit = ray.intersectObject(mesh)[0];
+        assert.equal(hit?.faceIndex, start / 3);
+        assert.equal(hit?.face?.materialIndex, [3, 1, 0][role]);
+        return hit?.face?.materialIndex;
+      });
+      t.diagnostic(JSON.stringify({ revision: REVISION, slots: hits }));
+    } finally {
+      g.dispose();
+      for (const m of materials) m.dispose();
+    }
+  });
+}
 
 test("the actual Uint16 near-threshold tube promotes after splits and wide indices remain Uint32", (t) => {
   const near = buildOrganicTube({
@@ -392,16 +543,61 @@ test("rejects in-range tube cap swaps, role swaps, reversed or rotated triangles
   ] as const) {
     const unchanged = Buffer.from(bytes(bad.index));
     assert.ok(bad.index.every((v) => v < bad.metadata.vertices));
-    assert.throws(
-      () => toRoleGroupedNeutralBufferGeometry(bad, options(bad)),
-      (e) =>
-        e instanceof RangeError &&
-        e.message.includes(bad.metadata.meshId) &&
-        e.message.includes("index[" + first + "]") &&
-        /canonical/.test(e.message),
-    );
+    for (const transform of [undefined, affine(-3)]) {
+      assert.throws(
+        () => toRoleGroupedNeutralBufferGeometry(bad, options(bad), transform),
+        (e) =>
+          e instanceof RangeError &&
+          e.message.includes(bad.metadata.meshId) &&
+          e.message.includes("index[" + first + "]") &&
+          /canonical/.test(e.message),
+      );
+    }
     assert.equal(bytes(bad.index).compare(unchanged), 0);
   }
+});
+
+test("reports invalid affine operands and Float32 collapse on the grouped path", () => {
+  const a = axial();
+  const projective = affine(-3);
+  projective.elements[3] = 0.1;
+  for (const [transform, error] of [
+    [null, /test-axial.*transform.*finite Matrix4/],
+    [affine(0), /test-axial.*transform.*nonsingular/],
+    [projective, /test-axial.*transform.*affine Matrix4/],
+    [
+      new Matrix4().makeTranslation(0, Infinity, 0),
+      /test-axial.*transform.*finite/,
+    ],
+    [
+      new Matrix4().makeTranslation(2 ** 30, 2 ** 30, 2 ** 30),
+      /test-axial.*position triangle\[0\].*lost area/,
+    ],
+  ] as const) {
+    assert.throws(
+      () =>
+        toRoleGroupedNeutralBufferGeometry(
+          a,
+          tubeOptions,
+          transform as Matrix4,
+        ),
+      error,
+    );
+  }
+
+  const petal = wrapped();
+  const foldedPosition = petal.foldedPosition.slice();
+  const from = 3 * petal.index[0]!;
+  foldedPosition.copyWithin(3 * petal.index[1]!, from, from + 3);
+  assert.throws(
+    () =>
+      toRoleGroupedNeutralBufferGeometry(
+        { ...petal, foldedPosition },
+        skinOptions,
+        affine(-3),
+      ),
+    /test-wrapped.*foldedPosition triangle\[0\].*lost area/,
+  );
 });
 
 test("requires exact owned data-only material slots and a bounded material count without invoking getters", () => {

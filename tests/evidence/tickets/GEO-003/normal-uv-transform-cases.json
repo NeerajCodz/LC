@@ -50,6 +50,7 @@
     {"id":"mirrored-transform-winding","status":"not-run","gap":"Identity validation cannot prove negative-determinant winding or inverse-transpose behavior."},
     {"id":"tangent-ready-mirrored-uv","status":"not-run","gap":"Existing wrap and intentional wall UV degeneracies are not a tangent chart; no tangent/rechart/UV change operation is implemented."},
     {"id":"material-boundaries","status":"not-run","gap":"A source material identifier is not a material split; no groups/material assignment is provided by the bridge."},
+    {"id":"grouped-affine-composition","status":"not-run","scope":"Proposed CPU replay on a later source revision, not evidence at sourceCommit.","recipe":"pnpm exec tsx --test tests/geometry/three-neutral/neutral-buffer-geometry.test.mts tests/geometry/three-neutral/neutral-material-groups.test.mts","gap":"Check reflected nonuniform winding, per-face slot selection by Three CPU raycast, owned attribute correspondence, absolute sampled poses and lazy bounds, and failure of invalid or collapsing inputs. No tangent chart, renderer shading, or continuous motion evidence."},
     {"id":"continuous-motion-and-global-contact","status":"outside-scope","gap":"Five sampled weights and local canonical topology do not prove all-time nondegeneracy or contact clearance."},
     {"id":"whole-ticket-acceptance","status":"hold","gap":"No transform/tangent/material-boundary implementation or evidence as required by AC3; no renderer, package or biological acceptance."}
   ],

@@ -10,6 +10,10 @@ import type { ParametricShell } from "../../../geometry/src/parametric-shell/ind
 import type { Petal } from "../../../geometry/src/sealed-petal/index.mjs";
 
 type NeutralMesh = TubeMesh | ParametricShell | Petal;
+type DrawLayout = Readonly<{
+  index: NeutralMesh["index"];
+  sourceVertex: Uint32Array;
+}>;
 type ViewClass =
   | typeof Float32Array
   | typeof Float64Array
@@ -113,8 +117,14 @@ function view(
     if (!Number.isFinite(a[i])) fail(id, field + "[" + i + "]", "non-finite");
 }
 
-function attr(a: Float32Array, itemSize: 2 | 3) {
-  return new BufferAttribute(new Float32Array(a), itemSize, false);
+function copy(src: Float32Array, width: 2 | 3, map: Uint32Array | undefined) {
+  if (!map) return new Float32Array(src);
+  const dst = new Float32Array(map.length * width);
+  for (let i = 0; i < map.length; i++) {
+    const from = width * map[i]!;
+    for (let k = 0; k < width; k++) dst[width * i + k] = src[from + k]!;
+  }
+  return dst;
 }
 
 function affine(id: string, matrix: Matrix4) {
@@ -138,22 +148,29 @@ function bake(
   field: string,
   src: Float32Array,
   matrix: Matrix4 | Matrix3 | undefined,
+  map: Uint32Array | undefined,
 ) {
-  if (!matrix) return new Float32Array(src);
-  const dst = new Float32Array(src.length);
+  if (!matrix) return copy(src, 3, map);
+  const count = map ? map.length : src.length / 3;
+  const dst = new Float32Array(3 * count);
   const v = new Vector3();
   const isNormal = matrix instanceof Matrix3;
-  for (let i = 0; i < src.length; i += 3) {
-    v.fromArray(src, i);
+  for (let i = 0; i < count; i++) {
+    const source = map ? map[i]! : i;
+    v.fromArray(src, 3 * source);
     if (isNormal) v.applyMatrix3(matrix);
     else v.applyMatrix4(matrix);
-    const x = (dst[i] = Math.fround(v.x));
-    const y = (dst[i + 1] = Math.fround(v.y));
-    const z = (dst[i + 2] = Math.fround(v.z));
+    const x = (dst[3 * i] = Math.fround(v.x));
+    const y = (dst[3 * i + 1] = Math.fround(v.y));
+    const z = (dst[3 * i + 2] = Math.fround(v.z));
     if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z))
-      fail(id, field + "[" + i / 3 + "]", "non-finite transformed Float32 tuple");
+      fail(
+        id,
+        field + "[" + source + "]",
+        "non-finite transformed Float32 tuple",
+      );
     if (isNormal && x === 0 && y === 0 && z === 0)
-      fail(id, field + "[" + i / 3 + "]", "zero transformed normal");
+      fail(id, field + "[" + source + "]", "zero transformed normal");
   }
   return dst;
 }
@@ -161,11 +178,11 @@ function bake(
 function checkBakedFaces(
   id: string,
   field: string,
-  index: NeutralMesh["index"],
+  sourceIndex: NeutralMesh["index"],
+  drawIndex: NeutralMesh["index"],
   src: Float32Array,
   dst: Float32Array,
   normal: Matrix3,
-  reflected: boolean,
   target?: Readonly<{ src: Float32Array; dst: Float32Array; weight: number }>,
 ) {
   const a = new Vector3();
@@ -174,7 +191,12 @@ function checkBakedFaces(
   const other = new Vector3();
   const before = new Vector3();
   const after = new Vector3();
-  function point(v: Vector3, base: Float32Array, i: number, end?: Float32Array) {
+  function point(
+    v: Vector3,
+    base: Float32Array,
+    i: number,
+    end?: Float32Array,
+  ) {
     v.fromArray(base, i);
     if (target && end) v.lerp(other.fromArray(end, i), target.weight);
   }
@@ -191,14 +213,24 @@ function checkBakedFaces(
     point(c, xyz, k, end);
     return out.crossVectors(b.sub(a), c.sub(a));
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const p = 3 * index[i]!;
-    const q = 3 * index[i + 1]!;
-    const r = 3 * index[i + 2]!;
-    // With reflected indices already accounted for, the ideal face area
-    // vector points along the inverse-transposed source area vector.
-    area(before, src, p, q, r, target?.src).applyMatrix3(normal);
-    area(after, dst, p, reflected ? r : q, reflected ? q : r, target?.dst);
+  for (let i = 0; i < sourceIndex.length; i += 3) {
+    // The draw index already accounts for vertex splits and any reflection.
+    area(
+      before,
+      src,
+      3 * sourceIndex[i]!,
+      3 * sourceIndex[i + 1]!,
+      3 * sourceIndex[i + 2]!,
+      target?.src,
+    ).applyMatrix3(normal);
+    area(
+      after,
+      dst,
+      3 * drawIndex[i]!,
+      3 * drawIndex[i + 1]!,
+      3 * drawIndex[i + 2]!,
+      target?.dst,
+    );
     const agreement = after.dot(before);
     if (!Number.isFinite(agreement) || agreement <= 0)
       fail(
@@ -225,6 +257,24 @@ export function toNeutralBufferGeometry(
   mesh: NeutralMesh,
   transform?: Matrix4,
 ): BufferGeometry {
+  return convertNeutralBufferGeometry(mesh, transform);
+}
+
+/** @internal Map validated source vertices without changing source face order or winding. */
+export function convertNeutralBufferGeometry(
+  mesh: NeutralMesh,
+  transform: Matrix4 | undefined,
+): BufferGeometry;
+export function convertNeutralBufferGeometry<T extends DrawLayout>(
+  mesh: NeutralMesh,
+  transform: Matrix4 | undefined,
+  layout: (index: NeutralMesh["index"], vertices: number) => T,
+): { geometry: BufferGeometry; draw: T };
+export function convertNeutralBufferGeometry<T extends DrawLayout>(
+  mesh: NeutralMesh,
+  transform: Matrix4 | undefined,
+  layout?: (index: NeutralMesh["index"], vertices: number) => T,
+) {
   const label = "neutral geometry";
   if (!mesh || typeof mesh !== "object")
     fail(label, "payload", "expected a sampler output");
@@ -376,64 +426,74 @@ export function toNeutralBufferGeometry(
   }
 
   const frame = transform === undefined ? undefined : affine(id, transform);
-  const position = bake(id, "position", mesh.position, transform);
-  const normal = bake(id, "normal", mesh.normal, frame?.normal);
+  const draw = layout?.(mesh.index, n);
+  const map = draw?.sourceVertex;
+  const position = bake(id, "position", mesh.position, transform, map);
+  const normal = bake(id, "normal", mesh.normal, frame?.normal, map);
   const target = morph && {
-    position: bake(id, morph.positions, morph.position, transform),
-    normal: bake(id, morph.normals, morph.normal, frame?.normal),
+    position: bake(id, morph.positions, morph.position, transform, map),
+    normal: bake(id, morph.normals, morph.normal, frame?.normal, map),
   };
-  const index = u16 ? new Uint16Array(mesh.index) : new Uint32Array(mesh.index);
+  const index =
+    draw?.index ??
+    (u16 ? new Uint16Array(mesh.index) : new Uint32Array(mesh.index));
   if (frame) {
-    const { normal: basis, reflected } = frame;
+    if (frame.reflected)
+      for (let i = 0; i < index.length; i += 3) {
+        const b = index[i + 1]!;
+        index[i + 1] = index[i + 2]!;
+        index[i + 2] = b;
+      }
+
+    const { normal: basis } = frame;
     checkBakedFaces(
       id,
       "position",
       mesh.index,
+      index,
       mesh.position,
       position,
       basis,
-      reflected,
     );
     if (morph && target) {
       checkBakedFaces(
         id,
         morph.positions,
         mesh.index,
+        index,
         morph.position,
         target.position,
         basis,
-        reflected,
       );
       for (const weight of [0.25, 0.5, 0.75])
         checkBakedFaces(
           id,
           "position weight " + weight,
           mesh.index,
+          index,
           mesh.position,
           position,
           basis,
-          reflected,
           { src: morph.position, dst: target.position, weight },
         );
     }
-    if (reflected)
-      for (let i = 0; i < index.length; i += 3) {
-        const b = index[i + 1]!;
-        index[i + 1] = index[i + 2]!;
-        index[i + 2] = b;
-      }
   }
 
   const g = new BufferGeometry();
   g.setIndex(new BufferAttribute(index, 1, false));
   g.setAttribute("position", new BufferAttribute(position, 3, false));
   g.setAttribute("normal", new BufferAttribute(normal, 3, false));
-  g.setAttribute("color", attr(mesh.color, 3));
+  g.setAttribute(
+    "color",
+    new BufferAttribute(copy(mesh.color, 3, map), 3, false),
+  );
   g.morphTargetsRelative = false;
   if (morph && target) {
-    g.setAttribute("uv", attr(morph.uv, 2));
-    g.morphAttributes.position = [new BufferAttribute(target.position, 3, false)];
+    g.setAttribute("uv", new BufferAttribute(copy(morph.uv, 2, map), 2, false));
+    g.morphAttributes.position = [
+      new BufferAttribute(target.position, 3, false),
+    ];
     g.morphAttributes.normal = [new BufferAttribute(target.normal, 3, false)];
   }
-  return g;
+  return draw ? { geometry: g, draw } : g;
 }

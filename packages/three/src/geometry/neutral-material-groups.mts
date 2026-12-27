@@ -1,10 +1,10 @@
-import { BufferAttribute, BufferGeometry } from "three";
+import type { Matrix4 } from "three";
 import { tubeIndices } from "../../../geometry/src/organic-tube/mesh.mjs";
 import { walkIndices } from "../../../geometry/src/parametric-shell/grid.mjs";
 import { trianglesOf } from "../../../geometry/src/sealed-petal/grid.mjs";
-import { toNeutralBufferGeometry } from "./neutral-buffer-geometry.mjs";
+import { convertNeutralBufferGeometry } from "./neutral-buffer-geometry.mjs";
 
-type NeutralMesh = Parameters<typeof toNeutralBufferGeometry>[0];
+type NeutralMesh = Parameters<typeof convertNeutralBufferGeometry>[0];
 type PackedIndex = Uint16Array | Uint32Array;
 type Counts = readonly [number, number, number];
 type TubeSlots = Readonly<{ wall: number; baseCap: number; tipCap: number }>;
@@ -275,84 +275,35 @@ function splitVertices(
   };
 }
 
-function copyAttribute(
-  value: unknown,
-  width: 2 | 3,
-  vertices: number,
-  map: Uint32Array,
-  id: string,
-  field: string,
-) {
-  if (
-    !(value instanceof BufferAttribute) ||
-    !(value.array instanceof Float32Array) ||
-    value.itemSize !== width ||
-    value.count !== vertices ||
-    value.normalized ||
-    value.array.length !== width * vertices
-  )
-    fail(id, field, "expected a complete owned Float32 tuple stream");
-  const a = value.array;
-  const source = new Uint32Array(a.buffer, a.byteOffset, a.length);
-  const result = new Float32Array(map.length * width);
-  const dest = new Uint32Array(result.buffer);
-  // Copy stored tuple bits, not derived normals or new UVs. This includes -0.
-  for (const [i, from] of map.entries())
-    for (let k = 0; k < width; k++)
-      dest[width * i + k] = source[width * from + k]!;
-  return new BufferAttribute(result, width, false);
-}
-
 /**
- * Opt-in Three draw geometry for the built-in authored-local neutral layouts.
+ * Opt-in Three draw geometry for the built-in neutral layouts. An explicit
+ * affine transform bakes both poses and corrects reflected winding after
+ * splitting, without changing source vertex correspondence or face order.
  * Renderer seam copies are not neutral topology, and are unsuitable as input
  * to neutral contact, export or shading routines. Slots only address the
  * caller's declared material array; no materials or palette are generated.
- * No transforms, normals, tangents or UV charts are inferred or applied.
+ * UVs are copied as authored; no tangent chart is inferred.
  */
 export function toRoleGroupedNeutralBufferGeometry(
   mesh: NeutralMesh,
   options: Options,
+  transform?: Matrix4,
 ) {
   const checked = inspect(mesh);
-  const { id, roles, family, metadata } = checked;
+  const { id, roles } = checked;
   const slots = parseSlots(options, roles, id);
-  const neutral = toNeutralBufferGeometry(mesh);
-  try {
-    const source = neutral.getIndex()?.array;
-    if (!(source instanceof Uint16Array || source instanceof Uint32Array))
-      fail(id, "index", "expected staged owned sampler index");
-    const counts = proveIndexRoles(checked, source);
-    const n = metadata.vertices;
-    const { index, sourceVertex } = splitVertices(source, counts, n, id);
-    const geometry = new BufferGeometry();
-    const copy = (name: string, a: unknown, width: 2 | 3) =>
-      copyAttribute(a, width, n, sourceVertex, id, name);
-    try {
-      geometry.setIndex(new BufferAttribute(index, 1, false));
-      for (const key of ["position", "normal", "color"] as const)
-        geometry.setAttribute(key, copy(key, neutral.getAttribute(key), 3));
-      geometry.morphTargetsRelative = false;
-      if (family !== "tube") {
-        geometry.setAttribute("uv", copy("uv", neutral.getAttribute("uv"), 2));
-        geometry.morphAttributes.position = [
-          copy("target position", neutral.morphAttributes.position?.[0], 3),
-        ];
-        geometry.morphAttributes.normal = [
-          copy("target normal", neutral.morphAttributes.normal?.[0], 3),
-        ];
-      }
-      let start = 0;
-      for (const [i, count] of counts.entries()) {
-        geometry.addGroup(start, count, slots[i]!);
-        start += count;
-      }
-      return { geometry, sourceVertex };
-    } catch (error) {
-      geometry.dispose();
-      throw error;
-    }
-  } finally {
-    neutral.dispose();
+  const { geometry, draw } = convertNeutralBufferGeometry(
+    mesh,
+    transform,
+    (source, n) => {
+      const counts = proveIndexRoles(checked, source);
+      return { ...splitVertices(source, counts, n, id), counts };
+    },
+  );
+  let start = 0;
+  for (const [i, count] of draw.counts.entries()) {
+    geometry.addGroup(start, count, slots[i]!);
+    start += count;
   }
+  return { geometry, sourceVertex: draw.sourceVertex };
 }

@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
 import { generateTissueMaps, verifyTissueMaps, texelCenter } from "../scripts/tissue-maps.mjs";
 
@@ -233,7 +233,7 @@ for(const key of ["document","window","navigator","OffscreenCanvas","GPUDevice"]
 registerHooks({resolve(spec, context, next){if(!/^(node:|file:|\\.\\.?\\/)/.test(spec))throw new Error("unexpected dependency "+spec);return next(spec,context)}});`,
   );
   const run = () =>
-    spawnSync(process.execPath, ["--import", guard, script, recipePath, out], {
+    spawnSync(process.execPath, ["--import", pathToFileURL(guard).href, script, recipePath, out], {
       cwd: dir,
       encoding: "utf8",
     });

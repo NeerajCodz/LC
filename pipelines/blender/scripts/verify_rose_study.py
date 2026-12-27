@@ -63,7 +63,8 @@ def verify(input_dir):
 
     max_position_error = 0.0
     min_corner_dot = 1.0
-    vertices = triangles = 0
+    max_tangent_length_error = max_tangent_normal_dot = 0.0
+    vertices = triangles = tangent_corners = 0
     for id_, expected in owners.items():
         obj = objects[id_]
         mesh = obj.data
@@ -106,6 +107,24 @@ def verify(input_dir):
         dot = float(np.min(dots))
         require(dot >= 0.9999, f"{id_}: corner normal direction drift {dot}")
         min_corner_dot = min(dot, min_corner_dot)
+
+        chart = buffer("chartUv", 2).reshape(-1, 3, 2).astype(np.float64)
+        u = chart[:, 1] - chart[:, 0]
+        v = chart[:, 2] - chart[:, 0]
+        orientation = np.sign(u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0])
+        require(np.all(orientation != 0), f"{id_}: degenerate chart triangle")
+        mesh.calc_tangents(uvmap="LC Chart")
+        tangent = read_attr(mesh.loops, "tangent", np.float32, 3)
+        signs = read_attr(mesh.loops, "bitangent_sign", np.float32, 1).reshape(-1, 3)
+        require(np.all(signs == orientation[:, None]), f"{id_}: tangent handedness")
+        length_error = float(np.max(np.abs(np.linalg.norm(tangent, axis=1) - 1)))
+        normal_dot = float(np.max(np.abs(np.sum(tangent * actual, axis=1))))
+        require(length_error < 2e-6 and normal_dot < 2e-6, f"{id_}: invalid tangent frame")
+        max_tangent_length_error = max(max_tangent_length_error, length_error)
+        max_tangent_normal_dot = max(max_tangent_normal_dot, normal_dot)
+        tangent_corners += len(tangent)
+        mesh.free_tangents()
+
         pigment = mesh.color_attributes.get("LC Pigment")
         if "pigment" in expected["buffers"]:
             require(pigment is not None and pigment.domain == "POINT" and pigment.data_type == "FLOAT_COLOR",
@@ -129,6 +148,8 @@ def verify(input_dir):
     print(json.dumps({"status": "passed", "bloom": source["bloom"], "organs": len(objects),
                       "vertices": vertices, "triangles": triangles,
                       "maxWorldPositionDriftM": max_position_error, "minCornerNormalCosine": min_corner_dot,
+                      "tangentCorners": tangent_corners, "maxTangentLengthError": max_tangent_length_error,
+                      "maxTangentNormalDot": max_tangent_normal_dot,
                       "geometrySha256": sha, "independentOrganEdit": True, "savedChanges": False}))
 
 

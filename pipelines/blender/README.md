@@ -45,6 +45,32 @@ This unites only the stem axis and collar. Original operands remain inspectable 
 
 Run `node tests/species/rose-interpolation-audit.mjs` to inspect the original and seated neutral keys. Linear interpolation is a diagnostic only. It reverses some face/corner-normal relationships even though correspondence is stable, so interpolation and animation export remain disabled.
 
+For static contact review, open the **original** poses, not the seated or
+joined revisions. Pass the matching packed directory:
+
+```sh
+"$BLENDER" --background --disable-autoexec "$WORK/rose-open.blend" \
+  --python-exit-code 1 --python pipelines/blender/scripts/audit_rose_contacts.py -- \
+  --input "$WORK/open-input"
+```
+
+The audit checks world frames and exact petal position/topology against the
+packed input, samples all 259 neighboring-whorl pairs and reports a first
+triangle witness per category. Repeat for `rose-bud.blend` / `bud-input` and
+`rose-half.blend` / `half-input`; `--pair OUTER_ID INNER_ID` narrows the replay.
+Blender 4.5.18 LTS (`4b433dc91dcc`, authored seed 1234) observed:
+
+| Original pose | Pairs with transverse crossings | Pairs with positive gaps within 50 µm | Pairs with ambiguous or coplanar contacts |
+| --- | ---: | ---: | ---: |
+| Bud | 51 | 52 | 35 |
+| Half-open | 33 | 39 | 21 |
+| Open | 20 | 22 | 9 |
+
+Categories can overlap within one organ pair. The 50 µm radius is a review
+setting, not a clearance tolerance. The audit is read-only and does not
+classify penetration depth, whole-organ containment, nonadjacent contacts,
+sepals or continuous motion. Static crossings remain even at full bloom.
+
 ### Static GLB interchange diagnostic
 
 Export from a seated `.blend` and its corresponding neutral input. The joined

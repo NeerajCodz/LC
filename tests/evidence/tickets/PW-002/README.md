@@ -26,6 +26,10 @@ node tests/evidence/tickets/PW-002/reconcile.mjs \
 
 Repeat with the mobile listing and summary. If the frozen runner captured both
 projects in a single invocation, use the matching combined listing and summary.
+Keep the original IDs: Playwright can give both project rows the same listing ID,
+even when the runner filters the list to mobile. The ledger matches each summary
+row to the exact listed project, file, title and ID, checks the isolated report's
+project-specific identity, and retains the original listing ID.
 Named reports must be regular files beside the summary and match the project;
 the runner's absolute report paths must still point there. Read a settled
 summary snapshot: the runner rewrites it as cases finish. When no case has a
@@ -38,8 +42,9 @@ are accounted for, **not** that they passed. Exit `2` emits a valid
 Exit `1` rejects inconsistent or missing inputs and emits no ledger. Extra files
 not named in the summary cannot establish a result, even if a report is already
 on disk. The separate case and project counts describe only the supplied list;
-the tool cannot tell whether the listing was filtered. Both full project
-listings and their provenance are needed for the production baseline.
+the tool cannot tell whether the listing was filtered. A full listing for each
+project, supplied separately or together, and its provenance are needed for the
+production baseline.
 
 The initial result retains the process exit, report's four Playwright outcome
 counts, error count, expected status and worker attempts with retry indexes.

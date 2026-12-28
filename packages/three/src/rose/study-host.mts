@@ -1,4 +1,5 @@
 // Private preview of the original authored keys. No interpolation or renderer parity.
+import { evaluateRose } from "@lc/species/rose";
 import {
   BufferAttribute,
   BufferGeometry,
@@ -7,25 +8,19 @@ import {
   MeshStandardMaterial,
   type Object3D,
 } from "three";
-import { evaluateRose } from "../../../species/src/rose/index.mjs";
 
 type Bloom = 0 | 0.5 | 1;
-type XYZ = [number, number, number];
 type Role = keyof ReturnType<typeof evaluateRose>["materials"];
-type StudyMesh = {
-  id: string;
-  parent: string | null;
-  material: Role;
-  anchor: XYZ;
-  parentTranslation: XYZ;
-  positions: Float32Array;
-  normals: Float32Array;
-  uv: Float32Array;
-  indices: Uint32Array;
-  colors?: Float32Array;
-};
 type Organ = Mesh<BufferGeometry, MeshStandardMaterial>;
 type Pose = { bloom: Bloom; stem: Organ; geometries: BufferGeometry[] };
+
+export interface RoseStudyHost {
+  readonly root: Group;
+  readonly bloom: Bloom;
+  attach(parent: Object3D): void;
+  setBloom(bloom: number): void;
+  dispose(): void;
+}
 
 class RoseStudySeedError extends RangeError {
   override name = "RoseStudySeedError";
@@ -47,17 +42,16 @@ function buildPose(
   materials: Map<Role, MeshStandardMaterial>,
 ): Pose {
   const study = evaluateRose({ bloom });
-  const meshes = study.meshes as StudyMesh[];
   const organs = new Map<string, Organ>();
   const geometries: BufferGeometry[] = [];
-  for (const mesh of meshes) {
+  for (const mesh of study.meshes) {
     const { positions, normals, uv, indices, colors, material: role } = mesh;
     const [x, y, z] = mesh.anchor;
-    // The sample owns fresh buffers. Rebase in place; tilt is already baked in.
+    // The sample owns fresh XYZ triples. Rebase in place; tilt is already baked in.
     for (let i = 0; i < positions.length; i += 3) {
-      positions[i] -= x;
-      positions[i + 1] -= y;
-      positions[i + 2] -= z;
+      positions[i] = positions[i]! - x;
+      positions[i + 1] = positions[i + 1]! - y;
+      positions[i + 2] = positions[i + 2]! - z;
     }
     const geometry = new BufferGeometry();
     geometries.push(geometry);
@@ -84,7 +78,7 @@ function buildPose(
     organs.set(mesh.id, organ);
   }
   let stem!: Organ;
-  for (const { id, parent } of meshes) {
+  for (const { id, parent } of study.meshes) {
     const organ = organs.get(id)!;
     if (parent === null) stem = organ;
     else organs.get(parent)!.add(organ);
@@ -99,7 +93,7 @@ function disposeGeometry(pose: Pose) {
 export function createRoseStudyHost({
   seed = 1234,
   bloom = 1,
-}: { seed?: number; bloom?: number } = {}) {
+}: { seed?: number; bloom?: number } = {}): RoseStudyHost {
   if (seed !== 1234) throw new RoseStudySeedError("Use Rose study seed 1234");
   requireBloom(bloom);
   const root = new Group();

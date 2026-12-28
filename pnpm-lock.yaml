@@ -45,6 +45,12 @@ importers:
         specifier: 0.4.1
         version: 0.4.1(three@0.185.0)
     devDependencies:
+      '@lc/species':
+        specifier: workspace:0.0.0-preview.1
+        version: link:packages/species
+      '@lc/three':
+        specifier: workspace:0.0.0-preview.1
+        version: link:packages/three
       '@playwright/test':
         specifier: 1.65.0-alpha-2026-10-08
         version: 1.65.0-alpha-2026-10-08
@@ -93,6 +99,49 @@ importers:
         version: typescript@7.0.2
 
   packages/core:
+    devDependencies:
+      '@typescript/native':
+        specifier: npm:typescript@7.0.2
+        version: typescript@7.0.2
+
+  packages/react:
+    dependencies:
+      '@lc/three':
+        specifier: workspace:0.0.0-preview.1
+        version: link:../three
+      '@react-three/fiber':
+        specifier: 9.7.0
+        version: 9.7.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(three@0.185.0)
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+      three:
+        specifier: 0.185.0
+        version: 0.185.0
+    devDependencies:
+      '@types/react':
+        specifier: 19.2.18
+        version: 19.2.18
+      '@types/three':
+        specifier: 0.185.4
+        version: 0.185.4
+      '@typescript/native':
+        specifier: npm:typescript@7.0.2
+        version: typescript@7.0.2
+
+  packages/species: {}
+
+  packages/three:
+    dependencies:
+      '@lc/species':
+        specifier: workspace:0.0.0-preview.1
+        version: link:../species
+      '@types/three':
+        specifier: 0.185.4
+        version: 0.185.4
+      three:
+        specifier: 0.185.0
+        version: 0.185.0
     devDependencies:
       '@typescript/native':
         specifier: npm:typescript@7.0.2

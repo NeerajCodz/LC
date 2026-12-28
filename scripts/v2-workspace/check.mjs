@@ -2,12 +2,60 @@ import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const paths = new Map([
+const corePackages = [
   ["living-colors", "."],
   ["@lc/core", "packages/core"],
   ["@lc/workspace-consumer-fixture", "examples/workspace-consumer"],
-]);
+];
 const compiler = "npm:typescript@7.0.2";
+const roseVersion = "0.0.0-preview.1";
+const roseWorkspace = `workspace:${roseVersion}`;
+const threeVersion = "0.185.0";
+const threeTypes = "0.185.4";
+const rosePackages = [
+  {
+    name: "@lc/species",
+    directory: "packages/species",
+    types: "./dist/rose/sdk-entry.d.mts",
+    entry: "./dist/rose/sdk-entry.mjs",
+  },
+  {
+    name: "@lc/three",
+    directory: "packages/three",
+    types: "./dist/rose/package-entry.d.mts",
+    entry: "./dist/rose/package-entry.mjs",
+    dependencies: { "@lc/species": roseWorkspace, "@types/three": threeTypes },
+    peerDependencies: { three: threeVersion },
+    devDependencies: { "@typescript/native": compiler },
+  },
+  {
+    name: "@lc/react",
+    directory: "packages/react",
+    types: "./dist/rose/index.d.ts",
+    entry: "./dist/rose/index.js",
+    dependencies: { "@lc/three": roseWorkspace },
+    peerDependencies: {
+      "@react-three/fiber": "9.7.0",
+      react: "19.2.8",
+      three: threeVersion,
+    },
+    devDependencies: {
+      "@types/react": "19.2.18",
+      "@types/three": threeTypes,
+      "@typescript/native": compiler,
+    },
+  },
+];
+const workspacePackages = [
+  ...corePackages,
+  ...rosePackages.map(({ name, directory }) => [name, directory]),
+];
+const runtimeScopes = [
+  "dependencies",
+  "optionalDependencies",
+  "peerDependencies",
+];
+const dependencyScopes = [...runtimeScopes, "devDependencies"];
 
 function required(ok, message) {
   if (!ok) throw new Error(message);
@@ -17,24 +65,37 @@ function one(record, name, value) {
   return record && Object.keys(record).length === 1 && record[name] === value;
 }
 
+function validateIdentity(manifest, name) {
+  required(
+    manifest.name === name && manifest.private === true,
+    `invalid private workspace identity: ${name}`,
+  );
+}
+
 export function validateManifests(root, core, consumer) {
-  for (const [manifest, [name]] of [root, core, consumer].map((x, i) => [
-    x,
-    [...paths][i],
-  ])) {
-    required(
-      manifest.name === name && manifest.private === true,
-      `invalid private workspace identity: ${name}`,
-    );
+  for (const [i, manifest] of [root, core, consumer].entries()) {
+    validateIdentity(manifest, corePackages[i][0]);
   }
-  const scopes = ["dependencies", "optionalDependencies", "peerDependencies"];
-  for (const scope of scopes) {
+  for (const scope of runtimeScopes) {
     required(
       Object.keys(core[scope] ?? {}).length === 0,
       `unexpected core runtime or peer dependency (${scope})`,
     );
+  }
+  for (const scope of dependencyScopes) {
     required(
-      !Object.keys(root[scope] ?? {}).some((name) => name.startsWith("@lc/")),
+      Object.entries(root[scope] ?? {}).every(
+        ([name, version]) =>
+          // Only the root test harness may link these two private packages.
+          (scope === "devDependencies" &&
+            version === roseWorkspace &&
+            (name === "@lc/species" || name === "@lc/three")) ||
+          !(
+            name.startsWith("@lc/") ||
+            version.startsWith("workspace:") ||
+            version.startsWith("npm:@lc/")
+          ),
+      ),
       "V1 application must not depend on the workspace preview",
     );
   }
@@ -68,6 +129,60 @@ export function validateManifests(root, core, consumer) {
   };
 }
 
+export function validateRoseManifests(species, three, react) {
+  const manifests = [species, three, react];
+  for (const [i, spec] of rosePackages.entries()) {
+    const manifest = manifests[i];
+    validateIdentity(manifest, spec.name);
+    required(
+      manifest.version === roseVersion,
+      `unexpected version: ${spec.name}`,
+    );
+
+    const rose = manifest.exports?.["./rose"];
+    required(
+      manifest.type === "module" &&
+        Object.keys(manifest.exports ?? {}).length === 1 &&
+        Object.keys(rose ?? {}).join(",") === "types,import" &&
+        rose.types === spec.types &&
+        rose.import === spec.entry &&
+        !["main", "module", "types", "typings", "browser", "imports"].some(
+          (key) => Object.hasOwn(manifest, key),
+        ),
+      `${spec.name} must retain the exact Rose export and no implicit entrypoint`,
+    );
+
+    for (const scope of dependencyScopes) {
+      const actual = Object.entries(manifest[scope] ?? {});
+      const expected = spec[scope];
+      required(
+        actual.length === (expected ? Object.keys(expected).length : 0) &&
+          actual.every(
+            ([name, version]) =>
+              expected &&
+              Object.hasOwn(expected, name) &&
+              expected[name] === version,
+          ),
+        `unexpected ${spec.name} ${scope}`,
+      );
+    }
+    required(
+      ![
+        "peerDependenciesMeta",
+        "bundledDependencies",
+        "bundleDependencies",
+      ].some((key) => Object.hasOwn(manifest, key)),
+      `unexpected ${spec.name} peer metadata or bundled dependencies`,
+    );
+  }
+}
+
+function readManifest(root, directory) {
+  return JSON.parse(
+    readFileSync(resolve(root, directory, "package.json"), "utf8"),
+  );
+}
+
 if (
   process.argv[1] &&
   pathToFileURL(resolve(process.argv[1])).href === import.meta.url
@@ -75,16 +190,14 @@ if (
   const root = fileURLToPath(new URL("../../", import.meta.url));
   const inventory = JSON.parse(readFileSync(0, "utf8"));
   required(
-    Array.isArray(inventory) && inventory.length === paths.size,
+    Array.isArray(inventory) && inventory.length === workspacePackages.length,
     "unexpected pnpm workspace membership",
   );
-  for (const [name, directory] of paths) {
-    const matches = inventory.filter((entry) => entry.name === name);
+  for (const [name, directory] of workspacePackages) {
+    const entry = inventory.find((candidate) => candidate.name === name);
     required(
-      matches.length === 1 &&
-        matches[0].private === true &&
-        realpathSync(matches[0].path) ===
-          realpathSync(resolve(root, directory)),
+      entry?.private === true &&
+        realpathSync(entry.path) === realpathSync(resolve(root, directory)),
       `invalid pnpm workspace member: ${name}`,
     );
     if (directory !== ".")
@@ -97,8 +210,11 @@ if (
     existsSync(resolve(root, "pnpm-lock.yaml")),
     "missing shared root lockfile",
   );
-  const manifests = [...paths.values()].map((directory) =>
-    JSON.parse(readFileSync(resolve(root, directory, "package.json"), "utf8")),
+  const coreResult = validateManifests(
+    ...corePackages.map(([, directory]) => readManifest(root, directory)),
   );
-  console.log(JSON.stringify(validateManifests(...manifests)));
+  validateRoseManifests(
+    ...rosePackages.map(({ directory }) => readManifest(root, directory)),
+  );
+  console.log(JSON.stringify(coreResult));
 }

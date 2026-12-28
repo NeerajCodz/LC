@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { evaluateRose } from "@lc/species/rose";
+import { createRoseStudyHost } from "@lc/three/rose";
 import {
   Box3,
   Group,
@@ -10,8 +12,6 @@ import {
   type MeshStandardMaterial,
   type Object3D,
 } from "three";
-import { evaluateRose } from "../../packages/species/src/rose/index.mjs";
-import { createRoseStudyHost } from "../../packages/three/src/rose/study-host.mjs";
 
 type Organ = Mesh<BufferGeometry, MeshStandardMaterial>;
 
@@ -66,10 +66,9 @@ function checkKey(root: Group, bloom: 0 | 0.5 | 1, offset: Vector3) {
     assert.deepEqual(geometry.index?.array, source.indices);
     assert.deepEqual(geometry.getAttribute("color")?.array, source.colors);
     assert.equal(organ.material.vertexColors, source.colors !== undefined);
-    const role = source.material as keyof typeof sample.materials;
     assert.deepEqual(
       organ.material.color.toArray(),
-      source.colors ? [1, 1, 1] : sample.materials[role].base,
+      source.colors ? [1, 1, 1] : sample.materials[source.material].base,
     );
     assert.deepEqual(geometry.morphAttributes, {});
     bounds.expandByPoint(point.fromArray(source.bounds.min).add(offset));
@@ -90,6 +89,7 @@ test("the private Three host switches authored scenes and owns only its own reso
     scene.add(branch);
     host.attach(scene);
     peer.attach(scene);
+    assert.ok(host.root instanceof Group);
     assert.equal(host.root.parent, scene);
     assert.notEqual(host.root, peer.root);
     host.attach(branch);

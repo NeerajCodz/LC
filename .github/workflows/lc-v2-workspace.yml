@@ -5,14 +5,25 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/lc-v2-workspace.yml"
+      - ".gitattributes"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - "tsconfig*.json"
       - "packages/core/**"
+      - "packages/species/**"
+      - "packages/three/**"
+      - "packages/react/**"
+      - "packages/cli/**"
+      - "packages/registry/**"
       - "packages/taxonomy/**"
+      - "tests/cli/**"
+      - "tests/registry/**"
+      - "tests/species/rose-three-study-host.test.mts"
       - "examples/workspace-consumer/**"
       - "scripts/v2-boundaries/**"
+      - "scripts/v2-catalog.mjs"
+      - "scripts/v2-doctor.mjs"
       - "scripts/v2-workspace/**"
 
 permissions:
@@ -41,5 +52,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run v2:typecheck
       - run: pnpm run v2:test
+      - run: pnpm run v2:rose:typecheck
+      - run: pnpm run v2:rose:test
+      - run: pnpm run v2:sdk:build
+      - run: node --import tsx --test tests/registry/*.test.ts tests/cli/*.test.mjs
       - run: pnpm run v2:boundaries
       - run: node --test scripts/v2-boundaries/tests/*.test.mts

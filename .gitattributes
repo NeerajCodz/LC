@@ -2,6 +2,9 @@
 docs/FLOWERS.md text eol=lf
 data/taxonomy/*.json text eol=lf
 
+# Preserve byte-identical source-only CLI archives across checkouts.
+packages/cli/**/*.mjs text eol=lf
+
 # Keep the pinned text inputs of the deterministic logo bundles byte-identical.
 assets/logo/README.md text eol=lf
 assets/logo/lc-logo-ivory.svg text eol=lf

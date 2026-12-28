@@ -1,7 +1,43 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { validateManifests } from "./check.mjs";
+
+const members = {
+  "living-colors": ".",
+  "@lc/core": "packages/core",
+  "@lc/taxonomy": "packages/taxonomy",
+  "@lc/workspace-consumer-fixture": "examples/workspace-consumer",
+  "@lc/registry": "packages/registry",
+  "@lc/species": "packages/species",
+  "@lc/three": "packages/three",
+  "@lc/react": "packages/react",
+  "@lc/cli": "packages/cli",
+};
+const workspaceRoot = fileURLToPath(new URL("../../", import.meta.url));
+const checker = fileURLToPath(new URL("./check.mjs", import.meta.url));
+const baseResult = {
+  edges: [
+    ["@lc/workspace-consumer-fixture", "@lc/core"],
+    ["@lc/workspace-consumer-fixture", "@lc/taxonomy"],
+  ],
+  exports: [
+    "@lc/core/preview",
+    "@lc/core/preview/authored-scene",
+    "@lc/taxonomy/preview/catalog",
+  ],
+};
 
 function fixture() {
   return [
@@ -14,18 +50,117 @@ function fixture() {
   );
 }
 
-test("the real manifests allow only the two private consumer workspace edges", () => {
-  assert.deepEqual(validateManifests(...fixture()), {
+test("the original four-argument validator still reports only the fixture edges and Core and Taxonomy exports", () => {
+  assert.deepEqual(validateManifests(...fixture()), baseResult);
+});
+
+function inventory(root) {
+  return Object.entries(members).map(([name, directory]) => ({
+    name,
+    path: join(root, directory),
+    private: true,
+  }));
+}
+
+function runCheck(input, script = checker) {
+  const result = spawnSync(process.execPath, [script], {
+    input: JSON.stringify(input),
+    encoding: "utf8",
+  });
+  if (result.error) throw result.error;
+  return result;
+}
+
+function assertRejected(result, pattern) {
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, pattern);
+}
+
+function tempWorkspace(t) {
+  const root = mkdtempSync(join(tmpdir(), "lc-workspace-check-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const script = join(root, "scripts", "v2-workspace", "check.mjs");
+  mkdirSync(join(root, "scripts", "v2-workspace"), { recursive: true });
+  copyFileSync(checker, script);
+  writeFileSync(join(root, "pnpm-lock.yaml"), "");
+  for (const directory of Object.values(members)) {
+    mkdirSync(join(root, directory), { recursive: true });
+    copyFileSync(
+      join(workspaceRoot, directory, "package.json"),
+      join(root, directory, "package.json"),
+    );
+  }
+  return { root, script };
+}
+
+test("the checker admits all nine exact members by identity and reports only runtime workspace edges and ESM leaves", () => {
+  const accepted = runCheck(inventory(workspaceRoot).reverse());
+  assert.equal(accepted.status, 0, accepted.stderr);
+  assert.deepEqual(JSON.parse(accepted.stdout), {
     edges: [
-      ["@lc/workspace-consumer-fixture", "@lc/core"],
-      ["@lc/workspace-consumer-fixture", "@lc/taxonomy"],
+      ...baseResult.edges,
+      ["@lc/three", "@lc/species"],
+      ["@lc/react", "@lc/three"],
     ],
     exports: [
-      "@lc/core/preview",
-      "@lc/core/preview/authored-scene",
-      "@lc/taxonomy/preview/catalog",
+      ...baseResult.exports,
+      "@lc/registry/preview",
+      "@lc/registry/preview/local-objects",
+      "@lc/species/rose",
+      "@lc/three/rose",
+      "@lc/react/rose",
     ],
   });
+});
+
+test("the checker rejects additions, omissions, duplicate identities and substituted paths", () => {
+  const exact = inventory(workspaceRoot);
+  const cli = exact.find((entry) => entry.name === "@lc/cli");
+  const registry = exact.find((entry) => entry.name === "@lc/registry");
+  const withoutCli = exact.filter((entry) => entry !== cli);
+  assertRejected(
+    runCheck([...exact, { ...cli, name: "@lc/other" }]),
+    /unexpected pnpm workspace membership/,
+  );
+  assertRejected(runCheck(withoutCli), /unexpected pnpm workspace membership/);
+  assertRejected(
+    runCheck([...withoutCli, { ...cli, name: "@lc/other" }]),
+    /invalid pnpm workspace member: @lc\/cli/,
+  );
+  assertRejected(
+    runCheck([...withoutCli, registry]),
+    /invalid pnpm workspace member: @lc\/registry/,
+  );
+  assertRejected(
+    runCheck([...withoutCli, { ...cli, path: registry.path }]),
+    /invalid pnpm workspace member: @lc\/cli/,
+  );
+  assertRejected(
+    runCheck([...withoutCli, { ...cli, private: false }]),
+    /invalid pnpm workspace member: @lc\/cli/,
+  );
+});
+
+test("the checker requires the shared lockfile and rejects a package-local lockfile", (t) => {
+  const { root, script } = tempWorkspace(t);
+  const localLock = join(root, members["@lc/registry"], "pnpm-lock.yaml");
+  writeFileSync(localLock, "");
+  assertRejected(runCheck(inventory(root), script), /package-local lockfile/);
+  rmSync(localLock);
+  rmSync(join(root, "pnpm-lock.yaml"));
+  assertRejected(
+    runCheck(inventory(root), script),
+    /missing shared root lockfile/,
+  );
+});
+
+test("the root may use the two exact Rose dev links", () => {
+  const manifests = fixture();
+  Object.assign(manifests[0].devDependencies, {
+    "@lc/species": "workspace:0.0.0-preview.1",
+    "@lc/three": "workspace:0.0.0-preview.1",
+  });
+  assert.deepEqual(validateManifests(...manifests), baseResult);
 });
 
 for (const [name, mutate, pattern] of [
@@ -169,10 +304,358 @@ for (const [name, mutate, pattern] of [
     },
     /no implicit entrypoint or publish configuration/,
   ],
+  [
+    "application workspace alias",
+    ([root]) => {
+      root.devDependencies.rose = "workspace:@lc/species@*";
+    },
+    /application must not depend/,
+  ],
+  [
+    "application registry alias",
+    ([root]) => {
+      root.dependencies.rose = "npm:@lc/species@0.0.0-preview.1";
+    },
+    /application must not depend/,
+  ],
+  [
+    "an application dev link to the React package",
+    ([root]) => {
+      root.devDependencies["@lc/react"] = "workspace:0.0.0-preview.1";
+    },
+    /application must not depend/,
+  ],
+  [
+    "a consumer fixture edge to another SDK member",
+    ([, , , consumer]) => {
+      consumer.dependencies["@lc/registry"] = "workspace:*";
+    },
+    /consumer runtime edge/,
+  ],
+  ...["./preview", "./preview/authored-scene"].map((subpath) => [
+    `runtime-first conditions for Core ${subpath}`,
+    ([, core]) => putRuntimeFirst(core, subpath),
+    /exact preview exports/,
+  ]),
+  [
+    "runtime-first conditions for Taxonomy",
+    ([, , taxonomy]) => putRuntimeFirst(taxonomy, "./preview/catalog"),
+    /exact metadata preview export/,
+  ],
+  ...["@lc/species", "@lc/three"].flatMap((name) => [
+    [
+      `an application dev version range for ${name}`,
+      ([root]) => {
+        root.devDependencies[name] = "workspace:^0.0.0-preview.1";
+      },
+      /application must not depend/,
+    ],
+    ...["dependencies", "optionalDependencies", "peerDependencies"].map(
+      (scope) => [
+        `the exact ${name} dev link in the application's ${scope}`,
+        ([root]) => {
+          root[scope] = { ...root[scope], [name]: "workspace:0.0.0-preview.1" };
+        },
+        /application must not depend/,
+      ],
+    ),
+  ]),
 ]) {
   test(`rejects ${name}`, () => {
     const manifests = fixture();
     mutate(manifests);
     assert.throws(() => validateManifests(...manifests), pattern);
+  });
+}
+
+function putRuntimeFirst(manifest, subpath) {
+  const { types, import: runtime } = manifest.exports[subpath];
+  manifest.exports[subpath] = { import: runtime, types };
+}
+
+for (const [name, member, mutate, pattern] of [
+  [
+    "a broad Core archive allowlist",
+    "@lc/core",
+    (manifest) => {
+      manifest.files = ["dist"];
+    },
+    /core must retain its exact packed dist allowlist/,
+  ],
+  [
+    "a public Species manifest",
+    "@lc/species",
+    (manifest) => {
+      manifest.private = false;
+    },
+    /invalid private workspace identity: @lc\/species/,
+  ],
+  [
+    "a registry manifest masquerading as React",
+    "@lc/registry",
+    (manifest) => {
+      manifest.name = "@lc/react";
+    },
+    /invalid private workspace identity: @lc\/registry/,
+  ],
+  [
+    "registry version drift",
+    "@lc/registry",
+    (manifest) => {
+      manifest.version = "0.0.0-preview.2";
+    },
+    /unexpected registry preview version/,
+  ],
+  ...[
+    ["dependencies", "@lc/taxonomy", "workspace:*"],
+    ["optionalDependencies", "three", "0.185.0"],
+    ["peerDependencies", "react", "19.2.8"],
+  ].map(([scope, name, version]) => [
+    `a registry ${scope} edge`,
+    "@lc/registry",
+    (manifest) => {
+      manifest[scope] = { [name]: version };
+    },
+    /registry runtime or peer dependency/,
+  ]),
+  [
+    "registry bundled dependencies",
+    "@lc/registry",
+    (manifest) => {
+      manifest.bundleDependencies = true;
+    },
+    /registry must not declare bundled dependencies/,
+  ],
+  [
+    "a registry Node type range",
+    "@lc/registry",
+    (manifest) => {
+      manifest.devDependencies["@types/node"] = "^26.5.0";
+    },
+    /pinned local compiler and Node types/,
+  ],
+  [
+    "an extra registry tooling edge",
+    "@lc/registry",
+    (manifest) => {
+      manifest.devDependencies["@lc/core"] = "workspace:*";
+    },
+    /pinned local compiler and Node types/,
+  ],
+  [
+    "a missing registry local-object leaf",
+    "@lc/registry",
+    (manifest) => {
+      delete manifest.exports["./preview/local-objects"];
+    },
+    /registry must retain its exact preview exports/,
+  ],
+  [
+    "the registry local-object store substituted for the pure leaf",
+    "@lc/registry",
+    (manifest) => {
+      manifest.exports["./preview"] =
+        manifest.exports["./preview/local-objects"];
+    },
+    /registry must retain its exact preview exports/,
+  ],
+  [
+    "a misextended registry leaf",
+    "@lc/registry",
+    (manifest) => {
+      manifest.exports["./preview/local-objects"].import =
+        "./dist/local-objects.mjs";
+    },
+    /registry must retain its exact preview exports/,
+  ],
+  ...["./preview", "./preview/local-objects"].map((subpath) => [
+    `runtime-first conditions for registry ${subpath}`,
+    "@lc/registry",
+    (manifest) => putRuntimeFirst(manifest, subpath),
+    /registry must retain its exact preview exports/,
+  ]),
+  [
+    "an implicit registry entrypoint",
+    "@lc/registry",
+    (manifest) => {
+      manifest.main = "./dist/preview.js";
+    },
+    /registry must retain its exact preview exports/,
+  ],
+  [
+    "a registry wildcard export",
+    "@lc/registry",
+    (manifest) => {
+      manifest.exports["./preview/*"] = "./dist/*.js";
+    },
+    /registry must retain its exact preview exports/,
+  ],
+  [
+    "a Species runtime external",
+    "@lc/species",
+    (manifest) => {
+      manifest.dependencies = { three: "0.185.0" };
+    },
+    /unexpected @lc\/species dependencies/,
+  ],
+  [
+    "a wildcard Three-to-Species workspace link",
+    "@lc/three",
+    (manifest) => {
+      manifest.dependencies["@lc/species"] = "workspace:*";
+    },
+    /unexpected @lc\/three dependencies/,
+  ],
+  [
+    "a Three peer range",
+    "@lc/three",
+    (manifest) => {
+      manifest.peerDependencies.three = "^0.185.0";
+    },
+    /unexpected @lc\/three peerDependencies/,
+  ],
+  [
+    "an optional Three peer",
+    "@lc/three",
+    (manifest) => {
+      manifest.peerDependenciesMeta = { three: { optional: true } };
+    },
+    /unexpected @lc\/three peer metadata/,
+  ],
+  [
+    "a React registry fallback",
+    "@lc/react",
+    (manifest) => {
+      manifest.dependencies["@lc/three"] = "0.0.0-preview.1";
+    },
+    /unexpected @lc\/react dependencies/,
+  ],
+  [
+    "a React edge to the app",
+    "@lc/react",
+    (manifest) => {
+      manifest.optionalDependencies = { "living-colors": "workspace:*" };
+    },
+    /unexpected @lc\/react optionalDependencies/,
+  ],
+  ...[
+    ["@react-three/fiber", "^9.7.0"],
+    ["react", ">=19.2.8"],
+    ["three", "^0.185.0"],
+  ].map(([name, version]) => [
+    `a React range for the ${name} peer`,
+    "@lc/react",
+    (manifest) => {
+      manifest.peerDependencies[name] = version;
+    },
+    /unexpected @lc\/react peerDependencies/,
+  ]),
+  [
+    "an implicit Three entrypoint",
+    "@lc/three",
+    (manifest) => {
+      manifest.main = "./dist/rose/package-entry.mjs";
+    },
+    /exact Rose export/,
+  ],
+  [
+    "an additional Rose root export",
+    "@lc/react",
+    (manifest) => {
+      manifest.exports["."] = manifest.exports["./rose"];
+    },
+    /exact Rose export/,
+  ],
+  ...["@lc/species", "@lc/three", "@lc/react"].flatMap((member) => [
+    [
+      `runtime-first conditions for ${member}`,
+      member,
+      (manifest) => putRuntimeFirst(manifest, "./rose"),
+      /exact Rose export/,
+    ],
+    ...[
+      ["types", /\.d\.(m?)ts$/, ".d.ts", ".d.mts"],
+      ["import", /\.(m?)js$/, ".js", ".mjs"],
+    ].map(([condition, extension, js, mjs]) => [
+      `a swapped ${condition} extension for ${member}`,
+      member,
+      (manifest) => {
+        const rose = manifest.exports["./rose"];
+        rose[condition] = rose[condition].replace(extension, (_, esm) =>
+          esm ? js : mjs,
+        );
+      },
+      /exact Rose export/,
+    ]),
+  ]),
+  [
+    "a substituted CLI executable",
+    "@lc/cli",
+    (manifest) => {
+      manifest.bin.lc = "./bin/catalog.mjs";
+    },
+    /only the lc executable/,
+  ],
+  [
+    "an extra CLI executable",
+    "@lc/cli",
+    (manifest) => {
+      manifest.bin["lc-catalog"] = "./bin/lc.mjs";
+    },
+    /only the lc executable/,
+  ],
+  [
+    "an implicit CLI export",
+    "@lc/cli",
+    (manifest) => {
+      delete manifest.exports;
+    },
+    /explicitly closed JavaScript exports/,
+  ],
+  [
+    "an open CLI export",
+    "@lc/cli",
+    (manifest) => {
+      manifest.exports["."] = "./src/commands/run.mjs";
+    },
+    /explicitly closed JavaScript exports/,
+  ],
+  [
+    "a widened CLI engine range",
+    "@lc/cli",
+    (manifest) => {
+      manifest.engines.node = ">=24";
+    },
+    /Node 24 engine range/,
+  ],
+  [
+    "a widened CLI packed-source allowlist",
+    "@lc/cli",
+    (manifest) => {
+      manifest.files[1] = "src/catalog";
+    },
+    /exact packed source allowlist/,
+  ],
+  ...[
+    "dependencies",
+    "optionalDependencies",
+    "peerDependencies",
+    "devDependencies",
+  ].map((scope) => [
+    `CLI ${scope}`,
+    "@lc/cli",
+    (manifest) => {
+      manifest[scope] = { react: "19.2.8" };
+    },
+    /CLI must not declare dependencies/,
+  ]),
+]) {
+  test(`rejects ${name}`, (t) => {
+    const { root, script } = tempWorkspace(t);
+    const file = join(root, members[member], "package.json");
+    const manifest = JSON.parse(readFileSync(file, "utf8"));
+    mutate(manifest);
+    writeFileSync(file, JSON.stringify(manifest));
+    assertRejected(runCheck(inventory(root), script), pattern);
   });
 }

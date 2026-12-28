@@ -1,0 +1,37 @@
+{
+  "name": "@lc/registry",
+  "version": "0.0.0-preview.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./preview": {
+      "types": "./dist/preview.d.ts",
+      "import": "./dist/preview.js"
+    },
+    "./preview/local-objects": {
+      "types": "./dist/local-objects.d.ts",
+      "import": "./dist/local-objects.js"
+    }
+  },
+  "files": [
+    "dist/cache-reachability-plan.d.ts",
+    "dist/cache-reachability-plan.js",
+    "dist/local-object-store.d.ts",
+    "dist/local-object-store.js",
+    "dist/local-objects.d.ts",
+    "dist/local-objects.js",
+    "dist/manifest-schema.d.ts",
+    "dist/manifest-schema.js",
+    "dist/preview.d.ts",
+    "dist/preview.js",
+    "dist/resolve-published.d.ts",
+    "dist/resolve-published.js"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "26.5.0",
+    "@typescript/native": "npm:typescript@7.0.2"
+  }
+}

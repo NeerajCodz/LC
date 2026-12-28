@@ -3,6 +3,16 @@
   "version": "0.0.0-preview.1",
   "private": true,
   "type": "module",
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/authored-scene/index.js",
+    "dist/authored-scene/index.d.ts",
+    "dist/bundled-synthetic.js",
+    "dist/bundled-synthetic.d.ts",
+    "dist/evaluated-migration.js",
+    "dist/evaluated-migration.d.ts"
+  ],
   "exports": {
     "./preview": {
       "types": "./dist/index.d.ts",

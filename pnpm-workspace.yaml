@@ -1,5 +1,10 @@
 packages:
   - packages/core
+  - packages/species
+  - packages/three
+  - packages/react
+  - packages/cli
+  - packages/registry
   - packages/taxonomy
   - examples/workspace-consumer
 

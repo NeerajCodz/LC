@@ -21,6 +21,10 @@
     "check:shaders": "vgpu check lib/gpu/shaders/petal-tissue.wgsl --require-validation && vgpu check lib/gpu/shaders/studio-lighting.wgsl --require-validation",
     "v2:build": "corepack pnpm@10.28.2 -r --filter @lc/workspace-consumer-fixture... --workspace-concurrency=1 run build",
     "v2:typecheck": "corepack pnpm@10.28.2 run v2:build && corepack pnpm@10.28.2 -r --filter @lc/workspace-consumer-fixture... run typecheck",
+    "v2:sdk:build": "corepack pnpm@10.28.2 -r --filter @lc/core --filter @lc/species --filter @lc/three --filter @lc/react --filter @lc/cli --filter @lc/registry --workspace-concurrency=1 run build",
+    "v2:rose:build": "corepack pnpm@10.28.2 -r --filter @lc/react... --workspace-concurrency=1 run build",
+    "v2:rose:typecheck": "corepack pnpm@10.28.2 -r --filter \"@lc/react^...\" --workspace-concurrency=1 run build && corepack pnpm@10.28.2 --filter @lc/react exec tsc -p tsconfig.rose.json --noEmit && tsc --ignoreConfig --target ES2022 --module NodeNext --types node --strict --skipLibCheck --noEmit tests/species/rose-three-study-host.test.mts",
+    "v2:rose:test": "corepack pnpm@10.28.2 run v2:rose:build && node --test tests/species/rose-three-study-host.test.mts",
     "v2:test": "corepack pnpm@10.28.2 run v2:build && corepack pnpm@10.28.2 -r --filter @lc/workspace-consumer-fixture... test",
     "v2:consumer": "corepack pnpm@10.28.2 run v2:build && corepack pnpm@10.28.2 --filter @lc/workspace-consumer-fixture test",
     "v2:boundaries": "corepack pnpm@10.28.2 run v2:build && (corepack pnpm@10.28.2 -r list --depth -1 --json | node scripts/v2-workspace/check.mjs) && node --test scripts/v2-workspace/check.test.mjs && node scripts/v2-boundaries/cli.mts . scripts/v2-workspace/boundary-manifest.json --resolve-only && node scripts/v2-boundaries/cli.mts . scripts/v2-workspace/boundary-manifest.json && node scripts/v2-boundaries/taxonomy-metadata.mts"
@@ -40,6 +44,8 @@
     "vgpu": "0.4.1"
   },
   "devDependencies": {
+    "@lc/species": "workspace:0.0.0-preview.1",
+    "@lc/three": "workspace:0.0.0-preview.1",
     "@playwright/test": "1.65.0-alpha-2026-10-08",
     "@types/node": "26.5.0",
     "@types/react": "19.2.18",

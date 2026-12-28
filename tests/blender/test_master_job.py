@@ -29,6 +29,7 @@ class MasterJobTest(unittest.TestCase):
         self.descriptor.write_bytes((FIXTURES / self.descriptor.name).read_bytes())
         self.payload.write_bytes((FIXTURES / self.payload.name).read_bytes())
         self.output = work / "candidate.blend"
+        self.cache_root = work / "private-cache"
         self.blender = work / ("blender.exe" if os.name == "nt" else "blender")
         self.blender_bytes = b"process boundary is patched"
         self.blender.write_bytes(self.blender_bytes)
@@ -154,7 +155,9 @@ class MasterJobTest(unittest.TestCase):
         self.assertEqual(receipt["core"]["vertexCount"], 9)
         self.assertEqual(receipt["core"]["indexCount"], 15)
 
-    def fake_blender(self, build=None, verify=None, version="Blender 4.5.18 LTS\n\tbuild hash: 4b433dc91dcc\n"):
+    def fake_blender(
+        self, build=None, verify=None, version="Blender 4.5.18 LTS\n\tbuild hash: 4b433dc91dcc\n", *, phases=None,
+    ):
         def launch(command, **kwargs):
             cwd = kwargs["cwd"]
             self.assertFalse(kwargs["shell"])
@@ -163,6 +166,8 @@ class MasterJobTest(unittest.TestCase):
             self.assertEqual(cwd.parent, self.output.parent)
             self.assertNotEqual(cwd, self.root)
             if command[1:] == ["--version"]:
+                if phases is not None:
+                    phases.append("version")
                 kwargs["stdout"].write(version.encode("ascii"))
                 return subprocess.CompletedProcess(command, 0)
             script = cwd / "adapter" / "pipelines" / "blender" / "scripts" / "build_master.py"
@@ -174,8 +179,11 @@ class MasterJobTest(unittest.TestCase):
             self.assertEqual(command[8], "--")
             self.assertEqual((cwd / "descriptor.json").read_bytes(), self.descriptor.read_bytes())
             self.assertEqual((cwd / "payload.bin").read_bytes(), self.payload.read_bytes())
-            callback = {"build": build, "verify": verify}[command[9]]
-            self.assertIsNotNone(callback, f"Unexpected worker phase {command[9]}")
+            phase = command[9]
+            if phases is not None:
+                phases.append(phase)
+            callback = {"build": build, "verify": verify}[phase]
+            self.assertIsNotNone(callback, f"Unexpected worker phase {phase}")
             return subprocess.CompletedProcess(command, callback(cwd))
 
         return launch
@@ -258,6 +266,8 @@ class MasterJobTest(unittest.TestCase):
         encoded_root = json.dumps(str(self.root.parent), ensure_ascii=False)[1:-1]
         self.assertNotIn(encoded_root, json.dumps(receipt, ensure_ascii=False))
         self.assertNotIn("approval", receipt["scope"])
+        self.assertEqual(receipt["scope"]["cache"], "unavailable")
+        self.assertNotIn("cache", receipt)
 
         self.output = self.output.with_name("same-input-new-output.blend")
         other, _, _ = self.assert_complete_identity(self.invoke(self.fake_blender(build, verify)))
@@ -279,6 +289,105 @@ class MasterJobTest(unittest.TestCase):
         self.assertEqual(provenance["corrections"], self.build_record()["corrections"])
         self.assertEqual(provenance["artifacts"], self.build_record()["artifacts"])
         self.assertNotIn("private-notes", json.dumps(receipt))
+
+    def test_opt_in_cache_hit_reopens_exact_bytes_without_building(self):
+        flags = {"cache-root": self.cache_root}
+        miss_phases = []
+        key, record, miss = self.assert_complete_identity(
+            self.invoke(self.fake_blender(self.stub_build, self.stub_verify, phases=miss_phases), **flags),
+        )
+        self.assertEqual(miss_phases, ["version", "build", "verify"])
+        master = self.output.read_bytes()
+        artifact = {"bytes": len(master), "sha256": sha256(master).hexdigest()}
+        self.assertEqual(miss["scope"]["cache"], "private-exact")
+        self.assertEqual(miss["cache"], {"result": "miss", "key": key, "artifact": artifact})
+        self.assertEqual(miss["artifact"], {"file": self.output.name, **artifact})
+
+        def verify_restored(cwd):
+            self.assertEqual((cwd / "master.blend").read_bytes(), master)
+            return self.stub_verify(cwd)
+
+        self.output = self.output.with_name("restored.blend")
+        hit_phases = []
+        hit_key, hit_record, hit = self.assert_complete_identity(
+            self.invoke(self.fake_blender(verify=verify_restored, phases=hit_phases), **flags),
+        )
+        self.assertEqual(hit_phases, ["version", "verify"])
+        self.assertEqual((hit_key, hit_record), (key, record))
+        self.assertEqual(hit["scope"]["cache"], "private-exact")
+        self.assertEqual(hit["cache"], {"result": "hit", "key": key, "artifact": artifact})
+        self.assertEqual(hit["artifact"], {"file": self.output.name, **artifact})
+        self.assertEqual(self.output.read_bytes(), master)
+
+    def test_cache_misses_for_changed_pinned_build_record_bytes(self):
+        data, flags = self.write_build_record(self.build_record())
+        flags["cache-root"] = self.cache_root
+        key, _, _ = self.assert_complete_identity(
+            self.invoke(self.fake_blender(self.stub_build, self.stub_verify), **flags),
+        )
+
+        changed = self.build_record()
+        changed["corrections"][0]["sha256"] = sha256(b"updated correction").hexdigest()
+        for label, record_bytes in (
+            ("format", data + b"\n"),
+            ("correction", json.dumps(changed).encode("utf-8")),
+        ):
+            with self.subTest(change=label):
+                (self.root / "private-notes" / "build.json").write_bytes(record_bytes)
+                flags["build-record-sha256"] = sha256(record_bytes).hexdigest()
+                self.output = self.output.with_name(f"{label}.blend")
+                phases = []
+                changed_key, _, receipt = self.assert_complete_identity(
+                    self.invoke(self.fake_blender(self.stub_build, self.stub_verify, phases=phases), **flags),
+                )
+                self.assertNotEqual(changed_key, key)
+                self.assertEqual(receipt["cache"]["result"], "miss")
+                self.assertEqual(receipt["cache"]["key"], changed_key)
+                self.assertEqual(phases, ["version", "build", "verify"])
+
+    def test_corrupt_cache_entry_fails_closed_without_building(self):
+        flags = {"cache-root": self.cache_root}
+        key, _, _ = self.assert_complete_identity(
+            self.invoke(self.fake_blender(self.stub_build, self.stub_verify), **flags),
+        )
+        entry, = self.cache_root.glob(f"*/{key}.entry")
+        contents = entry.read_bytes()
+        entry.write_bytes(contents[:-1] + bytes([contents[-1] ^ 1]))
+
+        self.output = self.output.with_name("corrupt-cache.blend")
+        phases = []
+        self.assert_failure(
+            self.invoke(self.fake_blender(phases=phases), **flags), "cache-restore", "cache", "cache-root",
+        )
+        self.assertEqual(phases, ["version"])
+        self.assertFalse(self.output.exists())
+
+    def test_cache_root_under_approved_input_root_is_refused_before_launch(self):
+        cache_root = self.root / "private-cache"
+        self.assert_failure(self.invoke(**{"cache-root": cache_root}), "cache-restore", "cache", "cache-root")
+        self.assertFalse(cache_root.exists())
+        self.assertFalse(self.output.exists())
+
+    def test_cache_hit_does_not_replace_an_existing_output(self):
+        flags = {"cache-root": self.cache_root}
+        self.assert_complete_identity(self.invoke(self.fake_blender(self.stub_build, self.stub_verify), **flags))
+        self.output = self.output.with_name("owned.blend")
+        sentinel = b"previous master"
+        self.output.write_bytes(sentinel)
+        self.assert_failure(self.invoke(**flags), "output", "output-exists", "output")
+        self.assertEqual(self.output.read_bytes(), sentinel)
+
+        self.output.unlink()
+
+        def concurrent_output(cwd):
+            self.output.write_bytes(sentinel)
+            return self.stub_verify(cwd)
+
+        self.assert_failure(
+            self.invoke(self.fake_blender(verify=concurrent_output), **flags),
+            "promote", "output-exists", "output",
+        )
+        self.assertEqual(self.output.read_bytes(), sentinel)
 
     def test_build_record_refusals_do_not_start_blender_or_stage_files(self):
         _, flags = self.write_build_record(self.build_record())

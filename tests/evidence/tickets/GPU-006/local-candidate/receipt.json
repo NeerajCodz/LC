@@ -102,6 +102,24 @@
       "use_guiding": false
     },
     "outputs": {
+      "linear_combined": {
+        "channels": "RGBA",
+        "float_bits": 32,
+        "compression": "ZIP",
+        "color_space": "scene-linear Rec.709",
+        "display_transform_applied": false
+      },
+      "display_preview": {
+        "channels": "RGBA",
+        "bits_per_channel": 8,
+        "compression": 15,
+        "view_transform": "AgX",
+        "display_device": "sRGB",
+        "look": "None",
+        "exposure": 0,
+        "gamma": 1,
+        "use_curve_mapping": false
+      }
     }
   },
   "linear_measurement": {
@@ -133,6 +151,12 @@
         "float32_bits_different": 12703,
         "mean_absolute_error": 6.360017851190526e-8,
         "rmse": 7.936175691628557e-7,
+        "absolute_error_percentiles": {
+          "p50": 0,
+          "p95": 4.172325134277344e-7,
+          "p99": 1.0728836059570312e-6,
+          "p99.9": 2.0265579223632812e-6
+        },
         "top_one_percent_mean_absolute_error": 2.030256282852357e-6,
         "max_absolute_error": 0.00012117624282836914
       }
@@ -153,6 +177,12 @@
         "float32_bits_different": 12620,
         "mean_absolute_error": 4.897963573270834e-8,
         "rmse": 1.7558542450834208e-7,
+        "absolute_error_percentiles": {
+          "p50": 0,
+          "p95": 4.172325134277344e-7,
+          "p99": 8.344650268554688e-7,
+          "p99.9": 1.3709068298339844e-6
+        },
         "top_one_percent_mean_absolute_error": 1.0881797376885473e-6,
         "max_absolute_error": 7.152557373046875e-6
       }
@@ -173,6 +203,12 @@
         "float32_bits_different": 13154,
         "mean_absolute_error": 4.734483584876598e-8,
         "rmse": 1.5857525596241488e-7,
+        "absolute_error_percentiles": {
+          "p50": 0,
+          "p95": 3.5762786865234375e-7,
+          "p99": 7.152557373046875e-7,
+          "p99.9": 1.1324882507324219e-6
+        },
         "top_one_percent_mean_absolute_error": 9.274985416825995e-7,
         "max_absolute_error": 3.993511199951172e-6
       }
@@ -185,6 +221,12 @@
         "to_samples": 24,
         "mean_absolute_error": 0.011388631658822609,
         "rmse": 0.038306329422935256,
+        "absolute_error_percentiles": {
+          "p50": 0,
+          "p95": 0.0894889235496521,
+          "p99": 0.1833978295326233,
+          "p99.9": 0.2937474846839905
+        },
         "top_one_percent_mean_absolute_error": 0.23313134561281607,
         "max_absolute_error": 0.46089810132980347
       },
@@ -193,6 +235,12 @@
         "to_samples": 64,
         "mean_absolute_error": 0.01061309376517009,
         "rmse": 0.03564036126275495,
+        "absolute_error_percentiles": {
+          "p50": 5.960464477539063e-8,
+          "p95": 0.08589237928390503,
+          "p99": 0.17029345035552979,
+          "p99.9": 0.2659633159637451
+        },
         "top_one_percent_mean_absolute_error": 0.21545806588178656,
         "max_absolute_error": 0.4394662380218506
       },
@@ -201,6 +249,12 @@
         "to_samples": 64,
         "mean_absolute_error": 0.005390622251272564,
         "rmse": 0.018135567038889033,
+        "absolute_error_percentiles": {
+          "p50": 5.960464477539063e-8,
+          "p95": 0.04209059476852417,
+          "p99": 0.0881536602973938,
+          "p99.9": 0.13908052444458008
+        },
         "top_one_percent_mean_absolute_error": 0.11142213077071202,
         "max_absolute_error": 0.2787758409976959
       }
@@ -211,6 +265,12 @@
         "to_samples": 24,
         "mean_absolute_error": 0.011388645919430052,
         "rmse": 0.038306371965112024,
+        "absolute_error_percentiles": {
+          "p50": 0,
+          "p95": 0.08948832750320435,
+          "p99": 0.18339771032333374,
+          "p99.9": 0.2937470078468323
+        },
         "top_one_percent_mean_absolute_error": 0.233131496558886,
         "max_absolute_error": 0.4608989953994751
       },
@@ -219,6 +279,12 @@
         "to_samples": 64,
         "mean_absolute_error": 0.010613104911982068,
         "rmse": 0.03564039351896445,
+        "absolute_error_percentiles": {
+          "p50": 5.960464477539063e-8,
+          "p95": 0.08589285612106323,
+          "p99": 0.17029350996017456,
+          "p99.9": 0.2659631371498108
+        },
         "top_one_percent_mean_absolute_error": 0.21545821455228759,
         "max_absolute_error": 0.43946564197540283
       },
@@ -227,6 +293,12 @@
         "to_samples": 64,
         "mean_absolute_error": 0.005390625929808097,
         "rmse": 0.01813557930551002,
+        "absolute_error_percentiles": {
+          "p50": 5.960464477539063e-8,
+          "p95": 0.04209017753601074,
+          "p99": 0.08815425634384155,
+          "p99.9": 0.13908040523529053
+        },
         "top_one_percent_mean_absolute_error": 0.1114222202719335,
         "max_absolute_error": 0.2787758409976959
       }

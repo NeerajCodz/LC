@@ -1,14 +1,24 @@
 """Helper validation controls, not synthetic substitutes for live captures."""
 import copy
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
 import unittest
-from probe import BASELINE, parse_html, check_row, check_matrix, checked_local_path
+from unittest import mock
+
+from probe import check_matrix, check_row, checked_local_path, parse_html, stop_server_group, verify
+
+RECEIPT = Path(__file__).with_name('receipt.json')
 
 FLOWERS=[{'type':'rose','name':'Rose'},{'type':'borage','name':'Borage'}]
 def hop(path,status=200,**kw):
     return dict(path=path,status=status,location=None,content_type='text/html',titles=['Project LC — Living Colors'],refresh=[],digests=[],noindex=False,**kw)
-def rows():
+def rows(flowers=FLOWERS):
     result=[]
-    for f in FLOWERS:
+    for f in flowers:
         c=f'/flower/{f["type"]}/'; n=c[:-1]; title=[f'{f["name"]} — Project LC']; last=hop(c); last['titles']=title
         direct=hop(n,308); direct['location']=c; direct['titles']=[]
         legacy=hop(f'/?flower={f["type"]}'); legacy['refresh']=[n]; legacy['digests']=[f'NEXT_REDIRECT;replace;{n};308;']
@@ -19,6 +29,24 @@ class ProbeTests(unittest.TestCase):
     def test_extracts_only_semantic_html_markers(self):
         x=parse_html('<title>A &amp; B</title><template data-dgst="NEXT_HTTP_ERROR_FALLBACK;404"></template><meta name="robots" content="noindex"><meta id="__next-page-redirect" http-equiv="refresh" content="0;url=/flower/rose">')
         self.assertEqual(x,dict(titles=['A & B'],refresh=['/flower/rose'],digests=['NEXT_HTTP_ERROR_FALLBACK;404'],noindex=True))
+    def test_refuses_ordinary_meta_refresh(self):
+        body = ('<title>Project LC — Living Colors</title>'
+                '<template data-dgst="BAILOUT_TO_CLIENT_SIDE_RENDERING"></template>')
+        shell = hop('/?flower=__unknown__')
+        shell.update(parse_html(body))
+        check_row(dict(kind='control', slug=None, hops=[shell]), FLOWERS)
+        with self.assertRaises(ValueError):
+            parse_html(body + '<meta http-equiv="ReFrEsH" content="0;url=/flower/rose">')
+
+    def test_whitespace_does_not_hide_robots_noindex(self):
+        canonical = rows()[0]
+        canonical['hops'][0].update(parse_html(
+            '<title>Rose — Project LC</title><meta name="robots" content="nofollow, \tNoInDeX \t">'
+        ))
+        self.assertTrue(canonical['hops'][0]['noindex'])
+        with self.assertRaises(ValueError):
+            check_row(canonical, FLOWERS)
+
     def test_never_follows_an_external_or_ambiguous_target(self):
         for path in ['https://example.com/', '//example.com/', '/\\example.com/', '/flower/rose/#fragment', '/x\nHeader:value']:
             with self.assertRaises(ValueError):checked_local_path(path)
@@ -67,5 +95,65 @@ class ProbeTests(unittest.TestCase):
             x['hops'][0]['digests']=['BAILOUT_TO_CLIENT_SIDE_RENDERING']
             check_row(x,FLOWERS);x['hops'][0]['refresh']=['/flower/rose']
             with self.assertRaises(ValueError):check_row(x,FLOWERS)
+
+    def test_verify_rejects_an_internally_consistent_invalid_slug(self):
+        receipt = json.loads(RECEIPT.read_text(encoding='utf-8'))
+        verify(receipt)
+        flower = receipt['catalog'][0]
+        original_slug = flower['type']
+        flower['type'] = 'bad/slug'
+        replacement = {row['kind']: row for row in rows([flower])}
+        receipt['rows'] = [
+            replacement[row['kind']] if row['slug'] == original_slug else row
+            for row in receipt['rows']
+        ]
+        with self.assertRaises(ValueError):
+            verify(receipt)
+
+    @unittest.skipUnless(sys.version_info >= (3, 10), 'requires EncodingWarning')
+    def test_cli_verifies_utf8_receipt_without_a_utf8_default(self):
+        env = dict(os.environ, LC_ALL='C', PYTHONCOERCECLOCALE='0')
+        # The C locale disables implicit UTF-8 on POSIX. EncodingWarning catches
+        # implicit defaults even on hosts whose system encoding is always UTF-8.
+        result = subprocess.run(
+            [sys.executable, '-B', '-S', '-X', 'utf8=0', '-X', 'warn_default_encoding',
+             '-W', 'error::EncodingWarning', str(RECEIPT.with_name('probe.py')),
+             '--verify', str(RECEIPT)],
+            env=env, capture_output=True, timeout=5,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr.decode('utf-8', errors='replace'))
+
+    def test_stop_waits_for_owned_group_with_or_without_a_live_leader(self):
+        for leader_exited in (False, True):
+            with self.subTest(leader_exited=leader_exited):
+                proc = mock.Mock(pid=12345)
+                terminating = False
+                checks_before_release = 1
+                released = False
+
+                def killpg(pgid, sig):
+                    nonlocal terminating, checks_before_release, released
+                    self.assertEqual(pgid, proc.pid)
+                    if released:
+                        raise ProcessLookupError
+                    if sig == signal.SIGTERM:
+                        terminating = True
+                        return
+                    self.assertEqual(sig, 0)
+                    if terminating:
+                        if checks_before_release:
+                            checks_before_release -= 1
+                        else:
+                            released = True
+                            raise ProcessLookupError
+
+                proc.poll.side_effect = lambda: 0 if leader_exited or terminating else None
+                # Model a pipe-holding member that outlives the launcher and
+                # releases the pipe after TERM, independent of the host reaper.
+                posix_sigkill = getattr(signal, 'SIGKILL', 9)
+                with mock.patch.object(signal, 'SIGKILL', posix_sigkill, create=True):
+                    with mock.patch('probe.os.killpg', side_effect=killpg, create=True):
+                        stop_server_group(proc)
+                self.assertTrue(released, 'returned while the group still held its pipe')
 
 if __name__=='__main__':unittest.main()

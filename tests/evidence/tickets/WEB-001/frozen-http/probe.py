@@ -18,6 +18,8 @@ from html.parser import HTMLParser
 BASELINE = '6c3604f3b660f96d1cb708fa9261b44c0e8a78d5'
 BASE = 'http://127.0.0.1:1607'
 DEFAULT_TITLE = 'Project LC — Living Colors'
+SLUG_PATTERN = r'[a-z]+(?:-[a-z]+)*'
+FROZEN_CATALOG_COUNT = 87
 SOURCES = ['package.json', 'pnpm-lock.yaml', 'next.config.ts', 'app/layout.tsx',
            'app/page.tsx', 'app/gallery/page.tsx', 'app/garden/page.tsx',
            'app/flower/[type]/page.tsx', 'app/dev/inspection/page.tsx',
@@ -41,17 +43,20 @@ class Markers(HTMLParser):
         self.title = None
 
     def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
+        attrs = dict(reversed(attrs))  # HTML ignores later duplicate attributes.
         if tag == 'title':
             self.title = []
         if tag == 'template' and 'data-dgst' in attrs:
             self.result['digests'].append(attrs['data-dgst'])
         if tag == 'meta':
-            if attrs.get('name', '').lower() == 'robots':
-                self.result['noindex'] |= 'noindex' in attrs.get('content', '').lower().split(',')
-            if attrs.get('id') == '__next-page-redirect' and attrs.get('http-equiv', '').lower() == 'refresh':
-                match = re.fullmatch(r'0;url=(.+)', attrs.get('content', ''))
+            content = attrs.get('content') or ''
+            if (attrs.get('name') or '').lower() == 'robots':
+                self.result['noindex'] |= any(value.strip().lower() == 'noindex' for value in content.split(','))
+            if (attrs.get('http-equiv') or '').strip().lower() == 'refresh':
+                require(attrs.get('id') == '__next-page-redirect', 'unexpected HTML meta refresh')
+                match = re.fullmatch(rf'0;url=(/flower/{SLUG_PATTERN})', content)
                 require(match is not None, 'unsupported streaming redirect')
+                require(not self.result['refresh'], 'multiple streaming redirects')
                 self.result['refresh'].append(match.group(1))
 
     def handle_data(self, data):
@@ -71,13 +76,33 @@ def parse_html(body):
     return parser.result
 
 
+def no_redirect(hop):
+    require(hop['location'] is None and not hop['refresh'], 'unexpected redirect')
+
+
 def ordinary(hop, path, title=DEFAULT_TITLE, status=200, digests=()):
     require(hop['path'] == path and hop['status'] == status, 'wrong final path/status')
-    require(hop['location'] is None and not hop['refresh'], 'unexpected redirect')
+    no_redirect(hop)
     require(hop['titles'] == [title], 'wrong server metadata identity')
     require(hop['content_type'] == 'text/html', 'not an HTML response')
     require(hop['digests'] == list(digests), 'unexpected or missing streamed marker')
     require(hop['noindex'] == (status == 404), 'unexpected robots marker')
+
+
+def check_slash_redirect(hop, bare, canonical):
+    require(hop['path'] == bare and hop['status'] == 308 and
+            hop['location'] == canonical, 'wrong trailing-slash redirect')
+    require(not hop['refresh'] and not hop['digests'] and
+            not hop['titles'] and not hop['noindex'], 'unexpected redirect content')
+
+
+def check_legacy_redirect(hop, slug, bare):
+    require(hop['path'] == f'/?flower={slug}' and hop['status'] == 200 and
+            hop['location'] is None, 'wrong streamed legacy response')
+    require(hop['refresh'] == [bare] and
+            hop['digests'] == [f'NEXT_REDIRECT;replace;{bare};308;'], 'missing/wrong legacy markers')
+    require(hop['titles'] == [DEFAULT_TITLE] and not hop['noindex'] and
+            hop['content_type'] == 'text/html', 'wrong legacy shell')
 
 
 def check_row(row, flowers):
@@ -91,26 +116,16 @@ def check_row(row, flowers):
         require(len(hops) == {'canonical': 1, 'slash': 2, 'legacy': 3}[kind], 'wrong hop count')
         ordinary(hops[-1], canonical, f'{names[slug]} — Project LC')
         if kind != 'canonical':
-            redirect = hops[-2]
-            require(redirect['path'] == bare and redirect['status'] == 308 and
-                    redirect['location'] == canonical, 'wrong trailing-slash redirect')
-            require(not redirect['refresh'] and not redirect['digests'] and
-                    not redirect['titles'] and not redirect['noindex'], 'unexpected redirect content')
+            check_slash_redirect(hops[-2], bare, canonical)
         if kind == 'legacy':
-            redirect = hops[0]
-            require(redirect['path'] == f'/?flower={slug}' and redirect['status'] == 200 and
-                    redirect['location'] is None, 'wrong streamed legacy response')
-            require(redirect['refresh'] == [bare] and
-                    redirect['digests'] == [f'NEXT_REDIRECT;replace;{bare};308;'], 'missing/wrong legacy markers')
-            require(redirect['titles'] == [DEFAULT_TITLE] and not redirect['noindex'] and
-                    redirect['content_type'] == 'text/html', 'wrong legacy shell')
+            check_legacy_redirect(hops[0], slug, bare)
     elif kind == 'control':
         require(slug is None and len(hops) == 1, 'control unexpectedly navigated')
         hop = hops[0]
         require(hop['path'] in CONTROLS, 'unknown control')
         if hop['path'] == '/dev/inspection/':
-            require(hop['status'] == 200 and hop['location'] is None and not hop['refresh'] and
-                    hop['titles'] == [DEFAULT_TITLE] and hop['noindex'] and
+            no_redirect(hop)
+            require(hop['status'] == 200 and hop['titles'] == [DEFAULT_TITLE] and hop['noindex'] and
                     hop['digests'] == ['NEXT_HTTP_ERROR_FALLBACK;404'] and
                     hop['content_type'] == 'text/html', 'production inspection lacks streamed exclusion')
         else:
@@ -122,9 +137,24 @@ def check_row(row, flowers):
         raise ValueError('unknown row kind')
 
 
+def check_catalog(flowers, *, expected_count=FROZEN_CATALOG_COUNT):
+    require(isinstance(flowers, list) and bool(flowers) and
+            (expected_count is None or len(flowers) == expected_count), 'wrong frozen catalog count')
+    slugs = set()
+    names = set()
+    for flower in flowers:
+        require(isinstance(flower, dict) and flower.keys() == {'type', 'name'}, 'invalid catalog row')
+        slug, name = flower['type'], flower['name']
+        require(isinstance(slug, str) and re.fullmatch(SLUG_PATTERN, slug), 'invalid catalog slug')
+        require(isinstance(name, str) and name and name == name.strip(), 'invalid catalog name')
+        require(slug not in slugs and name not in names, 'duplicate catalog slug or name')
+        slugs.add(slug)
+        names.add(name)
+    return slugs
+
+
 def check_matrix(rows, flowers, controls=True):
-    slugs = [f['type'] for f in flowers]
-    require(len(slugs) == len(set(slugs)) and bool(slugs), 'duplicate/empty catalog')
+    slugs = check_catalog(flowers, expected_count=FROZEN_CATALOG_COUNT if controls else None)
     expected = {(k, s) for s in slugs for k in ('canonical', 'slash', 'legacy')}
     if controls:
         expected |= {('control', p) for p in CONTROLS}
@@ -147,31 +177,42 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def observe(path):
-    hops = []
+def read_hop(opener, path):
+    request = urllib.request.Request(BASE + checked_local_path(path),
+                                     headers={'Accept': 'text/html', 'User-Agent': 'LC-frozen-http-baseline/1'})
+    try:
+        response = opener.open(request, timeout=15)
+    except urllib.error.HTTPError as error:
+        response = error
+    with response:
+        body = response.read(2_000_001)
+        require(len(body) <= 2_000_000, 'response too large')
+        content_type = response.headers.get_content_type()
+        markers = parse_html(body.decode('utf-8')) if content_type == 'text/html' else dict(titles=[], refresh=[], digests=[], noindex=False)
+        locations = response.headers.get_all('Location', [])
+        require(len(locations) <= 1, 'multiple Location headers')
+        return dict(path=path, status=response.status, location=locations[0] if locations else None,
+                    content_type=content_type, **markers)
+
+
+def observe(path, *, slug=None):
+    if slug is not None:
+        require(isinstance(slug, str) and re.fullmatch(SLUG_PATTERN, slug), 'invalid catalog slug')
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
-    for _ in range(4):
-        checked_local_path(path)
-        request = urllib.request.Request(BASE + path, headers={'Accept': 'text/html', 'User-Agent': 'LC-frozen-http-baseline/1'})
-        try:
-            response = opener.open(request, timeout=15)
-        except urllib.error.HTTPError as error:
-            response = error
-        with response:
-            body = response.read(2_000_001)
-            require(len(body) <= 2_000_000, 'response too large')
-            content_type = response.headers.get_content_type()
-            markers = parse_html(body.decode('utf-8')) if content_type == 'text/html' else dict(titles=[], refresh=[], digests=[], noindex=False)
-            hop = dict(path=path, status=response.status, location=response.headers.get('Location'), content_type=content_type, **markers)
-        hops.append(hop)
-        if hop['location'] is not None and hop['status'] in (301, 302, 303, 307, 308):
-            path = checked_local_path(hop['location'])
-        elif hop['refresh']:
-            require(len(hop['refresh']) == 1, 'multiple redirects')
-            path = checked_local_path(hop['refresh'][0])
-        else:
-            return hops
-    raise ValueError('redirect hop limit')
+    hops = [read_hop(opener, path)]
+    if slug is not None:
+        # Derive the only allowed targets from the selected catalog slug, never from the response.
+        bare = f'/flower/{slug}'
+        if path == f'/?flower={slug}':
+            check_legacy_redirect(hops[-1], slug, bare)
+            path = bare
+            hops.append(read_hop(opener, path))
+        if path == bare:
+            canonical = bare + '/'
+            check_slash_redirect(hops[-1], bare, canonical)
+            hops.append(read_hop(opener, canonical))
+    no_redirect(hops[-1])
+    return hops
 
 
 def sha(path):
@@ -179,7 +220,31 @@ def sha(path):
 
 
 def command(args, cwd):
-    return subprocess.check_output(args, cwd=cwd, text=True).strip()
+    return subprocess.check_output(args, cwd=cwd, encoding='utf-8').strip()
+
+
+def stop_server_group(proc):
+    # start_new_session=True makes proc.pid the owned PGID even if the launcher exits first.
+    pgid = proc.pid
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        deadline = time.monotonic() + 5
+        try:
+            os.killpg(pgid, sig)
+        except ProcessLookupError:
+            proc.wait(timeout=max(0, deadline - time.monotonic()))
+            return
+        while True:
+            proc.poll()  # Reap the leader so it cannot keep the group visible as a zombie.
+            try:
+                os.killpg(pgid, 0)
+            except ProcessLookupError:
+                proc.wait(timeout=max(0, deadline - time.monotonic()))
+                return
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            time.sleep(min(0.05, remaining))
+    raise TimeoutError('owned server process group did not exit after SIGKILL')
 
 
 def capture(source, pnpm):
@@ -192,14 +257,14 @@ def capture(source, pnpm):
     require(versions == {'node': 'v24.22.3', 'pnpm': '10.28.2', 'next': '16.3.4'}, 'unexpected toolchain')
     expr = 'import("./lib/flowers/catalog.ts").then(m => console.log(JSON.stringify(m.FLOWERS.map(f => ({type:f.type,name:f.name})).sort((a,b)=>a.type.localeCompare(b.type)))));'
     flowers = json.loads(command(['node', '--import', 'tsx', '-e', expr], source))
-    require(len(flowers) == 87 and all(re.fullmatch('[a-z]+(?:-[a-z]+)*', f['type']) for f in flowers), 'unexpected frozen inventory')
+    check_catalog(flowers)
     require(sha(source / 'pnpm-lock.yaml') == sha(source / 'node_modules/.pnpm/lock.yaml'), 'installed lock differs')
     source_hashes = {p: sha(source / p) for p in SOURCES}
     artifact_hashes = {p: sha(source / p) for p in ARTIFACTS}
     with socket.socket() as port:
         port.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)  # Permit prior owned TIME_WAIT, not another listening server.
         port.bind(('127.0.0.1', 1607))  # Fail rather than interact with an unrelated server.
-    with tempfile.TemporaryFile(mode='w+t') as log:
+    with tempfile.TemporaryFile(mode='w+t', encoding='utf-8') as log:
         proc = subprocess.Popen(['node', str(pnpm), 'run', 'start', '--hostname', '127.0.0.1'], cwd=source,
                                 stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         try:
@@ -217,17 +282,11 @@ def capture(source, pnpm):
             for flower in flowers:
                 slug = flower['type']
                 for kind, path in [('canonical', f'/flower/{slug}/'), ('slash', f'/flower/{slug}'), ('legacy', f'/?flower={slug}')]:
-                    rows.append(dict(kind=kind, slug=slug, hops=observe(path)))
+                    rows.append(dict(kind=kind, slug=slug, hops=observe(path, slug=slug)))
             rows += [dict(kind='control', slug=None, hops=observe(p)) for p in CONTROLS]
             check_matrix(rows, flowers)
         finally:
-            if proc.poll() is None:
-                os.killpg(proc.pid, signal.SIGTERM)
-                try:
-                    proc.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                    proc.wait()
+            stop_server_group(proc)
     require(command(['git', 'status', '--porcelain', '--untracked-files=no'], source) == '', 'source changed during capture')
     require(artifact_hashes == {p: sha(source / p) for p in ARTIFACTS}, 'build changed during capture')
     return dict(schema=1, source=BASELINE, base=BASE, mode='production', versions=versions,
@@ -239,7 +298,6 @@ def capture(source, pnpm):
 
 def verify(receipt):
     require(receipt['schema'] == 1 and receipt['source'] == BASELINE and receipt['base'] == BASE and receipt['mode'] == 'production', 'wrong provenance')
-    require(len(receipt['catalog']) == 87, 'wrong frozen catalog count')
     require(receipt['versions'] == {'node': 'v24.22.3', 'pnpm': '10.28.2', 'next': '16.3.4'}, 'wrong toolchain')
     require(re.fullmatch('[0-9a-f]{64}', receipt['pnpm_binary_sha256']) is not None, 'invalid pnpm fingerprint')
     for field, paths in [('source_sha256', SOURCES), ('artifact_sha256', ARTIFACTS)]:
@@ -257,11 +315,11 @@ if __name__ == '__main__':
     parser.add_argument('--verify')
     args = parser.parse_args()
     if args.verify:
-        verify(json.loads(Path(args.verify).read_text()))
+        verify(json.loads(Path(args.verify).read_text(encoding='utf-8')))
         print('Frozen HTTP receipt validated (offline checks, not a fresh server run).')
     else:
         require(all([args.source, args.pnpm, args.out]), 'capture requires --source --pnpm --out')
         receipt = capture(args.source, args.pnpm)
         verify(receipt)
-        Path(args.out).write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + '\n')
+        Path(args.out).write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
         print(json.dumps(receipt['summary']))

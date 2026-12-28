@@ -2,7 +2,7 @@
 
 Open the original .blend with --disable-autoexec and --python-exit-code 1.
 Pass --input PACKED_OPEN_DIR after --. Optional --output NEW.blend writes
-only a candidate that passes the in-memory evaluated-mesh checks.
+only a passing candidate for the default pair. The ykhhtrt preset is diagnostic only.
 """
 
 import argparse
@@ -27,6 +27,15 @@ BASELINE = {
     "transverseCrossing": (12, (6337, 2399)),
     "nearContact": (14, (2689, 2398)),
     "ambiguousOrCoplanar": (0, None),
+}
+_DIAGNOSTIC_PAIR = ("ykhhtrt", "qjpxvgn")
+_TARGET_PRESETS = {
+    TARGET[0]: (TARGET, BASELINE),
+    _DIAGNOSTIC_PAIR[0]: (_DIAGNOSTIC_PAIR, {
+        "transverseCrossing": (132, (3457, 2356)),
+        "nearContact": (453, (2977, 2068)),
+        "ambiguousOrCoplanar": (0, None),
+    }),
 }
 WIDTH, ROWS = 49, 39  # head.mjs shell: 48 columns × 38 longitudinal cells.
 SUPPORT_M = 0.002
@@ -164,7 +173,7 @@ class MeshSample:
         return audit.Surface(self.world()[self.faces])
 
 
-def affected_contacts(before, after, organs, changed):
+def affected_contacts(before, after, organs, changed, *, target=TARGET):
     """Refuse any non-target contact on the touched faces, even a pre-existing one."""
     face_ids = np.flatnonzero(changed)
     old_patch = audit.Surface(before.world()[before.faces[face_ids]])
@@ -172,7 +181,7 @@ def affected_contacts(before, after, organs, changed):
     tests = []
     screened = 0
     for organ_id, organ in organs.items():
-        if organ_id in TARGET:
+        if organ_id in target:
             continue
         screened += 1
         xyz = organ.world()
@@ -184,7 +193,7 @@ def affected_contacts(before, after, organs, changed):
         tests.append((organ_id, contacts(old_patch, other, face_ids)[0],
                       contacts(new_patch, other, face_ids)[0]))
     incidence = before.faces, changed
-    tests.append((TARGET[0], contacts(old_patch, before.surface(), face_ids, incidence)[0],
+    tests.append((target[0], contacts(old_patch, before.surface(), face_ids, incidence)[0],
                   contacts(new_patch, after.surface(), face_ids, incidence)[0]))
     conflicts = [{"organId": organ_id, "before": old, "after": new}
                  for organ_id, old, new in tests if has_contact(old) or has_contact(new)]
@@ -205,7 +214,7 @@ def orient_custom_normals(before, after):
     return failures
 
 
-def capture_pose(header, organs, candidate=None, baseline=None):
+def capture_pose(header, organs, candidate=None, baseline=None, *, moved_id=TARGET[0]):
     import bpy
     from build_rose_study import AUTHORED_NORMAL, BOTANICAL_UV, CHART_UV, to_blender_xyz
     from verify_rose_study import read_attr
@@ -251,7 +260,7 @@ def capture_pose(header, organs, candidate=None, baseline=None):
                 f"{organ_id}: original world anchor differs")
 
         arrays = organ["buffers"]
-        is_target = organ_id == TARGET[0]
+        is_target = organ_id == moved_id
         expected = candidate if is_target and candidate is not None else to_blender_xyz(arrays["positions"])
         local = read_attr(mesh.vertices, "co", np.float32, 3)
         data = evaluated.data
@@ -297,23 +306,27 @@ def check_shell(sample):
             "target does not carry the expected indexed paired skins")
 
 
-def correct(input_dir, output, receipt):
-    from build_rose_study import read_study, save_new_blend
-
+def correct(input_dir, output, receipt, *, target_id=TARGET[0]):
+    target, expected_baseline = _TARGET_PRESETS[target_id]
+    moved_id, fixed_id = target
     if output is not None:
+        require(target == TARGET, "--output is not allowed for the diagnostic-only target")
         require(output.suffix.lower() == ".blend" and output.parent.is_dir(),
                 "--output must be a .blend in an existing private directory")
         require(not os.path.lexists(output), f"refusing to overwrite {output}")
+
+    from build_rose_study import read_study, save_new_blend
+
     header, organs = read_study(input_dir)
     require(header["bloom"] == 1 and header["geometrySha256"] == OPEN_DIGEST,
             "use the original authored open-key pack from the static contact audit")
-    objects, original = capture_pose(header, organs)
-    before, opponent = (original[organ_id] for organ_id in TARGET)
+    objects, original = capture_pose(header, organs, moved_id=moved_id)
+    before, opponent = original[moved_id], original[fixed_id]
     check_shell(before)
     fixed_surface = opponent.surface()
     baseline, witnesses = contacts(before.surface(), fixed_surface)
     receipt["targetBefore"] = baseline
-    require(baseline == BASELINE, "target does not reproduce the original open contact witnesses")
+    require(baseline == expected_baseline, "target does not reproduce the original open contact witnesses")
     stations = np.unique(before.faces[np.unique(np.concatenate(witnesses))] % (WIDTH * ROWS))
     weights = patch_weights(before.local, stations, WIDTH, SUPPORT_M)
     attempts = receipt["attempts"] = []
@@ -333,19 +346,20 @@ def correct(input_dir, output, receipt):
     else:
         raise Refused("no bounded offset removed all crossing, near and ambiguous target witnesses")
 
-    obj = objects[TARGET[0]]
+    obj = objects[moved_id]
     mesh = obj.data
     try:
         mesh.vertices.foreach_set("co", proposed.local.ravel())
         mesh.update()
-        _, evaluated = capture_pose(header, organs, proposed.local, original)
-        after = evaluated[TARGET[0]]
+        _, evaluated = capture_pose(header, organs, proposed.local, original, moved_id=moved_id)
+        after = evaluated[moved_id]
         evidence, moved = geometry_evidence(before.local, after.local, before.faces, WIDTH, abs(signed))
         receipt["geometry"] = evidence
         receipt["newEvaluatedCornerNormalDisagreements"] = orient_custom_normals(before, after)
-        receipt["targetAfter"] = contacts(after.surface(), evaluated[TARGET[1]].surface())[0]
+        receipt["targetAfter"] = contacts(after.surface(), evaluated[fixed_id].surface())[0]
         require(not has_contact(receipt["targetAfter"]), "evaluated target contact remains")
-        receipt["nonTarget"] = affected_contacts(before, after, evaluated, moved[before.faces].any(axis=1))
+        receipt["nonTarget"] = affected_contacts(before, after, evaluated, moved[before.faces].any(axis=1),
+                                                  target=target)
         require(not receipt["nonTarget"]["nonTargetFaceContactConflicts"],
                 "non-target or self-contact touches edited faces")
         receipt["retained"] = ["graph IDs, links and world anchors", "original open pose outside local offset",
@@ -363,12 +377,17 @@ def correct(input_dir, output, receipt):
         mesh.update()
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, type=Path, help="original packed open pose")
-    parser.add_argument("--output", type=Path, help="optional new private .blend (default: in memory only)")
-    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    receipt = {"format": "lc-rose-static-petal-correction/1", "pose": "open", "targetPair": TARGET,
+    parser.add_argument("--target", choices=tuple(_TARGET_PRESETS), default=TARGET[0],
+                        help="preset moved organ ID (default: %(default)s; ykhhtrt is diagnostic only)")
+    parser.add_argument("--output", type=Path, help="optional new private .blend for the default target only")
+    if argv is None:
+        argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    args = parser.parse_args(argv)
+    target, _ = _TARGET_PRESETS[args.target]
+    receipt = {"format": "lc-rose-static-petal-correction/1", "pose": "open", "targetPair": target,
                "sourceGeometrySha256": OPEN_DIGEST, "supportRadiusM": SUPPORT_M,
                "reviewRadiusM": audit.NEAR_M, "savedChanges": False,
                "scope": "Static evaluated surfaces, one petal patch. Non-target comparisons screen "
@@ -376,7 +395,8 @@ def main():
                         "sepals and the remaining scene organs. Self-contact ignores expected shared-"
                         "vertex touch. This is not a containment, motion, global clearance or publication claim."}
     try:
-        correct(args.input, args.output.absolute() if args.output is not None else None, receipt)
+        correct(args.input, args.output.absolute() if args.output is not None else None, receipt,
+                target_id=args.target)
     except (ValueError, OSError) as error:
         receipt.update(status="refused", reason=str(error))
         print(json.dumps(receipt), flush=True)

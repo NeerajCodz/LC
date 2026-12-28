@@ -2,20 +2,29 @@
 
 import argparse
 from contextlib import contextmanager
+from dataclasses import asdict
+from functools import cache
 from hashlib import sha256
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 from math import isfinite
 import os
 from pathlib import Path
+from platform import machine
 import re
 import stat
 import subprocess
 import sys
 from tempfile import TemporaryDirectory, TemporaryFile
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from master_build_identity import AdapterPin
 
 SCRIPTS = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPTS.parents[2]
 BUILD_SCRIPT = SCRIPTS / "build_master.py"
-CORE_PYTHON = SCRIPTS.parents[2] / "packages" / "core" / "python"
+CORE_PYTHON = REPO_ROOT / "packages" / "core" / "python"
 BLENDER_VERSION = "4.5.18"
 BLENDER_BUILD = "4b433dc91dcc"
 DESCRIPTOR_LIMIT = 1024 * 1024
@@ -93,15 +102,21 @@ def _output(value, input_root):
     raise JobError("output-exists", "Refusing to replace an existing output", "output")
 
 
+def _is_regular(info: os.stat_result) -> bool:
+    return stat.S_ISREG(info.st_mode) and not (
+        getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+    )
+
+
 @contextmanager
 def _open_regular(path, field, limit):
     before = path.lstat()
-    if not stat.S_ISREG(before.st_mode):
+    if not _is_regular(before):
         raise JobError("not-regular", "Expected a regular file", field)
     flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0)
     with os.fdopen(os.open(path, flags), "rb") as stream:
         info = os.fstat(stream.fileno())
-        if not stat.S_ISREG(info.st_mode) or not os.path.samestat(before, info):
+        if not _is_regular(info) or not os.path.samestat(before, info):
             raise JobError("changed-file", "File changed while opening it", field)
         if not 0 < info.st_size <= limit:
             raise JobError("byte-limit", f"Expected between 1 and {limit} bytes", field)
@@ -116,19 +131,20 @@ def _bytes(path, field, limit):
     return data
 
 
+def _read_pinned(path: Path, field: str, limit: int, pin: str) -> bytes:
+    if not DIGEST.fullmatch(pin):
+        raise JobError("pin", "Expected a lowercase SHA-256 digest", field)
+    content = _bytes(path, field, limit)
+    if sha256(content).hexdigest() != pin:
+        raise JobError("pin-mismatch", "File bytes do not match the approved SHA-256", field)
+    return content
+
+
 def pinned_inputs(descriptor, payload, descriptor_pin, payload_pin):
-    data = []
-    for path, field, limit, pin in (
-        (descriptor, "descriptor", DESCRIPTOR_LIMIT, descriptor_pin),
-        (payload, "payload", PAYLOAD_LIMIT, payload_pin),
-    ):
-        if not DIGEST.fullmatch(pin):
-            raise JobError("pin", "Expected a lowercase SHA-256 digest", field)
-        content = _bytes(path, field, limit)
-        if sha256(content).hexdigest() != pin:
-            raise JobError("pin-mismatch", "File bytes do not match the approved SHA-256", field)
-        data.append(content)
-    return tuple(data)
+    return (
+        _read_pinned(descriptor, "descriptor", DESCRIPTOR_LIMIT, descriptor_pin),
+        _read_pinned(payload, "payload", PAYLOAD_LIMIT, payload_pin),
+    )
 
 
 def decode_candidate(descriptor, payload):
@@ -177,6 +193,23 @@ def _blender_executable(value):
     return path
 
 
+def _executable_stamp(path: Path) -> tuple[int, ...]:
+    # Correlate the installed executable's byte pin across subprocesses without
+    # copying its installation. These are change checks, not an execution lock.
+    try:
+        info = path.lstat()
+    except OSError:
+        raise JobError("identity-changed", "The pinned Blender executable is no longer readable", "blender") from None
+    if not _is_regular(info):
+        raise JobError("identity-changed", "The pinned Blender executable is no longer a regular file", "blender")
+    return info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
+def _check_executable(path: Path, expected: tuple[int, ...]) -> None:
+    if _executable_stamp(path) != expected:
+        raise JobError("identity-changed", "The pinned Blender executable changed during the job", "blender")
+
+
 def _launch(command, work, env, timeout, stdout=subprocess.DEVNULL):
     try:
         return subprocess.run(
@@ -189,15 +222,17 @@ def _launch(command, work, env, timeout, stdout=subprocess.DEVNULL):
         raise JobError("launch", error.strerror or "Could not launch Blender") from None
 
 
-def _check_version(blender, work, env):
+def _check_version(blender, work, env, expected_version: str, expected_build: str) -> tuple[str, str]:
     with TemporaryFile(dir=work) as log:
         exit_code = _launch([str(blender), "--version"], work, env, 15, log)
         log.seek(0)
         version = log.read(4096).decode("ascii", errors="replace")
     lines = version.splitlines()
-    if (exit_code or not lines or lines[0] != f"Blender {BLENDER_VERSION} LTS"
-            or not any(line.strip() == f"build hash: {BLENDER_BUILD}" for line in lines[1:])):
-        raise JobError("toolchain", f"Expected Blender {BLENDER_VERSION} LTS, build {BLENDER_BUILD}", "blender")
+    build_lines = [line.strip() for line in lines[1:] if line.strip().startswith("build hash:")]
+    if (exit_code or not lines or lines[0] != f"Blender {expected_version} LTS"
+            or build_lines != [f"build hash: {expected_build}"]):
+        raise JobError("toolchain", f"Expected Blender {expected_version} LTS, build {expected_build}", "blender")
+    return lines[0].removeprefix("Blender ").removesuffix(" LTS"), build_lines[0].removeprefix("build hash: ")
 
 
 def _invalid_json_constant(value):
@@ -218,10 +253,10 @@ def _unique_keys(pairs):
     return result
 
 
-def _worker(blender, work, env, mode, pins, core):
+def _worker(blender, script, python_exit_code, work, env, mode, pins, core):
     command = [
         str(blender), "--background", "--factory-startup", "--disable-autoexec",
-        "--python-exit-code", "23", "--python", str(BUILD_SCRIPT), "--", mode, *pins,
+        "--python-exit-code", str(python_exit_code), "--python", str(script), "--", mode, *pins,
     ]
     exit_code = _launch(command, work, env, 60)
     try:
@@ -253,7 +288,62 @@ def _write_private(path, data):
         stream.write(data)
 
 
+def _adapter_bytes(root: Path, entry: "AdapterPin") -> bytes:
+    try:
+        data = _bytes(root / entry.name, "adapter", entry.file.byte_length)
+    except (OSError, JobError):
+        raise JobError("identity-changed", f"Could not read pinned adapter source: {entry.name}", "adapter") from None
+    if len(data) != entry.file.byte_length or sha256(data).hexdigest() != entry.file.sha256:
+        raise JobError("identity-changed", f"Pinned adapter source changed: {entry.name}", "adapter")
+    return data
+
+
+def _stage_adapter(root: Path, adapter: tuple["AdapterPin", ...]) -> Path:
+    # Mirror the source layout used by build_master.py and run_master.py.
+    # Only pinned source files enter the stage, never checkout bytecode caches.
+    for entry in adapter:
+        data = _adapter_bytes(REPO_ROOT, entry)
+        target = root / entry.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        _write_private(target, data)
+    return root / BUILD_SCRIPT.relative_to(REPO_ROOT)
+
+
+def _check_adapter(root: Path, adapter: tuple["AdapterPin", ...]) -> None:
+    # Source hashes are checked on both sides of the native phases, not just
+    # against checkout paths that the worker no longer reads.
+    for entry in adapter:
+        cache = (root / entry.name).parent / "__pycache__"
+        try:
+            cache.lstat()
+        except FileNotFoundError:
+            pass
+        else:
+            raise JobError("identity-changed", "Unexpected bytecode cache in the private adapter", "adapter")
+        _adapter_bytes(root, entry)
+
+
+@cache
+def _load_build_identity():
+    # Isolated Python omits the script directory. Load only the checkout's
+    # exact helper file, and leave the staged Blender worker's import lazy.
+    spec = spec_from_file_location("_lc_master_build_identity", SCRIPTS / "master_build_identity.py")
+    module = module_from_spec(spec)
+    sys.modules[spec.name] = module
+    try:
+        spec.loader.exec_module(module)
+    except BaseException:
+        del sys.modules[spec.name]
+        raise
+    return module
+
+
 def _run(args, receipt):
+    identity_module = _load_build_identity()
+
+    if (args.build_record is None) != (args.build_record_sha256 is None):
+        raise JobError("arguments", "Expected --build-record and --build-record-sha256 together", "build-record")
+
     receipt["stage"] = "inputs"
     root = _directory(args.input_root, "input-root")
     descriptor = _input(root, args.descriptor, ".json", "descriptor")
@@ -261,32 +351,64 @@ def _run(args, receipt):
     pins = (args.descriptor_sha256, args.payload_sha256)
     descriptor_bytes, payload_bytes = pinned_inputs(descriptor, payload, *pins)
     receipt["inputs"] = {
-        "descriptor": {"file": args.descriptor, "bytes": len(descriptor_bytes), "sha256": pins[0]},
-        "payload": {"file": args.payload, "bytes": len(payload_bytes), "sha256": pins[1]},
+        "descriptor": {"file": args.descriptor.replace("\\", "/"), "bytes": len(descriptor_bytes), "sha256": pins[0]},
+        "payload": {"file": args.payload.replace("\\", "/"), "bytes": len(payload_bytes), "sha256": pins[1]},
     }
     receipt["stage"] = "decode"
     core = decode_candidate(descriptor_bytes, payload_bytes).summary
     receipt["core"] = core
+    record_bytes = None
+    if args.build_record is not None:
+        receipt["stage"] = "build-record"
+        record = _input(root, args.build_record, ".json", "build-record")
+        record_bytes = _read_pinned(record, "build-record", identity_module.BUILD_RECORD_LIMIT, args.build_record_sha256)
     receipt["stage"] = "output"
     output = _output(args.output, root)
     receipt["stage"] = "toolchain"
     blender = _blender_executable(args.blender)
+    executable_stamp = _executable_stamp(blender)
+    profile = identity_module.MasterProfile("core-v2-editable-master", 1, identity_module.MasterSettings())
+    receipt["stage"] = "identity"
+    try:
+        identity = identity_module.build_identity(
+            descriptor=descriptor_bytes, payload=payload_bytes, blender_executable=blender,
+            runtime=identity_module.BlenderRuntime(BLENDER_VERSION, BLENDER_BUILD, sys.platform, machine()),
+            profile=profile, build_record=record_bytes, build_record_sha256=args.build_record_sha256,
+        )
+    except identity_module.IdentityError as error:
+        raise JobError("build-identity", str(error)) from None
+
+    receipt["stage"] = "toolchain"
     with TemporaryDirectory(prefix=".lc-master-", dir=output.parent) as stage:
         work = Path(stage)
         env = {key: value for key, value in os.environ.items() if not key.upper().startswith(("BLENDER_", "PYTHON"))}
         env.update(BLENDER_USER_RESOURCES=str(work / "user"), TEMP=stage, TMP=stage, TMPDIR=stage)
-        _check_version(blender, work, env)
-        receipt["blender"] = {"version": BLENDER_VERSION, "buildHash": BLENDER_BUILD}
+        _check_executable(blender, executable_stamp)
+        version, build = _check_version(blender, work, env, identity.runtime.version, identity.runtime.build_hash)
+        _check_executable(blender, executable_stamp)
+        receipt["blender"] = {"version": version, "buildHash": build}
+
         receipt["stage"] = "build"
+        adapter_root = work / "adapter"
+        script = _stage_adapter(adapter_root, identity.adapter)
         _write_private(work / "descriptor.json", descriptor_bytes)
         _write_private(work / "payload.bin", payload_bytes)
-        built = _worker(blender, work, env, "build", pins, core)
+        _check_adapter(adapter_root, identity.adapter)
+        _check_executable(blender, executable_stamp)
+        exit_code = identity.profile.settings.python_exit_code
+        built = _worker(blender, script, exit_code, work, env, "build", pins, core)
         staged = work / "master.blend"
         artifact = artifact_report(staged)
+        _check_adapter(adapter_root, identity.adapter)
+        _check_executable(blender, executable_stamp)
+
         receipt["stage"] = "reopen"
-        reopened = _worker(blender, work, env, "verify", (*pins, artifact["sha256"]), core)
+        reopened = _worker(blender, script, exit_code, work, env, "verify", (*pins, artifact["sha256"]), core)
+        _check_adapter(adapter_root, identity.adapter)
+        _check_executable(blender, executable_stamp)
         if reopened != built or artifact_report(staged) != artifact:
             raise JobError("reopen-mismatch", "Reopened scene or staged output did not match the build")
+        identity_receipt = {"key": identity.key, "record": asdict(identity)}
         receipt["stage"] = "promote"
         try:
             os.link(staged, output)
@@ -294,7 +416,8 @@ def _run(args, receipt):
             raise JobError("output-exists", "Refusing to replace an existing output", "output") from None
         except OSError as error:
             raise JobError("output-promote", error.strerror or "No-replace promotion failed", "output") from None
-        receipt.update(status="succeeded", stage="complete", artifact={"file": output.name, **artifact}, scene=reopened)
+        receipt.update(status="succeeded", stage="complete", artifact={"file": output.name, **artifact},
+                       scene=reopened, buildIdentity=identity_receipt)
 
 
 def main(argv=None):
@@ -309,11 +432,13 @@ def main(argv=None):
         ("output", "absolute path to a new local .blend outside the approved input directory"),
     ):
         parser.add_argument(f"--{flag}", required=True, help=help_text)
+    parser.add_argument("--build-record", help="relative .json build record within the approved directory")
+    parser.add_argument("--build-record-sha256", help="SHA-256 of the exact build-record bytes")
     receipt = {
         "schema": "lc.blender.master-job.v1",
         "status": "failed",
         "stage": "arguments",
-        "scope": {"approval": "local-candidate-only", "cache": "unavailable", "opticalRenderer": "unavailable"},
+        "scope": {"kind": "local-candidate", "cache": "unavailable", "opticalRenderer": "unavailable"},
     }
     try:
         _run(parser.parse_args(argv), receipt)

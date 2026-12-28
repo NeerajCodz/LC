@@ -6,6 +6,7 @@ from io import StringIO
 import json
 import os
 from pathlib import Path
+from platform import machine
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -29,10 +30,11 @@ class MasterJobTest(unittest.TestCase):
         self.payload.write_bytes((FIXTURES / self.payload.name).read_bytes())
         self.output = work / "candidate.blend"
         self.blender = work / ("blender.exe" if os.name == "nt" else "blender")
-        self.blender.write_bytes(b"process boundary is patched")
+        self.blender_bytes = b"process boundary is patched"
+        self.blender.write_bytes(self.blender_bytes)
         self.blender.chmod(0o700)
 
-    def invoke(self, launch=None, **changes):
+    def _argv(self, **changes):
         params = {
             "blender": self.blender,
             "input-root": self.root,
@@ -44,7 +46,10 @@ class MasterJobTest(unittest.TestCase):
         for field, path in (("descriptor-sha256", self.descriptor), ("payload-sha256", self.payload)):
             if field not in params:
                 params[field] = sha256(path.read_bytes()).hexdigest() if path.is_file() else "0" * 64
-        args = [argument for key, value in params.items() for argument in (f"--{key}", str(value))]
+        return [argument for key, value in params.items() for argument in (f"--{key}", str(value))]
+
+    def invoke(self, launch=None, **changes):
+        args = self._argv(**changes)
         stdout = StringIO()
         with redirect_stdout(stdout), patch.object(run_master.subprocess, "run", side_effect=launch or self.unexpected_launch):
             code = run_master.main(args)
@@ -62,6 +67,7 @@ class MasterJobTest(unittest.TestCase):
         if path is not None:
             self.assertEqual(receipt["error"]["path"], path)
         self.assertNotIn("artifact", receipt)
+        self.assertNotIn("buildIdentity", receipt)
         return receipt
 
     def test_strict_json_rejects_duplicate_keys(self):
@@ -153,15 +159,18 @@ class MasterJobTest(unittest.TestCase):
             cwd = kwargs["cwd"]
             self.assertFalse(kwargs["shell"])
             self.assertEqual(command[0], str(self.blender.resolve()))
+            self.assertEqual(Path(command[0]).read_bytes(), self.blender_bytes)
             self.assertEqual(cwd.parent, self.output.parent)
             self.assertNotEqual(cwd, self.root)
             if command[1:] == ["--version"]:
                 kwargs["stdout"].write(version.encode("ascii"))
                 return subprocess.CompletedProcess(command, 0)
+            script = cwd / "adapter" / "pipelines" / "blender" / "scripts" / "build_master.py"
             self.assertEqual(command[1:8], [
                 "--background", "--factory-startup", "--disable-autoexec", "--python-exit-code", "23",
-                "--python", str(run_master.BUILD_SCRIPT),
+                "--python", str(script),
             ])
+            self.assertEqual(script.read_bytes(), run_master.BUILD_SCRIPT.read_bytes())
             self.assertEqual(command[8], "--")
             self.assertEqual((cwd / "descriptor.json").read_bytes(), self.descriptor.read_bytes())
             self.assertEqual((cwd / "payload.bin").read_bytes(), self.payload.read_bytes())
@@ -170,6 +179,163 @@ class MasterJobTest(unittest.TestCase):
             return subprocess.CompletedProcess(command, callback(cwd))
 
         return launch
+
+    def build_record(self):
+        return {
+            "schema": "lc.blender.master-build-record.v1",
+            "inputs": {
+                "descriptorSha256": sha256(self.descriptor.read_bytes()).hexdigest(),
+                "payloadSha256": sha256(self.payload.read_bytes()).hexdigest(),
+            },
+            "sources": [{"id": "study/fan", "disposition": "consumed", "sha256": "1" * 64}],
+            "corrections": [{"id": "study/shape", "disposition": "declared", "sha256": "2" * 64}],
+            "artifacts": {
+                "build": {"disposition": "absent"},
+                "reference": {"disposition": "unavailable"},
+                "bake": {"disposition": "absent"},
+            },
+        }
+
+    def write_build_record(self, record):
+        folder = self.root / "private-notes"
+        folder.mkdir(exist_ok=True)
+        data = json.dumps(record).encode("utf-8")
+        (folder / "build.json").write_bytes(data)
+        return data, {"build-record": "private-notes\\build.json",
+                      "build-record-sha256": sha256(data).hexdigest()}
+
+    def assert_complete_identity(self, result):
+        code, receipt = result
+        self.assertEqual(code, 0, receipt)
+        self.assertEqual(receipt["status"], "succeeded")
+        self.assertEqual(receipt["stage"], "complete")
+        key_and_record = receipt["buildIdentity"]
+        record = key_and_record["record"]
+        canonical = json.dumps(record, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+        self.assertEqual(key_and_record["key"], sha256(canonical).hexdigest())
+        return key_and_record["key"], record, receipt
+
+    def stub_verify(self, cwd):
+        self.stub_report(cwd, "verify")
+        return 0
+
+    def test_success_binds_observed_toolchain_and_executed_sources(self):
+        phases = []
+
+        def build(cwd):
+            phases.append("build")
+            staged_core = cwd / "adapter" / "packages" / "core" / "python" / "lc_authored_scene.py"
+            self.assertEqual(staged_core.read_bytes(), (REPO / staged_core.relative_to(cwd / "adapter")).read_bytes())
+            return self.stub_build(cwd)
+
+        def verify(cwd):
+            phases.append("verify")
+            return self.stub_verify(cwd)
+
+        key, record, receipt = self.assert_complete_identity(self.invoke(self.fake_blender(build, verify)))
+        self.assertEqual(phases, ["build", "verify"])
+        self.assertEqual(record["authored"]["schema_version"], 2)
+        for kind, path in (("descriptor", self.descriptor), ("payload", self.payload), ("executable", self.blender)):
+            with self.subTest(kind=kind):
+                field = record[kind] if kind == "executable" else record["authored"][kind]
+                data = path.read_bytes()
+                self.assertEqual(field, {"byte_length": len(data), "sha256": sha256(data).hexdigest()})
+        self.assertEqual(record["runtime"]["version"], receipt["blender"]["version"])
+        self.assertEqual(record["runtime"]["build_hash"], receipt["blender"]["buildHash"])
+        self.assertEqual(record["runtime"]["platform"], sys.platform)
+        self.assertEqual(record["runtime"]["architecture"], machine())
+        self.assertEqual(record["profile"]["id"], "core-v2-editable-master")
+        self.assertEqual(record["profile"]["revision"], 1)
+        self.assertFalse(record["profile"]["settings"]["reopen_use_scripts"])
+        self.assertEqual(
+            {entry["name"]: entry["file"]["sha256"] for entry in record["adapter"]},
+            {name: sha256((REPO / name).read_bytes()).hexdigest() for name in (
+                "pipelines/blender/scripts/build_master.py", "pipelines/blender/scripts/master_scene.py",
+                "pipelines/blender/scripts/run_master.py", "packages/core/python/lc_authored_scene.py",
+            )},
+        )
+        self.assertIsNone(record["build_record"])
+        encoded_root = json.dumps(str(self.root.parent), ensure_ascii=False)[1:-1]
+        self.assertNotIn(encoded_root, json.dumps(receipt, ensure_ascii=False))
+        self.assertNotIn("approval", receipt["scope"])
+
+        self.output = self.output.with_name("same-input-new-output.blend")
+        other, _, _ = self.assert_complete_identity(self.invoke(self.fake_blender(build, verify)))
+        self.assertEqual(other, key)
+
+    def test_pinned_build_record_adds_provenance_without_exporting_its_path(self):
+        baseline, _, _ = self.assert_complete_identity(
+            self.invoke(self.fake_blender(self.stub_build, self.stub_verify)),
+        )
+        self.output = self.output.with_name("with-record.blend")
+        data, flags = self.write_build_record(self.build_record())
+        key, record, receipt = self.assert_complete_identity(
+            self.invoke(self.fake_blender(self.stub_build, self.stub_verify), **flags),
+        )
+        self.assertNotEqual(key, baseline)
+        provenance = record["build_record"]
+        self.assertEqual(provenance["file"], {"byte_length": len(data), "sha256": sha256(data).hexdigest()})
+        self.assertEqual(provenance["sources"], self.build_record()["sources"])
+        self.assertEqual(provenance["corrections"], self.build_record()["corrections"])
+        self.assertEqual(provenance["artifacts"], self.build_record()["artifacts"])
+        self.assertNotIn("private-notes", json.dumps(receipt))
+
+    def test_build_record_refusals_do_not_start_blender_or_stage_files(self):
+        _, flags = self.write_build_record(self.build_record())
+        bad_record = self.build_record()
+        bad_record["inputs"]["payloadSha256"] = "3" * 64
+        _, wrong_inputs = self.write_build_record(bad_record)
+        for params, stage, code in (
+            ({"build-record": flags["build-record"]}, "arguments", "arguments"),
+            ({"build-record-sha256": flags["build-record-sha256"]}, "arguments", "arguments"),
+            ({**wrong_inputs, "build-record": "../build.json"}, "build-record", "path"),
+            (flags, "build-record", "pin-mismatch"),
+            (wrong_inputs, "identity", "build-identity"),
+        ):
+            with self.subTest(stage=stage, code=code):
+                before = set(self.root.parent.iterdir())
+                self.assert_failure(self.invoke(**params), stage, code)
+                self.assertEqual(set(self.root.parent.iterdir()), before)
+                self.assertFalse(self.output.exists())
+
+    def test_isolated_cli_rejects_build_record_for_different_inputs(self):
+        record = self.build_record()
+        record["inputs"]["payloadSha256"] = "3" * 64
+        _, flags = self.write_build_record(record)
+        runner = REPO / "pipelines" / "blender" / "scripts" / "run_master.py"
+        result = subprocess.run(
+            [sys.executable, "-IB", str(runner), *self._argv(**flags)],
+            cwd=self.root.parent, capture_output=True, text=True, timeout=30,
+        )
+        self.assertTrue(result.stdout, result.stderr)
+        receipt = self.assert_failure((result.returncode, json.loads(result.stdout)), "identity", "build-identity")
+        self.assertIn("build-record.inputs:", receipt["error"]["message"])
+        self.assertFalse(self.output.exists())
+
+    def test_executable_change_during_probe_blocks_scene_work(self):
+        launch = self.fake_blender()
+
+        def replaced(command, **kwargs):
+            result = launch(command, **kwargs)
+            self.blender.write_bytes(self.blender_bytes + b"changed")
+            return result
+
+        self.assert_failure(self.invoke(replaced), "toolchain", "identity-changed", "blender")
+        self.assertFalse(self.output.exists())
+
+    def test_changed_private_adapter_blocks_reopen_or_promotion(self):
+        for mode, stage in (("build", "build"), ("verify", "reopen")):
+            with self.subTest(mode=mode):
+                def changed(cwd):
+                    path = cwd / "adapter" / "pipelines" / "blender" / "scripts" / "master_scene.py"
+                    with path.open("ab") as stream:
+                        stream.write(b"\n# Changed in stage\n")
+                    return self.stub_build(cwd) if mode == "build" else self.stub_verify(cwd)
+
+                launch = (self.fake_blender(build=changed) if mode == "build"
+                          else self.fake_blender(self.stub_build, changed))
+                self.assert_failure(self.invoke(launch), stage, "identity-changed", "adapter")
+                self.assertFalse(self.output.exists())
 
     def test_pinned_lts_banner_and_build_reach_scene_worker(self):
         receipt = self.assert_failure(
@@ -183,6 +349,7 @@ class MasterJobTest(unittest.TestCase):
             ("Blender 4.5.17 LTS", "4b433dc91dcc"),
             ("Blender 4.5.18 LTS", "000000000000"),
             ("Blender 4.5.18 LTS extra", "4b433dc91dcc"),
+            ("Blender 4.5.18 LTS", "000000000000\n\tbuild hash: 4b433dc91dcc"),
         ):
             with self.subTest(banner=banner, build_hash=build_hash):
                 self.assert_failure(

@@ -66,6 +66,100 @@
     "nullAdapter": "unsupported",
     "rejectedAdapterOrDeviceRequest": "failed"
   },
+  "fallbackAtlasWitness": {
+    "spec": "tests/browser/optional-bake-fallback.spec.ts",
+    "testTitlePattern": "first specimen pixels do not depend on {mode} WebGPU",
+    "route": "/flower/rose/",
+    "reportSha256": "2d3ed5a6250e365bc92f8330a99ca9024bbf119280e0dc887088f1274e1d0700",
+    "specSha256": "c72c61ddcd9e9c773bb3566027f999300d0b4c5e6d4e83982881ba5c57cab7d1",
+    "reference": {
+      "path": "tests/evidence/tickets/MAT-002/legacy-field-diff.json",
+      "identity": "lc.v1.tissue-fallback/1",
+      "fileSha256": "e332fd11932ee2f8ffc4d6ac288711efb16beb2d11dec3322803795f0ce0b189"
+    },
+    "checks": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "readbackObservations": 14,
+      "tsc": "pass",
+      "scopedLint": "pass"
+    },
+    "witness": "Actual specimen pixels on first render and after explicit retry following WEBGL_lose_context, with WebGL surface detail and lighting, no loading overlay and no page errors. The probe reads the unique native texture actually bound to uTissueAtlas for draw calls through a temporary READ framebuffer and hashes the level-0 RGBA/UNSIGNED_BYTE readPixels result, not the CPU upload buffer. Every observed texture had RGBA8 storage and one full level-0 upload at zero texture and source offsets.",
+    "observationsByMode": {
+      "disabled": {
+        "first": { "context": 1, "adapterAttempts": [] },
+        "recovered": { "context": 2, "adapterAttempts": [] }
+      },
+      "no adapter": {
+        "first": { "context": 1, "adapterAttempts": ["null", "null"] },
+        "recovered": { "context": 2, "adapterAttempts": ["null", "null"] }
+      },
+      "rejected": {
+        "first": { "context": 1, "adapterAttempts": ["pending"] },
+        "after-rejection": {
+          "context": 1,
+          "adapterAttempts": ["rejected", "rejected"]
+        },
+        "recovered": {
+          "context": 2,
+          "adapterAttempts": ["rejected", "rejected"]
+        }
+      }
+    },
+    "projects": {
+      "desktop": {
+        "browser": "Pinned Chromium 156.0.8078.4, ANGLE D3D11, NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "atlasPixels": [1024, 1024],
+        "storageLevels": 11,
+        "readbackBytes": 4194304,
+        "readbackSha256AllPhases": "09771994bf339a598a969df69c2d255370db7b5c7ef0ee1d3b0c544ec8eda96d",
+        "cases": [
+          {
+            "mode": "disabled",
+            "status": "passed",
+            "firstFramePngSha256": "e39f6d6442cd601a1f1e5d410e7147b4a3f70431deee9655b7f69cf7dcf5e551"
+          },
+          {
+            "mode": "no adapter",
+            "status": "passed",
+            "firstFramePngSha256": "5535b344360a4d13a6f20d12b247793b96199cfa2b3c59b0efa56c576d066fdf"
+          },
+          {
+            "mode": "rejected",
+            "status": "passed",
+            "firstFramePngSha256": "65d782df8c3ad5955f4b3cf5b7263a90e010fb3a0ed632b0df4814e382583879"
+          }
+        ]
+      },
+      "mobile": {
+        "browser": "Playwright WebKit, emulated iPhone; not a physical mobile device",
+        "atlasPixels": [512, 512],
+        "storageLevels": 10,
+        "readbackBytes": 1048576,
+        "readbackSha256AllPhases": "e3a6d302ef57d31fe398e449063d565a483b99757272974d9833f50dd8e4c1d9",
+        "cases": [
+          {
+            "mode": "disabled",
+            "status": "passed",
+            "firstFramePngSha256": "c0eba22ea4eb11cc11022648335535471e599010cde131a7d8207b4e6469323a"
+          },
+          {
+            "mode": "no adapter",
+            "status": "passed",
+            "firstFramePngSha256": "c29acae99367a00fd6a87a2526e9ddee3230176b56adffcc27b1403e7694b4a7"
+          },
+          {
+            "mode": "rejected",
+            "status": "passed",
+            "firstFramePngSha256": "99d9bec1ce803df8c68a999ffec67f5b6d6834cce756979eaeb1c03381b5dd07"
+          }
+        ]
+      }
+    },
+    "scope": "Each readback exactly matches the authoritative MAT-002 digest for its size. Sequential WebGL fallback and context retry only; no simultaneous live-context tissue disposal, visual parity, or GPU upgrade claim from this run."
+  },
   "checks": {
     "targetedCpuTests": 29,
     "nativeShaderTests": 2,

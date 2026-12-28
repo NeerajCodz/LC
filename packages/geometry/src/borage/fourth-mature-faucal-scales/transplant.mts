@@ -4,8 +4,9 @@ import type { buildBorageFourthMatureAndroecium } from "../fourth-mature-androec
 import { fourthStamenProfile } from "../fourth-mature-androecium/profiles.mjs";
 import { tip as fourthTip } from "../fourth-mature-gynoecium/shape.mjs";
 
+type FourthAndroecium = ReturnType<typeof buildBorageFourthMatureAndroecium>;
 export type FourthFaucalInput = Pick<
-  ReturnType<typeof buildBorageFourthMatureAndroecium>,
+  FourthAndroecium,
   | "index"
   | "position"
   | "referencePosition"
@@ -17,8 +18,8 @@ export type FourthFaucalInput = Pick<
   | "fourthGynoecium"
   | "fourthAndroecium"
   | "upperCyme"
-  | "thirdFaucalScales"
->;
+> &
+  Partial<Pick<FourthAndroecium, "thirdFaucalScales">>;
 const fourth = "borage-original/cluster/4/",
   third = "borage-original/cluster/3/";
 const tube = fourth + "corolla/tube",
@@ -63,6 +64,31 @@ const sideOffset = [
   [-3, 2],
   [-3, 3],
 ];
+
+export function fourthFaucalFaceIds(k: number) {
+  const phase = 14 + 32 * k;
+  const leaf = petal + k;
+  return {
+    retired: Array.from(
+      { length: 4 },
+      (_, j) => tube + "/f/inner/5/" + (phase + j),
+    ),
+    retained: [
+      { owner: tube, id: tube + "/f/inner/4/" + (phase + 1) },
+      {
+        owner: tube,
+        id: tube + "/f/inner/5/" + (phase + 2 + sideOffset[k][0]),
+      },
+      { owner: leaf, id: leaf + "/f/top/1/4" },
+      { owner: leaf, id: leaf + "/f/top/1/6" },
+      {
+        owner: tube,
+        id: tube + "/f/inner/5/" + (phase + 2 + sideOffset[k][1]),
+      },
+      { owner: tube, id: tube + "/f/inner/4/" + (phase + 3) },
+    ],
+  };
+}
 function must(yes: boolean, detail: string): asserts yes {
   if (!yes) throw new Error("unexpected fourth faucal " + detail);
 }
@@ -106,18 +132,25 @@ export function fourthFaucalSites(m: FourthFaucalInput) {
       m.faceOwners[upper] === axisOwner,
     "stale upper anchor",
   );
+  // The independent distal host has no third scales. If they are installed,
+  // keep the original descriptor guard and reject untracked third tissue.
+  const thirdCups = third + "corolla/faucal-scale/";
   must(
-    m.thirdFaucalScales?.length === 5 &&
-      m.thirdFaucalScales.every((s, k) => {
-        const owner = third + "corolla/faucal-scale/" + k,
-          i = s.top.at(-1)?.[3];
-        return (
-          s.owner === owner &&
-          i !== undefined &&
-          m.vertexOwners[i] === owner &&
-          m.vertexIds[i] === owner + "/v/top/10/3"
-        );
-      }),
+    "thirdFaucalScales" in m
+      ? m.thirdFaucalScales?.length === 5 &&
+          m.thirdFaucalScales.every((s, k) => {
+            const owner = thirdCups + k,
+              i = s.top.at(-1)?.[3];
+            return (
+              s.owner === owner &&
+              i !== undefined &&
+              m.vertexOwners[i] === owner &&
+              m.vertexIds[i] === owner + "/v/top/10/3"
+            );
+          })
+      : [m.vertexIds, m.vertexOwners, m.faceIds, m.faceOwners].every((xs) =>
+          xs.every((id) => !id.startsWith(thirdCups)),
+        ),
     "stale third throat composition",
   );
 
@@ -222,8 +255,9 @@ export function fourthFaucalSites(m: FourthFaucalInput) {
       ring(5, j + 1),
       ring(4, j + 1),
     ];
+    const { retired, retained } = fourthFaucalFaceIds(k);
     const replace = pattern.map((r, q) => {
-      const f = faces.get(tube + "/f/inner/5/" + (2 * j - 2 + q));
+      const f = faces.get(retired[q]);
       must(
         f !== undefined &&
           m.faceOwners[f] === tube &&
@@ -236,19 +270,10 @@ export function fourthFaucalSites(m: FourthFaucalInput) {
       consumed.add(f);
       return f;
     });
-    const leaf = petal + k;
-    const oppositeIds = [
-      [tube, tube + "/f/inner/4/" + (2 * j - 1)],
-      [tube, tube + "/f/inner/5/" + (2 * j + sideOffset[k][0])],
-      [leaf, leaf + "/f/top/1/4"],
-      [leaf, leaf + "/f/top/1/6"],
-      [tube, tube + "/f/inner/5/" + (2 * j + sideOffset[k][1])],
-      [tube, tube + "/f/inner/4/" + (2 * j + 1)],
-    ];
     for (const [i, a] of rim.entries()) {
       must(!locations.has(a) && !stamenRoots.has(a), "overlapping apertures");
       locations.set(a, k);
-      const [owner, id] = oppositeIds[i],
+      const { owner, id } = retained[i],
         b = rim[(i + 1) % 6];
       opposite.set(b * nv + a, { id, owner, seen: false });
     }

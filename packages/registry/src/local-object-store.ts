@@ -116,6 +116,10 @@ function getRootPaths(root: string): { root: string; parents: string[] } {
   return { root: absolute, parents: parents.reverse() };
 }
 
+async function checkParents(parents: readonly string[]): Promise<void> {
+  for (const parent of parents) requireDirectory(parent, await inspect(parent));
+}
+
 async function matchMarker(path: string): Promise<true | null> {
   return withRegularFile(path, async (file, stats) => {
     const wrongMarker = () =>
@@ -140,6 +144,46 @@ async function matchMarker(path: string): Promise<true | null> {
     }
     return true as const;
   });
+}
+
+/** @internal Inspect an existing store without provisioning it. */
+export async function inspectLocalObjectStoreLayout(
+  path: string,
+): Promise<string> {
+  const { root, parents } = getRootPaths(path);
+  await checkParents(parents);
+  requireDirectory(root, await inspect(root));
+
+  const marker = join(root, markerName);
+  if (!(await matchMarker(marker))) {
+    throw new Error(`Missing object store marker: ${marker}`);
+  }
+  const objects = join(root, objectDirectory);
+  requireDirectory(objects, await inspect(objects));
+
+  // Check the actual names too, even on case-insensitive filesystems.
+  let hasMarker = false;
+  let hasObjects = false;
+  const directory = await opendir(root, { bufferSize: 1 });
+  for await (const { name } of directory) {
+    if (name === markerName && !hasMarker) hasMarker = true;
+    else if (name === objectDirectory && !hasObjects) hasObjects = true;
+    else throw new Error(`Unrecognized object store root entry: ${name}`);
+  }
+  if (!hasMarker || !hasObjects) {
+    throw new Error(`Incomplete object store layout: ${root}`);
+  }
+
+  return objects;
+}
+
+/** @internal Check a digest before using it as an object filename. */
+export function isLocalObjectDigest(digest: unknown): digest is string {
+  return (
+    typeof digest === "string" &&
+    digest.length === 64 &&
+    /^[0-9a-f]{64}$/.test(digest)
+  );
 }
 
 function requireSize(actual: bigint, expected: ObjectAddress): void {
@@ -220,11 +264,7 @@ export async function createLocalObjectStore(options: {
   }
   const { root, parents } = getRootPaths(options.root);
 
-  async function checkParents() {
-    for (const parent of parents)
-      requireDirectory(parent, await inspect(parent));
-  }
-  await checkParents();
+  await checkParents(parents);
   let rootStats = await inspect(root);
   if (!rootStats) {
     await mkdir(root, { mode: 0o700 });
@@ -257,7 +297,7 @@ export async function createLocalObjectStore(options: {
   const ownedObjects = requireDirectory(objects, objectsStats);
 
   async function checkStore() {
-    await checkParents();
+    await checkParents(parents);
     const currentRoot = requireDirectory(root, await inspect(root));
     if (!isSameEntry(ownedRoot, currentRoot)) {
       throw new Error("Object store root was replaced");
@@ -270,11 +310,7 @@ export async function createLocalObjectStore(options: {
 
   function address(expected: ObjectAddress): ObjectAddress {
     const { sha256, byteLength } = expected;
-    if (
-      typeof sha256 !== "string" ||
-      sha256.length !== 64 ||
-      !/^[0-9a-f]{64}$/.test(sha256)
-    ) {
+    if (!isLocalObjectDigest(sha256)) {
       throw new TypeError(
         "Object SHA-256 must be 64 lowercase hexadecimal digits",
       );

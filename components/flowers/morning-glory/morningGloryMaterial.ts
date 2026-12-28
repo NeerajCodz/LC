@@ -1,6 +1,6 @@
 import { Color, MeshPhysicalMaterial, Vector3 } from "three";
-import { tissueUniforms } from "@/lib/gpu/tissue-atlas";
 import { SPECIMEN_SURFACE_RELIEF } from "@/lib/three/specimenSurfaceDetail";
+import { getTissueUniforms } from "@/lib/three/tissue-textures";
 
 export function createMorningCorollaMaterial(color = "#7650af") {
   const uniforms = {
@@ -16,8 +16,8 @@ export function createMorningCorollaMaterial(color = "#7650af") {
     sheenRoughness: 0.88,
     sheenColor: "#ada0c8",
   });
-  material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, tissueUniforms);
+  material.onBeforeCompile = (shader, renderer) => {
+    Object.assign(shader.uniforms, getTissueUniforms(renderer));
     shader.uniforms.uMorningPigment = { value: new Color(color) };
     shader.uniforms.uMorningThroat = { value: new Color("#eee8dd") };
     shader.uniforms.uSpecimenRelief = {

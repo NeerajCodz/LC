@@ -61,7 +61,13 @@ export function useWebGL2Support() {
   );
 }
 
-export function WebGLUnavailable({ inline = false }: { inline?: boolean }) {
+export function WebGLUnavailable({
+  inline = false,
+  onRetry = retryWebGL2,
+}: {
+  inline?: boolean;
+  onRetry?: () => void;
+}) {
   return (
     <div
       className={`webgl-message${inline ? " webgl-message--inline" : ""}`}
@@ -71,7 +77,7 @@ export function WebGLUnavailable({ inline = false }: { inline?: boolean }) {
     >
       <p>Interactive 3D is unavailable.</p>
       <span>You can still browse every flower and its botanical notes.</span>
-      <button type="button" onClick={retryWebGL2}>
+      <button type="button" onClick={onRetry}>
         Try 3D again
       </button>
     </div>

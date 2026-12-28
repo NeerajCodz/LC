@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { buildBorageFourthDistalAndroeciumAssembly } from "../../src/borage/fourth-distal-androecium-assembly.mjs";
 import { buildBorageFourthMatureAndroecium as build } from "../../src/borage/fourth-mature-androecium/index.mjs";
 
 type Z = [bigint, bigint, bigint];
@@ -113,7 +114,12 @@ const m = build();
 const id = "borage-original/cluster/4/androecium/stamen/",
   priorThird = "borage-original/cluster/3/androecium/stamen/",
   priorFlap = "borage-original/cluster/3/corolla/faucal-scale/";
-const tri = (f: number) => Array.from(m.index.subarray(3 * f, 3 * f + 3));
+const tri = (f: number, index = m.index) =>
+  Array.from(index.subarray(3 * f, 3 * f + 3));
+type ContactMesh = Pick<
+  typeof m,
+  "index" | "faceIds" | "fourthAndroecium" | "referencePosition" | "position"
+>;
 
 function certifyFourthThird(q: Z[]) {
   let zFourth: bigint | undefined,
@@ -169,15 +175,18 @@ function audit(
   scope: "whole-shell" | "fourth-stamens",
 ) {
   const q = lift(p),
-    roots = new Set(m.fourthAndroecium.stamens.flatMap((x) => x.rim));
-  const faces = m.faceIds
+    roots = new Set(mesh.fourthAndroecium.stamens.flatMap((x) => x.rim));
+  let fourthFaces = 0;
+  const faces = mesh.faceIds
     .map((name, i) => {
-      const ids = tri(i),
+      const ids = tri(i, mesh.index),
         range = [0, 1, 2].map((k) => ids.map((j) => p[3 * j + k]));
+      const newFace = name.startsWith(id);
+      if (newFace) fourthFaces++;
       return {
         name,
         facet: simplex(q, ids),
-        newFace: name.startsWith(id),
+        newFace,
         otherFace: name.startsWith(priorThird),
         earlierCup: name.startsWith(priorFlap),
         lo: range.map((x) => Math.min(...x)),
@@ -195,6 +204,7 @@ function audit(
       const b = faces[j];
       if (b.lo[0] > a.hi[0]) break;
       if (
+        (scope === "fourth-stamens" && !a.newFace && !b.newFace) ||
         a.hi[1] < b.lo[1] ||
         b.hi[1] < a.lo[1] ||
         a.hi[2] < b.lo[2] ||
@@ -220,21 +230,23 @@ function audit(
         if (shared.length === 2) oldContacts++;
       }
     }
-  const p2 = certifyFourthThird(q);
   assert.equal(oldContacts, 30);
   assert.ok(newInteractions > 10000);
-  assert.equal(crossCandidates, 0);
-  assert.equal(flapCandidates, 0);
+  const earlier = scope === "whole-shell" ? certifyFourthThird(q) : undefined;
+  if (earlier) {
+    assert.equal(crossCandidates, 0);
+    assert.equal(flapCandidates, 0);
+  }
   return {
+    fourthFaces,
     pairs: (faces.length * (faces.length - 1)) / 2,
     candidates,
     newInteractions,
-    addedPairUniverse:
-      (p2.fourthFaces * (2 * faces.length - p2.fourthFaces - 1)) / 2,
+    addedPairUniverse: (fourthFaces * (2 * faces.length - fourthFaces - 1)) / 2,
     oldContacts,
     crossCandidates,
     flapCandidates,
-    ...p2,
+    ...earlier,
   };
 }
 test("every actual whole-shell pair passes exact signed contact in Float64 and Float32, including all five earlier stamens", (t) => {
@@ -246,29 +258,22 @@ test("every actual whole-shell pair passes exact signed contact in Float64 and F
       }),
     );
 });
-test("strict real fourth tip edge penetrations into a peer anther, its own stigma, third anther and third cup are detected in both typed encodings", () => {
-  const s = m.fourthAndroecium.stamens[0],
+
+function expectTipCrossings(mesh: ContactMesh, targets: readonly string[]) {
+  const s = mesh.fourthAndroecium.stamens[0],
     dead = s.apex,
     from = s.anther.at(-1)![1];
-  const around = m.faceIds.flatMap((name, i) =>
-    name.startsWith(s.antherOwner + "/") &&
-    tri(i).includes(dead) &&
-    tri(i).includes(from)
-      ? [tri(i)]
-      : [],
-  );
+  const around = mesh.faceIds.flatMap((name, i) => {
+    if (!name.startsWith(s.antherOwner + "/")) return [];
+    const ids = tri(i, mesh.index);
+    return ids.includes(dead) && ids.includes(from) ? [ids] : [];
+  });
   assert.equal(around.length, 2);
-  const targets = [
-    m.fourthAndroecium.stamens[3].antherOwner + "/f/paired/8/3",
-    "borage-original/cluster/4/gynoecium/stigma/f/tip/3",
-    m.thirdAndroecium.stamens[2].antherOwner + "/f/section/9/3",
-    m.thirdFaucalScales[2].owner + "/f/top/6/3",
-  ];
-  for (const p of [m.referencePosition, m.position])
+  for (const p of [mesh.referencePosition, mesh.position])
     for (const name of targets) {
-      const i = m.faceIds.indexOf(name);
+      const i = mesh.faceIds.indexOf(name);
       assert.ok(i >= 0, name);
-      const ids = tri(i),
+      const ids = tri(i, mesh.index),
         prior = lift(p);
       assert.ok(!hit(prior[from], prior[dead], simplex(prior, ids)));
       const modified = p.slice();
@@ -292,4 +297,23 @@ test("strict real fourth tip edge penetrations into a peer anther, its own stigm
       if (name.startsWith(priorThird) || name.startsWith(priorFlap))
         assert.throws(() => certifyFourthThird(q), /depth separation/);
     }
+}
+
+test("strict real fourth tip edge penetrations into a peer anther, its own stigma, third anther and third cup are detected in both typed encodings", () => {
+  expectTipCrossings(m, [
+    m.fourthAndroecium.stamens[3].antherOwner + "/f/paired/8/3",
+    "borage-original/cluster/4/gynoecium/stigma/f/tip/3",
+    m.thirdAndroecium.stamens[2].antherOwner + "/f/section/9/3",
+    m.thirdFaucalScales[2].owner + "/f/top/6/3",
+  ]);
+});
+
+test("on the distal host, the authored fourth stamens contact only the indexed tube roots in both encodings", () => {
+  const { mesh } = buildBorageFourthDistalAndroeciumAssembly();
+  for (const p of [mesh.referencePosition, mesh.position])
+    assert.equal(audit(p, mesh, "fourth-stamens").fourthFaces, 3690);
+  expectTipCrossings(mesh, [
+    "borage-original/cluster/4/gynoecium/stigma/f/tip/3",
+    "borage-original/cluster/5/receptacle/chamber-floor/f/fan/0",
+  ]);
 });

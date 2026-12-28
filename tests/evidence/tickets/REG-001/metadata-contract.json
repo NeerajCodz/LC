@@ -1,0 +1,79 @@
+{
+  "schema": "lc-reg001-metadata-contract/1",
+  "ticket": "https://github.com/NeerajCodz/LC/issues/160",
+  "status": "partial-checkout-metadata-contract",
+  "scope": "Source-only structural validation and exact metadata lookup against synthetic inputs. No catalog migration, asset generation or import, workspace package admission, or release.",
+  "source": {
+    "baseCommit": "eb671a4fba833b32021a85b571fdb525e5559f34",
+    "binding": "SHA-256 of raw local source and test files after formatting; the base commit alone does not identify the uncommitted candidate.",
+    "sha256ByPath": {
+      "packages/registry/src/manifest-schema.ts": "c313c0e42ad4fd1db23e4027584f8ab9a86aacd99ba36dd879c04dca39e9490a",
+      "packages/registry/src/resolve-published.ts": "9b3328ace779795273febf2e4617aea49fba21a40df373dbc32a83c8a7afa210",
+      "tests/registry/manifest-schema.test.ts": "e24577d4e60374fff48de532608714d9c51e674ce53c3c0efeca72dd09388859",
+      "tests/registry/registry-records.fixture.ts": "61d160a389b779606cc125464c5bcf5f710805e60cc02668d6f8d3f4e2034e97",
+      "tests/registry/resolve-published.test.ts": "66c56a05a6624de21f613b5be838a2ed5e3853ebd17f222f596d5deb40c07a50"
+    }
+  },
+  "verification": {
+    "observedBy": "Coordinating agent on the local candidate",
+    "date": "2026-12-28",
+    "platform": "Windows x64",
+    "workingDirectory": "Repository root of the candidate checkout",
+    "checks": [
+      {
+        "command": "node --import tsx --test tests/registry/*.test.ts",
+        "expected": "Synthetic metadata round-trips, exact lookup and the controlled negatives pass.",
+        "observed": { "tests": 46, "passed": 46, "failed": 0, "skipped": 0 }
+      },
+      {
+        "command": "node node_modules/@typescript/native/bin/tsc --noEmit",
+        "observed": "passed"
+      },
+      {
+        "command": "node node_modules/eslint/bin/eslint.js packages/registry/src/*.ts tests/registry/*.ts",
+        "observed": "passed"
+      },
+      {
+        "command": "node scripts/check-documentation.mjs",
+        "observed": "passed; 1297 local links and paired research/specimen guides verified"
+      }
+    ]
+  },
+  "observedContract": {
+    "schema": "lc.registry-records/1",
+    "separation": "Target-only, authored-only (two variants), and published-shaped fixture metadata round-tripped separately. A taxon ID or an authored record without a published row returned unavailable. An authored approval status did not imply a capability or inherit another record's capabilities.",
+    "snapshot": "The parser builds a frozen snapshot. Mutating caller-owned published rows, variant arrays and receipt checks after parsing did not change the parsed result; an accessor-bearing mapping was rejected without evaluating its getter.",
+    "receiptMetadataAgreement": {
+      "releaseFields": [
+        "specimenId",
+        "version",
+        "profile",
+        "profileRevision",
+        "format",
+        "variant",
+        "masterRevision",
+        "sourceCommit"
+      ],
+      "artifactFields": ["sha256", "byteLength"],
+      "observed": "A separate mismatch in each of the ten fields was rejected at the corresponding receipt field. Repeated values in the same input are not independent approval or verification against an artifact."
+    },
+    "exactResolution": "The exact specimen ID, version, profile, profile revision, format and variant selected the same historical release and receipt despite a different current authored source commit and one-field neighboring releases. On a miss, alternatives were sorted exact keys for only the requested specimen ID and version, with the same result under reversed input. Unsupported combinations were not assembled from otherwise offered fields; a slug or latest did not substitute for an exact key.",
+    "negativeCases": [
+      "Unsupported registry schema, duplicate record or release selector, malformed or missing request key, unknown authored specimen, and undeclared variant.",
+      "Nonportable paths containing a reserved Windows device segment, traversal segment, backslash, or percent escape; invalid or placeholder digests.",
+      "Missing rights block, license or attribution; any omitted anatomy, geometry, optics, animation, importer, performance or license check; missing or blank not-applicable reason."
+    ],
+    "fixtureArtifact": {
+      "declaredPath": "fixtures/not-lc-material.glb",
+      "declaredByteLength": 39,
+      "declaredSha256": "c8ca9668f763444c03b69b6a0a10fb14d51cb1eda96046c27eea01c7b1debf85",
+      "limitation": "These are metadata literals for inert text, not a GLB. No artifact exists at the declared path. No fixture artifact bytes were read or verified by the parser or resolver. The synthetic check statuses, capability flag, license and attribution do not constitute real checks, license provenance, or approval."
+    }
+  },
+  "notSatisfiedByThisEvidence": [
+    "QA-M8 admission of real specimens or capability claims.",
+    "A supported older registry-schema migration, published-version retention policy, or compatibility evidence across package or IR versions.",
+    "Complete R2 artifact validation and receipt: measured bounds, units, coordinate frame, statistics, seed where relevant, measured check values, extension requirements, exact toolchain, timestamp and target platform/device, evidence references, reviewer, and verified attribution.",
+    "Authorized fallback with capability-loss reporting, verified offline or cache use, byte verification against an actual artifact, or real publication or release signoff."
+  ]
+}

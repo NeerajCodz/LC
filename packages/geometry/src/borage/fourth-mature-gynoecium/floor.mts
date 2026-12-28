@@ -7,6 +7,8 @@ import {
 import type { buildBorageFourthMaturePerianth } from "../fourth-mature-perianth/index.mjs";
 
 type Fourth = ReturnType<typeof buildBorageFourthMaturePerianth>;
+type Port = Fourth["ports"][keyof Fourth["ports"]];
+// Protect the ports still present; a later graft may have consumed others.
 export type FourthFloorInput = Pick<
   Fourth,
   | "vertexIds"
@@ -18,8 +20,7 @@ export type FourthFloorInput = Pick<
   | "position"
   | "fourthPerianth"
   | "upperCyme"
-  | "ports"
->;
+> & { ports: Record<string, Port> };
 export const gyn = "borage-original/cluster/4/gynoecium";
 const receptacle = "borage-original/cluster/4/receptacle";
 const stalk = "borage-preview/stalk/4";

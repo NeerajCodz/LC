@@ -21,6 +21,8 @@ import run_master
 
 class MasterJobTest(unittest.TestCase):
     def setUp(self):
+        # Windows architecture detection can itself use subprocess.
+        self.architecture = run_master.machine()
         work = Path(self.enterContext(TemporaryDirectory())).resolve()
         self.root = work / "approved"
         self.root.mkdir()
@@ -49,12 +51,76 @@ class MasterJobTest(unittest.TestCase):
                 params[field] = sha256(path.read_bytes()).hexdigest() if path.is_file() else "0" * 64
         return [argument for key, value in params.items() for argument in (f"--{key}", str(value))]
 
-    def invoke(self, launch=None, **changes):
-        args = self._argv(**changes)
+    def invoke(self, launch=None, *, options=(), **changes):
+        args = [*self._argv(**changes), *options]
         stdout = StringIO()
-        with redirect_stdout(stdout), patch.object(run_master.subprocess, "run", side_effect=launch or self.unexpected_launch):
+        with (
+            redirect_stdout(stdout),
+            patch.object(run_master, "machine", return_value=self.architecture),
+            patch.object(run_master.subprocess, "run", side_effect=launch or self.unexpected_launch),
+        ):
             code = run_master.main(args)
         return code, json.loads(stdout.getvalue())
+
+    def invoke_observed(self, launch=None, *, children=None, **changes):
+        launch = launch or self.unexpected_launch
+        self.worker_observations = []
+
+        class Worker:
+            def __init__(worker, command, **kwargs):
+                worker.command = command
+                worker.kwargs = kwargs
+                worker.returncode = None
+                worker.killed = False
+                worker.closed = False
+                worker.wait_timeouts = []
+                if children is not None:
+                    children.append(worker)
+
+            def __enter__(worker):
+                return worker
+
+            def __exit__(worker, *_):
+                worker.closed = True
+
+            def wait(worker, timeout=None):
+                worker.wait_timeouts.append(timeout)
+                if worker.returncode is None:
+                    worker.returncode = 1 if worker.killed else launch(worker.command, **worker.kwargs).returncode
+                return worker.returncode
+
+            def kill(worker):
+                worker.killed = True
+
+        def observe(worker, *, wall_duration_ns):
+            self.assertIsInstance(worker, Worker)
+            self.assertIsNotNone(worker.returncode)
+            self.assertFalse(worker.closed)
+            self.assertIs(type(wall_duration_ns), int)
+            self.assertGreater(wall_duration_ns, 0)
+            observation = {
+                "status": "not-measured",
+                "basis": "native-counter-unavailable" if sys.platform == "win32" else "unsupported-platform",
+                "wallDurationNs": wall_duration_ns,
+            }
+            self.worker_observations.append(observation.copy())
+            return observation
+
+        telemetry = run_master._load_local_script("master_worker_telemetry", source_only=True)
+        ticks = iter((10, 12, 20, 23, 30, 35))
+        with (
+            patch.object(run_master.subprocess, "Popen", Worker),
+            patch.object(run_master, "perf_counter_ns", side_effect=ticks),
+            patch.object(telemetry, "observe_native_worker", observe),
+        ):
+            return self.invoke(options=("--observe-resources",), **changes)
+
+    def assert_worker_resources(self, receipt, *completed):
+        self.assertEqual(len(self.worker_observations), len(completed))
+        self.assertEqual(receipt["workerResources"], [
+            {"phase": phase, "exitCode": exit_code, **sample}
+            for (phase, exit_code), sample in zip(completed, self.worker_observations, strict=True)
+        ])
 
     def unexpected_launch(self, *_args, **_kwargs):
         self.fail("Blender must not be started for an invalid or conflicting request")
@@ -117,6 +183,18 @@ class MasterJobTest(unittest.TestCase):
             self.invoke(**{"descriptor-sha256": sha256(original).hexdigest()}), "inputs", "pin-mismatch", "descriptor",
         )
         self.assert_failure(self.invoke(**{"payload-sha256": "0" * 64}), "inputs", "pin-mismatch", "payload")
+
+    def test_opt_in_resources_are_empty_when_pinned_inputs_are_refused(self):
+        flags = {"descriptor-sha256": "0" * 64}
+        default = self.assert_failure(self.invoke(**flags), "inputs", "pin-mismatch", "descriptor")
+        children = []
+        observed = self.assert_failure(
+            self.invoke_observed(children=children, **flags), "inputs", "pin-mismatch", "descriptor",
+        )
+        self.assertNotIn("workerResources", default)
+        self.assert_worker_resources(observed)
+        self.assertEqual(children, [])
+        self.assertFalse(self.output.exists())
 
     def test_rejects_nonrelative_or_nonexact_input_paths(self):
         for filename in (
@@ -268,10 +346,19 @@ class MasterJobTest(unittest.TestCase):
         self.assertNotIn("approval", receipt["scope"])
         self.assertEqual(receipt["scope"]["cache"], "unavailable")
         self.assertNotIn("cache", receipt)
+        self.assertNotIn("workerResources", receipt)
 
         self.output = self.output.with_name("same-input-new-output.blend")
         other, _, _ = self.assert_complete_identity(self.invoke(self.fake_blender(build, verify)))
         self.assertEqual(other, key)
+
+    def test_opt_in_resources_record_completed_version_build_and_reopen(self):
+        phases = []
+        _, _, receipt = self.assert_complete_identity(self.invoke_observed(
+            self.fake_blender(self.stub_build, self.stub_verify, phases=phases),
+        ))
+        self.assertEqual(phases, ["version", "build", "verify"])
+        self.assert_worker_resources(receipt, ("version", 0), ("build", 0), ("reopen", 0))
 
     def test_pinned_build_record_adds_provenance_without_exporting_its_path(self):
         baseline, _, _ = self.assert_complete_identity(
@@ -307,17 +394,24 @@ class MasterJobTest(unittest.TestCase):
             self.assertEqual((cwd / "master.blend").read_bytes(), master)
             return self.stub_verify(cwd)
 
-        self.output = self.output.with_name("restored.blend")
-        hit_phases = []
-        hit_key, hit_record, hit = self.assert_complete_identity(
-            self.invoke(self.fake_blender(verify=verify_restored, phases=hit_phases), **flags),
-        )
-        self.assertEqual(hit_phases, ["version", "verify"])
-        self.assertEqual((hit_key, hit_record), (key, record))
-        self.assertEqual(hit["scope"]["cache"], "private-exact")
-        self.assertEqual(hit["cache"], {"result": "hit", "key": key, "artifact": artifact})
-        self.assertEqual(hit["artifact"], {"file": self.output.name, **artifact})
-        self.assertEqual(self.output.read_bytes(), master)
+        for observe in (False, True):
+            with self.subTest(observe=observe):
+                self.output = self.output.with_name(f"restored-{observe}.blend")
+                hit_phases = []
+                invoke = self.invoke_observed if observe else self.invoke
+                hit_key, hit_record, hit = self.assert_complete_identity(
+                    invoke(self.fake_blender(verify=verify_restored, phases=hit_phases), **flags),
+                )
+                self.assertEqual(hit_phases, ["version", "verify"])
+                if observe:
+                    self.assert_worker_resources(hit, ("version", 0), ("reopen", 0))
+                else:
+                    self.assertNotIn("workerResources", hit)
+                self.assertEqual((hit_key, hit_record), (key, record))
+                self.assertEqual(hit["scope"]["cache"], "private-exact")
+                self.assertEqual(hit["cache"], {"result": "hit", "key": key, "artifact": artifact})
+                self.assertEqual(hit["artifact"], {"file": self.output.name, **artifact})
+                self.assertEqual(self.output.read_bytes(), master)
 
     def test_cache_misses_for_changed_pinned_build_record_bytes(self):
         data, flags = self.write_build_record(self.build_record())
@@ -474,12 +568,35 @@ class MasterJobTest(unittest.TestCase):
         self.assert_failure(self.invoke(self.fake_blender(build=timeout)), "build", "timeout")
         self.assertFalse(self.output.exists())
 
+    def test_observed_timeout_clears_child_without_recording_cancelled_phase(self):
+        def timeout(cwd):
+            self.stub_build(cwd)
+            raise subprocess.TimeoutExpired("blender", 60)
+
+        children = []
+        phases = []
+        receipt = self.assert_failure(
+            self.invoke_observed(self.fake_blender(build=timeout, phases=phases), children=children),
+            "build", "timeout",
+        )
+        self.assertEqual(phases, ["version", "build"])
+        self.assert_worker_resources(receipt, ("version", 0))
+        _, timed_out = children
+        self.assertEqual(timed_out.wait_timeouts[0], 60)
+        self.assertTrue(timed_out.killed)
+        self.assertIsNotNone(timed_out.returncode)
+        self.assertTrue(timed_out.closed)
+        self.assertFalse(self.output.exists())
+
     def test_worker_exit_cannot_be_reported_as_success(self):
         def exit_after_writing(cwd):
             self.stub_build(cwd)
             return 23
 
-        self.assert_failure(self.invoke(self.fake_blender(build=exit_after_writing)), "build", "worker-exit")
+        launch = self.fake_blender(build=exit_after_writing)
+        self.assert_failure(self.invoke(launch), "build", "worker-exit")
+        receipt = self.assert_failure(self.invoke_observed(launch), "build", "worker-exit")
+        self.assert_worker_resources(receipt, ("version", 0), ("build", 23))
         self.assertFalse(self.output.exists())
 
     def test_worker_zero_exit_without_success_report_leaves_no_output(self):
@@ -492,6 +609,13 @@ class MasterJobTest(unittest.TestCase):
 
                 self.assert_failure(self.invoke(self.fake_blender(build=incomplete)), "build", "worker-report")
                 self.assertFalse(self.output.exists())
+
+    def test_observed_zero_exit_still_requires_success_report(self):
+        receipt = self.assert_failure(
+            self.invoke_observed(self.fake_blender(build=lambda _cwd: 0)), "build", "worker-report",
+        )
+        self.assert_worker_resources(receipt, ("version", 0), ("build", 0))
+        self.assertFalse(self.output.exists())
 
     def stub_build(self, cwd):
         (cwd / "master.blend").write_bytes(b"BLENDER stub bytes; only the process is substituted")

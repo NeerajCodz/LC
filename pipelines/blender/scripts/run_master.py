@@ -16,7 +16,8 @@ import stat
 import subprocess
 import sys
 from tempfile import TemporaryDirectory, TemporaryFile
-from typing import TYPE_CHECKING
+from time import perf_counter_ns
+from typing import TYPE_CHECKING, Literal
 
 if TYPE_CHECKING:
     from master_build_identity import AdapterPin
@@ -32,7 +33,7 @@ DESCRIPTOR_LIMIT = 1024 * 1024
 PAYLOAD_LIMIT = 16 * 1024 * 1024
 REPORT_LIMIT = 2 * 1024 * 1024
 ARTIFACT_LIMIT = 64 * 1024 * 1024
-CACHE_SCRIPT_LIMIT = 1024 * 1024
+_LOCAL_SCRIPT_LIMIT = 1024 * 1024
 DIGEST = re.compile(r"[0-9a-f]{64}")
 DEVICE = re.compile(r"(?:con|prn|aux|nul|conin\$|conout\$|(?:com|lpt)[1-9¹²³])", re.IGNORECASE)
 
@@ -231,21 +232,59 @@ def _check_executable(path: Path, expected: tuple[int, ...]) -> None:
         raise JobError("identity-changed", "The pinned Blender executable changed during the job", "blender")
 
 
-def _launch(command, work, env, timeout, stdout=subprocess.DEVNULL):
+_WorkerPhase = Literal["version", "build", "reopen"]
+
+
+class _WorkerResources:
+    def __init__(self, records: list[dict]):
+        try:
+            telemetry = _load_local_script("master_worker_telemetry", source_only=True)
+        except (OSError, JobError, SyntaxError):
+            raise JobError("worker-resources", "Could not load the trusted local worker observer", "observe-resources") from None
+        self._observe = telemetry.observe_native_worker
+        self._records = records
+
+    def record(self, phase: _WorkerPhase, process: subprocess.Popen, exit_code: int, wall_duration_ns: int) -> None:
+        usage = self._observe(process, wall_duration_ns=wall_duration_ns)
+        self._records.append({"phase": phase, "exitCode": exit_code, **usage})
+
+
+def _launch(command, work, env, timeout, stdout=subprocess.DEVNULL, *,
+            phase: _WorkerPhase, resources: _WorkerResources | None) -> int:
     try:
-        return subprocess.run(
+        if resources is None:
+            return subprocess.run(
+                command, cwd=work, env=env, stdin=subprocess.DEVNULL, stdout=stdout,
+                stderr=subprocess.STDOUT, timeout=timeout, shell=False, check=False,
+            ).returncode
+
+        started = perf_counter_ns()
+        with subprocess.Popen(
             command, cwd=work, env=env, stdin=subprocess.DEVNULL, stdout=stdout,
-            stderr=subprocess.STDOUT, timeout=timeout, shell=False, check=False,
-        ).returncode
+            stderr=subprocess.STDOUT, shell=False,
+        ) as process:
+            try:
+                exit_code = process.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+                raise
+            except BaseException:
+                # Match subprocess.run on interruptions; the context owns cleanup.
+                process.kill()
+                raise
+            resources.record(phase, process, exit_code, perf_counter_ns() - started)
+            return exit_code
     except subprocess.TimeoutExpired:
         raise JobError("timeout", "Blender exceeded the phase time limit") from None
     except OSError as error:
         raise JobError("launch", error.strerror or "Could not launch Blender") from None
 
 
-def _check_version(blender, work, env, expected_version: str, expected_build: str) -> tuple[str, str]:
+def _check_version(blender, work, env, expected_version: str, expected_build: str,
+                   resources: _WorkerResources | None) -> tuple[str, str]:
     with TemporaryFile(dir=work) as log:
-        exit_code = _launch([str(blender), "--version"], work, env, 15, log)
+        exit_code = _launch([str(blender), "--version"], work, env, 15, log, phase="version", resources=resources)
         log.seek(0)
         version = log.read(4096).decode("ascii", errors="replace")
     lines = version.splitlines()
@@ -274,12 +313,13 @@ def _unique_keys(pairs):
     return result
 
 
-def _worker(blender, script, python_exit_code, work, env, mode, pins, core):
+def _worker(blender, script, python_exit_code, work, env, mode: Literal["build", "verify"], pins, core,
+            resources: _WorkerResources | None):
     command = [
         str(blender), "--background", "--factory-startup", "--disable-autoexec",
         "--python-exit-code", str(python_exit_code), "--python", str(script), "--", mode, *pins,
     ]
-    exit_code = _launch(command, work, env, 60)
+    exit_code = _launch(command, work, env, 60, phase="build" if mode == "build" else "reopen", resources=resources)
     try:
         report = json.loads(
             _bytes(work / f"{mode}.json", "worker-report", REPORT_LIMIT).decode("utf-8"),
@@ -356,7 +396,7 @@ def _load_local_script(name, *, source_only=False):
         if source_only:
             # -B prevents writing bytecode, not reading it. Use the verified
             # regular source file, not a checkout bytecode cache.
-            source = _bytes(path, "cache-root", CACHE_SCRIPT_LIMIT)
+            source = _bytes(path, name, _LOCAL_SCRIPT_LIMIT)
             exec(compile(source, str(path), "exec"), module.__dict__)
         else:
             spec.loader.exec_module(module)
@@ -367,6 +407,9 @@ def _load_local_script(name, *, source_only=False):
 
 
 def _run(args, receipt):
+    worker_records = [] if args.observe_resources else None
+    if worker_records is not None:
+        receipt["workerResources"] = worker_records
     identity_module = _load_local_script("master_build_identity")
 
     if (args.build_record is None) != (args.build_record_sha256 is None):
@@ -411,12 +454,13 @@ def _run(args, receipt):
         raise JobError("build-identity", str(error)) from None
 
     receipt["stage"] = "toolchain"
+    resources = _WorkerResources(worker_records) if worker_records is not None else None
     with TemporaryDirectory(prefix=".lc-master-", dir=output.parent) as stage:
         work = Path(stage)
         env = {key: value for key, value in os.environ.items() if not key.upper().startswith(("BLENDER_", "PYTHON"))}
         env.update(BLENDER_USER_RESOURCES=str(work / "user"), TEMP=stage, TMP=stage, TMPDIR=stage)
         _check_executable(blender, executable_stamp)
-        version, build = _check_version(blender, work, env, identity.runtime.version, identity.runtime.build_hash)
+        version, build = _check_version(blender, work, env, identity.runtime.version, identity.runtime.build_hash, resources)
         _check_executable(blender, executable_stamp)
         receipt["blender"] = {"version": version, "buildHash": build}
 
@@ -448,7 +492,7 @@ def _run(args, receipt):
         built = None
         if restored is None:
             receipt["stage"] = "build"
-            built = _worker(blender, script, exit_code, work, env, "build", pins, core)
+            built = _worker(blender, script, exit_code, work, env, "build", pins, core, resources)
             artifact = artifact_report(staged)
             _check_adapter(adapter_root, identity.adapter)
             _check_executable(blender, executable_stamp)
@@ -457,7 +501,7 @@ def _run(args, receipt):
             artifact = _cached_artifact_report(restored)
 
         try:
-            reopened = _worker(blender, script, exit_code, work, env, "verify", (*pins, artifact["sha256"]), core)
+            reopened = _worker(blender, script, exit_code, work, env, "verify", (*pins, artifact["sha256"]), core, resources)
             _check_adapter(adapter_root, identity.adapter)
             _check_executable(blender, executable_stamp)
             if (built is not None and reopened != built) or artifact_report(staged) != artifact:
@@ -508,6 +552,7 @@ def main(argv=None):
     parser.add_argument("--build-record", help="relative .json build record within the approved directory")
     parser.add_argument("--build-record-sha256", help="SHA-256 of the exact build-record bytes")
     parser.add_argument("--cache-root", help="operator-approved absolute directory for the private exact master cache")
+    parser.add_argument("--observe-resources", action="store_true", help="record elapsed time and available peak memory for Blender workers")
     receipt = {
         "schema": "lc.blender.master-job.v1",
         "status": "failed",

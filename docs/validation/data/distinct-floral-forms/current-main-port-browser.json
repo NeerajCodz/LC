@@ -1,6 +1,6 @@
 {
   "sourceCommit": "229b2838274a21f8edafd870786b785571f86969",
-  "scope": "The ten distinct floral forms specimen cases in each browser profile and the native WebGL garden shader-reuse test in each browser profile. Results are scoped to the revision under which they were observed.",
+  "scope": "The distinct floral forms specimen and development-only seven-view cases, the native WebGL garden shader-reuse test in both profiles, and desktop native overview coverage for the affected catalog. Results are scoped to the revision under which they were observed.",
   "specimens": {
     "file": "tests/browser/distinct-floral-forms.spec.ts",
     "caseDefinitions": {
@@ -67,6 +67,72 @@
           "retryScope": "Isolated case at the receipt revision."
         }
       ]
+    }
+  },
+  "sevenViewInspection": {
+    "file": "tests/browser/distinct-floral-forms-inspection.spec.ts",
+    "scope": "Development-only /dev/inspection/ fixture for trillium, datura, allium, grevillea and calceolaria. Each species has one focused specimen case and one overview case per profile.",
+    "results": [
+      {
+        "project": "desktop",
+        "browser": "Chromium",
+        "status": "passed",
+        "observedPassed": 10,
+        "focusedSpecimenPassed": 5,
+        "overviewPassed": 5
+      },
+      {
+        "project": "mobile",
+        "browser": "WebKit",
+        "profile": "iPhone 13 emulation",
+        "status": "passed",
+        "observedPassed": 10,
+        "focusedSpecimenPassed": 5,
+        "overviewPassed": 5
+      }
+    ],
+    "independentVisualReview": {
+      "capturesReviewed": 20,
+      "finding": "No gross shape regressions were observed. Focused and overview specimens differed in faceting as expected, and macro views intentionally cropped foliage.",
+      "limitation": "Small anatomical structures could not be counted independently from the captures."
+    }
+  },
+  "affectedCatalogOverview": {
+    "project": "desktop",
+    "browser": "Chromium",
+    "renderer": "Native WebGL",
+    "catalogSpecies": 92,
+    "affectedSpecies": 66,
+    "overviewCasesPassed": 66,
+    "existingAffectedSpecies": {
+      "file": "tests/browser/garden-overview-inspection.spec.ts",
+      "observedPassed": 61,
+      "independentVisualReview": {
+        "reviewCohorts": 7,
+        "panelsReviewed": 427,
+        "scope": "Gross anatomy across the seven overview views, not fine-detail or pixel parity.",
+        "matchedNativeComparison": {
+          "baselineSourceCommit": "5f9f602a57e99a9fe321c067a54c9b8bf12c361c",
+          "profile": "Pinned desktop Chromium with native WebGL; route, viewport and overview detail matched between revisions.",
+          "matchedCases": 2,
+          "capturesIndependentlyReviewed": 4,
+          "findings": {
+            "alstroemeria": "The small green feature on the right blossom was already visible before the cap change, at approximately (1449, 316) in the macro panel and (253, 231) in the front panel.",
+            "salvia": "Visually similar bud and lower flower mouths, as well as the stage appearance, were already visible before the cap change."
+          },
+          "limitation": "This visual comparison addresses the noted features in two cases; it does not establish pixel, whole-view or cross-device parity."
+        }
+      }
+    },
+    "newAffectedSpecies": {
+      "file": "tests/browser/distinct-floral-forms-inspection.spec.ts",
+      "overviewCasesPassed": 5
+    },
+    "drawInputComparison": {
+      "baselineSourceCommit": "5f9f602a57e99a9fe321c067a54c9b8bf12c361c",
+      "otherSpeciesWithUnchangedSignatures": 26,
+      "profile": "Native WebGL in Chromium on Windows with a mobile-sized viewport and reduced motion.",
+      "limitation": "The comparison used per-draw input signatures from a sampled prepared garden frame at each revision. Unchanged signatures do not establish identical rendered pixels, and this does not extend the desktop overview review to other profiles."
     }
   },
   "nativeGarden": {

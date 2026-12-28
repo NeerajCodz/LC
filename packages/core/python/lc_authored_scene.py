@@ -1,4 +1,4 @@
-"""Independent stdlib witness for the bounded, internally authored scene wire.
+"""Independent stdlib decoder for the bounded, internally authored scene wire.
 
 This is not a public SDK, renderer, procedural evaluator, or historical importer.
 It validates the recipe metadata and evaluated master independently; it does not
@@ -641,7 +641,9 @@ def _check_faces(
 
 
 @dataclass(frozen=True)
-class _Mesh:
+class DecodedMesh:
+    """One mesh in organ-local space with locally oriented triangles."""
+
     identifier: str
     organ_id: str
     material_id: str
@@ -720,7 +722,7 @@ def _plan_mesh(
     return _MeshLayout(identifier, organ, material, path, mesh["bounds"], tuple(floats), index_view)
 
 
-def _decode_mesh(layout: _MeshLayout, version: int, affine: _Affine, payload: memoryview) -> _Mesh:
+def _decode_mesh(layout: _MeshLayout, version: int, affine: _Affine, payload: memoryview) -> DecodedMesh:
     view_path = layout.path + ".views"
     indices_path = view_path + ".indices"
     floats = {
@@ -784,7 +786,7 @@ def _decode_mesh(layout: _MeshLayout, version: int, affine: _Affine, payload: me
         if actual != expected:
             _fail("bounds", f"{bounds_path}.{field}")
 
-    return _Mesh(
+    return DecodedMesh(
         layout.identifier, layout.organ_id, layout.material_id, local, local_normals,
         local_tangents, uv, colors, local_indices, local_deltas,
     )
@@ -792,7 +794,7 @@ def _decode_mesh(layout: _MeshLayout, version: int, affine: _Affine, payload: me
 
 def _snapshot(
     value: Any, version: int, frames: dict[str, _Frame], materials: list[str], payload: bytes,
-) -> tuple[str, tuple[_Mesh, ...]]:
+) -> tuple[str, tuple[DecodedMesh, ...]]:
     path = "$.snapshot"
     snapshot = _record(value, path, ("kind", "space", "matrixOrder", "sourceToLocal", "frontFace", "meshes", "buffer"))
     _literal(snapshot["kind"], "evaluated-master", path + ".kind")
@@ -834,10 +836,12 @@ def _snapshot(
 
 
 @dataclass(frozen=True)
-class _Scene:
+class DecodedScene:
+    """Validated native descriptor, wire summary, and meshes in descriptor order."""
+
     descriptor: dict[str, Any]
     summary: SceneSummary
-    geometry: tuple[_Mesh, ...]
+    geometry: tuple[DecodedMesh, ...]
 
 
 def _numbers_for_transport(value: Any) -> Any:
@@ -895,7 +899,8 @@ def _compact_json(value: Any) -> str:
     return json.dumps(value, allow_nan=False, separators=(",", ":"))
 
 
-def _read(text: str, payload: bytes) -> _Scene:
+def decode_scene(text: str, payload: bytes) -> DecodedScene:
+    """Validate v1 or v2 text and its exact payload, or raise SceneError."""
     if type(payload) is not bytes:
         _fail("argument", "bytes")
     value = _load(text)
@@ -935,12 +940,12 @@ def _read(text: str, payload: bytes) -> _Scene:
         "coordinateFrame": FRAME,
         "bufferSha256": digest,
     }
-    return _Scene(_numbers_for_transport(descriptor), summary, meshes)
+    return DecodedScene(_numbers_for_transport(descriptor), summary, meshes)
 
 
 def read_scene(text: str, payload: bytes) -> SceneReport:
     """Read one complete valid v1 or v2 descriptor and its exact payload."""
-    return {"summary": _read(text, payload).summary}
+    return {"summary": decode_scene(text, payload).summary}
 
 
 def _replace_key(value: dict[str, Any], old: str, new: str, replacement: Any) -> dict[str, Any]:
@@ -949,7 +954,7 @@ def _replace_key(value: dict[str, Any], old: str, new: str, replacement: Any) ->
 
 def migrate_scene(text: str, payload: bytes, target: int) -> Migration:
     """Migrate the supported v1→v2 edge or report the known ambiguous v1 term."""
-    scene = _read(text, payload)
+    scene = decode_scene(text, payload)
     if type(target) is not int or target != 2 or scene.summary["schemaVersion"] != 1:
         _fail("unsupported-edge", "$.schemaVersion")
     migrated = scene.descriptor
@@ -1003,7 +1008,7 @@ def migrate_scene(text: str, payload: bytes, target: int) -> Migration:
     compact = _compact_json(migrated)
     if _utf16_units(compact) > MAX_DESCRIPTOR_UNITS:
         return {"descriptor": None, "bytes": None, "unsupported": [{"path": "$", "code": "output-budget"}]}
-    _read(compact, frozen_payload)
+    decode_scene(compact, frozen_payload)
     return {"descriptor": migrated, "bytes": frozen_payload, "unsupported": []}
 
 

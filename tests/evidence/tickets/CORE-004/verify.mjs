@@ -55,6 +55,20 @@ const asInput = (text, payload) => ({
   base64: payload.toString("base64"),
 });
 
+function pinnedBytes(contents, expected, path, checkoutText) {
+  let actual = sha256(contents);
+  if (actual !== expected && checkoutText) {
+    // Only designated text inputs can have Git checkout line endings.
+    contents = Buffer.from(
+      contents.toString("latin1").replaceAll("\r\n", "\n"),
+      "latin1",
+    );
+    actual = sha256(contents);
+  }
+  assert.equal(actual, expected, path);
+  return contents;
+}
+
 function isolatedEnv() {
   // Windows can require SystemRoot to start native executables. No PATH,
   // package loader, preload, working-directory environment, or user profile.
@@ -187,23 +201,31 @@ function cases(originalText, originalBytes) {
 function runReference(stage) {
   const folder = join(stage, "reference");
   const noise = "lib/three/noise.ts";
+  const sourceLock = json(
+    graphEvidence + "/evaluation-contract/source-lock.json",
+  );
+  const expectedNoise = sourceLock.sources[noise].sha256;
+  assert.ok(
+    lstatSync(join(root, noise)).isFile(),
+    "staged source must be a regular file",
+  );
+  const noiseBytes = pinnedBytes(bytes(noise), expectedNoise, noise, true);
   regularCopy(join(evidence, "reference.mjs"), join(folder, "reference.mjs"));
-  regularCopy(join(root, noise), join(folder, "noise.ts"));
+  writeFileSync(join(folder, "package.json"), '{"type":"module"}\n', {
+    flag: "wx",
+  });
+  writeFileSync(join(folder, "noise.ts"), noiseBytes, { flag: "wx" });
   regularCopy(
     join(root, graphEvidence, "seed-order-fixtures.json"),
     join(folder, "vectors.json"),
   );
-  const sourceLock = json(
-    graphEvidence + "/evaluation-contract/source-lock.json",
-  );
-  assert.equal(sourceLock.sources[noise].sha256, sha256(bytes(noise)));
   const args = ["--no-global-search-paths", "reference.mjs"];
   const first = shellless(process.execPath, args, folder);
   const repeat = shellless(process.execPath, args, folder);
   assert.equal(first.stderr, "");
   assert.equal(first.stdout, repeat.stdout);
   const report = JSON.parse(first.stdout);
-  assert.equal(report.sourceSha256, sourceLock.sources[noise].sha256);
+  assert.equal(report.sourceSha256, expectedNoise);
   return {
     report,
     sourceLockSha256: sha256(
@@ -232,8 +254,10 @@ export function runDetached() {
     const raw = new Map();
     for (const [file, expected] of Object.entries(inputFiles)) {
       const contents = bytes(sceneEvidence + "/fixtures/" + file);
-      assert.equal(sha256(contents), expected, file);
-      raw.set(file, contents);
+      raw.set(
+        file,
+        pinnedBytes(contents, expected, file, file.endsWith(".json")),
+      );
     }
     const reference = runReference(stage);
     const legacy = json(graphEvidence + "/legacy-unit-map.json").legacy;
@@ -420,7 +444,7 @@ function writeReceipts() {
         graphEvidence + "/legacy-unit-map.json",
         sceneEvidence + "/verify.mjs",
         sceneEvidence + "/invalid-cases.json",
-        "packages/core/tests/authored_scene/reader.py",
+        "packages/core/python/lc_authored_scene.py",
         "tests/evidence/tickets/CORE-004/driver.mjs",
         "tests/evidence/tickets/CORE-004/reference.mjs",
         "tests/evidence/tickets/CORE-004/verify.mjs",

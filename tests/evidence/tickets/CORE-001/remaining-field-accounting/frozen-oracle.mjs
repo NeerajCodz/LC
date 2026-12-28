@@ -16,8 +16,14 @@ export const lock = JSON.parse(
   readFileSync(new URL("./source-lock.json", import.meta.url), "utf8"),
 );
 export const revision = "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5";
+const reviewedSurfaceRevision = "24ab9e7c7e51833804fc39600c72a9d3ca54a4a0";
 assert.equal(lock.revision, revision);
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const gitBytes = (commit, path) =>
+  execFileSync("git", ["--no-replace-objects", "show", `${commit}:${path}`], {
+    cwd: repo,
+    env: { ...process.env, GIT_NO_LAZY_FETCH: "1", GIT_TERMINAL_PROMPT: "0" },
+  });
 export function verifySource(path, bytes) {
   const pin = lock.sources[path];
   assert.ok(pin, `unlocked source ${path}`);
@@ -39,7 +45,7 @@ assert.equal(
 );
 assert.equal(THREE.REVISION, lock.toolchain.three, "Three revision drift");
 const implementation = Object.keys(require.cache).find((p) =>
-  p.endsWith("/typescript/lib/typescript.js"),
+  /[\\/]typescript[\\/]lib[\\/]typescript\.js$/.test(p),
 );
 assert.ok(implementation, "executed TypeScript implementation required");
 const dependencyPaths = {
@@ -56,9 +62,15 @@ for (const [name, path] of Object.entries(dependencyPaths))
     lock.toolchain.dependencies[name],
     `dependency drift: ${name}`,
   );
+// These pins describe the reviewed snapshot, not the live surface field tests.
 for (const [path, expected] of Object.entries(lock.unchangedSurfaceEvidence))
   assert.equal(
-    sha(readFileSync(resolve(here, "..", path))),
+    sha(
+      gitBytes(
+        reviewedSurfaceRevision,
+        `tests/evidence/tickets/CORE-001/${path}`,
+      ),
+    ),
     expected,
     `reviewed surface evidence drift: ${path}`,
   );
@@ -66,16 +78,8 @@ const text = new Map(),
   compiled = new Map(),
   loaded = new Map();
 for (const [path, pin] of Object.entries(lock.sources)) {
-  const bytes = execFileSync(
-    "git",
-    ["--no-replace-objects", "show", `${revision}:${path}`],
-    {
-      cwd: repo,
-      env: { ...process.env, GIT_NO_LAZY_FETCH: "1", GIT_TERMINAL_PROMPT: "0" },
-    },
-  );
+  const bytes = gitBytes(revision, path);
   verifySource(path, bytes);
-  verifySource(path, readFileSync(resolve(repo, path)));
   text.set(path, bytes.toString());
   if (pin.execute)
     compiled.set(

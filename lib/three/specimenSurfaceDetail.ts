@@ -96,6 +96,11 @@ export const SPECIMEN_SURFACE_RELIEF: Record<FlowerType, PetalRelief> = {
   pentas: [0.000073, 0.000016, 5],
   lobelia: [0.00009, 0.000018, 5],
   torenia: [0.000071, 0.000016, 6],
+  trillium: [0.00009, 0.000016, 3],
+  datura: [0.0001, 0.000014, 5],
+  allium: [0.00004, 0.000006, 3],
+  grevillea: [0.00006, 0.000008, 4],
+  calceolaria: [0.00011, 0.00002, 8],
 };
 
 /** Reuses the shared atlas sample; derivatives suppress unresolved fine relief. */

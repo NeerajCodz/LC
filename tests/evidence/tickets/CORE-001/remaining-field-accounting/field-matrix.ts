@@ -58,6 +58,10 @@ export const sourceReferences = {
     path: "components/flowers/FlowerPlant.tsx",
     symbols: ["FlowerPlant"],
   },
+  garden: {
+    path: "lib/flowers/garden.ts",
+    symbols: ["plantingEnvelope", "arrangePlantings"],
+  },
   whorl: { path: "components/flowers/PetalWhorl.tsx", symbols: ["PetalWhorl"] },
   core: {
     path: "components/flowers/FlowerCore.tsx",
@@ -509,6 +513,13 @@ export const flowerStructure = {
     "unresolved-source-length",
     "Conservative head-relative nonradial envelope input, not full-plant or camera radius.",
     "wind",
+  ),
+  plantingRadius: r(
+    "preserve-value",
+    "placement",
+    "unresolved-source-length",
+    "Optional horizontal foliage clearance for initial garden placement. Preserve presence separately from value: missing contributes 0 to max(head envelope, radius), but presence also selects height-independent overlap. Not a runtime head collider; dependent V2 placement ownership remains proposed, not implemented or historically verified.",
+    "garden",
   ),
   headCenter: r(
     "preserve-value",

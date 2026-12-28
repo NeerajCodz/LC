@@ -1,0 +1,44 @@
+{
+  "sourceRevision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "run": {
+    "project": "desktop",
+    "serverMode": "development",
+    "selection": "unfiltered"
+  },
+  "ledgerSchemaVersion": 1,
+  "sha256": {
+    "sourceSummary": "31062e0cfc7e163bb8806e29e787121dc71ec25dc19adaa86c601f27a1833793",
+    "ledger": "e5f32244870fc0515591735ecabdf81bd579d21aebb7dae060f445c45930f727"
+  },
+  "status": "complete",
+  "projects": {
+    "desktop": {
+      "listed": 155,
+      "run": 155,
+      "pass": 79,
+      "fail": 76,
+      "skip": 0,
+      "flaky": 0,
+      "not-run": 0,
+      "captureCases": {
+        "retained": 91,
+        "noRetainedCapture": 64
+      }
+    }
+  },
+  "desktopFailures": {
+    "groupsByOnlyAttempt": [
+      { "attempt": { "retry": 0, "status": "failed" }, "count": 52 },
+      { "attempt": { "retry": 0, "status": "timedOut" }, "count": 24 }
+    ]
+  },
+  "section72": {
+    "pixelInspection": "not-performed",
+    "fidelityScorecard": "not-reviewed"
+  },
+  "scopeNotes": [
+    "Complete means all listed desktop cases are reconciled, not that they passed or that PW-003 is accepted.",
+    "The independent mobile run is not included.",
+    "Capture counts describe retained PNGs by case. No retained capture does not establish blank rendering, and retention is not visual proof."
+  ]
+}

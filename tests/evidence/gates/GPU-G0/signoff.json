@@ -1,0 +1,127 @@
+{
+  "schema": "lc-gpu-g0-signoff/1",
+  "gateId": "GPU-G0",
+  "issue": 100,
+  "state": "signed-scoped-pass-pending-merge",
+  "preparedDateUtc": "2026-12-27",
+  "scope": "One native Win32 x64 Dawn/D3D12 adapter: NVIDIA GeForce RTX 3050 6GB Laptop GPU, driver 32.0.16.2124. The frozen BAS-001 programs and numerical fixtures only. No browser or product capability is in scope.",
+  "source": {
+    "measuredBaselineCommit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "measuredBaselineTree": "45c9666a11dc78126da860bbe083c381940292fa",
+    "latestChildEvidenceMerge": "de617ecdaffad10363f8aa78c34c27b2b84e23f6",
+    "distinction": "The measured revision is the frozen BAS-001 source. The later merge commits publish the exact child receipts; they are not measured application revisions. This candidate aggregates those receipts without rerunning the device or inspecting private originals."
+  },
+  "toolchain": {
+    "platform": "win32",
+    "architecture": "x64",
+    "os": "Windows 11 Home Single Language",
+    "kernelRelease": "10.0.26300",
+    "backend": "D3D12",
+    "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "driverVersion": "32.0.16.2124",
+    "node": "24.16.0",
+    "bas001ObservedNode": "24.22.3",
+    "pnpm": "10.28.2",
+    "vgpu": "0.4.1",
+    "adapterPackage": "@vgpu/adapter-node@0.4.1",
+    "dawnBinding": "stock webgpu@0.4.0",
+    "tsxPin": "4.23.13",
+    "threePin": "0.185.0",
+    "manifestSha256": "c0fef69393db63a9e8beb0ceb306ea91ad7d010e666f455c5fb67a6406ca0be0",
+    "lockfileSha256": "27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b",
+    "manifestAndLockHashMethod": "SHA-256 of frozen Git blob contents. The inventory separates checkout-byte hashes."
+  },
+  "outputDirectory": "tests/evidence/gates/GPU-G0",
+  "exitWork": [
+    {
+      "id": "GPU-001",
+      "issue": 84,
+      "issueState": "closed-completed",
+      "acceptance": "https://github.com/NeerajCodz/LC/issues/84#issuecomment-8115031572",
+      "pullRequest": 643,
+      "mergeCommit": "68bf860674964c3950d8e60d59c1e92268a28906",
+      "result": "Adapter present in stock Dawn query. Direct CLI smoke and separate exact pnpm doctor exited 0. The smoke reports D3D12 and the driver version, but not an explicit adapter type or GPU model. The query returned features and limits; format inventory is unavailable.",
+      "commands": ["pnpm exec vgpu doctor --pretty", "node tests/evidence/tickets/GPU-001/capture.mjs <installed BAS-001 checkout> <new private run directory>"],
+      "outputs": ["adapter-inventory.json"]
+    },
+    {
+      "id": "GPU-002",
+      "issue": 85,
+      "issueState": "closed-completed",
+      "acceptance": "https://github.com/NeerajCodz/LC/issues/85#issuecomment-8115040497",
+      "pullRequest": 644,
+      "mergeCommit": "7fe3dd2ad8fa67b4ca7afc6a2a3e7dca17933745",
+      "result": "Both frozen WGSL programs passed required device validation in the attributed replay, with empty stderr, no validation diagnostics and per-process adapter selection and device creation. The original and failed-observer attempt are not adapter-attributed.",
+      "commands": ["pnpm check:shaders"],
+      "outputs": ["shader-validation.json"]
+    },
+    {
+      "id": "GPU-003",
+      "issue": 86,
+      "issueState": "closed-completed",
+      "acceptance": "https://github.com/NeerajCodz/LC/issues/86#issuecomment-8115046190",
+      "pullRequest": 645,
+      "mergeCommit": "de617ecdaffad10363f8aa78c34c27b2b84e23f6",
+      "result": "Both frozen GPU readbacks passed their exact CPU-reference assertions in the attributed replay; exit 0, empty stderr, zero failures, cancellations, skips or todos. Each fixture independently selected the named adapter and obtained a device. The initial uninstrumented pass does not carry this adapter binding.",
+      "commands": ["pnpm test:gpu"],
+      "outputs": ["tissue-readback.json", "studio-readback.json"]
+    }
+  ],
+  "reportSha256": {
+    "adapter-inventory.json": "f560cde44c53d10280bf6f9b86a8cb06636949b6acdb87cf68a72f88b65f9f20",
+    "shader-validation.json": "89d04271b39706edfb16f198b6bc44cc662c7db7983f230f6fdb307ed0795701",
+    "tissue-readback.json": "e589f5df5625720f8dbd19cb320259b4c0319ae9e8861d546f4c97c7f4f68fba",
+    "studio-readback.json": "55d31e43fadce0af671e6f62b3bd91c38ce7b2ce086a9a50ab5ac89d8d693612"
+  },
+  "criteria": {
+    "AC1": { "reports": ["adapter-inventory.json"], "observation": "Actual adapter, exact diagnostic references, limits, known unknowns, and scoped target/fallback accounting." },
+    "AC2": { "reports": ["shader-validation.json"], "observation": "Separate required device validation results and adapter evidence for both frozen WGSL programs." },
+    "AC3": { "reports": ["tissue-readback.json", "studio-readback.json"], "observation": "Separate device-bound passes for the two exact numerical fixtures; not extrapolated to other formats, fields, or adapters." },
+    "AC4": { "reports": ["signoff.json"], "reviewState": "signed-scoped-pass", "observation": "All three exit receipts are reviewed and hash-bound; the scope unlock is effective only after merge." }
+  },
+  "unresolvedP0Disposition": {
+    "state": "reviewed-no-open-p0-in-native-baseline-scope",
+    "scope": "Issue #100 AC1–AC4 for the exact native device and frozen source; GitHub issue and merged exit records read on 2026-12-27.",
+    "finding": "No unresolved P0 in the required native baseline evidence was identified in the scoped review of #100 and its closed/completed exit issues #84, #85 and #86. This is not a repository-wide zero-P0 assertion or a reclassification of any failure. An unresolved P0 affecting the scoped evidence makes this gate no-go.",
+    "retainedFindings": [
+      {
+        "issues": [138, 120, 121],
+        "status": "open-separate-browser-lane",
+        "disposition": "PW-G0 #138 is explicitly P0 and remains open; its production and development evidence work #120 and #121 is open. GPU-001's separate Chromium fallback observation has two retained failed frame/pixel cases, not a Playwright or fallback-rendering pass. Neither Chromium nor WebKit is covered by the native gate. The browser P0 and affected claims remain unresolved under their own requirements."
+      },
+      {
+        "issues": [89, 24, 101, 103],
+        "status": "open-downstream-evidence",
+        "disposition": "The matched Cycles comparison, pinned converged CPU reference, GPU-1 signoff, and GPU production receipts are separate outstanding work. No Blender/Cycles device support or production pipeline acceptance follows; this receipt adds no severity classification."
+      },
+      {
+        "issues": [59],
+        "status": "policy-decided-artifact-holds-retained",
+        "disposition": "DEC-004 is completed as a policy decision, not asset or redistribution clearance. Affected rights, notices, and release holds remain in force."
+      }
+    ]
+  },
+  "limitations": [
+    "The hardware attribution is based on matching adapter info at in-process selection and device creation, the separate stock query, and the OS NVIDIA model and driver. The doctor alone reports adapter type unknown; no serial, adapter class, or independently queried device properties are claimed.",
+    "Readback tolerances describe the exact fixtures, not general accuracy. Retained records do not supply measured error maxima, the actual HDR peak, or pixel data. No fallback output, software rendering, or parse-only validation counts as native device evidence. Absent, unsupported, skipped, or failed required work cannot pass.",
+    "No WebKit, browser, Playwright, broader device matrix, Cycles GPU, spend or hosted GPU authorization, timing or performance result, renderer adoption, per-frame readback, production capability, QA signoff, rights clearance, or release authority. Keep the existing CPU/WebGL path."
+  ],
+  "signoff": {
+    "expectedReviewerAccount": "NeerajCodz",
+    "reviewer": "NeerajCodz",
+    "dateUtc": "2026-12-27",
+    "verdict": "pass-native-baseline-only",
+    "independentReview": {
+      "status": "evidence-reviewed-with-correction",
+      "role": "Independent AI evidence review, separate from the receipt author; not personal human review.",
+      "signature": "Authenticated NeerajCodz workflow under the owner's delegated merge and close authority.",
+      "finding": "A single transcription error in the shader exit-record digest was corrected against the merged replay receipt; its enclosing report digest was refreshed and verified. The scoped native-device evidence supports a pass after merge. The browser P0 remains open."
+    },
+    "selfReviewReason": null,
+    "scopeUnlockedNow": [],
+    "scopeUnlockedAfterReviewedPass": [
+      { "issue": 87, "id": "GPU-004", "scope": "This satisfies only the native baseline prerequisite for investigating optional serialized capability-gated one-time tissue/HDR bakes with CPU/WebGL fallback. It does not accept any service, lifecycle or first-frame outcome; all other requirements still apply." },
+      { "issue": 89, "id": "GPU-006", "scope": "The device identity is a baseline input to planning the later comparison only. The separate pinned BLD-005 CPU reference, Cycles toolchain, GPU eligibility and matched evidence are still required. No Cycles execution, support, spend, parity, or adoption is authorized by GPU-G0." }
+    ]
+  }
+}

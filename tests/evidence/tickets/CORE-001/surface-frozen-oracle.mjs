@@ -37,7 +37,7 @@ assert.equal(
 );
 assert.equal(THREE.REVISION, lock.toolchain.three, "Three revision drift");
 const implementation = Object.keys(require.cache).find((p) =>
-  p.endsWith("/typescript/lib/typescript.js"),
+  /[\\/]typescript[\\/]lib[\\/]typescript\.js$/.test(p),
 );
 assert.ok(implementation, "executed TypeScript implementation required");
 for (const [key, file] of Object.entries({
@@ -67,8 +67,6 @@ for (const [path, pin] of Object.entries(lock.sources)) {
     },
   );
   verifySource(path, bytes);
-  // Actual type imports must resolve to the same frozen definitions, not a stale copy.
-  verifySource(path, readFileSync(resolve(repo, path)));
   originals.set(path, bytes.toString());
   if (pin.execute)
     compiled.set(

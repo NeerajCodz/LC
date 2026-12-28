@@ -1,5 +1,5 @@
 /**
- * Proposed field dispositions for the frozen V1 surface contract only.
+ * Proposed field dispositions for the frozen V1 surface contract and current-source additions.
  * Evidence-local type imports are not neutral-core runtime dependencies.
  * This is not an implemented portable sampler, identity schema or AC4 completion.
  */
@@ -123,6 +123,13 @@ export const surfaceFields = {
       "Additional center-column pins for every cage row, respecting periodic columns versus nonperiodic columns+1 stride.",
     effectiveDefault: false,
   },
+  pinnedBase: {
+    disposition: "preserve-value",
+    owner: "species/physics",
+    preserve:
+      "Optional normalized-v support sleeve. For flexible cages pin 1 + floor(rows * clamp(value, 0, 1)) rows; non-flexible contact obstacles pin all rows independently. Dependent V2 physics ownership is proposed, not implemented or covered by the frozen receipt.",
+    effectiveDefault: 0,
+  },
   overviewColumns: {
     disposition: "preserve-value",
     owner: "geometry/LOD",
@@ -233,7 +240,7 @@ export const samplingPolicy = {
 export const evidenceScope = {
   frozenRevision: "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
   covered:
-    "SpecimenSurface23 + ClosedCohesion3 + cageAttachment2 field accounting and bounded CPU metadata controls",
+    "Historical frozen receipt: SpecimenSurface23 + ClosedCohesion3 + cageAttachment2 field accounting and bounded CPU metadata controls. Current-source pinnedBase is accounted for separately; the frozen receipt has not been rerun for it.",
   unresolved: [
     "portable sampler/reference binding",
     "SpecimenOrgan fields",

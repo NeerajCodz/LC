@@ -18,7 +18,7 @@ const groups = [
   ["flowerProps", sourceTypes, "FlowerProps", 24],
   ["petalProfile", sourceTypes, "PetalProfile", 19],
   ["petalLayer", sourceTypes, "PetalLayer", 9],
-  ["flowerStructure", sourceTypes, "FlowerStructure", 24],
+  ["flowerStructure", sourceTypes, "FlowerStructure", 25],
   ["specimenOrgan", sourceModel, "SpecimenOrgan", 14],
   ["specimenCluster", sourceModel, "SpecimenCluster", 4],
   ["specimenModel", sourceModel, "SpecimenModel", 5],
@@ -58,11 +58,10 @@ function compile(body) {
   return { program, diagnostics: ts.getPreEmitDiagnostics(program) };
 }
 let cached;
-async function matrix() {
+function matrix() {
   assert.ok(existsSync(mapPath), "missing remaining source-typed field matrix");
   if (cached) return cached;
-  // Verify exact frozen and working source bytes before compiling actual type imports.
-  await import("./frozen-oracle.mjs");
+  // Compile against the current declarations, independently of the historical oracle.
   const { program, diagnostics } = compile(read(mapPath));
   assert.equal(
     diagnostics.length,
@@ -136,7 +135,7 @@ function validate(e) {
       );
       assert.ok(
         e.sourceReferences[row.evidence],
-        `${name}.${field} pinned evidence`,
+        `${name}.${field} source evidence`,
       );
     }
   }
@@ -192,6 +191,11 @@ function validate(e) {
   assert.equal(e.flowerStructure.cameraElevation.owner, "host");
   assert.equal(e.flowerStructure.headCenter.owner, "geometry");
   assert.equal(e.flowerStructure.portraitBounds.owner, "geometry");
+  const plantingRadius = e.flowerStructure.plantingRadius;
+  assert.equal(plantingRadius.disposition, "preserve-value");
+  assert.equal(plantingRadius.owner, "placement");
+  assert.equal(plantingRadius.units, "unresolved-source-length");
+  assert.equal(plantingRadius.evidence, "garden");
   assert.equal(
     e.specimenModel.ambientSurfaceBatching.owner,
     "renderer-adapter",
@@ -272,15 +276,33 @@ function validate(e) {
   );
 }
 
-test("accounts for110 actual top-level fields plus5 nested bounds/blossom and7 palette fields", async () => {
+test("accounts for 111 current top-level fields plus 5 nested bounds/blossom and 7 palette fields", () => {
   assert.equal(
     groups.slice(0, 9).reduce((n, g) => n + g[3], 0),
-    110,
+    111,
   );
-  validate(await matrix());
+  const e = matrix();
+  validate(e);
+  const { path, symbols } = e.sourceReferences.garden;
+  assert.equal(path, "lib/flowers/garden.ts");
+  assert.deepEqual(symbols, ["plantingEnvelope", "arrangePlantings"]);
+  const garden = parse(resolve(root, path));
+  function usesPlantingRadius(node) {
+    return (
+      (ts.isPropertyAccessExpression(node) &&
+        node.name.text === "plantingRadius") ||
+      ts.forEachChild(node, usesPlantingRadius)
+    );
+  }
+  for (const symbol of symbols) {
+    const fn = garden.statements.find(
+      (s) => ts.isFunctionDeclaration(s) && s.name?.text === symbol,
+    );
+    assert.ok(fn && usesPlantingRadius(fn), `${symbol} uses plantingRadius`);
+  }
 });
-test("rejects every missing field, extra field and unspecified disposition on the positive source inventory", async () => {
-  const e = await matrix();
+test("rejects every missing field, extra field and unspecified disposition on the positive source inventory", () => {
+  const e = matrix();
   validate(e);
   for (const [group] of groups) {
     for (const field of Object.keys(e[group])) {
@@ -298,8 +320,8 @@ test("rejects every missing field, extra field and unspecified disposition on th
     assert.throws(() => validate(x));
   }
 });
-test("rejects false unit, callback, mutable-sharing, LOD, bounds and material claims", async () => {
-  const e = await matrix();
+test("rejects false unit, callback, mutable-sharing, LOD, bounds and material claims", () => {
+  const e = matrix();
   validate(e);
   const mutations = [
     (x) => (x.flowerProps.onClick.disposition = "preserve-value"),
@@ -312,6 +334,7 @@ test("rejects false unit, callback, mutable-sharing, LOD, bounds and material cl
     (x) => (x.petalProfile.spots.owner = "geometry"),
     (x) => (x.flowerStructure.portraitBounds.owner = "host"),
     (x) => (x.flowerStructure.previewScale.owner = "geometry"),
+    (x) => (x.flowerStructure.plantingRadius.owner = "geometry"),
     (x) => (x.compatibility.prototypeSharing = "mutable-simulation"),
     (x) => (x.compatibility.sharedSimulationNodes = true),
     (x) => (x.compatibility.unknownSourceLengthToMeters = 1),
@@ -337,8 +360,8 @@ test("rejects false unit, callback, mutable-sharing, LOD, bounds and material cl
   }
 });
 for (const [name] of groups)
-  test(`actual type compiler rejects omitted and extra ${name} key`, async () => {
-    await matrix();
+  test(`actual type compiler rejects omitted and extra ${name} key`, () => {
+    matrix();
     const body = read(mapPath),
       file = parse(mapPath, body);
     const decl = file.statements
@@ -370,11 +393,13 @@ for (const [name] of groups)
       ),
     );
   });
-test("material inputs and sampler/source provenance remain tied to actual frozen declarations", async () => {
-  const e = await matrix(),
-    oracle = await import("./frozen-oracle.mjs");
-  for (const [name, reference] of Object.entries(e.sourceReferences))
-    assert.ok(oracle.lock.sources[reference.path], name);
+test("material inputs and historical source references remain tied to frozen declarations", async () => {
+  const oracle = await import("./frozen-oracle.mjs");
+  const e = matrix();
+  for (const [name, reference] of Object.entries(e.sourceReferences)) {
+    // The current-only plantingRadius consumer is checked against live source.
+    if (name !== "garden") assert.ok(oracle.lock.sources[reference.path], name);
+  }
   for (const [name, entry] of Object.entries(e.materialBoundary.inputs)) {
     const text = oracle.frozenText(entry.source),
       file = parse(entry.source, text);

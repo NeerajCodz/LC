@@ -1,5 +1,4 @@
-// Verifies frozen and working type-source bytes before any evidence compilation.
-import "./surface-frozen-oracle.mjs";
+// Checks the live type inventory; surface-cpu.test.mjs verifies the frozen runtime.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -14,26 +13,22 @@ const mapPath = resolve(here, "surface-field-map.ts");
 const read = (path) => readFileSync(path, "utf8");
 const parse = (path, body = read(path)) =>
   ts.createSourceFile(path, body, ts.ScriptTarget.Latest, true);
-function declaredFields(path, name) {
-  const declaration = parse(path).statements.find(
+function declaredInterface(path, name) {
+  const declaration = parse(resolve(root, path)).statements.find(
     (s) => ts.isInterfaceDeclaration(s) && s.name.text === name,
   );
   assert.ok(declaration, `actual ${name} declaration required`);
-  return declaration.members.map((m) => m.name.getText());
+  return declaration;
 }
-const surfaceKeys = declaredFields(
-  resolve(root, "lib/three/specimenModel.ts"),
+const surfaceDeclaration = declaredInterface(
+  "lib/three/specimenModel.ts",
   "SpecimenSurface",
 );
-const cohesionKeys = declaredFields(
-  resolve(root, "lib/three/petalDynamics.ts"),
+const surfaceKeys = surfaceDeclaration.members.map((m) => m.name.getText());
+const cohesionKeys = declaredInterface(
+  "lib/three/petalDynamics.ts",
   "ClosedCohesion",
-);
-const surfaceDeclaration = parse(
-  resolve(root, "lib/three/specimenModel.ts"),
-).statements.find(
-  (s) => ts.isInterfaceDeclaration(s) && s.name.text === "SpecimenSurface",
-);
+).members.map((m) => m.name.getText());
 const attachmentKeys = surfaceDeclaration.members
   .find((m) => m.name.getText() === "cageAttachment")
   .type.members.map((m) => m.name.getText());
@@ -136,6 +131,7 @@ function validate(e) {
     compliance: 0.00008,
     shapeCompliance: "effective compliance * 125",
     pinMidrib: false,
+    pinnedBase: 0,
     overviewColumns: "periodic ? 24 : 6",
     overviewRows: 6,
     minimumColumns: 0,
@@ -146,6 +142,7 @@ function validate(e) {
       expected,
       `${field}: faithful default`,
     );
+  assert.equal(e.surfaceFields.pinnedBase.disposition, "preserve-value");
   assert.equal(e.cohesionFields.persistent.effectiveDefault, false);
   assert.equal(e.surfaceFields.thickness.units, "unresolved-source-length");
   assert.equal(
@@ -158,8 +155,8 @@ function validate(e) {
   assert.equal(e.samplingPolicy.periodicDerivativeProbe, 0.0001);
   assert.equal(e.samplingPolicy.clampPeriodicU, false);
 }
-test("accounts for all actual23 surface fields and nested3 cohesion plus2 attachment fields", () => {
-  assert.equal(surfaceKeys.length, 23);
+test("accounts for all 24 current surface fields, plus 3 cohesion and 2 attachment fields", () => {
+  assert.equal(surfaceKeys.length, 24);
   assert.equal(cohesionKeys.length, 3);
   assert.equal(attachmentKeys.length, 2);
   validate(loadMap());
@@ -169,6 +166,7 @@ test("rejects omitted, extra, uncertain and falsely portable field classificatio
   validate(positive);
   for (const mutate of [
     (e) => delete e.surfaceFields.thickness,
+    (e) => delete e.surfaceFields.pinnedBase,
     (e) => (e.surfaceFields.extra = e.surfaceFields.thickness),
     (e) => delete e.cohesionFields.persistent,
     (e) => delete e.attachmentFields.uv,

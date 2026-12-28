@@ -1,0 +1,79 @@
+{
+  "schema": "lc-gpu-g0-tissue-readback/1",
+  "gateId": "GPU-G0",
+  "ticket": "GPU-003",
+  "issue": 86,
+  "pullRequest": 645,
+  "captureDateUtc": "2026-12-27",
+  "captureKind": "adapter-attributed-replay",
+  "source": {
+    "baseline": "BAS-001",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "tree": "45c9666a11dc78126da860bbe083c381940292fa",
+    "hashMethod": "SHA-256 of Git blob contents; raw replay hashes below cover original captured bytes.",
+    "manifestAndLock": "adapter-and-input-hashes.json in mergedEvidence",
+    "files": {
+      "tests/gpu/tissue.test.mts": { "gitBlob": "fdf728b63cb0fd0be92a6f2e61d1e04b7d9ab868", "sha256": "589400840c5b9ea7fd7e8a5b7b721119a9d423acc0581cc79eabf1cd2bbb2f40" },
+      "lib/gpu/shaders/petal-tissue.wgsl": { "gitBlob": "ddf2d2fdf9e8399531edfb61a5f82817c4b9efcb", "sha256": "95abbbccfa86c59564eb37dd4aa15c5a7583ba9fa5d31bd2f4e11d702160b30c" },
+      "lib/gpu/render-tissue.ts": { "gitBlob": "8b1352c6e03cb9032d8e1b8804fe563a4e600675", "sha256": "21627222618b3f2b7062fb0863c3ae815cc71793587c03baa18c5ac6edbbc102" },
+      "lib/gpu/tissue-fallback.ts": { "gitBlob": "0ca35b64c3e70555a53aa3ddab0944e9a0900505", "sha256": "3bb8b5d9492d27e5f2edb78a41381ee7984b05f24810828a227d42af3e4b11af" }
+    }
+  },
+  "toolchain": { "platform": "win32", "architecture": "x64", "node": "24.16.0", "pnpm": "10.28.2", "vgpu": "0.4.1", "adapterPackage": "@vgpu/adapter-node@0.4.1", "dawnBinding": "stock webgpu@0.4.0", "tsxPin": "4.23.13" },
+  "adapter": {
+    "vendor": "nvidia",
+    "architecture": "ampere",
+    "device": "nvidia-geforce-rtx-3050-6gb-laptop-gpu",
+    "description": "D3D12 driver version 32.0.16.2124",
+    "isFallbackAdapter": false,
+    "inventory": "adapter-inventory.json",
+    "binding": "Matching adapter fields at selection and device creation in the tissue fixture process, not a separate query substituted for this process."
+  },
+  "command": {
+    "invocation": "pnpm test:gpu",
+    "workingDirectory": "frozen BAS-001 checkout root",
+    "manifestScript": "tsx --test tests/gpu/*.test.mts",
+    "observerEnvironment": { "NODE_OPTIONS": "--import=<observer file URL>", "LC_GPU_OBSERVE_ROOT": "<frozen BAS-001 checkout>", "LC_GPU_OBSERVE_OUT": "<private capture directory>" },
+    "exitCode": 0,
+    "stderr": "empty",
+    "suiteCounts": { "tests": 2, "pass": 2, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0 },
+    "rawReplaySha256": {
+      "test-gpu.stdout": "63c42b0148553e94d6994134f44132b0df95101682720b99f45b827cea12a3d0",
+      "test-gpu.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "output": "adapter-attributed-replay.json records the replay. test-gpu.stdout.txt is the path-redacted stdout from the earlier uninstrumented run, which also passed both fixtures but did not identify either selected adapter. Raw replay streams and sidecars remain outside Git."
+  },
+  "fixture": {
+    "name": "real vgpu tissue pixels match the WebGL field at all three detail scales",
+    "entry": "tests/gpu/tissue.test.mts",
+    "status": "pass",
+    "readback": { "method": "vgpu/node init; renderTissue compiles, draws to the GPU target, then calls output.read()", "width": 1024, "height": 1024, "format": "rgba8unorm", "bakes": 2, "expectedBytesPerBake": 4194304 },
+    "assertions": {
+      "determinism": "Both full GPU readbacks must match byte-for-byte. The render helper also rejects an incorrect byte count or a non-opaque first texel.",
+      "sampling": { "startXY": [0, 0], "strideXY": [37, 37], "uv": ["(x + 0.5) / 1024", "(y + 0.5) / 1024"], "analyticScaleByRGB": [[8, 8], [11, 18], [340, 340]] },
+      "cpuAtlasComparison": { "reference": "createTissueFallback(1024)", "channels": "RGB at each sampled texel", "absoluteError": { "operator": "<=", "threshold": 1, "units": "byte" } },
+      "analyticComparison": { "reference": "fixture-local noise(u * scaleX, v * scaleY) * 255", "channels": "RGB at each sampled texel", "absoluteError": { "operator": "<", "threshold": 1.1, "units": "byte scale" } },
+      "sampledAlpha": { "operator": "==", "value": 255 }
+    },
+    "observer": { "pid": 19764, "events": ["armed", "adapter-selected", "device-created"], "sidecarSha256": "201adce5fdce06d67ab0f3f9b9647c935152e2f02802fa2a33245fed6c53d764", "evidenceJsonPointer": "/processes/1", "assertionsJsonPointer": "/fixtures/1" }
+  },
+  "limitations": "The runner reports pass/fail, not pixel values, output texture hashes, or measured error maxima. The thresholds are asserted limits for this fixture, not general accuracy bounds. This is GPU readback compared to CPU fields, not a browser draw or per-frame readback claim. No visual quality, general parity, performance, or production capability is inferred.",
+  "observerSource": {
+    "revision": "7fe3dd2ad8fa67b4ca7afc6a2a3e7dca17933745",
+    "path": "tests/evidence/tickets/GPU-002/observe-adapter.mjs",
+    "gitBlob": "49697a1854d26f5ea034cea7bd6922c51f11d85b",
+    "sha256": "2377bc10089bc367ce6f96d727f0d12fb667a9e2a9a69e0f23dfb7c30cc58afc",
+    "installedAdapterSourceSha256": "fa5bcad7ce2cf41bdb6638a0c0e34294c045f10d0a9a04d678da77f60f05bea2"
+  },
+  "mergedEvidence": {
+    "revision": "de617ecdaffad10363f8aa78c34c27b2b84e23f6",
+    "directory": "tests/evidence/tickets/GPU-003",
+    "files": {
+      "README.md": { "gitBlob": "39a2275d7bf99382072c3ccc14e2f6136a49abcb", "sha256": "c966b9574b945cc1df518b6160a45d723c76f68bc5fbfc6d20853b420aaed59b" },
+      "adapter-and-input-hashes.json": { "gitBlob": "84be8063649a9ca825c7ed8f94dd4a19605cf5db", "sha256": "a07a1b5b16f8dba0bcb09c9b9dc34f9d6480c9833a453414b413cafb302be91c" },
+      "adapter-attributed-replay.json": { "gitBlob": "46a4f67c19284a3e061719fd6163f2b0420e24cb", "sha256": "5fba32dcb1e33e59cf8e962e5469bf5f11345df36bc4557d41df6ec7aaec0740" },
+      "readback-results.json": { "gitBlob": "045ad6c83b450e9df4d2f38c2ebf3f0814c3e9e6", "sha256": "304ae70c439ee8ff111a7a0ae073a216befe3b60e4517f30bb61f701969c76f2" },
+      "test-gpu.stdout.txt": { "gitBlob": "d02a29fdda968122d3e3da7e93c60d3fa0249283", "sha256": "80423e664303a76f4c975253d45d05f4ac3828e0fd867b283e28fe9a26ef7f24" }
+    }
+  }
+}

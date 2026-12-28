@@ -9,6 +9,7 @@ function fixture() {
     "../../packages/core/package.json",
     "../../packages/taxonomy/package.json",
     "../../examples/workspace-consumer/package.json",
+    "../../packages/cli/package.json",
   ].map((file) =>
     JSON.parse(readFileSync(new URL(file, import.meta.url), "utf8")),
   );
@@ -168,6 +169,60 @@ for (const [name, mutate, pattern] of [
       taxonomy.publishConfig = { access: "public" };
     },
     /no implicit entrypoint or publish configuration/,
+  ],
+  ...[
+    "dependencies",
+    "optionalDependencies",
+    "peerDependencies",
+    "devDependencies",
+  ].map((scope) => [
+    `CLI ${scope}`,
+    ([, , , , cli]) => {
+      cli[scope] = { react: "19.2.8" };
+    },
+    /CLI must not declare dependencies/,
+  ]),
+  [
+    "substituted CLI executable",
+    ([, , , , cli]) => {
+      cli.bin.lc = "./bin/catalog.mjs";
+    },
+    /only the lc executable/,
+  ],
+  [
+    "extra CLI executable",
+    ([, , , , cli]) => {
+      cli.bin["lc-catalog"] = cli.bin.lc;
+    },
+    /only the lc executable/,
+  ],
+  [
+    "implicit CLI exports",
+    ([, , , , cli]) => {
+      delete cli.exports;
+    },
+    /explicitly closed JavaScript exports/,
+  ],
+  [
+    "open CLI exports",
+    ([, , , , cli]) => {
+      cli.exports["."] = "./src/commands/run.mjs";
+    },
+    /explicitly closed JavaScript exports/,
+  ],
+  [
+    "broadened CLI pack allowlist",
+    ([, , , , cli]) => {
+      cli.files[1] = "src/catalog";
+    },
+    /exact packed source allowlist/,
+  ],
+  [
+    "public CLI package",
+    ([, , , , cli]) => {
+      cli.private = false;
+    },
+    /invalid private workspace identity: @lc\/cli/,
   ],
 ]) {
   test(`rejects ${name}`, () => {

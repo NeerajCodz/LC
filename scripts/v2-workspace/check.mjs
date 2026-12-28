@@ -7,8 +7,26 @@ const paths = new Map([
   ["@lc/core", "packages/core"],
   ["@lc/taxonomy", "packages/taxonomy"],
   ["@lc/workspace-consumer-fixture", "examples/workspace-consumer"],
+  ["@lc/cli", "packages/cli"],
 ]);
 const compiler = "npm:typescript@7.0.2";
+const cliFields = [
+  "name",
+  "version",
+  "private",
+  "type",
+  "engines",
+  "bin",
+  "exports",
+  "files",
+];
+const cliFiles = [
+  "bin/lc.mjs",
+  "src/catalog/local-metadata.mjs",
+  "src/commands/catalog.mjs",
+  "src/commands/doctor.mjs",
+  "src/commands/run.mjs",
+];
 
 function required(ok, message) {
   if (!ok) throw new Error(message);
@@ -18,12 +36,42 @@ function one(record, name, value) {
   return record && Object.keys(record).length === 1 && record[name] === value;
 }
 
-export function validateManifests(root, core, taxonomy, consumer) {
-  for (const [manifest, [name]] of [root, core, taxonomy, consumer].map(
-    (x, i) => [x, [...paths][i]],
-  )) {
+function validateCliManifest(cli) {
+  required(
+    cli.version === "0.0.0-preview.1" &&
+      cli.type === "module" &&
+      one(cli.engines, "node", ">=24 <25"),
+    "CLI must retain its exact ESM preview version and Node 24 engine range",
+  );
+  required(
+    one(cli.bin, "lc", "./bin/lc.mjs"),
+    "CLI must expose only the lc executable",
+  );
+  required(
+    cli.exports &&
+      typeof cli.exports === "object" &&
+      !Array.isArray(cli.exports) &&
+      Object.keys(cli.exports).length === 0,
+    "CLI must have explicitly closed JavaScript exports",
+  );
+  required(
+    Array.isArray(cli.files) &&
+      cli.files.length === cliFiles.length &&
+      cliFiles.every((file) => cli.files.includes(file)),
+    "CLI must retain its exact packed source allowlist",
+  );
+  required(
+    Object.keys(cli).every((key) => cliFields.includes(key)),
+    "CLI must not declare dependencies, scripts, or other package metadata",
+  );
+}
+
+export function validateManifests(root, core, taxonomy, consumer, cli) {
+  const names = paths.keys();
+  for (const manifest of [root, core, taxonomy, consumer, cli]) {
+    const { value: name } = names.next();
     required(
-      manifest.name === name && manifest.private === true,
+      manifest?.name === name && manifest.private === true,
       `invalid private workspace identity: ${name}`,
     );
   }
@@ -93,6 +141,7 @@ export function validateManifests(root, core, taxonomy, consumer) {
       ),
     "taxonomy must retain its exact metadata preview export and no implicit entrypoint or publish configuration",
   );
+  validateCliManifest(cli);
   return {
     edges: consumerEdges.map((name) => [
       "@lc/workspace-consumer-fixture",

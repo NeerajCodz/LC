@@ -1,6 +1,7 @@
 packages:
   - packages/core
   - packages/taxonomy
+  - packages/cli
   - examples/workspace-consumer
 
 sharedWorkspaceLockfile: true

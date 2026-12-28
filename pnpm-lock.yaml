@@ -95,6 +95,8 @@ importers:
         specifier: npm:typescript@7.0.2
         version: typescript@7.0.2
 
+  packages/cli: {}
+
   packages/core:
     devDependencies:
       '@typescript/native':

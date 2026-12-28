@@ -1,0 +1,121 @@
+{
+  "schema": "lc-cli001-current-catalog-checkout/1",
+  "ticket": 38,
+  "draftPullRequest": 638,
+  "scope": "Checkout-only CLI discovery against current, caller-pinned authored metadata; partial CLI-001 evidence.",
+  "checkoutRevision": "d5a24b671c3e9d5ed500345ad2f2e057844074fb",
+  "runtime": {
+    "node": "24.16.0",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "input": {
+    "sourceRevision": "eb671a4fba833b32021a85b571fdb525e5559f34",
+    "generator": "scripts/export-flower-catalog.ts",
+    "output": "dist/taxonomy/catalog.json",
+    "kind": "caller-pinned-local-authored-metadata",
+    "rows": 92,
+    "rawSha256": "32051d6be7d03b00d50009c16655b8ad69ec5a27e525638ff673046e6cb2067f",
+    "digestScope": "Exact stock exporter file bytes, including the trailing LF. This is not the inventory summary's normalized catalog hash. Only the receipt, not the input file, is included."
+  },
+  "catalog": {
+    "entrypoint": "scripts/v2-catalog.mjs",
+    "schemaVersion": 1,
+    "list": {
+      "mode": "catalog",
+      "total": 92,
+      "returned": 92,
+      "offset": 0,
+      "limit": 100
+    },
+    "search": {
+      "query": "datura",
+      "total": 1,
+      "matchedSlugs": ["datura"]
+    },
+    "info": {
+      "authoredEntries": [
+        {
+          "slug": "allium",
+          "name": "Giant Allium",
+          "authoredScientificLabel": "Allium giganteum",
+          "authoredFamilyLabel": "Amaryllidaceae"
+        },
+        {
+          "slug": "calceolaria",
+          "name": "Yellow Slipperwort",
+          "authoredScientificLabel": "Calceolaria integrifolia",
+          "authoredFamilyLabel": "Calceolariaceae"
+        },
+        {
+          "slug": "datura",
+          "name": "Devil’s Trumpet",
+          "authoredScientificLabel": "Datura stramonium",
+          "authoredFamilyLabel": "Solanaceae"
+        },
+        {
+          "slug": "grevillea",
+          "name": "Rosemary Grevillea",
+          "authoredScientificLabel": "Grevillea rosmarinifolia",
+          "authoredFamilyLabel": "Proteaceae"
+        },
+        {
+          "slug": "trillium",
+          "name": "Great White Trillium",
+          "authoredScientificLabel": "Trillium grandiflorum",
+          "authoredFamilyLabel": "Melanthiaceae"
+        }
+      ],
+      "unresolved": {
+        "acceptedTaxon": "not-present-in-authored-metadata",
+        "identityCertainty": "not-present-in-authored-metadata",
+        "references": "not-present-in-authored-metadata",
+        "license": "not-present-in-authored-metadata",
+        "formats": "not-present-in-authored-metadata",
+        "profiles": "not-present-in-authored-metadata",
+        "qualityCapabilities": "not-present-in-authored-metadata",
+        "artifactVersion": "not-present-in-authored-metadata",
+        "artifactHashes": "not-present-in-authored-metadata"
+      }
+    },
+    "integrityRejection": {
+      "change": "Appended one LF to the same JSON while keeping the expected digest unchanged.",
+      "stderrCode": "METADATA_INTEGRITY_MISMATCH",
+      "stdoutBytes": 0
+    }
+  },
+  "doctor": {
+    "entrypoint": "scripts/v2-doctor.mjs",
+    "blender": {
+      "state": "detected-unverified",
+      "source": "explicit absolute local file candidate",
+      "reason": "candidate-not-run"
+    },
+    "encoderCandidates": [
+      {
+        "id": "gltfpack",
+        "state": "missing",
+        "reason": "no-candidate-in-search"
+      },
+      {
+        "id": "toktx",
+        "state": "missing",
+        "reason": "no-candidate-in-search"
+      }
+    ],
+    "backend": "not-probed",
+    "gpu": "not-probed",
+    "toolsExecuted": false
+  },
+  "focusedChecks": {
+    "passed": 28,
+    "failed": 0,
+    "skipped": 1,
+    "skipReason": "Leaf symlink case skipped on this Windows run."
+  },
+  "limits": [
+    "Authored labels do not establish accepted taxon, specimen identity, license, artifact availability, or rights to publish.",
+    "Doctor did not verify any optional executable's identity or version. Missing encoder candidates are scoped to the observed search, not a machine-wide absence claim.",
+    "This does not verify an installed CLI, cache inventory, registry identity, client assets, licenses, or publication. It does not complete CLI-001."
+  ]
+}

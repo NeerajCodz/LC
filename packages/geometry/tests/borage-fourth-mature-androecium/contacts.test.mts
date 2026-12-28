@@ -163,7 +163,11 @@ function certifyFourthThird(q: Z[]) {
     thirdFlapGap: Number(cupGap) / grid,
   };
 }
-function audit(p: P) {
+function audit(
+  p: P,
+  mesh: ContactMesh,
+  scope: "whole-shell" | "fourth-stamens",
+) {
   const q = lift(p),
     roots = new Set(m.fourthAndroecium.stamens.flatMap((x) => x.rim));
   const faces = m.faceIds
@@ -235,7 +239,12 @@ function audit(p: P) {
 }
 test("every actual whole-shell pair passes exact signed contact in Float64 and Float32, including all five earlier stamens", (t) => {
   for (const p of [m.referencePosition, m.position])
-    t.diagnostic(JSON.stringify({ type: p.constructor.name, ...audit(p) }));
+    t.diagnostic(
+      JSON.stringify({
+        type: p.constructor.name,
+        ...audit(p, m, "whole-shell"),
+      }),
+    );
 });
 test("strict real fourth tip edge penetrations into a peer anther, its own stigma, third anther and third cup are detected in both typed encodings", () => {
   const s = m.fourthAndroecium.stamens[0],

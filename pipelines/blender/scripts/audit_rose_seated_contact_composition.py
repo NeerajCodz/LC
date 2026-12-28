@@ -3,14 +3,19 @@
 Run with Blender --background --factory-startup --disable-autoexec
 --python-exit-code 1 --python this_script.py -- --open-input ORIGINAL_PACK
 --study-a SAVED_STUDY_A --seated-input SEATED_PACK --seated-blend SEATED_BLEND.
-Only a JSON receipt goes to stdout. No Blender asset is saved or joined.
+No Blender asset is saved by default. Optional --output NEW.blend stages and
+reopens a separate unjoined candidate before publishing to a fresh private path
+outside Git checkouts and the input packs. The final line is a JSON receipt.
 """
 
 import argparse
+from contextlib import nullcontext
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
+import tempfile
 
 import numpy as np
 
@@ -52,13 +57,40 @@ def bind_files(files):
         require(file_sha256(path) == digest, f"{label}: exact pinned SHA-256 differs")
 
 
+def private_output(path, input_packs):
+    require(path.suffix.lower() == ".blend"
+            and (os.name != "nt" or (":" not in path.name and not path.is_reserved())),
+            "--output must name a .blend file")
+    directory = path.parent.resolve()
+    require(directory.is_dir(), "--output must be in an existing private directory")
+    require(not any(os.path.lexists(parent / ".git") for parent in (directory, *directory.parents)),
+            "--output must be outside Git checkouts")
+    require(not any(directory.is_relative_to(pack) for pack in input_packs),
+            "--output must be outside the pinned input packs")
+    output = directory / path.name
+    require(not os.path.lexists(output), f"refusing to overwrite {output}")
+    return output
+
+
+def publish_candidate(staged, output):
+    # Match build.save_new_blend's no-replace publish, without serializing the
+    # scene again: only the bytes that passed the disk readback may escape staging.
+    try:
+        if os.name == "nt":
+            staged.rename(output)
+        else:
+            os.link(staged, output)
+    except FileExistsError:
+        raise ValueError(f"refusing to overwrite {output}") from None
+
+
 def open_blend(bpy, path):
     require(path.suffix.lower() == ".blend", "expected a saved .blend input")
     try:
         loaded = bpy.ops.wm.open_mainfile(filepath=str(path), use_scripts=False)
     except RuntimeError:
-        raise ValueError("could not open the pinned .blend with scripts disabled") from None
-    require(loaded == {"FINISHED"}, "could not open the pinned .blend with scripts disabled")
+        raise ValueError("could not open the .blend with scripts disabled") from None
+    require(loaded == {"FINISHED"}, "could not open the .blend with scripts disabled")
 
 
 def pack_frames(organs):
@@ -93,7 +125,15 @@ def check_pack_correspondence(original, seated):
         # Retain S0's authored normals, which were recomputed during seating.
 
 
-def capture_seated(bpy, build, read_attr, header, organs, baseline=None, candidate=None):
+def check_seated_positions(local, evaluated, expected, organ_id, *, exact=False):
+    if exact:
+        # Compare the stored float32 bits, including the untouched coordinates.
+        local, evaluated, expected = (array.view(np.uint32) for array in (local, evaluated, expected))
+    require(np.array_equal(local, expected) and np.array_equal(local, evaluated),
+            f"{organ_id}: seated positions differ in the edit or evaluated mesh")
+
+
+def capture_seated(bpy, build, read_attr, header, organs, baseline=None, candidate=None, *, persisted=False):
     scene = bpy.context.scene
     for field, prop in (("format", "source_format"), ("frame", "source_frame"), ("units", "units"),
                         ("geometrySha256", "geometry_sha256"), ("seed", "seed"), ("bloom", "bloom")):
@@ -152,9 +192,8 @@ def capture_seated(bpy, build, read_attr, header, organs, baseline=None, candida
             expected = baseline[organ_id].local
         else:
             expected = build.to_blender_xyz(arrays["positions"])
-        require(np.array_equal(local, expected)
-                and np.array_equal(local, read_attr(data.vertices, "co", np.float32, 3)),
-                f"{organ_id}: seated positions differ in the edit or evaluated mesh")
+        check_seated_positions(local, read_attr(data.vertices, "co", np.float32, 3), expected, organ_id,
+                               exact=persisted)
         faces = arrays["triangles"].reshape(-1, 3)
         for view in (mesh,) if mesh == data else (mesh, data):
             wanted = saved.mesh_fields(view, arrays, faces, organ_id, build, read_attr)
@@ -180,6 +219,35 @@ def capture_seated(bpy, build, read_attr, header, organs, baseline=None, candida
         state[organ_id] = sample
     require(len(materials) == len(bpy.data.materials), "unexpected seated material datablocks")
     return objects, state
+
+
+def seated_metadata(bpy, objects):
+    """Snapshot metadata and tissue parameters at their stored precision."""
+    def value(raw):
+        if hasattr(raw, "to_dict"):
+            return raw.to_dict()
+        if hasattr(raw, "to_list"):
+            return raw.to_list()
+        if raw is None or isinstance(raw, (str, int, float)):
+            return raw
+        return tuple(raw)
+
+    def owner(data):
+        return data.name, {key: value(raw) for key, raw in data.items()}
+
+    scene = bpy.context.scene
+    return (
+        owner(scene), owner(scene.collection.children["LC Rose Study"]),
+        {organ_id: (owner(obj), owner(obj.data), tuple(map(tuple, obj.matrix_basis)),
+                    {attr.name: (attr.domain, attr.data_type) for attr in obj.data.attributes})
+         for organ_id, obj in objects.items()},
+        {material.name: (owner(material), owner(material.node_tree), tuple(material.diffuse_color), material.roughness,
+                         {node.name: (node.label, tuple(node.location),
+                                      tuple((socket.identifier, value(socket.default_value)) for socket in node.inputs
+                                            if hasattr(socket, "default_value")))
+                          for node in material.node_tree.nodes})
+         for material in bpy.data.materials},
+    )
 
 
 def fan_vertices(faces, face_mask, vertex_count):
@@ -210,7 +278,35 @@ def protect_overlap(unseated, seated, faces, touched):
     }
 
 
-def diagnose(bpy, build, read_attr, open_input, study_a, seated_input, seated_blend, receipt):
+def prove_patch(build, seated_organs, baseline, evaluated, moved, touched, patch_fan, evidence, *,
+                fixed_surface=None):
+    first, second = PAIR
+    before, after = baseline[first], evaluated[first]
+    geometry, measured_moved = contact.geometry_evidence(before.local, after.local, before.faces,
+                                                         saved.WIDTH, saved.OFFSET_M)
+    require(np.array_equal(measured_moved, moved) and np.array_equal(measured_moved[before.faces].any(axis=1), touched),
+            "evaluated patch footprint differs from the saved donor")
+    evidence["geometry"] = geometry
+    if fixed_surface is None:
+        fixed_surface = evaluated[second].surface()
+    evidence["targetAfter"] = contact.contacts(after.surface(), fixed_surface)[0]
+    evidence["nonTarget"] = contact.affected_contacts(before, after, evaluated, touched, target=PAIR)
+    require(evidence["nonTarget"]["otherOrganPairsScreened"] == 65, "expected all 65 non-target seated organs")
+    corners_outside_patch = ~patch_fan[before.faces.ravel()]
+    require(np.array_equal(before.custom_normals[corners_outside_patch], after.custom_normals[corners_outside_patch]),
+            "the edit changed decoded corner normals outside the Study A fan")
+    wanted = build.to_blender_xyz(seated_organs[first]["buffers"]["normals"])
+    unchanged, edited = saved.corner_normal_evidence(wanted, after.custom_normals.astype(np.float64),
+                                                     before, after, moved)
+    geometry.update(minUnchangedCornerNormalCosine=unchanged, minEditedFanCornerNormalCosine=edited,
+                    newEvaluatedCornerNormalDisagreements=contact.orient_custom_normals(before, after))
+    require(not contact.has_contact(evidence["targetAfter"]), "seated target contact remains after the donor patch")
+    require(not evidence["nonTarget"]["nonTargetFaceContactConflicts"],
+            "a touched face has a non-target or self-contact conflict before or after the donor patch")
+    return after.custom_normals
+
+
+def diagnose(bpy, build, read_attr, open_input, study_a, seated_input, seated_blend, receipt, *, staged=None):
     open_blend(bpy, study_a)
     donor_receipt = saved.verify(open_input)
     receipt["inputs"]["U1"]["verification"] = {
@@ -276,31 +372,20 @@ def diagnose(bpy, build, read_attr, open_input, study_a, seated_input, seated_bl
     candidate = before.local.copy()
     candidate[vertex_ids] = coords
     mesh = objects[first].data
+    metadata = seated_metadata(bpy, objects) if staged is not None else None
     try:
         for index, coordinate in zip(vertex_ids, coords):
             mesh.vertices[int(index)].co = coordinate
         mesh.update()
         _, evaluated = capture_seated(bpy, build, read_attr, header, seated_organs, baseline, candidate)
-        after = evaluated[first]
-        geometry, measured_moved = contact.geometry_evidence(before.local, after.local, before.faces,
-                                                             saved.WIDTH, saved.OFFSET_M)
-        require(np.array_equal(measured_moved, moved) and np.array_equal(measured_moved[before.faces].any(axis=1), touched),
-                "evaluated patch footprint differs from the saved donor")
-        receipt["geometry"] = geometry
-        receipt["targetAfter"] = contact.contacts(after.surface(), fixed_surface)[0]
-        receipt["nonTarget"] = contact.affected_contacts(before, after, evaluated, touched, target=PAIR)
-        require(receipt["nonTarget"]["otherOrganPairsScreened"] == 65, "expected all 65 non-target seated organs")
-        corners_outside_patch = ~patch_fan[before.faces.ravel()]
-        require(np.array_equal(before.custom_normals[corners_outside_patch], after.custom_normals[corners_outside_patch]),
-                "the edit changed decoded corner normals outside the Study A fan")
-        wanted = build.to_blender_xyz(seated_organs[first]["buffers"]["normals"])
-        unchanged, edited = saved.corner_normal_evidence(wanted, after.custom_normals.astype(np.float64),
-                                                         before, after, moved)
-        geometry.update(minUnchangedCornerNormalCosine=unchanged, minEditedFanCornerNormalCosine=edited,
-                        newEvaluatedCornerNormalDisagreements=contact.orient_custom_normals(before, after))
-        require(not contact.has_contact(receipt["targetAfter"]), "seated target contact remains after the donor patch")
-        require(not receipt["nonTarget"]["nonTargetFaceContactConflicts"],
-                "a touched face has a non-target or self-contact conflict before or after the donor patch")
+        normals = prove_patch(build, seated_organs, baseline, evaluated, moved, touched, patch_fan, receipt,
+                              fixed_surface=fixed_surface)
+        del evaluated
+        if staged is not None:
+            try:
+                build.save_new_blend(staged)
+            except RuntimeError:
+                raise ValueError("Blender could not stage the private candidate") from None
     finally:
         for index in vertex_ids:
             mesh.vertices[int(index)].co = before.local[index]
@@ -313,8 +398,21 @@ def diagnose(bpy, build, read_attr, open_input, study_a, seated_input, seated_bl
                                    before.custom_normals), "could not restore the original seated mesh in memory")
         receipt["inMemoryMeshRestored"] = True
 
+    if staged is None:
+        return None
+    digest = file_sha256(staged)
+    open_blend(bpy, staged)
+    objects, reopened = capture_seated(bpy, build, read_attr, header, seated_organs, baseline, candidate, persisted=True)
+    require(seated_metadata(bpy, objects) == metadata, "stored seated metadata or tissue parameters differ")
+    proof = {}
+    reopened_normals = prove_patch(build, seated_organs, baseline, reopened, moved, touched, patch_fan, proof)
+    require(np.array_equal(reopened_normals, normals), "stored patch corner normals differ from the evaluated edit")
+    proof.update(autoexecDisabled=True, seatedMetadataUnchanged=True)
+    receipt["storedCandidate"] = proof
+    return digest
 
-def run(open_input, study_a, seated_input, seated_blend, receipt):
+
+def run(open_input, study_a, seated_input, seated_blend, receipt, *, output=None):
     import bpy
     if __package__:
         from . import build_rose_study as build
@@ -324,6 +422,8 @@ def run(open_input, study_a, seated_input, seated_blend, receipt):
         from verify_rose_study import read_attr
 
     require(bpy.app.background, "use a fresh headless Blender session")
+    if output is not None:
+        output = private_output(output, (open_input, seated_input))
     files = [
         ("U0 geometry", open_input / "geometry.bin", saved.OPEN_SHA),
         ("U0 manifest", open_input / "scene.json", saved.MANIFEST_SHA),
@@ -339,17 +439,27 @@ def run(open_input, study_a, seated_input, seated_blend, receipt):
         "S0": {"geometrySha256": SEATED_GEOMETRY_SHA, "manifestSha256": SEATED_MANIFEST_SHA,
                "blendSha256": SEATED_BLEND_SHA},
     }
-    try:
-        diagnose(bpy, build, read_attr, open_input, study_a, seated_input, seated_blend, receipt)
-    finally:
-        bind_files(files)
-        receipt["inputBytesUnchanged"] = True
+    staging = nullcontext() if output is None else tempfile.TemporaryDirectory(prefix=".lc-rose-seated-",
+                                                                                dir=output.parent)
+    with staging as directory:
+        staged = Path(directory) / "seated-study-a.blend" if directory is not None else None
+        try:
+            digest = diagnose(bpy, build, read_attr, open_input, study_a, seated_input, seated_blend, receipt,
+                              staged=staged)
+        finally:
+            bind_files(files)
+            receipt["inputBytesUnchanged"] = True
+        if staged is not None:
+            require(file_sha256(staged) == digest, "staged candidate bytes changed after readback")
+            publish_candidate(staged, output)
+            receipt.update(savedChanges=True, output=str(output), outputSha256=digest)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("--open-input", "--study-a", "--seated-input", "--seated-blend"):
         parser.add_argument(option, required=True, type=Path)
+    parser.add_argument("--output", type=Path, help="optional fresh private .blend verified by reopening before publish")
     if argv is None:
         argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     args = parser.parse_args(argv)
@@ -361,9 +471,11 @@ def main(argv=None):
                         "containment, global clearance, motion, export or approval."}
     try:
         run(args.open_input.resolve(), args.study_a.resolve(),
-            args.seated_input.resolve(), args.seated_blend.resolve(), receipt)
+            args.seated_input.resolve(), args.seated_blend.resolve(), receipt, output=args.output)
     except (ValueError, OSError) as error:
-        reason = str(error) if isinstance(error, ValueError) else "could not read the pinned private inputs"
+        reason = str(error) if isinstance(error, ValueError) else (
+            "could not read the pinned private inputs" if args.output is None
+            else "could not access the pinned private inputs or stage and publish the private candidate")
         receipt.update(status="refused", reason=reason)
         print(json.dumps(receipt), flush=True)
         raise SystemExit(1) from None

@@ -98,10 +98,52 @@ none had a conflict on the edited faces, and the self-contact check found
 none. This does not clear the other original contacts or establish
 containment, continuous motion, or release readiness.
 
+### Local seated-open Study A
+
+This check transfers only the saved Study A petal patch onto the separate,
+unjoined bloom-1 seated study. Use the frozen original open pack, saved
+unseated Study A `.blend`, seated open pack, and matching pre-edit seated
+`.blend`. The script requires the exact SHA-256 pins for both pack manifests,
+both geometry buffers, and both `.blend` files; another build or re-save is
+not interchangeable. The names below are examples for your private copies.
+
+```sh
+"$BLENDER" --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
+  --python pipelines/blender/scripts/audit_rose_seated_contact_composition.py -- \
+  --open-input "$WORK/open-input" \
+  --study-a "$WORK/rose-open-contact-study-a.blend" \
+  --seated-input "$WORK/seated-open-input" \
+  --seated-blend "$WORK/rose-seated-open.blend"
+```
+
+The default is an in-memory check and JSON receipt; it saves no `.blend`.
+To save a separate local candidate, append
+`--output "$WORK/rose-seated-contact-study-a.blend"`. Its parent directory
+must already exist outside Git checkouts and both input packs. An existing
+destination is never overwritten. The script stages the candidate, reopens it
+with automatic scripts disabled, and checks the exact stored patch, evaluated
+contacts, and unchanged organ links, UVs, metadata and tissue settings before
+publishing the verified bytes. It rechecks the input fingerprints before
+publication.
+
+In the local readback, the exact 64-vertex patch touched 174 faces without
+overlapping the protected seated basal and normal regions. The
+`awtyljp` / `vjmggob` target went from 12 crossing and 14 near triangle
+pairs to zero, with zero ambiguous pairs. The touched faces were screened
+against 65 other organs; eight needed triangle-level checks. No conflicts
+were found on the touched faces against those organs or the edited petal
+itself. The saved candidate was also reviewed separately in Cycles macro and
+insertion views. Keep the `.blend` files, review images and receipts with
+local paths private.
+
+This is a static local review of one petal patch, not a crown join, GLB
+export, motion study, global clearance check, or release approval.
+
 ### Static GLB interchange diagnostic
 
-Export from a seated `.blend` and its corresponding neutral input. The joined
-`.blend` has different topology and is not an input to this diagnostic.
+Export from the unedited seated `.blend` and its corresponding neutral input.
+Neither the joined `.blend` nor the seated Study A candidate is an input to
+this diagnostic.
 
 ```sh
 "$BLENDER" --background --factory-startup --disable-autoexec "$WORK/rose-seated-open.blend" \

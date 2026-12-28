@@ -1,8 +1,9 @@
-"""Headless numerical controls for the seated contact audit's overlap gate."""
+"""Headless controls for the seated contact audit and private candidate gates."""
 
 from importlib.util import find_spec
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 
@@ -43,6 +44,39 @@ class SeatedContactOverlap(unittest.TestCase):
         np.testing.assert_array_equal(np.flatnonzero(fan), [800, 801, 802])
         self.assertEqual(evidence["incidentFaces"], 2)
         self.assertEqual(evidence["protectedFanFaces"], 3)
+
+
+@unittest.skipUnless(HAS_NUMPY, "requires NumPy (bundled with Blender)")
+class SeatedContactCandidate(unittest.TestCase):
+    def test_refuses_existing_output_even_if_created_after_preflight(self):
+        with tempfile.TemporaryDirectory() as directory:
+            staged = Path(directory) / "staged.blend"
+            output = composition.private_output(Path(directory) / "candidate.blend", ())
+            staged.write_bytes(b"verified candidate")
+            output.write_bytes(b"existing study")
+            with self.assertRaisesRegex(ValueError, "refusing to overwrite"):
+                composition.private_output(output, ())
+            with self.assertRaisesRegex(ValueError, "refusing to overwrite"):
+                composition.publish_candidate(staged, output)
+            self.assertEqual(output.read_bytes(), b"existing study")
+
+    def test_refuses_output_under_linked_checkout(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / ".git").write_text("gitdir: elsewhere\n", encoding="utf-8")
+            nested = root / "private"
+            nested.mkdir()
+            with self.assertRaisesRegex(ValueError, "outside Git checkouts"):
+                composition.private_output(nested / "candidate.blend", ())
+
+    def test_refuses_off_mask_change_in_stored_and_evaluated_meshes(self):
+        baseline = np.ones((3, 3), dtype=np.float32)
+        expected = baseline.copy()
+        expected[1, 0] += np.float32(0.00025)
+        stored = expected.copy()
+        stored[2, 0] = np.nextafter(stored[2, 0], np.float32(2))
+        with self.assertRaisesRegex(ValueError, "seated positions differ"):
+            composition.check_seated_positions(stored, stored.copy(), expected, composition.PAIR[0], exact=True)
 
 
 if __name__ == "__main__":

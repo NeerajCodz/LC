@@ -1,5 +1,5 @@
 import { expect, test, type Locator } from "@playwright/test";
-import { expectRenderedFlower } from "./pixel-content";
+import { expectScreenshotFlower } from "./pixel-content";
 import {
   installStudioContextProbe,
   type StudioContext,
@@ -100,6 +100,75 @@ test("losing the Lotus specimen context preserves the angle gallery's CPU studio
     expect(await page.evaluate(() => window.scrollY)).toBe(scrollY);
     return contexts;
   }
+  async function expectSpecimenFlower() {
+    await specimen.scrollIntoViewIfNeeded();
+    await sampleFrames(specimen);
+    await expect(hero.locator(".bloom-loader--overlay")).toHaveCount(0);
+    const clip = await specimen.evaluate((node) => {
+      const view = node.getBoundingClientRect();
+      const section = node.closest(".experience")!;
+      const bounds = (selector: string) =>
+        section.querySelector(selector)!.getBoundingClientRect();
+      const copy = bounds(".specimen-copy");
+      const controls = bounds(".view-controls");
+      const pagination = bounds(".specimen-pagination");
+      // The narrow layout puts the copy above the flower and the controls
+      // below it; the wide layout puts them in the side columns.
+      const stacked = view.top > section.getBoundingClientRect().top;
+      const left = stacked ? view.left : Math.max(copy.right, pagination.right);
+      const right = stacked
+        ? view.right
+        : Math.min(controls.left, bounds(".right-annotation").left);
+      const top = stacked ? copy.bottom : bounds(".site-header").bottom;
+      const bottom = stacked
+        ? Math.min(controls.top, pagination.top)
+        : bounds(".bloom-panel").top;
+      const x = Math.ceil(Math.max(0, view.left, left));
+      const y = Math.ceil(Math.max(0, view.top, top));
+      return {
+        x,
+        y,
+        width: Math.floor(Math.min(window.innerWidth, view.right, right)) - x,
+        height:
+          Math.floor(Math.min(window.innerHeight, view.bottom, bottom)) - y,
+      };
+    });
+    expect(clip.width).toBeGreaterThan(0);
+    expect(clip.height).toBeGreaterThan(0);
+    // Read the composed image, not the non-preserved WebGL drawing buffer.
+    const png = await page.screenshot({ clip, scale: "css", caret: "initial" });
+    await expectScreenshotFlower(specimen, png);
+  }
+  async function captureGalleryFlower(name: string) {
+    await expect(
+      firstPreview.locator(".flower-preview-unavailable"),
+    ).toHaveCount(0);
+    const clip = await firstPreview.evaluate((node) => {
+      const view = node.getBoundingClientRect();
+      const label = node.parentElement?.querySelector(".angle-frame-number");
+      // Crop to the visible scissor view, below the overlay label and above
+      // the caption, so DOM lettering cannot satisfy the pixel check.
+      const x = Math.ceil(Math.max(0, view.left));
+      const y = Math.ceil(
+        Math.max(
+          0,
+          view.top,
+          label?.getBoundingClientRect().bottom ?? view.top,
+        ),
+      );
+      return {
+        x,
+        y,
+        width: Math.floor(Math.min(window.innerWidth, view.right)) - x,
+        height: Math.floor(Math.min(window.innerHeight, view.bottom)) - y,
+      };
+    });
+    expect(clip.width).toBeGreaterThan(0);
+    expect(clip.height).toBeGreaterThan(0);
+    const png = await page.screenshot({ clip, scale: "css", caret: "initial" });
+    await expectScreenshotFlower(preview, png, 0.01);
+    await info.attach(name, { body: png, contentType: "image/png" });
+  }
   async function liveTarget(context: StudioContext) {
     const { targetId } = studioSample(context);
     const target = await readTarget(targetId);
@@ -117,11 +186,11 @@ test("losing the Lotus specimen context preserves the angle gallery's CPU studio
   await expect
     .poll(() => page.evaluate(() => window.lcStudioProbe.adapterRequests()))
     .toBe(2);
-  await specimen.scrollIntoViewIfNeeded();
-  await expectRenderedFlower(specimen);
+  await expectSpecimenFlower();
   await firstPreview.scrollIntoViewIfNeeded();
   await expectCpuStudio(preview);
-  await expectRenderedFlower(preview, 0.01);
+  await sampleFrames(preview);
+  await captureGalleryFlower("studio-angle-gallery-before-loss");
   await scrollToOverlap();
   const [initialSpecimen, initialPreview] = await Promise.all([
     sampleFrames(specimen),
@@ -182,17 +251,12 @@ test("losing the Lotus specimen context preserves the angle gallery's CPU studio
   const surviving = await sampleFrames(preview, previewAtLoss);
   expect(await readTarget(previewId)).toEqual(previewTarget);
   await firstPreview.scrollIntoViewIfNeeded();
-  await expectRenderedFlower(preview, 0.01);
-  await info.attach("studio-angle-gallery-after-loss", {
-    body: await page.screenshot(),
-    contentType: "image/png",
-  });
+  await captureGalleryFlower("studio-angle-gallery-after-loss");
 
   await retry.click();
   await expect(retry).toHaveCount(0);
   await expectCpuStudio(specimen);
-  await specimen.scrollIntoViewIfNeeded();
-  await expectRenderedFlower(specimen);
+  await expectSpecimenFlower();
   await scrollToOverlap();
   const [initialRetry, previewAtRetry] = await Promise.all([
     sampleFrames(specimen),

@@ -1,0 +1,105 @@
+{
+  "ticket": "SDK-002",
+  "status": "partial-observation",
+  "scope": "One local, private @lc/core preview pack and one clean Node consumer. No auth, browser, Blender, registry publication, distribution rights, or SDK stability claim. This observation does not close SDK-002 or establish QA-M9 readiness.",
+  "tools": {
+    "host": "native Windows",
+    "node": "v24.16.0",
+    "pnpm": "10.28.2",
+    "buildTypeScript": "7.0.2"
+  },
+  "source": {
+    "commit": "eb671a4fba833b32021a85b571fdb525e5559f34",
+    "packageTree": "8ae7f5a677b24e561a12ae4d1e626c4f94790bdd",
+    "path": "packages/core",
+    "manifestSha256": "ce055ddd4203d4886878a4353de90d501f86c26eea19e506481db0338b7be117"
+  },
+  "artifact": {
+    "file": "lc-core-0.0.0-preview.1.tgz",
+    "bytes": 121764,
+    "sha256": "d690842444d021667afea02aba3d9470249ac8a6b9f27443871e24a31b907786",
+    "manifestSha256": "efc5a2ac0b1497c8dc593621895afd0c760602f4b2fc8b15225a3a60dabbe841",
+    "name": "@lc/core",
+    "version": "0.0.0-preview.1",
+    "private": true,
+    "redistributed": false,
+    "exports": {
+      "./preview": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./preview/authored-scene": {
+        "types": "./dist/authored-scene/index.d.ts",
+        "import": "./dist/authored-scene/index.js"
+      }
+    },
+    "contents": "The tarball includes source, tests, and a synthetic binary test fixture (package/tests/binary-preview/fixtures/triangle.bin). It is not a distribution artifact, and neither the tarball nor fixture bytes are included in this receipt.",
+    "license": {
+      "status": "missing",
+      "manifest": null,
+      "files": [],
+      "checked": "The packed manifest has no license field. No archive-root LICENSE, LICENCE, or COPYING member was present, including exact basenames and case-insensitive dot, underscore, or hyphen suffix variants. This observation is limited to the packed package."
+    }
+  },
+  "install": {
+    "source": "file:../lc-core-0.0.0-preview.1.tgz",
+    "offline": true,
+    "scripts": false,
+    "integrity": "sha512-ybTQRDhP/LfLV9dqMwggQBfnyIeIFfboLtticKk1yV5BJR+dNfBQVLg/YrBdKzUSSNESkE4TZHZibuRmXTbbxA==",
+    "lockfile": "The freshly generated consumer lockfile recorded the tarball integrity; no frozen-lockfile replay was performed."
+  },
+  "fixture": {
+    "kind": "synthetic CORE-002 fan study",
+    "source": "Raw committed Git blobs hashed before being copied into the consumer's own fixture directory; neither checkout-normalized files nor the tarball's bundled test fixtures were used.",
+    "path": "tests/evidence/tickets/CORE-002/fixtures",
+    "sha256": {
+      "fan-v1.json": "9f023e43d4b878ce5f28c71a150a318167f30dec249b466deda83d02e06d44c3",
+      "fan-v1.bin": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "fan-v2.json": "6939afb238e0e7fd26626e0bad899b469e2b9ec8b736932b2b51f150890145a1",
+      "fan-v2.bin": "95bc7291b7e63438ab1f2908603256f75f64346a2854e9a39d2448037e8b3b22"
+    }
+  },
+  "runtime": {
+    "status": "passed",
+    "host": "A native Windows Node process ran the JavaScript consumer against the tarball install without using an external service.",
+    "operations": "The consumer imported both preview subpaths, migrated its v1 descriptor and bytes to v2, matched the canonical v2 descriptor and binary, read the authored scene, parsed the organ graph and IDs, computed the placement key, and read a blade vertex, normal and triangle.",
+    "resolutions": {
+      "@lc/core/preview": "dist/index.js",
+      "@lc/core/preview/authored-scene": "dist/authored-scene/index.js"
+    },
+    "denied": {
+      "specifiers": ["@lc/core", "@lc/core/dist/authored-scene/index.js"],
+      "code": "ERR_PACKAGE_PATH_NOT_EXPORTED"
+    },
+    "graphOrder": ["fan", "stem"],
+    "placement": "[\"left\",\"fan\"]",
+    "position": [-0.0625, 0.0625, 0],
+    "normal": [0, 0, 1],
+    "triangle": [0, 2, 1],
+    "vertexCount": 9,
+    "indexCount": 15,
+    "migratedBytesMatchPin": true
+  },
+  "typecheck": {
+    "status": "passed",
+    "compiler": "7.0.2",
+    "files": ["host.mjs", "contract.mts"],
+    "mode": "Strict NodeNext, no emit: checked the same JavaScript host used at runtime and a TypeScript contract against the installed declarations. The contract checked non-interchangeable ID types and rejection of the deep import."
+  },
+  "notRun": {
+    "otherRequiredPackages": {
+      "status": "not-run",
+      "packages": [
+        "@lc/species",
+        "@lc/three",
+        "@lc/react",
+        "@lc/registry",
+        "@lc/cli"
+      ]
+    },
+    "otherHosts": "not-run",
+    "selectiveBundle": "not-run",
+    "frozenLockfileReplay": "not-run",
+    "independentNetworkDisconnection": "not-run: pnpm used offline mode and the consumer process used no external service; host network disconnection was not established."
+  }
+}

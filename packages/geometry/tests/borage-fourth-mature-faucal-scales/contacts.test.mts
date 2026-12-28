@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { buildBorageFourthDistalFaucalScalesAssembly } from "../../src/borage/fourth-distal-faucal-scales-assembly.mjs";
 import { buildBorageFourthMatureFaucalScales } from "../../src/borage/fourth-mature-faucal-scales/index.mjs";
 
 type V = [bigint, bigint, bigint];
@@ -120,8 +121,12 @@ const fourth = "borage-original/cluster/4/",
   stigma = fourth + "gynoecium/";
 const thirdFlap = third + "corolla/faucal-scale/",
   thirdStamen = third + "androecium/stamen/";
-const rims = new Set(m.fourthFaucalScales.flatMap((s) => s.rim));
 const isFlap = (f: number) => m.faceIds[f].startsWith(prefix);
+type ContactMesh = Pick<
+  typeof m,
+  "index" | "faceIds" | "fourthFaucalScales" | "position" | "referencePosition"
+>;
+const pair = (cup: string, mate: string) => cup + "\n" + mate;
 
 function crossSection(p: P) {
   let maxFourthZ = -Infinity,
@@ -151,109 +156,129 @@ function crossSection(p: P) {
   );
   return { maxFourthZ, minThirdZ, gap, countFlap, countStamen };
 }
+function audit(mesh: ContactMesh, p: P, expectedWelds?: ReadonlySet<string>) {
+  const v = pAt(p);
+  const rims = new Set(mesh.fourthFaucalScales.flatMap((s) => s.rim));
+  const axes = [0, 1, 2];
+  const faces = mesh.faceIds.map((id, f) => {
+    const corners = ids(mesh.index, f);
+    return {
+      f,
+      corners,
+      lo: axes.map((j) => Math.min(...corners.map((i) => v[i][j]))),
+      hi: axes.map((j) => Math.max(...corners.map((i) => v[i][j]))),
+      fresh: id.startsWith(prefix),
+    };
+  });
+  const cupFaces = faces.filter((f) => f.fresh);
+  const aCount = cupFaces.length;
+  assert.equal(aCount, 1930);
+  let boxes = faces;
+  if (expectedWelds) {
+    // Endpoints bound the entire affine triangle in both encodings.
+    // Discard only retained faces disjoint from the union bounds of the cups.
+    const lo = axes.map((j) => Math.min(...cupFaces.map((f) => f.lo[j])));
+    const hi = axes.map((j) => Math.max(...cupFaces.map((f) => f.hi[j])));
+    boxes = faces.filter((f) =>
+      axes.every((j) => f.lo[j] <= hi[j] && lo[j] <= f.hi[j]),
+    );
+  }
+  boxes.sort((a, b) => a.lo[0] - b.lo[0] || a.f - b.f);
+  const cache = new Map<number, T>();
+  const exact = (e: (typeof boxes)[number]) => {
+    let p = cache.get(e.f);
+    if (!p) {
+      p = triangle(v, e.corners);
+      cache.set(e.f, p);
+    }
+    return p;
+  };
+  let all = 0,
+    fresh = 0,
+    joins = 0,
+    jaw = 0,
+    cap = 0,
+    thirdContacts = 0;
+  for (const [i, a] of boxes.entries())
+    for (let k = i + 1; k < boxes.length; k++) {
+      const b = boxes[k];
+      if (b.lo[0] > a.hi[0]) break;
+      if (
+        (expectedWelds && !a.fresh && !b.fresh) ||
+        a.lo[1] > b.hi[1] ||
+        b.lo[1] > a.hi[1] ||
+        a.lo[2] > b.hi[2] ||
+        b.lo[2] > a.hi[2]
+      )
+        continue;
+      all++;
+      if (a.fresh || b.fresh) fresh++;
+      assert.ok(
+        !forbidden(exact(a), exact(b)),
+        mesh.faceIds[a.f] + " intersects " + mesh.faceIds[b.f],
+      );
+      if (a.fresh !== b.fresh) {
+        const shared = a.corners.filter((x) => b.corners.includes(x));
+        assert.ok(
+          shared.every((x) => rims.has(x)),
+          "foreign new simplex",
+        );
+        const old = mesh.faceIds[(a.fresh ? b : a).f];
+        if (shared.length === 2) {
+          joins++;
+          const cup = mesh.faceIds[(a.fresh ? a : b).f];
+          if (expectedWelds)
+            assert.ok(expectedWelds.has(pair(cup, old)), "unapproved cup join");
+        }
+        if (old.startsWith(stem)) jaw++;
+        if (old.startsWith(stigma)) cap++;
+        if (old.startsWith(third)) thirdContacts++;
+      }
+    }
+  assert.equal(joins, 30);
+  assert.equal(jaw, 0);
+  assert.equal(cap, 0);
+  assert.equal(thirdContacts, 0);
+  assert.ok(fresh > 10000);
+  if (!expectedWelds) assert.ok(all > fresh);
+  return {
+    pairs: (faces.length * (faces.length - 1)) / 2,
+    all,
+    fresh,
+    freshPairs: (aCount * (2 * faces.length - aCount - 1)) / 2,
+    joins,
+    jaw,
+    cap,
+    thirdContacts,
+  };
+}
+
 test("whole indexed geometry has only legal simplex contact in Float64 and Float32", (t) => {
   for (const p of [m.referencePosition, m.position]) {
-    const v = pAt(p),
-      separation = crossSection(p);
-    const boxes = m.faceIds
-      .map((id, f) => {
-        const corners = ids(m.index, f);
-        return {
-          f,
-          corners,
-          lo: [0, 1, 2].map((j) => Math.min(...corners.map((i) => v[i][j]))),
-          hi: [0, 1, 2].map((j) => Math.max(...corners.map((i) => v[i][j]))),
-          fresh: id.startsWith(prefix),
-        };
-      })
-      .sort((a, b) => a.lo[0] - b.lo[0] || a.f - b.f);
-    const cache = new Map<number, T>();
-    const exact = (e: (typeof boxes)[number]) => {
-      let p = cache.get(e.f);
-      if (!p) {
-        p = triangle(v, e.corners);
-        cache.set(e.f, p);
-      }
-      return p;
-    };
-    const aCount = boxes.filter((f) => f.fresh).length;
-    assert.equal(aCount, 1930);
-    let all = 0,
-      fresh = 0,
-      joins = 0,
-      jaw = 0,
-      cap = 0,
-      thirdContacts = 0;
-    for (const [i, a] of boxes.entries())
-      for (let k = i + 1; k < boxes.length; k++) {
-        const b = boxes[k];
-        if (b.lo[0] > a.hi[0]) break;
-        if (
-          a.lo[1] > b.hi[1] ||
-          b.lo[1] > a.hi[1] ||
-          a.lo[2] > b.hi[2] ||
-          b.lo[2] > a.hi[2]
-        )
-          continue;
-        all++;
-        if (a.fresh || b.fresh) fresh++;
-        assert.ok(
-          !forbidden(exact(a), exact(b)),
-          m.faceIds[a.f] + " intersects " + m.faceIds[b.f],
-        );
-        if (a.fresh !== b.fresh) {
-          const shared = a.corners.filter((x) => b.corners.includes(x));
-          assert.ok(
-            shared.every((x) => rims.has(x)),
-            "foreign new simplex",
-          );
-          if (shared.length === 2) joins++;
-          const old = m.faceIds[(a.fresh ? b : a).f];
-          if (old.startsWith(stem)) jaw++;
-          if (old.startsWith(stigma)) cap++;
-          if (old.startsWith(third)) thirdContacts++;
-        }
-      }
-    assert.equal(joins, 30);
-    assert.equal(jaw, 0);
-    assert.equal(cap, 0);
-    assert.equal(thirdContacts, 0);
-    assert.ok(fresh > 10000 && all > fresh);
+    const separation = crossSection(p);
     t.diagnostic(
       JSON.stringify({
         type: p.constructor.name,
-        pairs: (boxes.length * (boxes.length - 1)) / 2,
-        all,
-        fresh,
-        freshPairs: (aCount * (2 * boxes.length - aCount - 1)) / 2,
-        joins,
-        jaw,
-        cap,
-        thirdContacts,
-        cupThirdFlapPairs: aCount * separation.countFlap,
-        cupThirdStamenPairs: aCount * separation.countStamen,
+        ...audit(m, p),
+        cupThirdFlapPairs: 1930 * separation.countFlap,
+        cupThirdStamenPairs: 1930 * separation.countStamen,
         thirdGap: separation.gap,
       }),
     );
   }
 });
 
-test("real flap edges piercing another cup, a stamen, or the actual stigma are rejected in both precisions", () => {
-  const f = m.faceIds.indexOf(prefix + "0/f/top/10/4");
+function expectCrossings(mesh: ContactMesh, labels: readonly string[]) {
+  const f = mesh.faceIds.indexOf(prefix + "0/f/top/10/4");
   assert.ok(f >= 0);
-  const branch = ids(m.index, f);
-  for (const label of [
-    prefix + "2/f/top/6/5",
-    m.fourthAndroecium.stamens[0].antherOwner + "/f/tip/3",
-    stigma + "stigma/f/tip/3",
-    thirdFlap + "1/f/top/6/3",
-  ]) {
-    const g = m.faceIds.indexOf(label);
+  const branch = ids(mesh.index, f);
+  for (const label of labels) {
+    const g = mesh.faceIds.indexOf(label);
     assert.ok(g >= 0, "missing actual surface " + label);
-    const target = ids(m.index, g);
+    const target = ids(mesh.index, g);
     assert.ok(branch.every((i) => !target.includes(i)));
     const [anchor, moved] = branch;
-    for (const p of [m.referencePosition, m.position]) {
+    for (const p of [mesh.referencePosition, mesh.position]) {
       const q = pAt(p),
         b = triangle(q, target);
       assert.ok(!forbidden(triangle(q, branch), b));
@@ -275,4 +300,30 @@ test("real flap edges piercing another cup, a stamen, or the actual stigma are r
         assert.throws(() => crossSection(shifted), /depth separation lost/);
     }
   }
+}
+
+test("real flap edges piercing another cup, a stamen, or the actual stigma are rejected in both precisions", () => {
+  expectCrossings(m, [
+    prefix + "2/f/top/6/5",
+    m.fourthAndroecium.stamens[0].antherOwner + "/f/tip/3",
+    stigma + "stigma/f/tip/3",
+    thirdFlap + "1/f/top/6/3",
+  ]);
+});
+
+test("on the distal host the exact fourth cup contacts are only the admitted rim simplices", () => {
+  const { mesh, welds } = buildBorageFourthDistalFaucalScalesAssembly();
+  const expectedWelds = new Set(
+    welds.flatMap((weld) =>
+      weld.edgeFaces.map(({ fromFaceId, toFaceId }) =>
+        pair(toFaceId, fromFaceId),
+      ),
+    ),
+  );
+  assert.equal(expectedWelds.size, 30);
+  for (const p of [mesh.referencePosition, mesh.position])
+    audit(mesh, p, expectedWelds);
+  expectCrossings(mesh, [
+    "borage-original/cluster/5/receptacle/chamber-floor/f/fan/0",
+  ]);
 });

@@ -31,9 +31,13 @@
     "examples/workspace-consumer",
     "packages/core/dist",
     "packages/species/dist",
+    "packages/species/src",
     "packages/three/dist",
+    "packages/three/src",
     "packages/react/dist",
+    "packages/react/src",
     "tests/evidence/tickets/CORE-001/evaluation-contract",
-    "tests/evidence/tickets/SDK-002/private-rose-react.tsx"
+    "tests/evidence/tickets/SDK-002/private-rose-react.tsx",
+    "tests/species/rose-three-study-host.test.mts"
   ]
 }

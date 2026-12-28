@@ -1,0 +1,294 @@
+{
+  "schema": "lc.dec005-toolchain-record/1",
+  "issue": 60,
+  "status": "windows_x64_cycles_cpu_candidate_only",
+  "production_approval": false,
+  "open_prerequisites": ["QA-M2 (#152)", "QA-M3 (#153)"],
+  "cli": {
+    "executable": "blender.exe",
+    "common_args": [
+      "--background",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python"
+    ],
+    "probe": {
+      "script": "toolchain-probe.py",
+      "receipt_schema": "dec005-toolchain-probe-v1",
+      "receipt_prefix": "DEC005_PROBE ",
+      "cycles_args": ["--", "--output-dir", "<fresh-private-output-dir>"],
+      "cycles_engine_argument": "Omitted in both observed runs; the probe defaults to CYCLES.",
+      "eevee_args": [
+        "--",
+        "--output-dir",
+        "<fresh-private-output-dir>",
+        "--engine",
+        "BLENDER_EEVEE"
+      ]
+    },
+    "comparator": {
+      "script": "compare-reference.py",
+      "receipt_schema": "dec005-reference-comparison-v1",
+      "receipt_prefix": "DEC005_COMPARE ",
+      "args": [
+        "--",
+        "--first-dir",
+        "<private-first-output-dir>",
+        "--repeat-dir",
+        "<private-repeat-output-dir>"
+      ]
+    }
+  },
+  "blender": {
+    "distribution": "Official Windows x64 Blender, Release",
+    "version": "4.5.18 LTS",
+    "version_tuple": [4, 5, 18],
+    "build_hash": "4b433dc91dcc",
+    "build_branch": "blender-v4.5-release",
+    "build_commit_date": "2026-12-14",
+    "build_commit_time": "20:51",
+    "build_date": "2026-12-15",
+    "build_time": "01:34:15",
+    "build_platform": "Windows",
+    "build_system": "CMake",
+    "build_type": "Release",
+    "build_config_sha256": "fb67017b35703909296bfa6149d98275a539bcbad098d00b5a4388309320dbba",
+    "build_options": {
+      "cycles": true,
+      "cycles_osl": true,
+      "image_openexr": true,
+      "openexr": null
+    },
+    "build_options_note": "The fields come from bpy.app.build_options. The first attempt failed before engine selection on the absent openexr attribute. The corrected probe recorded absence as null and the supported image_openexr attribute as true. The build configuration fingerprint is not an executable file hash.",
+    "background": true
+  },
+  "host": {
+    "system": "Windows",
+    "release": "10",
+    "os_version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpu_count": 20
+  },
+  "python": {
+    "sys_version": "3.11.15 (main, Aug 12 2026, 16:53:25) [MSC v.1929 64 bit (AMD64)]",
+    "bpy_access_observed": true,
+    "bundled_modules": {
+      "MaterialX": { "importable": true, "version": "1.39.2" },
+      "OpenEXR": { "importable": false, "error_type": "ModuleNotFoundError" },
+      "OpenImageIO": {
+        "importable": true,
+        "version": "3.0.19.1",
+        "version_api": "OpenImageIO.VERSION_STRING"
+      },
+      "PIL": { "importable": false, "error_type": "ModuleNotFoundError" },
+      "PyOpenColorIO": { "importable": true, "version": "2.4.1" },
+      "mathutils": { "importable": true },
+      "numpy": { "importable": true, "version": "1.26.4" },
+      "pxr.Usd": { "importable": true },
+      "scipy": { "importable": false, "error_type": "ModuleNotFoundError" }
+    }
+  },
+  "ocio": {
+    "linked_library_api": "bpy.app.ocio",
+    "library_supported": true,
+    "library_version": [2, 4, 1],
+    "source": "bundled_resource",
+    "relative_path": "4.5/datafiles/colormanagement/config.ocio",
+    "sha256": "eaeb3b633cfc1ab190e0e7e1c9d6155ef43a08bb3b2e94fd5db7060bbfe59416",
+    "override_variables_set": []
+  },
+  "fixture": {
+    "id": "neutral-closed-thickness-shell-v1",
+    "source_sha256": "1ead2f0006780d86ac284edbef168f2c2120233bea2395357ad22b6f70d403f0",
+    "input_sha256": "d34f9e0165e404900236c37675161b07e49b2c6e098654f1613134b4d050698c",
+    "matching_probe_arms": ["cycles_first", "cycles_repeat", "eevee"],
+    "seed": 11057,
+    "frame": 1,
+    "geometry": {
+      "geometry_sha256": "fc1b9fdd17c1311b9a791ddab005babedfbb7ae5c3dc685757c0f385b5756bff",
+      "vertices": 32,
+      "edges": 60,
+      "faces": 30,
+      "material_slots": ["Shell faces", "Thickness and caps"],
+      "root": "Neutral root",
+      "root_attribute": "root_weight"
+    },
+    "common_render": {
+      "resolution_x": 192,
+      "resolution_y": 144,
+      "resolution_percentage": 100,
+      "pixel_aspect_x": 1.0,
+      "pixel_aspect_y": 1.0,
+      "threads_mode": "FIXED",
+      "threads": 1,
+      "film_transparent": false,
+      "dither_intensity": 0.0,
+      "use_border": false,
+      "use_compositing": false,
+      "use_motion_blur": false,
+      "use_multiview": false,
+      "use_persistent_data": false,
+      "use_sequencer": false,
+      "use_stamp": false
+    },
+    "color_management": {
+      "scene_linear_space": "Linear Rec.709",
+      "display_device": "sRGB",
+      "view_transform": "AgX",
+      "look": "None",
+      "exposure": 0.0,
+      "gamma": 1.0,
+      "use_curve_mapping": false
+    }
+  },
+  "cycles_cpu": {
+    "runs": ["cycles_first", "cycles_repeat"],
+    "fresh_process_count": 2,
+    "exit_codes": [0, 0],
+    "status": "completed",
+    "render_status": "cycles_cpu_rendered",
+    "requested_engine": "CYCLES",
+    "engine_readback": "CYCLES",
+    "engine_api": "Scene.render.engine",
+    "cycles_device_selector": {
+      "property": "Scene.cycles.device",
+      "present": true,
+      "applies_to_active_engine": true
+    },
+    "cycles_preferences_api": "bpy.context.preferences.addons['cycles'].preferences",
+    "cycles_cpu_enumeration_api": "get_devices_for_type('CPU')",
+    "cycles_compute_device_type": "NONE",
+    "cycles_cpu_devices": [
+      { "id": "CPU", "name": "13th Gen Intel Core i7-13650HX", "type": "CPU" }
+    ],
+    "cycles_settings": {
+      "device": "CPU",
+      "feature_set": "SUPPORTED",
+      "samples": 24,
+      "seed": 11057,
+      "use_animated_seed": false,
+      "use_adaptive_sampling": false,
+      "use_denoising": false,
+      "use_guiding": false,
+      "shading_system": false,
+      "max_bounces": 4,
+      "diffuse_bounces": 2,
+      "glossy_bounces": 2,
+      "transmission_bounces": 2,
+      "volume_bounces": 0,
+      "transparent_max_bounces": 4
+    },
+    "render_config_sha256": "dc5085a45e6a809e5db47ace0c1685d647315eed4ffe764025d4ac88922efe7b",
+    "render_api": "bpy.ops.render.render(write_still=False, scene=scene.name)",
+    "output_api": "bpy.data.images.get('Render Result').save_render",
+    "output_note": "Both formats in each arm came from the same Combined render buffer."
+  },
+  "eevee": {
+    "requested_engine": "BLENDER_EEVEE",
+    "engine_readback": "BLENDER_EEVEE_NEXT",
+    "cycles_device_selector": {
+      "property": "Scene.cycles.device",
+      "present": true,
+      "applies_to_active_engine": false
+    },
+    "status": "no_go_no_cpu_device_for_active_engine",
+    "render_status": "not_run",
+    "exit_nonzero": true,
+    "output_directory_created": false,
+    "outputs": [],
+    "scope": "The active alternate cannot meet the probe's required Cycles CPU path. Eevee GPU operation, quality and speed were not tested."
+  },
+  "comparison": {
+    "status": "completed",
+    "exit_code": 0,
+    "blender_version": "4.5.18 LTS",
+    "openimageio_version": "3.0.19.1",
+    "decoder_api": "OpenImageIO.ImageInput.read_image",
+    "all_decoded_equal": true,
+    "all_file_sha256_equal": false,
+    "decoded_channels": ["R", "G", "B", "A"],
+    "data_window": [0, 0, 0, 192, 144, 1],
+    "display_window": [0, 0, 0, 192, 144, 1],
+    "images": [
+      {
+        "file": "neutral-linear.exr",
+        "encoding": "scene-linear Rec.709; no display transform",
+        "settings": {
+          "file_format": "OPEN_EXR",
+          "color_mode": "RGBA",
+          "color_depth": "32",
+          "color_management": "FOLLOW_SCENE",
+          "exr_codec": "ZIP",
+          "linear_colorspace": "Linear Rec.709"
+        },
+        "bytes_per_file": 24196,
+        "file_sha256_equal": false,
+        "first_file_sha256": "1aaa5b13b092ed9f09eef3a86d9ba447cde9bd0f195e75ecb3c332ba2e85e723",
+        "repeat_file_sha256": "d930938a26465f3f449550468f3f9f2b5e3d0112d90e1f5ce8ecaffb3e710b76",
+        "decoded_dtype": "<f4",
+        "decoded_sha256_both": "63afd166fbcedf046397c3953f81998f59e44cd5a12cf00419c7c6d33e8acd66",
+        "decoded_equal": true,
+        "windows_equal": true,
+        "differing_channel_samples": 0,
+        "max_absolute_error_exact": "0",
+        "error_unit": "float32 sample value"
+      },
+      {
+        "file": "neutral-display.png",
+        "encoding": "AgX view on sRGB display",
+        "settings": {
+          "file_format": "PNG",
+          "color_mode": "RGBA",
+          "color_depth": "8",
+          "color_management": "FOLLOW_SCENE",
+          "compression": 15
+        },
+        "bytes_per_file": 7864,
+        "file_sha256_equal": false,
+        "first_file_sha256": "c180c4b173b647dc7a132e952926fb2ce04d7fbe58db1d41765affc2365115b1",
+        "repeat_file_sha256": "7ea6a943d576b76d9c0a12b38ea771c6804e0bf7bdaa1e31dec514364f8cbb57",
+        "decoded_dtype": "|u1",
+        "decoded_sha256_both": "11a1c2f8cea4ce332b941b082731bce7010e8ac9b95bee090bd13e0a3b947da3",
+        "decoded_equal": true,
+        "windows_equal": true,
+        "differing_channel_samples": 0,
+        "max_absolute_error_exact": "0",
+        "error_unit": "uint8 code value"
+      }
+    ],
+    "metadata_differences_in_both_formats": {
+      "Date": {
+        "type": "string",
+        "first_value_sha256": "67bf03e7ab182eb4c0dd588b94a16a870c00f4b6cf1d7b122cf20440822dc476",
+        "repeat_value_sha256": "cabf3861d43e79b94cfbfac804908ca27cb4d62d0850cee6515d2e66d3d85a66"
+      },
+      "RenderTime": {
+        "type": "string",
+        "first_value_sha256": "a1411388819002583af26463f529806870a510b79c292e306c46b57cea2b1f9a",
+        "repeat_value_sha256": "c9e37ba8d14e5939b0efaf87e652696931a38036535ba38190769155c7c322b5"
+      },
+      "cycles.ViewLayer.render_time": {
+        "type": "string",
+        "first_value_sha256": "47ae231be0adb1070be1a58eda4c0d1f49b50fad73bf771e7d718b225909f538",
+        "repeat_value_sha256": "4bbb6b0b4869f077bd1849619b437d0a4f295a6b128a78bebd482a3fd22afe1a"
+      },
+      "cycles.ViewLayer.synchronization_time": {
+        "type": "string",
+        "first_value_sha256": "8417987dfb264c0f55e5859b03f1fad232b6986b5a843d3d21f410f7fd6b0437",
+        "repeat_value_sha256": "8d6a240248596e75276f5f0aa1acc5b3604ca021c8582a664efea56a48bc92c7"
+      },
+      "cycles.ViewLayer.total_time": {
+        "type": "string",
+        "first_value_sha256": "0d392d5a1d38996dfc65487fcaeda010d7d2387bdb4353bddf06f0cfc78e56ad",
+        "repeat_value_sha256": "4bbb6b0b4869f077bd1849619b437d0a4f295a6b128a78bebd482a3fd22afe1a"
+      }
+    },
+    "metadata_values_unavailable_in_both_formats": {
+      "first": [],
+      "repeat": []
+    },
+    "scope": "Exact decoded equality within each format on the two observed runs, not container byte equality. OpenImageIO metadata inspection does not account for every differing container byte."
+  }
+}

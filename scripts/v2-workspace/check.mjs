@@ -7,8 +7,13 @@ const paths = new Map([
   ["@lc/core", "packages/core"],
   ["@lc/taxonomy", "packages/taxonomy"],
   ["@lc/workspace-consumer-fixture", "examples/workspace-consumer"],
+  ["@lc/registry", "packages/registry"],
 ]);
 const compiler = "npm:typescript@7.0.2";
+const registryExports = new Map([
+  ["./preview", "./dist/preview"],
+  ["./preview/local-objects", "./dist/local-objects"],
+]);
 
 function required(ok, message) {
   if (!ok) throw new Error(message);
@@ -18,10 +23,14 @@ function one(record, name, value) {
   return record && Object.keys(record).length === 1 && record[name] === value;
 }
 
-export function validateManifests(root, core, taxonomy, consumer) {
-  for (const [manifest, [name]] of [root, core, taxonomy, consumer].map(
-    (x, i) => [x, [...paths][i]],
-  )) {
+export function validateManifests(root, core, taxonomy, consumer, registry) {
+  for (const [manifest, [name]] of [
+    root,
+    core,
+    taxonomy,
+    consumer,
+    registry,
+  ].map((x, i) => [x, [...paths][i]])) {
     required(
       manifest.name === name && manifest.private === true,
       `invalid private workspace identity: ${name}`,
@@ -37,7 +46,17 @@ export function validateManifests(root, core, taxonomy, consumer) {
       Object.keys(taxonomy[scope] ?? {}).length === 0,
       `unexpected taxonomy runtime or peer dependency (${scope})`,
     );
+    required(
+      Object.keys(registry[scope] ?? {}).length === 0,
+      `unexpected registry runtime or peer dependency (${scope})`,
+    );
   }
+  required(
+    !["bundleDependencies", "bundledDependencies"].some((key) =>
+      Object.hasOwn(registry, key),
+    ),
+    "registry must not declare bundled dependencies",
+  );
   for (const scope of [...scopes, "devDependencies"]) {
     required(
       !Object.keys(root[scope] ?? {}).some((name) => name.startsWith("@lc/")),
@@ -60,6 +79,12 @@ export function validateManifests(root, core, taxonomy, consumer) {
       "preview must use only its pinned local compiler",
     );
   }
+  required(
+    Object.keys(registry.devDependencies ?? {}).length === 2 &&
+      registry.devDependencies["@typescript/native"] === compiler &&
+      registry.devDependencies["@types/node"] === "26.5.0",
+    "registry must use only its pinned local compiler and Node types",
+  );
   const allowedExports = new Map([
     ["./preview", "./dist/index"],
     ["./preview/authored-scene", "./dist/authored-scene/index"],
@@ -93,6 +118,26 @@ export function validateManifests(root, core, taxonomy, consumer) {
       ),
     "taxonomy must retain its exact metadata preview export and no implicit entrypoint or publish configuration",
   );
+  required(
+    registry.version === "0.0.0-preview.1",
+    "unexpected registry preview version",
+  );
+  required(
+    registry.type === "module" &&
+      Object.keys(registry.exports ?? {}).length === registryExports.size &&
+      [...registryExports].every(([subpath, target]) => {
+        const entry = registry.exports?.[subpath];
+        return (
+          Object.keys(entry ?? {}).join(",") === "types,import" &&
+          entry.types === target + ".d.ts" &&
+          entry.import === target + ".js"
+        );
+      }) &&
+      !["main", "module", "types", "typings", "imports", "publishConfig"].some(
+        (key) => Object.hasOwn(registry, key),
+      ),
+    "registry must retain its exact preview exports and no implicit entrypoint or publish configuration",
+  );
   return {
     edges: consumerEdges.map((name) => [
       "@lc/workspace-consumer-fixture",
@@ -103,6 +148,9 @@ export function validateManifests(root, core, taxonomy, consumer) {
         (subpath) => "@lc/core" + subpath.slice(1),
       ),
       "@lc/taxonomy/preview/catalog",
+      ...[...registryExports.keys()].map(
+        (subpath) => "@lc/registry" + subpath.slice(1),
+      ),
     ],
   };
 }

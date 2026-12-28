@@ -101,6 +101,15 @@ importers:
         specifier: npm:typescript@7.0.2
         version: typescript@7.0.2
 
+  packages/registry:
+    devDependencies:
+      '@types/node':
+        specifier: 26.5.0
+        version: 26.5.0
+      '@typescript/native':
+        specifier: npm:typescript@7.0.2
+        version: typescript@7.0.2
+
   packages/taxonomy:
     devDependencies:
       '@typescript/native':

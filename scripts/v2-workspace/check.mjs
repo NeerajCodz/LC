@@ -7,8 +7,143 @@ const paths = new Map([
   ["@lc/core", "packages/core"],
   ["@lc/taxonomy", "packages/taxonomy"],
   ["@lc/workspace-consumer-fixture", "examples/workspace-consumer"],
+  ["@lc/registry", "packages/registry"],
+  ["@lc/species", "packages/species"],
+  ["@lc/three", "packages/three"],
+  ["@lc/react", "packages/react"],
+  ["@lc/cli", "packages/cli"],
 ]);
 const compiler = "npm:typescript@7.0.2";
+const previewVersion = "0.0.0-preview.1";
+const roseWorkspace = `workspace:${previewVersion}`;
+const threeVersion = "0.185.0";
+const threeTypes = "0.185.4";
+const runtimeScopes = [
+  "dependencies",
+  "optionalDependencies",
+  "peerDependencies",
+];
+const dependencyScopes = [...runtimeScopes, "devDependencies"];
+const implicitEntrypoints = ["main", "module", "types", "imports"];
+const taxonomyClosedFields = [...implicitEntrypoints, "publishConfig"];
+const closedPreviewFields = [
+  ...implicitEntrypoints,
+  "typings",
+  "browser",
+  "bin",
+  "publishConfig",
+];
+const bundledDependencies = ["bundleDependencies", "bundledDependencies"];
+const rosePeerMetadataFields = ["peerDependenciesMeta", ...bundledDependencies];
+
+const coreExports = [
+  ["./preview", "./dist/index.d.ts", "./dist/index.js"],
+  [
+    "./preview/authored-scene",
+    "./dist/authored-scene/index.d.ts",
+    "./dist/authored-scene/index.js",
+  ],
+];
+const coreFiles = [
+  "dist/index.js",
+  "dist/index.d.ts",
+  "dist/authored-scene/index.js",
+  "dist/authored-scene/index.d.ts",
+  "dist/bundled-synthetic.js",
+  "dist/bundled-synthetic.d.ts",
+  "dist/evaluated-migration.js",
+  "dist/evaluated-migration.d.ts",
+];
+const taxonomyExports = [
+  ["./preview/catalog", "./dist/catalog.d.ts", "./dist/catalog.js"],
+];
+const registryExports = [
+  ["./preview", "./dist/preview.d.ts", "./dist/preview.js"],
+  [
+    "./preview/local-objects",
+    "./dist/local-objects.d.ts",
+    "./dist/local-objects.js",
+  ],
+];
+const registryFiles = [
+  "dist/cache-reachability-plan.d.ts",
+  "dist/cache-reachability-plan.js",
+  "dist/local-object-store.d.ts",
+  "dist/local-object-store.js",
+  "dist/local-objects.d.ts",
+  "dist/local-objects.js",
+  "dist/manifest-schema.d.ts",
+  "dist/manifest-schema.js",
+  "dist/preview.d.ts",
+  "dist/preview.js",
+  "dist/resolve-published.d.ts",
+  "dist/resolve-published.js",
+];
+const rosePackages = {
+  "@lc/species": {
+    exports: [
+      ["./rose", "./dist/rose/sdk-entry.d.mts", "./dist/rose/sdk-entry.mjs"],
+    ],
+    files: [
+      "dist/rose/sdk-entry.d.mts",
+      "dist/rose/sdk-entry.mjs",
+      "dist/rose/index.mjs",
+      "dist/rose/head.mjs",
+      "dist/rose/vegetation.mjs",
+      "dist/rose/graph.mjs",
+    ],
+  },
+  "@lc/three": {
+    exports: [
+      [
+        "./rose",
+        "./dist/rose/package-entry.d.mts",
+        "./dist/rose/package-entry.mjs",
+      ],
+    ],
+    files: [
+      "dist/rose/package-entry.mjs",
+      "dist/rose/package-entry.d.mts",
+      "dist/rose/study-host.mjs",
+      "dist/rose/study-host.d.mts",
+    ],
+    dependencies: { "@lc/species": roseWorkspace, "@types/three": threeTypes },
+    peerDependencies: { three: threeVersion },
+    devDependencies: { "@typescript/native": compiler },
+  },
+  "@lc/react": {
+    exports: [["./rose", "./dist/rose/index.d.ts", "./dist/rose/index.js"]],
+    files: ["dist/rose/index.js", "dist/rose/index.d.ts"],
+    dependencies: { "@lc/three": roseWorkspace },
+    peerDependencies: {
+      "@react-three/fiber": "9.7.0",
+      react: "19.2.8",
+      three: threeVersion,
+    },
+    devDependencies: {
+      "@types/react": "19.2.18",
+      "@types/three": threeTypes,
+      "@typescript/native": compiler,
+    },
+  },
+};
+const cliFields = [
+  "name",
+  "version",
+  "private",
+  "type",
+  "engines",
+  "bin",
+  "exports",
+  "files",
+];
+const cliFiles = [
+  "bin/lc.mjs",
+  "src/catalog/local-metadata.mjs",
+  "src/commands/catalog.mjs",
+  "src/commands/doctor.mjs",
+  "src/commands/run.mjs",
+];
 
 function required(ok, message) {
   if (!ok) throw new Error(message);
@@ -18,29 +153,74 @@ function one(record, name, value) {
   return record && Object.keys(record).length === 1 && record[name] === value;
 }
 
+function validateIdentity(manifest, name) {
+  required(
+    manifest?.name === name && manifest.private === true,
+    `invalid private workspace identity: ${name}`,
+  );
+}
+
+function rejectRuntimeDependencies(manifest, name) {
+  for (const scope of runtimeScopes) {
+    required(
+      Object.keys(manifest[scope] ?? {}).length === 0,
+      `unexpected ${name} runtime or peer dependency (${scope})`,
+    );
+  }
+}
+
+function missingFields(manifest, fields) {
+  return fields.every((key) => !Object.hasOwn(manifest, key));
+}
+
+function matchesExports(manifest, leaves) {
+  return (
+    manifest.type === "module" &&
+    Object.keys(manifest.exports ?? {}).length === leaves.length &&
+    leaves.every(([subpath, types, runtime]) => {
+      const entry = manifest.exports?.[subpath];
+      // Type resolution must precede the runtime import condition.
+      return (
+        Object.keys(entry ?? {}).join(",") === "types,import" &&
+        entry.types === types &&
+        entry.import === runtime
+      );
+    })
+  );
+}
+
+function matchesFiles(manifest, files) {
+  return (
+    Array.isArray(manifest.files) &&
+    manifest.files.length === files.length &&
+    files.every((file) => manifest.files.includes(file))
+  );
+}
+
+function exportNames(name, leaves) {
+  return leaves.map(([subpath]) => name + subpath.slice(1));
+}
+
 export function validateManifests(root, core, taxonomy, consumer) {
-  for (const [manifest, [name]] of [root, core, taxonomy, consumer].map(
-    (x, i) => [x, [...paths][i]],
-  )) {
+  validateIdentity(root, "living-colors");
+  validateIdentity(core, "@lc/core");
+  validateIdentity(taxonomy, "@lc/taxonomy");
+  validateIdentity(consumer, "@lc/workspace-consumer-fixture");
+
+  rejectRuntimeDependencies(core, "core");
+  rejectRuntimeDependencies(taxonomy, "taxonomy");
+  for (const scope of dependencyScopes) {
     required(
-      manifest.name === name && manifest.private === true,
-      `invalid private workspace identity: ${name}`,
-    );
-  }
-  const scopes = ["dependencies", "optionalDependencies", "peerDependencies"];
-  for (const scope of scopes) {
-    required(
-      Object.keys(core[scope] ?? {}).length === 0,
-      `unexpected core runtime or peer dependency (${scope})`,
-    );
-    required(
-      Object.keys(taxonomy[scope] ?? {}).length === 0,
-      `unexpected taxonomy runtime or peer dependency (${scope})`,
-    );
-  }
-  for (const scope of [...scopes, "devDependencies"]) {
-    required(
-      !Object.keys(root[scope] ?? {}).some((name) => name.startsWith("@lc/")),
+      Object.entries(root[scope] ?? {}).every(
+        ([name, version]) =>
+          // Only the root test harness may link these two private packages.
+          (scope === "devDependencies" &&
+            version === roseWorkspace &&
+            (name === "@lc/species" || name === "@lc/three")) ||
+          (!name.startsWith("@lc/") &&
+            !version.startsWith("workspace:") &&
+            !version.startsWith("npm:@lc/")),
+      ),
       "V1 application must not depend on the workspace preview",
     );
   }
@@ -60,37 +240,14 @@ export function validateManifests(root, core, taxonomy, consumer) {
       "preview must use only its pinned local compiler",
     );
   }
-  const allowedExports = new Map([
-    ["./preview", "./dist/index"],
-    ["./preview/authored-scene", "./dist/authored-scene/index"],
-  ]);
   required(
-    core.type === "module" &&
-      Object.keys(core.exports ?? {}).length === allowedExports.size &&
-      [...allowedExports].every(([subpath, target]) => {
-        const entry = core.exports?.[subpath];
-        // Type resolution must precede the runtime import condition.
-        return (
-          Object.keys(entry ?? {}).join(",") === "types,import" &&
-          entry.types === target + ".d.ts" &&
-          entry.import === target + ".js"
-        );
-      }) &&
-      !["main", "module", "types", "imports"].some((key) =>
-        Object.hasOwn(core, key),
-      ),
+    matchesExports(core, coreExports) &&
+      missingFields(core, implicitEntrypoints),
     "core must retain the exact preview exports and no implicit entrypoint",
   );
-  const taxonomyEntry = taxonomy.exports?.["./preview/catalog"];
   required(
-    taxonomy.type === "module" &&
-      Object.keys(taxonomy.exports ?? {}).length === 1 &&
-      Object.keys(taxonomyEntry ?? {}).join(",") === "types,import" &&
-      taxonomyEntry.types === "./dist/catalog.d.ts" &&
-      taxonomyEntry.import === "./dist/catalog.js" &&
-      !["main", "module", "types", "imports", "publishConfig"].some((key) =>
-        Object.hasOwn(taxonomy, key),
-      ),
+    matchesExports(taxonomy, taxonomyExports) &&
+      missingFields(taxonomy, taxonomyClosedFields),
     "taxonomy must retain its exact metadata preview export and no implicit entrypoint or publish configuration",
   );
   return {
@@ -99,12 +256,131 @@ export function validateManifests(root, core, taxonomy, consumer) {
       name,
     ]),
     exports: [
-      ...[...allowedExports.keys()].map(
-        (subpath) => "@lc/core" + subpath.slice(1),
-      ),
-      "@lc/taxonomy/preview/catalog",
+      ...exportNames("@lc/core", coreExports),
+      ...exportNames("@lc/taxonomy", taxonomyExports),
     ],
   };
+}
+
+function validateRegistryManifest(registry) {
+  validateIdentity(registry, "@lc/registry");
+  required(
+    registry.version === previewVersion,
+    "unexpected registry preview version",
+  );
+  rejectRuntimeDependencies(registry, "registry");
+  required(
+    missingFields(registry, bundledDependencies),
+    "registry must not declare bundled dependencies",
+  );
+  required(
+    !Object.hasOwn(registry, "peerDependenciesMeta"),
+    "registry must not declare peer metadata",
+  );
+  required(
+    Object.keys(registry.devDependencies ?? {}).length === 2 &&
+      registry.devDependencies["@typescript/native"] === compiler &&
+      registry.devDependencies["@types/node"] === "26.5.0",
+    "registry must use only its pinned local compiler and Node types",
+  );
+  required(
+    matchesExports(registry, registryExports) &&
+      missingFields(registry, closedPreviewFields),
+    "registry must retain its exact preview exports and no implicit entrypoint or publish configuration",
+  );
+  required(
+    matchesFiles(registry, registryFiles),
+    "registry must retain its exact packed dist allowlist",
+  );
+}
+
+function validateRoseManifest(manifest, name, spec) {
+  validateIdentity(manifest, name);
+  required(manifest.version === previewVersion, `unexpected version: ${name}`);
+  required(
+    matchesExports(manifest, spec.exports) &&
+      missingFields(manifest, closedPreviewFields),
+    `${name} must retain the exact Rose export and no implicit entrypoint`,
+  );
+  for (const scope of dependencyScopes) {
+    const actual = Object.entries(manifest[scope] ?? {});
+    const expected = spec[scope];
+    required(
+      actual.length === (expected ? Object.keys(expected).length : 0) &&
+        actual.every(
+          ([dependency, version]) =>
+            expected &&
+            Object.hasOwn(expected, dependency) &&
+            expected[dependency] === version,
+        ),
+      `unexpected ${name} ${scope}`,
+    );
+  }
+  required(
+    missingFields(manifest, rosePeerMetadataFields),
+    `unexpected ${name} peer metadata or bundled dependencies`,
+  );
+  required(
+    matchesFiles(manifest, spec.files),
+    `${name} must retain its exact packed dist allowlist`,
+  );
+}
+
+function validateCliManifest(cli) {
+  validateIdentity(cli, "@lc/cli");
+  required(
+    cli.version === previewVersion &&
+      cli.type === "module" &&
+      one(cli.engines, "node", ">=24 <25"),
+    "CLI must retain its exact ESM preview version and Node 24 engine range",
+  );
+  required(
+    one(cli.bin, "lc", "./bin/lc.mjs"),
+    "CLI must expose only the lc executable",
+  );
+  required(
+    cli.exports &&
+      typeof cli.exports === "object" &&
+      !Array.isArray(cli.exports) &&
+      Object.keys(cli.exports).length === 0,
+    "CLI must have explicitly closed JavaScript exports",
+  );
+  required(
+    matchesFiles(cli, cliFiles),
+    "CLI must retain its exact packed source allowlist",
+  );
+  required(
+    Object.keys(cli).every((key) => cliFields.includes(key)),
+    "CLI must not declare dependencies, scripts, or other package metadata",
+  );
+}
+
+function validateCohortManifests(manifests) {
+  const core = manifests.get("@lc/core");
+  const result = validateManifests(
+    manifests.get("living-colors"),
+    core,
+    manifests.get("@lc/taxonomy"),
+    manifests.get("@lc/workspace-consumer-fixture"),
+  );
+  required(
+    matchesFiles(core, coreFiles),
+    "core must retain its exact packed dist allowlist",
+  );
+  validateRegistryManifest(manifests.get("@lc/registry"));
+  result.exports.push(...exportNames("@lc/registry", registryExports));
+  for (const [name, spec] of Object.entries(rosePackages)) {
+    validateRoseManifest(manifests.get(name), name, spec);
+    result.exports.push(...exportNames(name, spec.exports));
+    // Report runtime workspace links, not the root's test-harness dev links.
+    if (spec.dependencies) {
+      for (const [dependency, version] of Object.entries(spec.dependencies)) {
+        if (version === roseWorkspace) result.edges.push([name, dependency]);
+      }
+    }
+  }
+  validateCliManifest(manifests.get("@lc/cli"));
+  return result;
 }
 
 if (
@@ -136,8 +412,14 @@ if (
     existsSync(resolve(root, "pnpm-lock.yaml")),
     "missing shared root lockfile",
   );
-  const manifests = [...paths.values()].map((directory) =>
-    JSON.parse(readFileSync(resolve(root, directory, "package.json"), "utf8")),
-  );
-  console.log(JSON.stringify(validateManifests(...manifests)));
+  const manifests = new Map();
+  for (const [name, directory] of paths) {
+    manifests.set(
+      name,
+      JSON.parse(
+        readFileSync(resolve(root, directory, "package.json"), "utf8"),
+      ),
+    );
+  }
+  console.log(JSON.stringify(validateCohortManifests(manifests)));
 }

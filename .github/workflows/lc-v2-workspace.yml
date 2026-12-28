@@ -10,7 +10,13 @@ on:
       - "pnpm-workspace.yaml"
       - "tsconfig*.json"
       - "packages/core/**"
+      - "packages/species/**"
+      - "packages/three/**"
+      - "packages/react/**"
+      - "packages/cli/**"
+      - "packages/registry/**"
       - "packages/taxonomy/**"
+      - "tests/species/rose-three-study-host.test.mts"
       - "examples/workspace-consumer/**"
       - "scripts/v2-boundaries/**"
       - "scripts/v2-workspace/**"
@@ -41,5 +47,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run v2:typecheck
       - run: pnpm run v2:test
+      - run: pnpm run v2:rose:typecheck
+      - run: pnpm run v2:rose:test
+      - run: pnpm run v2:sdk:build
       - run: pnpm run v2:boundaries
       - run: node --test scripts/v2-boundaries/tests/*.test.mts

@@ -1,0 +1,23 @@
+{
+  "name": "@lc/species",
+  "version": "0.0.0-preview.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./rose": {
+      "types": "./dist/rose/sdk-entry.d.mts",
+      "import": "./dist/rose/sdk-entry.mjs"
+    }
+  },
+  "files": [
+    "dist/rose/sdk-entry.d.mts",
+    "dist/rose/sdk-entry.mjs",
+    "dist/rose/index.mjs",
+    "dist/rose/head.mjs",
+    "dist/rose/vegetation.mjs",
+    "dist/rose/graph.mjs"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.rose.json"
+  }
+}

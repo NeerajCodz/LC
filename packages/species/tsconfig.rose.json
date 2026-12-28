@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "declaration": true,
+    "rootDir": "src/rose",
+    "outDir": "dist/rose"
+  },
+  "files": ["src/rose/sdk-entry.mts"]
+}

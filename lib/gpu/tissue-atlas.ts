@@ -1,4 +1,3 @@
-import { DataTexture, LinearFilter, LinearMipmapLinearFilter } from "three";
 import { isConstrainedDevice } from "../performance";
 import { queueOptionalBake } from "./bake-queue";
 import { withOptionalBakeDevice } from "./bake-device";
@@ -7,19 +6,32 @@ import { createTissueFallback } from "./tissue-fallback";
 export type TissueBackend = "vgpu" | "webgl";
 export const TISSUE_SIZE = 1024;
 
-// One application-wide texture, shared by all species and WebGL contexts.
-// A valid neutral texel keeps samplers complete before the optional bake.
-const texture = new DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1);
-texture.name = "Botanical tissue";
-texture.magFilter = LinearFilter;
-texture.minFilter = LinearMipmapLinearFilter;
-texture.generateMipmaps = true;
-texture.needsUpdate = true;
+/** Published pixels are immutable; consumers borrow the bytes without copying. */
+export type TissueSnapshot = Readonly<{
+  data: Uint8Array;
+  width: number;
+  height: number;
+}>;
 
-export const tissueUniforms = {
-  uTissueAtlas: { value: texture },
-  uTissueReady: { value: false },
-};
+type TissueListener = (snapshot: TissueSnapshot) => void;
+const listeners = new Set<TissueListener>();
+let snapshot: TissueSnapshot | undefined;
+
+export function getTissueSnapshot(): TissueSnapshot | undefined {
+  return snapshot;
+}
+
+export function subscribeTissueSnapshot(listener: TissueListener): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function publishTissueSnapshot(next: TissueSnapshot) {
+  snapshot = Object.freeze(next);
+  for (const listener of listeners) listener(next);
+}
 
 const CONSTRAINED_TISSUE_SIZE = 512;
 let pending: Promise<TissueBackend> | undefined;
@@ -28,23 +40,19 @@ let atlasSize = CONSTRAINED_TISSUE_SIZE;
 
 /** Complete the shared field before the first material compiles or draws. */
 export function prepareTissueFallback(): boolean {
-  if (tissueUniforms.uTissueReady.value) return true;
+  if (snapshot) return true;
   if (fallbackAttempted) return false;
   fallbackAttempted = true;
+  let data: Uint8Array;
   try {
     atlasSize = isConstrainedDevice() ? CONSTRAINED_TISSUE_SIZE : TISSUE_SIZE;
-    texture.image = {
-      data: createTissueFallback(atlasSize),
-      width: atlasSize,
-      height: atlasSize,
-    };
-    texture.needsUpdate = true;
-    tissueUniforms.uTissueReady.value = true;
-    return true;
+    data = createTissueFallback(atlasSize);
   } catch {
     // If allocation is unavailable, materials retain their complete GLSL field.
     return false;
   }
+  publishTissueSnapshot({ data, width: atlasSize, height: atlasSize });
+  return true;
 }
 
 /** Bake once, read once, release WebGPU before handing the pixels to the caller. */
@@ -74,11 +82,8 @@ export function prepareTissueAtlas(): Promise<TissueBackend> {
       return "webgl";
     }
 
-    // Only a completed job can replace the shared CPU data. DataTexture does
-    // not flip rows, so row zero stays at v=0 in the baked UV field.
-    texture.image = result.value;
-    texture.needsUpdate = true;
-    tissueUniforms.uTissueReady.value = true;
+    // Only a completed job can replace the shared CPU data.
+    publishTissueSnapshot(result.value);
     return "vgpu";
   });
   return pending;

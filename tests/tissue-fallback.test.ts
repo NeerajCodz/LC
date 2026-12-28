@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createTissueFallback } from "../lib/gpu/tissue-fallback";
-import { prepareTissueAtlas, tissueUniforms } from "../lib/gpu/tissue-atlas";
+import {
+  getTissueSnapshot,
+  prepareTissueAtlas,
+  subscribeTissueSnapshot,
+  type TissueSnapshot,
+} from "../lib/gpu/tissue-atlas";
 
 test("fallback pixels are deterministic, opaque, and retain all three tissue scales", () => {
   const pixels = createTissueFallback(32);
@@ -22,14 +27,26 @@ test("fallback allocation rejects invalid or unbounded sizes", () => {
     assert.throws(() => createTissueFallback(size), RangeError);
 });
 
-test("WebGL prepares one shared sampled atlas without a WebGPU adapter", async () => {
-  const original = tissueUniforms.uTissueAtlas.value;
-  const first = prepareTissueAtlas();
-  assert.equal(prepareTissueAtlas(), first);
-  assert.equal(await first, "webgl");
-  assert.equal(tissueUniforms.uTissueAtlas.value, original);
-  assert.equal(tissueUniforms.uTissueReady.value, true);
-  assert.equal(original.image.width, 512);
-  assert.equal(original.image.height, 512);
-  assert.deepEqual(original.image.data, createTissueFallback(512));
+test("WebGL publishes one complete shared field before adapter discovery", async () => {
+  assert.equal(getTissueSnapshot(), undefined);
+  const updates: TissueSnapshot[] = [];
+  const unsubscribe = subscribeTissueSnapshot((next) => {
+    assert.equal(getTissueSnapshot(), next);
+    updates.push(next);
+  });
+  try {
+    const first = prepareTissueAtlas();
+    const original = getTissueSnapshot();
+    assert.ok(original);
+    assert.equal(updates[0], original);
+    assert.equal(original.width, 512);
+    assert.equal(original.height, 512);
+    assert.deepEqual(original.data, createTissueFallback(512));
+    assert.equal(prepareTissueAtlas(), first);
+    assert.equal(await first, "webgl");
+    assert.equal(getTissueSnapshot(), original);
+    assert.equal(updates.length, 1);
+  } finally {
+    unsubscribe();
+  }
 });

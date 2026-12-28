@@ -1,55 +1,97 @@
 "use client";
 
-import { Canvas, type CanvasProps } from "@react-three/fiber";
-import { useEffect, useRef, type ReactNode } from "react";
+import { Canvas, useThree, type CanvasProps } from "@react-three/fiber";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { leaseTissueTextures } from "@/lib/three/tissue-textures";
 import { SceneBoundary } from "./SceneBoundary";
 import {
-  markWebGL2Unavailable,
+  retryWebGL2,
   useWebGL2Support,
   WebGLUnavailable,
 } from "./WebGLSupport";
+
+function RendererLifetime({ onContextLost }: { onContextLost: () => void }) {
+  const renderer = useThree((state) => state.gl);
+  useLayoutEffect(() => {
+    // Canvas also accepts custom non-WebGL renderers.
+    if (!("isWebGLRenderer" in renderer) || renderer.isWebGLRenderer !== true)
+      return;
+
+    const release = leaseTissueTextures(renderer);
+    const canvas = renderer.domElement;
+    const handleContextLoss = (event: Event) => {
+      event.preventDefault();
+      onContextLost();
+    };
+    canvas.addEventListener("webglcontextlost", handleContextLoss);
+    if (renderer.getContext().isContextLost()) onContextLost();
+
+    return () => {
+      canvas.removeEventListener("webglcontextlost", handleContextLoss);
+      release();
+    };
+  }, [renderer, onContextLost]);
+
+  return null;
+}
 
 /**
  * Only mounts R3F after a WebGL 2 context succeeds. Software WebGL remains valid;
  * unavailable or lost contexts become DOM content instead of rejected Canvas setup.
  */
 export function SafeCanvas({
-  unavailableFallback = <WebGLUnavailable />,
+  unavailableFallback,
   onUnavailable,
+  children,
   ...props
 }: CanvasProps & {
   unavailableFallback?: ReactNode;
   onUnavailable?: () => void;
 }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const unavailableNotified = useRef(false);
   const available = useWebGL2Support();
+  const [contextLost, setContextLost] = useState(false);
+  const unavailableNotified = useRef(false);
+  const unavailable =
+    available === false || (available === true && contextLost);
+  const handleContextLoss = useCallback(() => setContextLost(true), []);
 
   useEffect(() => {
-    if (available !== false || unavailableNotified.current) return;
-    unavailableNotified.current = true;
-    onUnavailable?.();
-  }, [available, onUnavailable]);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!available || !canvas) return;
-
-    const handleContextLoss = (event: Event) => {
-      event.preventDefault();
-      markWebGL2Unavailable();
-    };
-    canvas.addEventListener("webglcontextlost", handleContextLoss);
-    return () =>
-      canvas.removeEventListener("webglcontextlost", handleContextLoss);
-  }, [available]);
+    if (!unavailable) {
+      unavailableNotified.current = false;
+    } else if (!unavailableNotified.current) {
+      unavailableNotified.current = true;
+      onUnavailable?.();
+    }
+  }, [unavailable, onUnavailable]);
 
   if (available === null) return null;
-  if (!available) return unavailableFallback;
+
+  function retryContext() {
+    setContextLost(false);
+    if (available === false) retryWebGL2();
+  }
+
+  const fallback =
+    unavailableFallback === undefined ? (
+      <WebGLUnavailable onRetry={contextLost ? retryContext : undefined} />
+    ) : (
+      unavailableFallback
+    );
+  if (unavailable) return fallback;
 
   return (
-    <SceneBoundary fallback={unavailableFallback}>
-      <Canvas ref={canvasRef} {...props} />
+    <SceneBoundary fallback={fallback}>
+      <Canvas {...props}>
+        <RendererLifetime onContextLost={handleContextLoss} />
+        {children}
+      </Canvas>
     </SceneBoundary>
   );
 }

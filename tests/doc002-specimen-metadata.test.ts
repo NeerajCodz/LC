@@ -14,8 +14,13 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import type * as SpecimenMetadata from "../scripts/docs/specimen-metadata.mjs";
 
-const generator = new URL("../scripts/docs/specimen-metadata.mts", import.meta.url);
+const generator = new URL(
+  "../scripts/docs/specimen-metadata.mts",
+  import.meta.url,
+);
 const document = new URL("../docs/specimen-metadata.md", import.meta.url);
+const historicalInventoryPath = "data/taxonomy/inventory-tax003-a342126.json";
+const currentInventoryPath = "data/taxonomy/inventory.json";
 const scriptPath = fileURLToPath(generator);
 const load = () => import(generator.href) as Promise<typeof SpecimenMetadata>;
 
@@ -36,7 +41,9 @@ function launchGenerator(path: string, cwd: string, ...args: string[]) {
       cwd,
       env: {
         NODE_ENV: "test",
-        ...(process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {}),
+        ...(process.env.SystemRoot
+          ? { SystemRoot: process.env.SystemRoot }
+          : {}),
       },
       encoding: "utf8",
       timeout: 10_000,
@@ -47,12 +54,19 @@ function launchGenerator(path: string, cwd: string, ...args: string[]) {
 }
 
 function markdownRows(markdown: string, heading: string) {
-  const section = markdown.split("\n## " + heading + "\n")[1]?.split("\n## ")[0];
+  const section = markdown
+    .split("\n## " + heading + "\n")[1]
+    ?.split("\n## ")[0];
   assert.ok(section, heading);
   return section
     .split("\n")
     .filter((line) => line.startsWith("|"))
-    .map((line) => line.slice(1, -1).split("|").map((cell) => cell.trim()))
+    .map((line) =>
+      line
+        .slice(1, -1)
+        .split("|")
+        .map((cell) => cell.trim()),
+    )
     .filter(([, second]) => !/^-+$/.test(second ?? ""));
 }
 
@@ -63,12 +77,13 @@ interface InventoryFixture {
   readonly archiveSha256: string;
   readonly documentSha256: string;
   readonly catalogStudies: number;
+  readonly matchedAuthoredStudies: number;
 }
 
-test("real authored catalog, WFO target and local artifact records remain separate", async () => {
+test("historical targets and locators, current name matches and local approvals remain separate", async () => {
   const { readCheckoutInputs, renderSpecimenMetadata } = await load();
   const fixture = await readCheckoutInputs();
-  const liveRose = fixture.authored.lookup("rose");
+  const archivedRose = fixture.authored.lookup("rose");
   assert.equal(fixture.authored.entries.length, 87);
   assert.equal(fixture.authored.lookup("wfo-0000743296").status, "not-found");
   assert.equal(fixture.authored.lookup("Rose").status, "not-found");
@@ -76,9 +91,14 @@ test("real authored catalog, WFO target and local artifact records remain separa
     () => fixture.authored.lookup("not-in-the-observed-lookups"),
     /No actual authored lookup was observed/,
   );
-  assert.equal(liveRose.status, "authored");
-  assert.equal(liveRose.via, "canonical");
-  assert.equal(liveRose.identity, null);
+  assert.equal(archivedRose.status, "authored");
+  assert.equal(archivedRose.via, "canonical");
+  assert.deepEqual(archivedRose.record.entrypoint, {
+    kind: "legacy-v1-module",
+    path: "components/flowers/rose/Rose.tsx",
+    exportName: "Rose",
+  });
+  assert.equal(archivedRose.identity, null);
   assert.equal(fixture.approvedArtifactRecords.length, 0);
 
   const markdown = renderSpecimenMetadata(fixture);
@@ -86,19 +106,52 @@ test("real authored catalog, WFO target and local artifact records remain separa
   assert.deepEqual(
     rows.slice(1).map((row) => row.slice(0, 2)),
     [
-      ["Taxonomy targets", "396,788"],
-      ["Authored V1 catalog entries", "87"],
-      ["Reviewed identity bindings", "0"],
+      ["Historical TAX-003 taxonomy targets", "396,788"],
+      ["Historical TAX-003 authored V1 locators", "87"],
+      ["Historical TAX-003 exact accepted-name matches", "83"],
+      ["Current V1 authored studies", "92"],
+      ["Current V1 exact accepted-name matches", "88"],
+      ["Historical TAX-003 reviewed identity bindings", "0"],
       ["Approved artifact records", "0"],
     ],
   );
-  assert.match(rows[1]?.[2] ?? "", /World Flora Online .+2026-06.+not implemented or downloadable/);
-  assert.match(rows[2]?.[2] ?? "", /not reviewed identities or released assets/);
-  assert.match(rows[3]?.[2] ?? "", /Not supplied/);
-  assert.match(rows[4]?.[2] ?? "", /only/);
-  assert.match(markdown, /registry and release-candidate inventory were not checked/i);
+  assert.match(
+    rows[1]?.[2] ?? "",
+    /World Flora Online .+2026-06.+not implemented or downloadable/,
+  );
+  assert.match(
+    rows[2]?.[2] ?? "",
+    /not reviewed identities or released assets/,
+  );
+  assert.match(rows[6]?.[2] ?? "", /Not supplied/);
+  assert.match(rows[7]?.[2] ?? "", /only/);
+  assert.match(
+    markdown,
+    /Exact accepted-name matches are not verified specimen identities\./,
+  );
+  assert.match(
+    markdown,
+    /They do not establish anatomy, calibration, or release status\./,
+  );
+  for (const path of [historicalInventoryPath, currentInventoryPath]) {
+    assert.ok(markdown.includes(`[\`${path}\`](../${path})`), path);
+  }
+  assert.match(
+    markdown,
+    /historical TAX-003 receipt records no verified published artifacts/i,
+  );
+  assert.match(
+    markdown,
+    /No approved release manifest was supplied to this checkout view, so download availability, artifact filenames, versions, licenses, and sizes are not verified here\./,
+  );
+  assert.match(
+    markdown,
+    /registry and release-candidate inventory were not checked\. A zero local count does not establish global absence\./i,
+  );
   assert.deepEqual(
-    markdownRows(markdown, "Authored example: Rose").slice(1),
+    markdownRows(markdown, "Historical TAX-003 authored example: Rose").slice(
+      1,
+    ),
     [
       ["Canonical authored slug", "`rose`"],
       ["Authored display name", "Rose"],
@@ -107,7 +160,10 @@ test("real authored catalog, WFO target and local artifact records remain separa
       ["Reviewed identity binding", "Not supplied"],
     ],
   );
-  assert.doesNotMatch(markdown, /components\/flowers|wfo-0000743296|CC0|132643291|75f1ad1f/);
+  assert.doesNotMatch(
+    markdown,
+    /components\/flowers|wfo-0000743296|CC0|132643291|75f1ad1f/,
+  );
 });
 
 test("approval definitions and eight independent capability rows are not assigned badges", async () => {
@@ -130,59 +186,88 @@ test("approval definitions and eight independent capability rows are not assigne
   assert.match(legend[7]?.[1] ?? "", /measurements and conditions/i);
   assert.match(legend[7]?.[1] ?? "", /not blanket scientific certification/);
   assert.match(output, /does not award the Authored approval/);
-  const capabilities = markdownRows(output, "Capability evidence for Rose").slice(1);
-  assert.deepEqual(
-    capabilities,
-    [
-      ["Master", "Not evidenced"],
-      ["GLB", "Baseline: not evidenced. Enhanced: not evidenced."],
-      ["USD", "Not evidenced"],
-      ["React", "Not evidenced"],
-      ["Bloom", "Not evidenced"],
-      ["Wind", "Not evidenced"],
-      ["Contact", "Not evidenced"],
-      ["Wilting", "Not evidenced"],
-    ],
-  );
+  const capabilities = markdownRows(
+    output,
+    "Capability evidence for Rose",
+  ).slice(1);
+  assert.deepEqual(capabilities, [
+    ["Master", "Not evidenced"],
+    ["GLB", "Baseline: not evidenced. Enhanced: not evidenced."],
+    ["USD", "Not evidenced"],
+    ["React", "Not evidenced"],
+    ["Bloom", "Not evidenced"],
+    ["Wind", "Not evidenced"],
+    ["Contact", "Not evidenced"],
+    ["Wilting", "Not evidenced"],
+  ]);
   assert.match(output, /does not mean unsupported/);
   assert.match(output, /stills and video are noninteractive/i);
-  assert.doesNotMatch(output, /\]\([^)]*\.(glb|usd|blend)\)|verified renderer/i);
+  assert.doesNotMatch(
+    output,
+    /\]\([^)]*\.(glb|usd|blend)\)|verified renderer/i,
+  );
 });
 
-test("target pins and real rank sum are checked, not inferred from a similar catalog", async () => {
+test("the sealed historical summary rejects tampering and swapped inventory sources", async () => {
   const { readCheckoutInputs, renderSpecimenMetadata } = await load();
   const fixture = await readCheckoutInputs();
-  const inventory = fixture.inventory as InventoryFixture;
-  const key = "species";
-  const updatedSpeciesCount = (inventory.ranks[key] ?? 0) + 1;
+  const historicalBytes = Buffer.from(fixture.historicalInventoryBytes);
+  const inventory = JSON.parse(
+    historicalBytes.toString("utf8"),
+  ) as InventoryFixture;
+  const species = (inventory.ranks.species ?? 0) + 1;
+  const pinnedSummaryError =
+    /pinned historical TAX-003 inventory summary bytes do not match/i;
   for (const changed of [
-    {},
-    { ...inventory, source: { version: "2026-07" } },
+    { ...inventory, source: { ...inventory.source, version: "2026-07" } },
     {
       ...inventory,
       inventoryTaxa: inventory.inventoryTaxa + 1,
-      ranks: { ...inventory.ranks, [key]: updatedSpeciesCount },
+      ranks: { ...inventory.ranks, species },
     },
+    { ...inventory, ranks: { ...inventory.ranks, species } },
+    { ...inventory, ranks: { ...inventory.ranks, species: "347476" } },
     { ...inventory, archiveSha256: "0".repeat(64) },
     { ...inventory, documentSha256: "f".repeat(64) },
   ]) {
     assert.throws(
-      () => renderSpecimenMetadata({ ...fixture, inventory: changed }),
-      /summary|target source|pin/i,
+      () =>
+        renderSpecimenMetadata({
+          ...fixture,
+          historicalInventoryBytes: Buffer.from(
+            JSON.stringify(changed, null, 2) + "\n",
+          ),
+        }),
+      pinnedSummaryError,
     );
   }
   assert.throws(
-    () => renderSpecimenMetadata({ ...fixture, inventory: {
-      ...inventory, ranks: { ...inventory.ranks, [key]: updatedSpeciesCount },
-    }}),
-    /rank total/i,
+    () =>
+      renderSpecimenMetadata({
+        ...fixture,
+        historicalInventoryBytes: Buffer.concat([
+          historicalBytes,
+          Buffer.from("\n"),
+        ]),
+      }),
+    pinnedSummaryError,
   );
   assert.throws(
-    () => renderSpecimenMetadata({ ...fixture, inventory: {
-      ...inventory, ranks: { ...inventory.ranks, [key]: "347476" },
-    }}),
-    /rank count/i,
+    () =>
+      renderSpecimenMetadata({
+        ...fixture,
+        historicalInventoryBytes: readFileSync(
+          new URL("../" + currentInventoryPath, import.meta.url),
+        ),
+        currentInventory: inventory,
+      }),
+    pinnedSummaryError,
   );
+});
+
+test("the historical TAX-003 receipt and authored locator module stay pinned", async () => {
+  const { readCheckoutInputs, renderSpecimenMetadata } = await load();
+  const fixture = await readCheckoutInputs();
   const driftedReceipt = Buffer.concat([
     Buffer.from(fixture.receiptBytes),
     Buffer.from("\n"),
@@ -198,15 +283,61 @@ test("target pins and real rank sum are checked, not inferred from a similar cat
   ]);
   assert.throws(
     () =>
-      renderSpecimenMetadata({ ...fixture, authoredModuleBytes: driftedModule }),
+      renderSpecimenMetadata({
+        ...fixture,
+        authoredModuleBytes: driftedModule,
+      }),
     /authored module digest/i,
   );
+});
+
+test("changing either current V1 count changes only its current row", async () => {
+  const { readCheckoutInputs, renderSpecimenMetadata } = await load();
+  const fixture = await readCheckoutInputs();
+  const inventory = fixture.currentInventory as InventoryFixture;
+  const baseline = renderSpecimenMetadata(fixture);
+  const lines = baseline.split("\n");
+  for (const [field, label] of [
+    ["catalogStudies", "Current V1 authored studies"],
+    ["matchedAuthoredStudies", "Current V1 exact accepted-name matches"],
+  ] as const) {
+    const row = lines.find((line) => line.startsWith(`| ${label} `));
+    assert.ok(row, label);
+    const count = inventory[field];
+    const updatedRow = row.replace(`| ${count} `, `| ${count + 1} `);
+    assert.notEqual(updatedRow, row, label);
+    assert.equal(
+      renderSpecimenMetadata({
+        ...fixture,
+        currentInventory: { ...inventory, [field]: count + 1 },
+      }),
+      baseline.replace(row, updatedRow),
+      label,
+    );
+  }
+});
+
+test("current V1 summaries reject missing, malformed and impossible counts", async () => {
+  const { readCheckoutInputs, renderSpecimenMetadata } = await load();
+  const fixture = await readCheckoutInputs();
+  const inventory = fixture.currentInventory as InventoryFixture;
+  for (const currentInventory of [
+    {},
+    { ...inventory, catalogStudies: String(inventory.catalogStudies) },
+    { ...inventory, matchedAuthoredStudies: -1 },
+    { ...inventory, matchedAuthoredStudies: inventory.catalogStudies + 1 },
+  ]) {
+    assert.throws(
+      () => renderSpecimenMetadata({ ...fixture, currentInventory }),
+      /current V1 inventory summary/i,
+    );
+  }
 });
 
 test("irrelevant dataset fields are not copied as artifact metadata and nonempty input fails closed", async () => {
   const { readCheckoutInputs, renderSpecimenMetadata } = await load();
   const fixture = await readCheckoutInputs();
-  const inventory = fixture.inventory as InventoryFixture;
+  const inventory = fixture.currentInventory as InventoryFixture;
   const unrelated = {
     ...inventory,
     source: {
@@ -215,15 +346,16 @@ test("irrelevant dataset fields are not copied as artifact metadata and nonempty
       bytes: 12345678,
       archive: "not-a-product.glb",
     },
-    catalogStudies: 999,
+    documentSha256: "f".repeat(64),
   };
   assert.equal(
-    renderSpecimenMetadata({ ...fixture, inventory: unrelated }),
+    renderSpecimenMetadata({ ...fixture, currentInventory: unrelated }),
     renderSpecimenMetadata(fixture),
   );
   // A fail-closed sentinel, not an invented artifact manifest.
   assert.throws(
-    () => renderSpecimenMetadata({ ...fixture, approvedArtifactRecords: [null] }),
+    () =>
+      renderSpecimenMetadata({ ...fixture, approvedArtifactRecords: [null] }),
     /approved manifest.*adapter/i,
   );
 });
@@ -233,7 +365,11 @@ test("an authored label cannot insert HTML, a link or a table column", async () 
   const fixture = await readCheckoutInputs();
   const original = fixture.authored.lookup("rose");
   assert.equal(original.status, "authored");
-  for (const label of ["<em>Rose</em>", "[Rose](rose.glb)", "Rose | Runtime validated"]) {
+  for (const label of [
+    "<em>Rose</em>",
+    "[Rose](rose.glb)",
+    "Rose | Runtime validated",
+  ]) {
     const row = { ...original.record, displayName: label };
     const view = {
       ...fixture.authored,
@@ -245,14 +381,20 @@ test("an authored label cannot insert HTML, a link or a table column", async () 
           ? { ...original, record: row }
           : fixture.authored.lookup(slug),
     };
-    assert.throws(() => renderSpecimenMetadata({ ...fixture, authored: view }), /literal authored display label/i);
+    assert.throws(
+      () => renderSpecimenMetadata({ ...fixture, authored: view }),
+      /literal authored display label/i,
+    );
   }
 });
 
 test("the source byte check rejects stale claims and noncanonical Markdown", async () => {
-  const { assertCheckedMarkdown, readCheckoutInputs, renderSpecimenMetadata } = await load();
+  const { assertCheckedMarkdown, readCheckoutInputs, renderSpecimenMetadata } =
+    await load();
   const fresh = renderSpecimenMetadata(await readCheckoutInputs());
-  assert.doesNotThrow(() => assertCheckedMarkdown(Buffer.from(checkedMarkdown()), fresh));
+  assert.doesNotThrow(() =>
+    assertCheckedMarkdown(Buffer.from(checkedMarkdown()), fresh),
+  );
   for (const corrupt of [
     fresh + "\n[GLB download](rose.glb)\n",
     fresh.replace("Not evidenced", "Verified renderer"),
@@ -261,14 +403,18 @@ test("the source byte check rejects stale claims and noncanonical Markdown", asy
     fresh.replaceAll("\n", "\r\n"),
   ]) {
     assert.notEqual(corrupt, fresh);
-    assert.throws(() => assertCheckedMarkdown(Buffer.from(corrupt), fresh), /stale/i);
+    assert.throws(
+      () => assertCheckedMarkdown(Buffer.from(corrupt), fresh),
+      /stale/i,
+    );
   }
 });
 
 test("direct generator print and check are stable, offline and read-only from another cwd", (t) => {
   const cwd = mkdtempSync(join(tmpdir(), "lc-doc002-direct-"));
   t.after(() => rmSync(cwd, { force: true, recursive: true }));
-  const launch = (...args: string[]) => launchGenerator(scriptPath, cwd, ...args);
+  const launch = (...args: string[]) =>
+    launchGenerator(scriptPath, cwd, ...args);
   const priorDoc = readFileSync(document);
   const first = launch();
   assert.equal(first.status, 0, first.stderr);
@@ -295,7 +441,8 @@ test("the CLI checks a CRLF checkout without allowing content changes to pinned 
   for (const path of [
     "scripts/docs/specimen-metadata.mts",
     "docs/specimen-metadata.md",
-    "data/taxonomy/inventory.json",
+    currentInventoryPath,
+    historicalInventoryPath,
     "packages/taxonomy/src/catalog-views.ts",
     "packages/taxonomy/src/catalog.ts",
     "packages/taxonomy/src/index.ts",
@@ -305,11 +452,11 @@ test("the CLI checks a CRLF checkout without allowing content changes to pinned 
     const from = new URL("../" + path, import.meta.url);
     const to = join(root, path);
     mkdirSync(dirname(to), { recursive: true });
-    // The WFO inventory has an explicit LF attribute; the other tracked files
-    // are converted by Git when core.autocrlf is enabled.
+    // The WFO inventories have an explicit LF attribute; the other tracked
+    // files are converted by Git when core.autocrlf is enabled.
     writeFileSync(
       to,
-      path === "data/taxonomy/inventory.json"
+      path === currentInventoryPath || path === historicalInventoryPath
         ? readFileSync(from)
         : readFileSync(from, "utf8").replace(/\r?\n/g, "\r\n"),
     );
@@ -334,18 +481,18 @@ test("the generated checkout view works without the synchronous module-hook API"
     'import assert from "node:assert/strict";',
     'import nodeModule, { syncBuiltinESMExports } from "node:module";',
     'if ("registerHooks" in nodeModule) {',
-    '  nodeModule.registerHooks = undefined;',
-    '  syncBuiltinESMExports();',
-    '}',
+    "  nodeModule.registerHooks = undefined;",
+    "  syncBuiltinESMExports();",
+    "}",
     'assert.equal((await import("node:module")).registerHooks, undefined);',
-    'const docs = await import(process.argv[1]);',
-    'const inputs = await docs.readCheckoutInputs();',
-    'assert.equal(inputs.authored.entries.length, 87);',
+    "const docs = await import(process.argv[1]);",
+    "const inputs = await docs.readCheckoutInputs();",
+    "assert.equal(inputs.authored.entries.length, 87);",
     'assert.equal(inputs.authored.lookup("rose").record.displayName, "Rose");',
     'assert.equal(inputs.authored.lookup("Rose").status, "not-found");',
     'assert.equal(inputs.authored.lookup("wfo-0000743296").status, "not-found");',
     'await assert.rejects(() => import(process.argv[2]), { code: "ERR_MODULE_NOT_FOUND" });',
-    'process.stdout.write(docs.renderSpecimenMetadata(inputs));',
+    "process.stdout.write(docs.renderSpecimenMetadata(inputs));",
   ].join("\n");
   const catalogSource = new URL(
     "../packages/taxonomy/src/catalog-views.ts",
@@ -365,7 +512,9 @@ test("the generated checkout view works without the synchronous module-hook API"
     {
       env: {
         NODE_ENV: "test",
-        ...(process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {}),
+        ...(process.env.SystemRoot
+          ? { SystemRoot: process.env.SystemRoot }
+          : {}),
       },
       encoding: "utf8",
       timeout: 10_000,

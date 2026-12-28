@@ -4,16 +4,25 @@ Generated from tracked LC metadata. This is a source-only checkout view, not a d
 
 ## Separate inventories and evidence
 
-| Record class                | Count   | Meaning                                                                                       |
-| --------------------------- | ------- | --------------------------------------------------------------------------------------------- |
-| Taxonomy targets            | 396,788 | World Flora Online edition 2026-06; targets, not implemented or downloadable specimens.       |
-| Authored V1 catalog entries | 87      | Authoring labels and legacy entrypoints, not reviewed identities or released assets.          |
-| Reviewed identity bindings  | 0       | Not supplied to this checkout view. This is not a reviewed unresolved or conflicted identity. |
-| Approved artifact records   | 0       | Records supplied to this checkout projection only.                                            |
+Historical TAX-003 inventory summary (revision `a342126`): [`data/taxonomy/inventory-tax003-a342126.json`](../data/taxonomy/inventory-tax003-a342126.json). Current V1 tracking inventory: [`data/taxonomy/inventory.json`](../data/taxonomy/inventory.json).
+
+| Record class                                   | Count   | Meaning                                                                                           |
+| ---------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------- |
+| Historical TAX-003 taxonomy targets            | 396,788 | World Flora Online edition 2026-06; targets, not implemented or downloadable specimens.           |
+| Historical TAX-003 authored V1 locators        | 87      | Authoring labels and legacy entrypoints, not reviewed identities or released assets.              |
+| Historical TAX-003 exact accepted-name matches | 83      | Name matches reported by the archived WFO inventory summary.                                      |
+| Current V1 authored studies                    | 92      | Studies recorded in the tracking inventory, not a fresh locator or runtime read-back.             |
+| Current V1 exact accepted-name matches         | 88      | Name matches reported by the current tracking inventory.                                          |
+| Historical TAX-003 reviewed identity bindings  | 0       | Not supplied in the historical catalog. This is not a reviewed unresolved or conflicted identity. |
+| Approved artifact records                      | 0       | Records supplied to this checkout projection only.                                                |
+
+Exact accepted-name matches are not verified specimen identities. They do not establish anatomy, calibration, or release status.
+
+The historical TAX-003 receipt records no verified published artifacts. No approved release manifest was supplied to this checkout view, so download availability, artifact filenames, versions, licenses, and sizes are not verified here.
 
 The registry and release-candidate inventory were not checked. A zero local count does not establish global absence.
 
-## Authored example: Rose
+## Historical TAX-003 authored example: Rose
 
 | Field                     | Source value   |
 | ------------------------- | -------------- |

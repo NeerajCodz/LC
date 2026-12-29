@@ -4,6 +4,27 @@ import {
   type AuthoredCollectionResult,
 } from "../lib/authored-collection";
 
+const accentText = { color: "var(--lc-accent)" };
+const mutedText = { color: "var(--lc-muted)" };
+const recordStyle = {
+  borderBlockStart: "1px solid var(--lc-line)",
+  paddingBlock: "1rem",
+};
+const searchControlStyle = {
+  background: "var(--lc-panel)",
+  border: "1px solid var(--lc-muted)",
+  borderRadius: "0.25rem",
+  color: "inherit",
+  font: "inherit",
+};
+const searchInputStyle = {
+  ...searchControlStyle,
+  flex: "1 1 16rem",
+  minWidth: 0,
+  padding: "0.4rem 0.6rem",
+};
+const searchButtonStyle = { ...searchControlStyle, padding: "0.4rem 0.8rem" };
+
 export function AuthoredCollection({
   path,
   collection: { query, page, pageCount, total, records },
@@ -20,7 +41,7 @@ export function AuthoredCollection({
       }}
     >
       <header style={{ marginBlockEnd: "1.5rem" }}>
-        <p style={{ margin: 0, color: "#6b374e", fontWeight: 600 }}>
+        <p style={{ margin: 0, color: "var(--lc-accent)", fontWeight: 600 }}>
           Living Colors · Private V2 candidate
         </p>
         <h1
@@ -31,7 +52,7 @@ export function AuthoredCollection({
         >
           Authored collection
         </h1>
-        <p style={{ margin: 0, color: "#614f48" }}>
+        <p style={{ margin: 0, color: "var(--lc-muted)" }}>
           Browse specimens authored for Living Colors. Only Rose has an
           interactive study in this preview.
         </p>
@@ -54,17 +75,9 @@ export function AuthoredCollection({
             type="search"
             name="q"
             defaultValue={query}
-            style={{
-              flex: "1 1 16rem",
-              minWidth: 0,
-              font: "inherit",
-              padding: "0.4rem 0.6rem",
-            }}
+            style={searchInputStyle}
           />
-          <button
-            type="submit"
-            style={{ font: "inherit", padding: "0.4rem 0.8rem" }}
-          >
+          <button type="submit" style={searchButtonStyle}>
             Search
           </button>
         </div>
@@ -74,24 +87,18 @@ export function AuthoredCollection({
         <p>No authored specimens match your search.</p>
       ) : (
         <>
-          <p style={{ color: "#614f48" }}>
+          <p style={mutedText}>
             {total} authored {total === 1 ? "specimen" : "specimens"}
           </p>
           <ul role="list" style={{ listStyle: "none", padding: 0 }}>
             {records.map((record) => (
-              <li
-                key={record.slug}
-                style={{
-                  borderBlockStart: "1px solid #d9cfc8",
-                  paddingBlock: "1rem",
-                }}
-              >
+              <li key={record.slug} style={recordStyle}>
                 <h2
                   style={{ font: "400 1.75rem/1.2 Georgia, serif", margin: 0 }}
                 >
                   {record.displayName}
                 </h2>
-                <dl style={{ margin: "0.5rem 0", color: "#614f48" }}>
+                <dl style={{ margin: "0.5rem 0", color: "var(--lc-muted)" }}>
                   <div>
                     <dt style={{ display: "inline", fontWeight: 600 }}>
                       Authored scientific label:
@@ -110,11 +117,11 @@ export function AuthoredCollection({
                   </div>
                 </dl>
                 {record.studyHref ? (
-                  <a href={record.studyHref} style={{ color: "#6b374e" }}>
+                  <a href={record.studyHref} style={accentText}>
                     Open {record.displayName} study
                   </a>
                 ) : (
-                  <p style={{ margin: 0, color: "#614f48" }}>
+                  <p style={{ margin: 0, color: "var(--lc-muted)" }}>
                     Study unavailable in this preview
                   </p>
                 )}
@@ -130,10 +137,7 @@ export function AuthoredCollection({
           style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}
         >
           {page > 1 ? (
-            <a
-              href={collectionHref(path, query, page - 1)}
-              style={{ color: "#6b374e" }}
-            >
+            <a href={collectionHref(path, query, page - 1)} style={accentText}>
               Previous
             </a>
           ) : null}
@@ -141,10 +145,7 @@ export function AuthoredCollection({
             Page {page} of {pageCount}
           </span>
           {page < pageCount ? (
-            <a
-              href={collectionHref(path, query, page + 1)}
-              style={{ color: "#6b374e" }}
-            >
+            <a href={collectionHref(path, query, page + 1)} style={accentText}>
               Next
             </a>
           ) : null}

@@ -165,6 +165,7 @@ const webPins = {
     "@lc/react": roseWorkspace,
     "@lc/taxonomy": `workspace:${previewVersion}`,
     "@react-three/fiber": "9.7.0",
+    "lucide-react": "1.43.0",
     next: "16.3.4",
     react: "19.2.8",
     "react-dom": "19.2.8",

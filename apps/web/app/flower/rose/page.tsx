@@ -16,7 +16,7 @@ export default function RoseStudyPage() {
       }}
     >
       <header style={{ marginBlockEnd: "1.5rem" }}>
-        <p style={{ margin: 0, color: "#6b374e", fontWeight: 600 }}>
+        <p style={{ margin: 0, color: "var(--lc-accent)", fontWeight: 600 }}>
           Living Colors · Private V2 candidate
         </p>
         <h1
@@ -27,7 +27,7 @@ export default function RoseStudyPage() {
         >
           Rose study
         </h1>
-        <p style={{ margin: 0, color: "#614f48" }}>
+        <p style={{ margin: 0, color: "var(--lc-muted)" }}>
           Seed 1234 · Three authored poses
         </p>
       </header>
@@ -36,7 +36,7 @@ export default function RoseStudyPage() {
         half-open, and open.
       </p>
       <RoseStudyCanvas />
-      <p style={{ color: "#614f48" }}>
+      <p style={{ color: "var(--lc-muted)" }}>
         The poses do not animate between stages. This is not a core release or a
         claim of feature parity with the legacy viewer.
       </p>

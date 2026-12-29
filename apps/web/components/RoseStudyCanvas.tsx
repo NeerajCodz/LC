@@ -8,6 +8,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
 } from "react";
 
@@ -21,18 +22,55 @@ const cameraOptions = {
   far: 4,
 };
 
+const studioFrameStyle = {
+  marginBlockStart: "1rem",
+  border: "1px solid var(--lc-line)",
+  borderRadius: "0.5rem",
+  background: "#eee9e4",
+};
+const studioStyle: CSSProperties = {
+  ...studioFrameStyle,
+  position: "relative",
+  aspectRatio: "4 / 3",
+  overflow: "hidden",
+};
+const statusSurfaceStyle = {
+  background: "var(--lc-panel)",
+  color: "var(--lc-ink)",
+  borderRadius: "0.25rem",
+};
+const unavailableStyle = {
+  ...statusSurfaceStyle,
+  margin: "1rem",
+  padding: "1rem",
+};
+const pendingStyle: CSSProperties = {
+  ...statusSurfaceStyle,
+  position: "absolute",
+  insetBlockStart: "1rem",
+  insetInlineStart: "1rem",
+  margin: 0,
+  marginInlineEnd: "1rem",
+  padding: "0.5rem 0.75rem",
+  pointerEvents: "none",
+};
+const controlStyle = {
+  background: "var(--lc-panel)",
+  border: "1px solid var(--lc-muted)",
+  borderRadius: "0.25rem",
+  color: "inherit",
+  font: "inherit",
+  padding: "0.45rem 0.6rem",
+};
+
 function RoseUnavailable({ onRetry }: { onRetry: () => void }) {
   return (
-    <div style={{ padding: "1rem" }}>
+    <div style={unavailableStyle}>
       <p role="status" style={{ margin: "0 0 0.75rem" }}>
         The 3D rose study is unavailable. A working WebGL 2 renderer is
         required.
       </p>
-      <button
-        type="button"
-        onClick={onRetry}
-        style={{ font: "inherit", padding: "0.45rem 0.6rem" }}
-      >
+      <button type="button" onClick={onRetry} style={controlStyle}>
         Try 3D again
       </button>
     </div>
@@ -161,19 +199,10 @@ function SafeCanvas({ bloom }: { bloom: Bloom }) {
     setAttempt((current) => ({ epoch: current.epoch + 1, status: "pending" }));
   }
 
+  const unavailable = status === "unavailable";
   return (
-    <div
-      style={{
-        position: "relative",
-        aspectRatio: "4 / 3",
-        marginBlockStart: "1rem",
-        overflow: "hidden",
-        border: "1px solid #b1a39b",
-        borderRadius: "0.5rem",
-        background: "#eee9e4",
-      }}
-    >
-      {status === "unavailable" ? (
+    <div style={unavailable ? studioFrameStyle : studioStyle}>
+      {unavailable ? (
         <RoseUnavailable onRetry={retry} />
       ) : (
         <CanvasBoundary key={epoch} onUnavailable={markUnavailable}>
@@ -192,10 +221,7 @@ function SafeCanvas({ bloom }: { bloom: Bloom }) {
         </CanvasBoundary>
       )}
       {status === "pending" ? (
-        <p
-          role="status"
-          style={{ position: "absolute", inset: "1rem", margin: 0 }}
-        >
+        <p role="status" style={pendingStyle}>
           Preparing the 3D rose study…
         </p>
       ) : null}
@@ -215,7 +241,7 @@ export function RoseStudyCanvas() {
           onChange={(event) =>
             setBloom(Number(event.currentTarget.value) as Bloom)
           }
-          style={{ font: "inherit", padding: "0.45rem 0.6rem" }}
+          style={controlStyle}
         >
           <option value={0}>Bud</option>
           <option value={0.5}>Half-open</option>

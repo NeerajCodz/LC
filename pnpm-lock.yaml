@@ -99,6 +99,9 @@ importers:
       '@react-three/fiber':
         specifier: 9.7.0
         version: 9.7.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(three@0.185.0)
+      lucide-react:
+        specifier: 1.43.0
+        version: 1.43.0(react@19.2.8)
       next:
         specifier: 16.3.4
         version: 16.3.4(@babel/core@7.29.7)(@playwright/test@1.65.0-alpha-2026-10-08)(@types/node@26.5.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)

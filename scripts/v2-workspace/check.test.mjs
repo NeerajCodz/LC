@@ -824,6 +824,22 @@ for (const [name, member, mutate, pattern] of [
       /unexpected @lc\/web dependencies/,
     ],
   ),
+  [
+    "a different lucide-react pin in the web app",
+    "@lc/web",
+    (manifest) => {
+      manifest.dependencies["lucide-react"] = "1.42.0";
+    },
+    /unexpected @lc\/web dependencies/,
+  ],
+  [
+    "a web app without its lucide-react dependency",
+    "@lc/web",
+    (manifest) => {
+      delete manifest.dependencies["lucide-react"];
+    },
+    /unexpected @lc\/web dependencies/,
+  ],
   ...["optionalDependencies", "peerDependencies"].map((scope) => [
     `${scope} in the web app`,
     "@lc/web",

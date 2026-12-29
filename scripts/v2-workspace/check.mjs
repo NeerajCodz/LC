@@ -83,10 +83,17 @@ const rosePackages = {
   "@lc/species": {
     exports: [
       ["./rose", "./dist/rose/sdk-entry.d.mts", "./dist/rose/sdk-entry.mjs"],
+      [
+        "./rose/metadata",
+        "./dist/rose/metadata.d.mts",
+        "./dist/rose/metadata.mjs",
+      ],
     ],
     files: [
       "dist/rose/sdk-entry.d.mts",
       "dist/rose/sdk-entry.mjs",
+      "dist/rose/metadata.d.mts",
+      "dist/rose/metadata.mjs",
       "dist/rose/index.mjs",
       "dist/rose/head.mjs",
       "dist/rose/vegetation.mjs",

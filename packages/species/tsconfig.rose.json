@@ -6,5 +6,5 @@
     "rootDir": "src/rose",
     "outDir": "dist/rose"
   },
-  "files": ["src/rose/sdk-entry.mts"]
+  "files": ["src/rose/sdk-entry.mts", "src/rose/metadata.mts"]
 }

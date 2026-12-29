@@ -22,7 +22,7 @@
       "id": "species",
       "role": "species",
       "root": "packages/species",
-      "entries": ["src/rose/sdk-entry.mts"]
+      "entries": ["src/rose/sdk-entry.mts", "src/rose/metadata.mts"]
     },
     {
       "id": "workspace-consumer",

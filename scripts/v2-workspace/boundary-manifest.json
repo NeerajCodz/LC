@@ -19,6 +19,12 @@
       "entries": ["src/catalog.ts"]
     },
     {
+      "id": "species",
+      "role": "species",
+      "root": "packages/species",
+      "entries": ["src/rose/sdk-entry.mts"]
+    },
+    {
       "id": "workspace-consumer",
       "role": "cli",
       "root": "examples/workspace-consumer",
@@ -33,6 +39,7 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "target": "ES2022",
+    "allowJs": true,
     "lib": ["es2022"],
     "types": []
   }

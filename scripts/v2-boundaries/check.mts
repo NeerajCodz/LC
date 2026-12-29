@@ -188,6 +188,7 @@ function parse(root: string, input: unknown): Config {
       "baseUrl",
       "customConditions",
       "jsx",
+      "allowJs",
     ],
     "compilerOptions",
   );
@@ -327,7 +328,13 @@ function rendererPackage(name: string): boolean {
   );
 }
 
-/** Read-only, opt-in TypeScript source-graph audit. Never executes the audited modules. */
+// Use the compiler's context-sensitive expression classifier: Identifier nodes
+// also represent names that do not read a value (labels, property names, etc.).
+const { isExpressionNode } = ts as typeof ts & {
+  isExpressionNode(node: ts.Node): boolean;
+};
+
+/** Read-only source-graph audit using TypeScript. Never executes the audited modules. */
 export function audit(
   rootDirectory: string,
   manifest: unknown,
@@ -459,6 +466,14 @@ export function audit(
       host,
     });
     const checker = program.getTypeChecker();
+    const globalThisSymbol = config.options.allowJs
+      ? checker.resolveName(
+          "globalThis",
+          undefined,
+          ts.SymbolFlags.Value,
+          false,
+        )
+      : undefined;
     // Only this compiler's real default-library files are a portable baseline.
     // A package with a lib-like filename or a replacement library is not trusted.
     const libraryDirectory = realpathSync(
@@ -532,12 +547,15 @@ export function audit(
         );
         continue;
       }
-      if (!/\.(?:[cm]?ts|tsx)$/.test(file)) {
+      const esm = config.options.allowJs === true && file.endsWith(".mjs");
+      if (!esm && !/\.(?:[cm]?ts|tsx)$/.test(file)) {
         finding(
           problems,
           "unsupported-source",
           file,
-          "Only TypeScript sources/declarations are audited.",
+          config.options.allowJs
+            ? "Only TypeScript sources/declarations and .mjs modules are audited."
+            : "Only TypeScript sources/declarations are audited.",
         );
         continue;
       }
@@ -704,6 +722,12 @@ export function audit(
                       )
                     ),
             );
+        } else if (
+          esm &&
+          ts.isJSDocImportTag(node) &&
+          ts.isStringLiteralLike(node.moduleSpecifier)
+        ) {
+          reference(node.moduleSpecifier, true);
         } else if (ts.isImportTypeNode(node)) {
           if (
             ts.isLiteralTypeNode(node.argument) &&
@@ -750,7 +774,56 @@ export function audit(
             );
         }
         if (ts.isIdentifier(node) || ts.isStringLiteralLike(node)) {
-          const rawSymbol = checker.getSymbolAtLocation(node);
+          const parent = node.parent;
+          const shorthand =
+            esm &&
+            ts.isShorthandPropertyAssignment(parent) &&
+            parent.name === node;
+          let rawSymbol = shorthand
+            ? checker.getShorthandAssignmentValueSymbol(parent)
+            : checker.getSymbolAtLocation(node);
+          if (esm) {
+            const member =
+              (ts.isPropertyAccessExpression(parent) && parent.name === node) ||
+              (ts.isElementAccessExpression(parent) &&
+                parent.argumentExpression === node &&
+                ts.isStringLiteralLike(node));
+            let globalMember = false;
+            if (member && globalThisSymbol) {
+              let receiver = parent.expression;
+              while (ts.isParenthesizedExpression(receiver))
+                receiver = receiver.expression;
+              if (checker.getSymbolAtLocation(receiver) === globalThisSymbol) {
+                globalMember = true;
+                rawSymbol = checker.getPropertyOfType(
+                  checker.getTypeAtLocation(receiver),
+                  node.text,
+                );
+              }
+            }
+            // JavaScript is not type-checked by this audit. Unbound value and
+            // type references still cannot prove portability.
+            if (
+              !rawSymbol &&
+              (globalMember ||
+                shorthand ||
+                (!member &&
+                  ts.isIdentifier(node) &&
+                  !ts.isMetaProperty(parent) &&
+                  (ts.isPartOfTypeNode(node) ||
+                    ts.isTypeQueryNode(parent) ||
+                    (!(node.flags & ts.NodeFlags.JSDoc) &&
+                      isExpressionNode(node)))))
+            )
+              finding(
+                problems,
+                "unresolved-declaration",
+                file,
+                `Cannot resolve declaration for ${JSON.stringify(node.text)}.`,
+                source!.getLineAndCharacterOfPosition(node.getStart(source))
+                  .line + 1,
+              );
+          }
           const symbol =
             rawSymbol && rawSymbol.flags & ts.SymbolFlags.Alias
               ? checker.getAliasedSymbol(rawSymbol)
@@ -800,12 +873,30 @@ export function audit(
             });
           }
         }
+        // The compiler's normal child traversal does not visit attached JSDoc.
+        if (esm)
+          for (const doc of (node as ts.Node & { jsDoc?: readonly ts.JSDoc[] })
+            .jsDoc ?? [])
+            visit(doc);
         ts.forEachChild(node, visit);
       }
       visit(source);
     }
     if (mode === "policy")
-      for (const origin of config.units)
+      for (const origin of config.units) {
+        const portabilityCode =
+          origin.role === "species"
+            ? "nonportable-species"
+            : origin.role === "core" || origin.role === "math"
+              ? "nonportable-core"
+              : undefined;
+        const jsxCode =
+          portabilityCode ??
+          (origin.role === "taxonomy"
+            ? "renderer-in-taxonomy"
+            : origin.role === "blender"
+              ? "host-code-in-blender"
+              : undefined);
         for (const entry of origin.entries) {
           // Declaration provenance is not a new public export. Only real import
           // paths can justify a cross-unit package boundary for a referenced type.
@@ -832,26 +923,19 @@ export function audit(
             seen.add(file);
             const from = owner(file)!;
             const jsxLine = jsxFiles.get(file);
-            if (
-              jsxLine &&
-              ["core", "math", "taxonomy", "blender"].includes(origin.role)
-            )
+            if (jsxLine && jsxCode)
               finding(
                 violations,
-                origin.role === "taxonomy"
-                  ? "renderer-in-taxonomy"
-                  : origin.role === "blender"
-                    ? "host-code-in-blender"
-                    : "nonportable-core",
+                jsxCode,
                 file,
                 "JSX host syntax is not a portable/data-only contract.",
                 jsxLine,
               );
-            if (["core", "math"].includes(origin.role))
+            if (portabilityCode)
               for (const global of ambient.get(file) ?? [])
                 finding(
                   violations,
-                  "nonportable-core",
+                  portabilityCode,
                   file,
                   `Resolved host declaration reached from ${origin.id}: ${relative(global.file)}.`,
                   global.line,
@@ -896,12 +980,12 @@ export function audit(
                     declaration.line,
                   );
                 if (
-                  ["core", "math"].includes(origin.role) &&
+                  portabilityCode &&
                   ["web", "react", "three", "gpu", "blender"].includes(to.role)
                 )
                   finding(
                     violations,
-                    "nonportable-core",
+                    portabilityCode,
                     file,
                     `Host declaration ownership reached from ${origin.id}: ${to.id}.`,
                     declaration.line,
@@ -930,10 +1014,10 @@ export function audit(
                   ["web", "react", "three", "gpu", "blender"].includes(
                     to.role,
                   ));
-              if (["core", "math"].includes(origin.role) && hostDependency)
+              if (portabilityCode && hostDependency)
                 finding(
                   violations,
-                  "nonportable-core",
+                  portabilityCode,
                   file,
                   `Host dependency ${JSON.stringify(edge.specifier)} reached from ${origin.id}.`,
                   edge.line,
@@ -1005,6 +1089,7 @@ export function audit(
             }
           }
         }
+      }
   }
   result.resolution = problems.some(
     (p) =>

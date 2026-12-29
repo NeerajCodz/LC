@@ -1,0 +1,149 @@
+{
+  "schema": "lc.geo003.provenance/v1",
+  "sourceCommit": "0414825e51f87a0537221383953e617b5c6773e7",
+  "sourceTree": "b11bd8f3169447e03a65b1bc18b5c77750bd6710",
+  "scope": "Scoped CPU evidence on exact draft source; #77 remains open.",
+  "issue": "https://github.com/NeerajCodz/LC/issues/77",
+  "draft": "https://github.com/NeerajCodz/LC/pull/639",
+  "snapshotState": "open-draft-unmerged",
+  "mainAtCheck": "b47edb0e285583abee600e7b30eafeeb89433441",
+  "sourceChain": [
+    {"commit":"8854ef6fbbbf9d4a5f2d20752a6f96f9a6e1a954","parent":"b47edb0e285583abee600e7b30eafeeb89433441","tree":"22214d175aeaf783a2eebcb999d075d651fde922"},
+    {"commit":"2ad4a8bd98c97860999d4af2bb1cd4176adfe063","parent":"8854ef6fbbbf9d4a5f2d20752a6f96f9a6e1a954","tree":"f33ea026f52164d3a600c92c68ae2424d2f35f88"},
+    {"commit":"fd441d5abe39962aa7f00c1ae9d555070b208764","parent":"2ad4a8bd98c97860999d4af2bb1cd4176adfe063","tree":"91f16e45ed75aec262043af90898a7513ac19a9f"},
+    {"commit":"50494754800d02b5618cda186504145a31318327","parent":"fd441d5abe39962aa7f00c1ae9d555070b208764","tree":"802b3a8f85d72c38eb75866414af0745adb10f42"},
+    {"commit":"0414825e51f87a0537221383953e617b5c6773e7","parent":"50494754800d02b5618cda186504145a31318327","tree":"b11bd8f3169447e03a65b1bc18b5c77750bd6710"}
+  ],
+  "pinnedChangedBlobs": {
+    "packages/geometry/src/organic-tube/index.mts": "a7460cbc8f320af58b04eea90fce57ac864207cd",
+    "packages/geometry/src/organic-tube/mesh.mts": "c69cdc34612989a974f77b1c6e969f3ba44d2334",
+    "packages/geometry/src/organic-tube/transport.mts": "a264288753a028138264b05c0c6ccd1a7f6ed286",
+    "packages/geometry/src/organic-tube/validate.mts": "210db5f02228b82ff80ae75fdf07bc30db860045",
+    "packages/geometry/src/parametric-shell/grid.mts": "9b1c844b35126f9e754390d0b4ee6c183f6dc4a4",
+    "packages/geometry/src/parametric-shell/index.mts": "a212153eb3e3369e299a9838b8be40932e6dcb21",
+    "packages/geometry/src/parametric-shell/surface.mts": "03c2c49acc844090db117f948c0670e455e4e4b6",
+    "packages/geometry/src/sealed-petal/grid.mts": "a3aa2d8a8df1a7414dd36dbaa51e076e1901d7f0",
+    "packages/geometry/src/sealed-petal/index.mts": "6a0cbb274013ee7e14dcd2b1c58e6edcdc24afa2",
+    "packages/geometry/src/sealed-petal/normals.mts": "9029d228f3dded08c33a950a17c23720ce88324a",
+    "packages/geometry/src/sealed-petal/validate.mts": "cb9866abc5cbe0d3094254d37da0686aa815fc03",
+    "packages/three/src/geometry/neutral-buffer-geometry.mts": "9eb3d46824ff351a7600989f058d1768f10b6caf",
+    "tests/geometry/organic-tube/reference.test.mts": "a050e0c9a086093ddb3019f6ef59ede4464a5561",
+    "tests/geometry/organic-tube/validation.test.mts": "41bb050d31bf93383b7c22fa10164d80aaa39531",
+    "tests/geometry/parametric-shell/controls.mts": "12dfd63a886ac26e9fdd512cefb68ad62725b6cb",
+    "tests/geometry/parametric-shell/parity.test.mts": "b4b389c0b1ab62bfdd9816bddd9d8e66238d986a",
+    "tests/geometry/parametric-shell/topology.test.mts": "cbac1f3f973d90bf31a8ae3bd391092bb2ef752f",
+    "tests/geometry/parametric-shell/validation.test.mts": "f430ff528026ea46ccfc054a6f11d43153e90c3d",
+    "tests/geometry/sealed-petal/controls.mts": "0c247577fdae471f1d60b09126575b9441023f50",
+    "tests/geometry/sealed-petal/kernel.test.mts": "19f5c3229d24406462baf539330b8fc7ef757dd5",
+    "tests/geometry/sealed-petal/parity.test.mts": "36c796383fe1e474517b45cd7fbd45207c2b220c",
+    "tests/geometry/sealed-petal/validation.test.mts": "7601154add5be2a7d748bf40bf0296b19199d2e4",
+    "tests/geometry/three-neutral/controls.mts": "9d94730eef72641ffde945cb45bdf3c84e588da0",
+    "tests/geometry/three-neutral/neutral-buffer-geometry.test.mts": "caff4ceb9b001bd2a245cef31a358e21b4236ae8"
+  },
+  "pinnedPublicSupportBlobs": {
+    "package.json": "79226701b8f2aef35d8a5247b055551f54bc7d65",
+    "pnpm-lock.yaml": "cb9dcc925b6100b37d8c9b9677da7c91ddb26a55",
+    "tsconfig.base.json": "83d5d17a7525de268a9c830cff4c8a0ea0076abf",
+    "tests/geometry.test.ts": "d0cbdb66d075513ef7e53a82d24b4f47a26ef189",
+    "tests/specimen-geometry.test.ts": "ef337ed90ab066d24e2b63a926a0d9d6f86c85b1",
+    "tests/specimen-checks.ts": "11693ce4ee7278165bfac9bc9a9943f94f4e7eb7",
+    "scripts/v2-workspace/check.test.mjs": "ae316ce5be1efa0fc7e66772f402924423c941bc"
+  },
+  "frozenGenericOracle": {
+    "commit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "tree": "45c9666a11dc78126da860bbe083c381940292fa",
+    "files": {
+      "lib/three/organicTube.ts": {
+        "gitBlob": "cdad3aa8504c6b13a5a12cfc787fb769e57c326b",
+        "sha256": "cf79787a538a3fa220316417dc60c7ee6cb8afa1ad6ea0b4bcf0d535a080ffa8"
+      },
+      "lib/three/parametricShell.ts": {
+        "gitBlob": "3f6a6291f5e79fc3b045d11e759ea867ff408a86",
+        "sha256": "199c805e5e09747715791598ae3a49e223eee118549112101d063f4f2e0f7b2b"
+      },
+      "lib/three/geometry.ts": {
+        "gitBlob": "3c5f5e025d025f3849ba6fd7b576021d531ec509",
+        "sha256": "7a2f746e46b76fc9e53fcb8d8d89b965255452370018cfa611dd48b0ecb191e6"
+      },
+      "lib/three/noise.ts": {
+        "gitBlob": "d32d74871b10f615d3bc66e566e78fb58989af19",
+        "sha256": "d5ace314791867e7f82b1cf489d1fad7708a0f7cf8bae09594cdc7d831e92b14"
+      }
+    },
+    "scope": "Public generic oracle paths only. The observation tree carries the same four blob contents."
+  },
+  "scopedRuns": {
+    "publicCpuSourceReplay": {
+      "date": "2026-12-16",
+      "command": "TSX_DISABLE_CACHE=1 node --import tsx --test --test-concurrency=1 --test-reporter=tap tests/geometry/{organic-tube,parametric-shell,sealed-petal,three-neutral}/*.test.mts",
+      "cwd": "repository root at sourceCommit",
+      "shellGlob": "Bash expands the four nested geometry-suite directories. This does not execute the ordinary root suite or literal pnpm test.",
+      "resolved": {
+        "node": "24.24.0",
+        "tsx": "4.23.13",
+        "three": "0.185.0",
+        "threeRevision": "185"
+      },
+      "terminal": {
+        "exitCode": 0,
+        "tests": 146,
+        "pass": 146,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "bounds": "Scoped suites only. Legacy numeric metrics in this checkpoint were collected from public test diagnostics, not a full-suite run."
+    },
+    "samplerTypingFollowUp": {
+      "evidence": "https://github.com/NeerajCodz/LC/pull/639#issuecomment-7764643847",
+      "sourceCommit": "50494754800d02b5618cda186504145a31318327",
+      "recorded": {
+        "sourcePassed": 113,
+        "detachedPassed": 113,
+        "legacyCpuPassed": 20,
+        "workspaceChecksPassed": 21,
+        "nativeTypeScript": "7.0.2",
+        "selectedProductionModules": 11,
+        "uncheckedIndexedAccessDiagnosticsBefore": 31,
+        "uncheckedIndexedAccessDiagnosticsAfter": 0
+      },
+      "recordKind": "Published independent result; neither workspace registration nor all repo tests.",
+      "rootCheckDistinction": "The review reports normal typecheck passing in writable author runs and independent read-only success only with incremental caching disabled. This checkpoint does not rerun either command.",
+      "paritySummary": "The independent note separately reports 120 grids with seven unchanged buffers and 22 unchanged public rejections. That corpus is not the TAP count; no case-level data or replay recipe is included in the published note."
+    },
+    "adapterFollowUp": {
+      "evidence": "https://github.com/NeerajCodz/LC/pull/639#issuecomment-7765159790",
+      "sourceCommit": "0414825e51f87a0537221383953e617b5c6773e7",
+      "recorded": {
+        "sourcePassed": 146,
+        "detachedPassed": 146,
+        "three": "0.185.0",
+        "nextTypeGeneration": "passed",
+        "ordinaryRootTypecheck": "passed",
+        "unchangedStrictES2022Profile": "passed"
+      },
+      "pinnedRootToolchain": {
+        "pnpm": "10.28.2",
+        "next": "16.3.4",
+        "nativeTypeScript": "7.0.2"
+      },
+      "commands": {
+        "generate": "corepack pnpm@10.28.2 exec next typegen",
+        "typecheck": "corepack pnpm@10.28.2 run typecheck"
+      },
+      "recordKind": "Published independent result. Detached build/test and the root commands are not fresh executions by this evidence author.",
+      "adapterLimit": "CPU BufferGeometry transfer for supported producer layouts, with sampled absolute position parity only."
+    }
+  },
+  "excluded": [
+    "literal whole-root test result for this exact head",
+    "unpublished or superseded test results",
+    "package registration",
+    "new asset or species validation",
+    "production deployment proof",
+    "full #77 acceptance"
+  ],
+  "providerAttribution": "All five listed source commits were attributed to NeerajCodz as both author and committer by GitHub.",
+  "pinnedSourceMode": "100644 for the 24 changed source and test paths"
+}

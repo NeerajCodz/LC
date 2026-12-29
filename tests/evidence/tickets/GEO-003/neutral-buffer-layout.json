@@ -1,0 +1,85 @@
+{
+  "schema": "lc.geo003.neutral-layout/v1",
+  "sourceCommit": "0414825e51f87a0537221383953e617b5c6773e7",
+  "sourceTree": "b11bd8f3169447e03a65b1bc18b5c77750bd6710",
+  "scope": "Scoped CPU evidence on exact draft source; #77 remains open.",
+  "sourceCoordinateContract": {
+    "axes": "right-handed, +Y up, +Z front",
+    "scale": "uncalibrated authored-local; no SI conversion on this checkpoint",
+    "sourceUnitScale": null,
+    "legacyToSI": null,
+    "sourceToLocalColumnMajor": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+    "identityOnly": "The shared identity matrix is sourceToLocalColumnMajor in tube and shell source, and sourceToLocal with matrixOrder: column-major in petal source. Neutral validation checks identity source metadata. This is metadata, not an applied transformation.",
+    "commonIndex": "3 indices per triangle; Uint16 up through 65,535 vertices (maximum index 65,534), Uint32 above; canonical order retained",
+    "byteOwnership": "Dense typed views at zero offset with exclusive backing; producer validators and copy-time structure checks have different responsibilities."
+  },
+  "families": {
+    "organicTube": {
+      "discriminator": "organic-tube/v1",
+      "producer": "packages/geometry/src/organic-tube/index.mts",
+      "metadata": "packages/geometry/src/organic-tube/mesh.mts",
+      "validator": "assertOrganicTube",
+      "ids": "stable caller organId; meshId = organId + /tube",
+      "streams": {
+        "position": "Float32 x3",
+        "normal": "Float32 x3",
+        "color": "linear sRGB Float32 x3",
+        "index": "Uint16/Uint32 x3",
+        "frames": "CPU-only Float64 x12 per ring: center, tangent, normal, binormal"
+      },
+      "topology": "Outward CCW; circumferential welded wrap and two cap fans; (segments+1)*sides+2 vertices.",
+      "normalPolicy": "Indexed area-weighted Float32 accumulation, normalized per vertex.",
+      "absent": ["uv", "tangent", "morph"]
+    },
+    "parametricShell": {
+      "discriminator": "parametric-shell/v1",
+      "producer": "packages/geometry/src/parametric-shell/index.mts",
+      "metadata": "packages/geometry/src/parametric-shell/grid.mts",
+      "validator": "validateParametricShell",
+      "ids": "stable caller organId; meshId = organId + /shell",
+      "streams": {
+        "position": "Float32 x3",
+        "normal": "Float32 x3",
+        "color": "linear white Float32 x3",
+        "uv": "Float32 x2",
+        "index": "Uint16/Uint32 x3",
+        "closedPosition": "Float32 x3",
+        "closedNormal": "Float32 x3"
+      },
+      "topology": "Two opposing skins and true perimeter walls; a periodic ring wraps without an artificial duplicate U=1 vertex.",
+      "normalPolicy": "Area-weighted in endpoint index order with per-add rounding; normalized per vertex.",
+      "morph": "One absolute closed position and normal target. closed weight = 1 - open.",
+      "uvPolicy": "Shared rim UVs; wall UV area zero; a periodic skin crosses the U wrap.",
+      "absent": ["tangent", "pressureTarget", "anatomicalOuterSide"]
+    },
+    "sealedPetal": {
+      "discriminator": "lc.sealed-petal/1",
+      "producer": "packages/geometry/src/sealed-petal/index.mts",
+      "metadata": "packages/geometry/src/sealed-petal/grid.mts",
+      "validator": "assertPetal",
+      "ids": "stable caller meshId, organId, materialId and profileId; materialId is metadata, not material assignment",
+      "streams": {
+        "position": "Float32 x3",
+        "normal": "Float32 x3",
+        "color": "linear RGB Float32 x3",
+        "uv": "Float32 x2",
+        "index": "Uint16/Uint32 x3",
+        "foldedPosition": "Float32 x3",
+        "foldedNormal": "Float32 x3"
+      },
+      "topology": "Two corresponding CCW skins and an indexed perimeter; both absolute poses share the lattice.",
+      "normalPolicy": "Area-weighted endpoints; normalize weighted directions.",
+      "morph": "One absolute folded position and normal target.",
+      "uvPolicy": "Shared wall endpoints; not a tangent chart. Metadata tangent is null; no tangent attribute."
+    }
+  },
+  "rendererHandoff": {
+    "source": "packages/three/src/geometry/neutral-buffer-geometry.mts",
+    "entry": "toNeutralBufferGeometry",
+    "library": "three@0.185.0",
+    "input": "Supported producer output; use corresponding neutral validation where topology/provenance is required.",
+    "output": "Owned BufferGeometry streams copied with explicit index width. P/N/RGB always; UV and one absolute P/N target only on shell/petal. Tube frames and all source metadata stay with producer. morphTargetsRelative=false.",
+    "guardScope": "Shape, descriptor, count, finite values, ownership and index-range checks; not canonical topology/degeneracy or provenance verification.",
+    "notProvided": ["world or source transform", "UV rechart", "tangent generation", "material or group assignment", "loader or SDK package registration", "render acceptance"]
+  }
+}

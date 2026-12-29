@@ -88,6 +88,8 @@ const registryFiles = [
   "dist/local-objects.js",
   "dist/local-release-pointer.d.ts",
   "dist/local-release-pointer.js",
+  "dist/local-release-reader.d.ts",
+  "dist/local-release-reader.js",
   "dist/local-release-transaction.d.ts",
   "dist/local-release-transaction.js",
   "dist/local-releases.d.ts",

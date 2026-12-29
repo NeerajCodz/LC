@@ -24,6 +24,7 @@ const members = {
   "@lc/three": "packages/three",
   "@lc/react": "packages/react",
   "@lc/cli": "packages/cli",
+  "@lc/web": "apps/web",
 };
 const workspaceRoot = fileURLToPath(new URL("../../", import.meta.url));
 const checker = fileURLToPath(new URL("./check.mjs", import.meta.url));
@@ -93,7 +94,7 @@ function tempWorkspace(t) {
   return { root, script };
 }
 
-test("the checker admits all nine exact members by identity and reports only runtime workspace edges and ESM leaves", () => {
+test("the checker admits all ten exact members by identity and reports only runtime workspace edges and ESM leaves", () => {
   const accepted = runCheck(inventory(workspaceRoot).reverse());
   assert.equal(accepted.status, 0, accepted.stderr);
   assert.deepEqual(JSON.parse(accepted.stdout), {
@@ -101,6 +102,8 @@ test("the checker admits all nine exact members by identity and reports only run
       ...baseResult.edges,
       ["@lc/three", "@lc/species"],
       ["@lc/react", "@lc/three"],
+      ["@lc/web", "@lc/react"],
+      ["@lc/web", "@lc/taxonomy"],
     ],
     exports: [
       ...baseResult.exports,
@@ -139,6 +142,17 @@ test("the checker rejects additions, omissions, duplicate identities and substit
   assertRejected(
     runCheck([...withoutCli, { ...cli, private: false }]),
     /invalid pnpm workspace member: @lc\/cli/,
+  );
+});
+
+test("the candidate app is required at apps/web, not another path", () => {
+  const exact = inventory(workspaceRoot);
+  const web = exact.find((entry) => entry.name === "@lc/web");
+  const withoutWeb = exact.filter((entry) => entry !== web);
+  assertRejected(runCheck(withoutWeb), /unexpected pnpm workspace membership/);
+  assertRejected(
+    runCheck([...withoutWeb, { ...web, path: workspaceRoot }]),
+    /invalid pnpm workspace member: @lc\/web/,
   );
 });
 
@@ -319,6 +333,20 @@ for (const [name, mutate, pattern] of [
     },
     /application must not depend/,
   ],
+  [
+    "a V1 runtime edge to the candidate app",
+    ([root]) => {
+      root.dependencies["@lc/web"] = "workspace:*";
+    },
+    /application must not depend/,
+  ],
+  ...["file", "link"].map((protocol) => [
+    `a V1 ${protocol} alias to the candidate app`,
+    ([root]) => {
+      root.devDependencies.candidate = `${protocol}:apps/web`;
+    },
+    /application must not depend/,
+  ]),
   [
     "an application dev link to the React package",
     ([root]) => {
@@ -690,6 +718,88 @@ for (const [name, member, mutate, pattern] of [
       manifest[scope] = { react: "19.2.8" };
     },
     /CLI must not declare dependencies/,
+  ]),
+  [
+    "a public web app manifest",
+    "@lc/web",
+    (manifest) => {
+      manifest.private = false;
+    },
+    /invalid private workspace identity: @lc\/web/,
+  ],
+  ...["@lc/react", "@lc/taxonomy"].flatMap((dep) => [
+    ...["0.0.0-preview.1", "workspace:*"].map((version) => [
+      `a candidate app ${dep} dependency of ${version}`,
+      "@lc/web",
+      (manifest) => {
+        manifest.dependencies[dep] = version;
+      },
+      /unexpected @lc\/web dependencies/,
+    ]),
+    [
+      `a web app without its ${dep} workspace edge`,
+      "@lc/web",
+      (manifest) => {
+        delete manifest.dependencies[dep];
+      },
+      /unexpected @lc\/web dependencies/,
+    ],
+  ]),
+  [
+    "a web app edge bypassing the React SDK",
+    "@lc/web",
+    (manifest) => {
+      manifest.dependencies["@lc/three"] = "workspace:0.0.0-preview.1";
+    },
+    /unexpected @lc\/web dependencies/,
+  ],
+  [
+    "a React SDK runtime edge back to the web app",
+    "@lc/react",
+    (manifest) => {
+      manifest.dependencies["@lc/web"] = "workspace:*";
+    },
+    /unexpected @lc\/react dependencies/,
+  ],
+  ...["next", "react", "react-dom", "three", "@react-three/fiber"].map(
+    (dep) => [
+      `an unpinned ${dep} dependency in the web app`,
+      "@lc/web",
+      (manifest) => {
+        manifest.dependencies[dep] = `^${manifest.dependencies[dep]}`;
+      },
+      /unexpected @lc\/web dependencies/,
+    ],
+  ),
+  ...["optionalDependencies", "peerDependencies"].map((scope) => [
+    `${scope} in the web app`,
+    "@lc/web",
+    (manifest) => {
+      manifest[scope] = { next: "16.3.4" };
+    },
+    /unexpected @lc\/web (optional|peer)Dependencies/,
+  ]),
+  [
+    "a local alias replacing a pinned web app tool",
+    "@lc/web",
+    (manifest) => {
+      manifest.devDependencies["@typescript/native"] =
+        "link:../../packages/core";
+    },
+    /unexpected @lc\/web devDependencies/,
+  ],
+  ...[
+    ["exports", { ".": "./index.js" }],
+    ["main", "./index.js"],
+    ["files", ["dist"]],
+    ["publishConfig", { access: "public" }],
+  ].map(([field, value]) => [
+    `web app package metadata ${field}`,
+    "@lc/web",
+    (manifest) => {
+      manifest[field] = value;
+    },
+    /@lc\/web must not declare package entrypoints, pack or publish configuration/,
   ]),
 ]) {
   test(`rejects ${name}`, (t) => {

@@ -137,6 +137,29 @@ npm start
 
 `next start` requires a completed build. Production excludes `/dev/inspection/`. The app needs no secrets, database, external font request, or downloaded flower asset. WebGL 2 enables interactive specimens when available, including software-rendered contexts; unavailable contexts retain the non-interactive catalog and route content. WebGPU is optional at runtime.
 
+## Private V2 collection and Rose preview
+
+The opt-in `apps/web` app serves a metadata-only authored collection at `/` and `/gallery/`. Its native GET search (`q`) matches authored slugs, display names, scientific labels, and family labels. Pagination uses the `page` URL parameter and keeps the search query. Search and pagination work without JavaScript. The scientific and family labels are authored catalog metadata, not reviewed taxonomic identities.
+
+Rose is the only interactive study. The exact home alias `/?flower=rose` redirects to [the Rose study](http://localhost:1607/flower/rose/), which shows seed `1234` at three fixed bloom stages (bud, half-open, and open). Other collection entries have no specimen routes. The preview offers no profiles or downloads and does not provide legacy viewer or garden parity.
+
+The default root app and its commands are unchanged. The candidate binds to `127.0.0.1:1607`; stop the root app before starting the candidate, and don't run both on port 1607.
+
+From the repository root, use the pinned pnpm version from [Local setup](#local-setup). Run `pnpm v2:web:dev` for development, or build and start the production-mode candidate:
+
+```bash
+pnpm v2:web:build
+pnpm v2:web:start
+```
+
+With the candidate running and Playwright browsers installed, run its separate browser suite from the repository root:
+
+```bash
+LC_WEB_TEST_BASE_URL=http://localhost:1607 pnpm exec playwright test --config apps/web/tests/playwright.config.ts --workers=1
+```
+
+This preview is not a deployment or evidence of parity with the existing app. [#159](https://github.com/NeerajCodz/LC/issues/159) remains the cutover gate.
+
 ## Commands
 
 | Command                 | Purpose                                                                                     |

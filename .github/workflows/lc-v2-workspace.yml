@@ -10,6 +10,7 @@ on:
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - "tsconfig*.json"
+      - "apps/web/**"
       - "packages/core/**"
       - "packages/species/**"
       - "packages/three/**"
@@ -63,6 +64,9 @@ jobs:
       - run: pnpm run v2:rose:typecheck
       - run: pnpm run v2:rose:test
       - run: pnpm run v2:sdk:build
+      - run: pnpm --filter @lc/web typecheck
+      - run: pnpm --filter @lc/web build
+      - run: node --test apps/web/tests/authored-collection.test.mts
       - run: node --import tsx --test tests/registry/*.test.ts tests/cli/*.test.mjs
       - run: pnpm run v2:boundaries
       - run: node --test scripts/v2-boundaries/tests/*.test.mts

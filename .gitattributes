@@ -1,6 +1,7 @@
 # Keep generated inventory fingerprints identical on Windows and Unix checkouts.
 docs/FLOWERS.md text eol=lf
 data/taxonomy/*.json text eol=lf
+packages/taxonomy/src/generated/authored-catalog.ts text eol=lf
 
 # Preserve byte-identical source-only CLI archives across checkouts.
 packages/cli/**/*.mjs text eol=lf

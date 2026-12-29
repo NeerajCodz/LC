@@ -6,6 +6,9 @@ if (command === "doctor") {
   runDoctor(process.argv.slice(3), "lc");
 } else if (command === "catalog") {
   runCatalog(process.argv.slice(3), "lc");
+} else if (command === "download") {
+  const { runDownload } = await import("../src/commands/download.mjs");
+  await runDownload(process.argv.slice(3));
 } else if (
   command === undefined ||
   (process.argv.length === 3 && (command === "--help" || command === "-h"))
@@ -13,8 +16,9 @@ if (command === "doctor") {
   process.stdout.write(
     "Usage: lc <command> [options]\n\n" +
       "Commands:\n" +
-      "  doctor   Report read-only host observations without executing tools.\n" +
-      "  catalog  Query pinned local metadata offline.\n\n" +
+      "  doctor    Report read-only host observations without executing tools.\n" +
+      "  catalog   Query pinned local metadata offline.\n" +
+      "  download  Copy one exact verified artifact from the selected local release.\n\n" +
       "Run lc <command> --help for command usage.\n",
   );
 } else {

@@ -13,8 +13,9 @@ const rectangular: TextureWorkingSetInput = {
   encoding: "png",
   encodedBytes: 97,
   residentFormat: "rgba8",
-  stagingCopies: { count: 1, bytesPerCopy: 136 },
-  decodeCopies: { count: 2, bytesPerCopy: 108 },
+  transcode: { status: "not-required", target: null },
+  stagingCopies: [{ count: 1, bytesPerCopy: 136 }],
+  decodeCopies: [{ count: 2, bytesPerCopy: 108 }],
 };
 
 test("a rectangular NPOT chain floors each axis and keeps the short axis at one", () => {
@@ -29,14 +30,18 @@ test("a rectangular NPOT chain floors each axis and keeps the short axis at one"
   assert.equal(estimate.encoding, "png");
   assert.equal(estimate.encodedBytes, 97);
   assert.equal(estimate.residentFormat, "rgba8");
+  assert.deepEqual(estimate.transcode, {
+    status: "not-required",
+    target: null,
+  });
   assert.deepEqual(estimate.staging, {
+    groups: [{ count: 1, bytesPerCopy: 136, estimatedBytes: 136 }],
     count: 1,
-    bytesPerCopy: 136,
     estimatedBytes: 136,
   });
   assert.deepEqual(estimate.decode, {
+    groups: [{ count: 2, bytesPerCopy: 108, estimatedBytes: 216 }],
     count: 2,
-    bytesPerCopy: 108,
     estimatedBytes: 216,
   });
   assert.equal(estimate.actualResidency, "not-measured");
@@ -50,8 +55,9 @@ test("one RGBA16F level uses eight bytes per texel regardless of the encoded siz
     encoding: "openexr",
     encodedBytes: 371,
     residentFormat: "rgba16f",
-    stagingCopies: { count: 1, bytesPerCopy: 120 },
-    decodeCopies: { count: 0, bytesPerCopy: "unknown" },
+    transcode: { status: "not-required", target: null },
+    stagingCopies: [{ count: 1, bytesPerCopy: 120 }],
+    decodeCopies: [{ count: 0, bytesPerCopy: "unknown" }],
   };
   const estimate = estimateTextureWorkingSet(input);
   assert.deepEqual(estimate.levels, [
@@ -77,8 +83,9 @@ test("4 × 4 layouts round both axes up to blocks and keep whole blocks at the t
     mipLevels: "full",
     encoding: "ktx2",
     encodedBytes: 176,
-    stagingCopies: { count: 0, bytesPerCopy: "unknown" },
-    decodeCopies: { count: 1, bytesPerCopy: 180 },
+    transcode: { status: "not-required", target: null },
+    stagingCopies: [],
+    decodeCopies: [{ count: 1, bytesPerCopy: 180 }],
   } satisfies Omit<TextureWorkingSetInput, "residentFormat">;
   const eight = estimateTextureWorkingSet({
     ...input,
@@ -91,6 +98,7 @@ test("4 × 4 layouts round both axes up to blocks and keep whole blocks at the t
     { level: 3, width: 1, height: 1, estimatedBytes: 8 },
   ]);
   assert.equal(eight.estimatedResidentBytes, 72);
+  assert.deepEqual(eight.staging, { groups: [], count: 0, estimatedBytes: 0 });
 
   const sixteen = estimateTextureWorkingSet({
     ...input,
@@ -103,7 +111,7 @@ test("4 × 4 layouts round both axes up to blocks and keep whole blocks at the t
   assert.equal(sixteen.estimatedResidentBytes, 144);
 });
 
-test("an unknown transcode leaves bytes unknown without discarding geometry or known decode copies", () => {
+test("an unresolved layout leaves bytes unknown without discarding geometry or known decode copies", () => {
   const estimate = estimateTextureWorkingSet({
     width: 3,
     height: 9,
@@ -111,8 +119,9 @@ test("an unknown transcode leaves bytes unknown without discarding geometry or k
     encoding: "ktx2/uastc",
     encodedBytes: 169,
     residentFormat: "unknown-transcode",
-    stagingCopies: { count: 1, bytesPerCopy: "unknown" },
-    decodeCopies: { count: 2, bytesPerCopy: 108 },
+    transcode: { status: "unresolved", target: null },
+    stagingCopies: [{ count: 1, bytesPerCopy: "unknown" }],
+    decodeCopies: [{ count: 2, bytesPerCopy: 108 }],
   });
   assert.deepEqual(estimate.levels, [
     { level: 0, width: 3, height: 9, estimatedBytes: "unknown" },
@@ -121,13 +130,13 @@ test("an unknown transcode leaves bytes unknown without discarding geometry or k
   assert.equal(estimate.encodedBytes, 169);
   assert.equal(estimate.estimatedResidentBytes, "unknown");
   assert.deepEqual(estimate.staging, {
+    groups: [{ count: 1, bytesPerCopy: "unknown", estimatedBytes: "unknown" }],
     count: 1,
-    bytesPerCopy: "unknown",
     estimatedBytes: "unknown",
   });
   assert.deepEqual(estimate.decode, {
+    groups: [{ count: 2, bytesPerCopy: 108, estimatedBytes: 216 }],
     count: 2,
-    bytesPerCopy: 108,
     estimatedBytes: 216,
   });
   assert.equal(estimate.actualResidency, "not-measured");
@@ -136,15 +145,128 @@ test("an unknown transcode leaves bytes unknown without discarding geometry or k
 test("unknown decode copies cannot erase known staging or resident estimates", () => {
   const estimate = estimateTextureWorkingSet({
     ...rectangular,
-    decodeCopies: { count: "unknown", bytesPerCopy: 108 },
+    decodeCopies: [
+      { count: 1, bytesPerCopy: 4 },
+      { count: "unknown", bytesPerCopy: 108 },
+    ],
   });
   assert.deepEqual(estimate.decode, {
+    groups: [
+      { count: 1, bytesPerCopy: 4, estimatedBytes: 4 },
+      { count: "unknown", bytesPerCopy: 108, estimatedBytes: "unknown" },
+    ],
     count: "unknown",
-    bytesPerCopy: 108,
     estimatedBytes: "unknown",
   });
   assert.equal(estimate.estimatedResidentBytes, 136);
   assert.equal(estimate.staging.estimatedBytes, 136);
+});
+
+test("staging accounts for concurrent copies with unequal payloads", () => {
+  const estimate = estimateTextureWorkingSet({
+    ...rectangular,
+    stagingCopies: [
+      { count: 1, bytesPerCopy: 180 },
+      { count: 1, bytesPerCopy: 32 },
+      { count: 1, bytesPerCopy: 8 },
+    ],
+  });
+
+  assert.deepEqual(estimate.staging, {
+    groups: [
+      { count: 1, bytesPerCopy: 180, estimatedBytes: 180 },
+      { count: 1, bytesPerCopy: 32, estimatedBytes: 32 },
+      { count: 1, bytesPerCopy: 8, estimatedBytes: 8 },
+    ],
+    count: 3,
+    estimatedBytes: 220,
+  });
+});
+
+test("a zero-byte group preserves an unknown count without obscuring known bytes", () => {
+  const estimate = estimateTextureWorkingSet({
+    ...rectangular,
+    decodeCopies: [
+      { count: "unknown", bytesPerCopy: 0 },
+      { count: 2, bytesPerCopy: 108 },
+    ],
+  });
+
+  assert.deepEqual(estimate.decode, {
+    groups: [
+      { count: "unknown", bytesPerCopy: 0, estimatedBytes: 0 },
+      { count: 2, bytesPerCopy: 108, estimatedBytes: 216 },
+    ],
+    count: "unknown",
+    estimatedBytes: 216,
+  });
+});
+
+test("the same block layout does not identify a transcode target or its support", () => {
+  const input: Omit<TextureWorkingSetInput, "transcode"> = {
+    ...rectangular,
+    encoding: "ktx2/uastc",
+    residentFormat: "block-4x4-16-byte",
+  };
+  const supported = estimateTextureWorkingSet({
+    ...input,
+    transcode: { status: "supported", target: "bc7-rgba-unorm" },
+  });
+  const unsupported = estimateTextureWorkingSet({
+    ...input,
+    transcode: { status: "unsupported", target: "astc-4x4-unorm" },
+  });
+  const unresolved = estimateTextureWorkingSet({
+    ...input,
+    transcode: { status: "unresolved", target: null },
+  });
+
+  assert.deepEqual(supported.transcode, {
+    status: "supported",
+    target: "bc7-rgba-unorm",
+  });
+  assert.deepEqual(unsupported.transcode, {
+    status: "unsupported",
+    target: "astc-4x4-unorm",
+  });
+  assert.deepEqual(unresolved.transcode, {
+    status: "unresolved",
+    target: null,
+  });
+  assert.equal(supported.estimatedResidentBytes, 96);
+  assert.equal(unsupported.estimatedResidentBytes, 96);
+  assert.equal(unresolved.estimatedResidentBytes, 96);
+  assert.equal(unsupported.actualResidency, "not-measured");
+});
+
+test("a resident format array is not coerced into a known layout", () => {
+  const residentFormat = [
+    "rgba8",
+  ] as unknown as TextureWorkingSetInput["residentFormat"];
+  assert.throws(
+    () => estimateTextureWorkingSet({ ...rectangular, residentFormat }),
+    {
+      name: "RangeError",
+      message: /residentFormat/,
+    },
+  );
+});
+
+test("the copy declaration group bound accepts 1,024 groups but rejects a larger stage", () => {
+  const copy = { count: 1, bytesPerCopy: 8 };
+  const decodeCopies = new Array<typeof copy>(1_024).fill(copy);
+  const estimate = estimateTextureWorkingSet({ ...rectangular, decodeCopies });
+  assert.equal(estimate.decode.count, 1_024);
+  assert.equal(estimate.decode.estimatedBytes, 8_192);
+
+  decodeCopies.push(copy);
+  assert.throws(
+    () => estimateTextureWorkingSet({ ...rectangular, decodeCopies }),
+    {
+      name: "RangeError",
+      message: /decodeCopies/,
+    },
+  );
 });
 
 test("invalid dimensions, mip counts, formats, byte declarations and copy arithmetic are rejected", () => {
@@ -166,17 +288,46 @@ test("invalid dimensions, mip counts, formats, byte declarations and copy arithm
     [{ encodedBytes: -1 }, /encodedBytes/],
     [{ encodedBytes: 3.5 }, /encodedBytes/],
     [{ encodedBytes: Number.MAX_SAFE_INTEGER + 1 }, /encodedBytes/],
+    [{ transcode: { status: "supported", target: " " } }, /transcode\.target/],
     [
-      { stagingCopies: { count: -1, bytesPerCopy: "unknown" } },
-      /stagingCopies\.count/,
+      {
+        transcode: {
+          status: "unresolved",
+          target: "bc7-rgba-unorm",
+        } as unknown as TextureWorkingSetInput["transcode"],
+      },
+      /transcode\.target/,
     ],
     [
-      { decodeCopies: { count: "unknown", bytesPerCopy: Number.NaN } },
-      /decodeCopies\.bytesPerCopy/,
+      { stagingCopies: [{ count: -1, bytesPerCopy: "unknown" }] },
+      /stagingCopies\[0\]\.count/,
     ],
     [
-      { stagingCopies: { count: 2, bytesPerCopy: Number.MAX_SAFE_INTEGER } },
-      /stagingCopies estimate/,
+      { decodeCopies: [{ count: "unknown", bytesPerCopy: Number.NaN }] },
+      /decodeCopies\[0\]\.bytesPerCopy/,
+    ],
+    [
+      { stagingCopies: [{ count: 2, bytesPerCopy: Number.MAX_SAFE_INTEGER }] },
+      /stagingCopies\[0\] estimate/,
+    ],
+    [
+      {
+        stagingCopies: [
+          { count: Number.MAX_SAFE_INTEGER, bytesPerCopy: 0 },
+          { count: 1, bytesPerCopy: 0 },
+        ],
+      },
+      /stagingCopies count/,
+    ],
+    [
+      {
+        decodeCopies: [
+          { count: "unknown", bytesPerCopy: 8 },
+          { count: 1, bytesPerCopy: Number.MAX_SAFE_INTEGER },
+          { count: 1, bytesPerCopy: 1 },
+        ],
+      },
+      /decodeCopies estimate/,
     ],
   ];
 

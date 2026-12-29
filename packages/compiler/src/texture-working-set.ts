@@ -13,6 +13,10 @@ export interface TextureCopyDeclaration {
   readonly bytesPerCopy: TextureByteCount;
 }
 
+export type TextureTranscodeDeclaration =
+  | { readonly status: "not-required" | "unresolved"; readonly target: null }
+  | { readonly status: "supported" | "unsupported"; readonly target: string };
+
 export interface TextureWorkingSetInput {
   readonly width: number;
   readonly height: number;
@@ -21,9 +25,12 @@ export interface TextureWorkingSetInput {
   // Caller-declared encoding of the serialized payload, not the GPU format.
   readonly encoding: string;
   readonly encodedBytes: TextureByteCount;
+  // The layout to estimate, independent of the declared target's support status.
   readonly residentFormat: TextureResidentFormat;
-  readonly stagingCopies: TextureCopyDeclaration;
-  readonly decodeCopies: TextureCopyDeclaration;
+  readonly transcode: TextureTranscodeDeclaration;
+  // Groups describe simultaneously live copies, separated by payload size.
+  readonly stagingCopies: readonly TextureCopyDeclaration[];
+  readonly decodeCopies: readonly TextureCopyDeclaration[];
 }
 
 export interface TextureMipEstimate {
@@ -37,19 +44,28 @@ export interface TextureCopyEstimate extends TextureCopyDeclaration {
   readonly estimatedBytes: TextureByteCount;
 }
 
+export interface TextureCopyStageEstimate {
+  readonly groups: readonly TextureCopyEstimate[];
+  readonly count: number | "unknown";
+  readonly estimatedBytes: TextureByteCount;
+}
+
 export interface TextureWorkingSetEstimate {
   readonly encoding: string;
   readonly encodedBytes: TextureByteCount;
   readonly residentFormat: TextureResidentFormat;
+  readonly transcode: TextureTranscodeDeclaration;
   readonly levels: readonly TextureMipEstimate[];
+  // This estimates the declared layout, even when the target is unsupported.
   readonly estimatedResidentBytes: TextureByteCount;
-  readonly staging: TextureCopyEstimate;
-  readonly decode: TextureCopyEstimate;
+  readonly staging: TextureCopyStageEstimate;
+  readonly decode: TextureCopyStageEstimate;
   readonly actualResidency: "not-measured";
 }
 
 // Bounds the input and traversal, not the quality tier or any device's capability.
 const MAX_DIMENSION = 65_536;
+const MAX_COPY_GROUPS = 1_024;
 
 const residentLayouts = {
   rgba8: { unitSize: 1, bytesPerUnit: 4 },
@@ -80,10 +96,18 @@ function checkedBytes(value: number, field: string): number {
   return value;
 }
 
-function estimateCopies(
-  { count, bytesPerCopy }: TextureCopyDeclaration,
+function estimateCopyGroup(
+  declaration: TextureCopyDeclaration | undefined,
   field: string,
 ): TextureCopyEstimate {
+  if (
+    declaration === null ||
+    typeof declaration !== "object" ||
+    Array.isArray(declaration)
+  ) {
+    throw new RangeError(`${field} must be a copy declaration`);
+  }
+  const { count, bytesPerCopy } = declaration;
   if (count !== "unknown")
     requireInteger(count, 0, Number.MAX_SAFE_INTEGER, `${field}.count`);
   if (bytesPerCopy !== "unknown")
@@ -98,6 +122,76 @@ function estimateCopies(
   return { count, bytesPerCopy, estimatedBytes };
 }
 
+function estimateCopies(
+  declarations: readonly TextureCopyDeclaration[],
+  field: string,
+): TextureCopyStageEstimate {
+  if (!Array.isArray(declarations) || declarations.length > MAX_COPY_GROUPS) {
+    throw new RangeError(
+      `${field} must be an array of at most ${MAX_COPY_GROUPS} copy declarations`,
+    );
+  }
+
+  const groups: TextureCopyEstimate[] = [];
+  const countField = `${field} count`;
+  const estimateField = `${field} estimate`;
+  let knownCount = 0;
+  let knownBytes = 0;
+  let hasUnknownCount = false;
+  let hasUnknownBytes = false;
+  for (let index = 0; index < declarations.length; index += 1) {
+    const group = estimateCopyGroup(declarations[index], `${field}[${index}]`);
+    groups.push(group);
+
+    // Keep checking known subtotals even after an unknown group.
+    if (group.count === "unknown") hasUnknownCount = true;
+    else knownCount = checkedBytes(knownCount + group.count, countField);
+    if (group.estimatedBytes === "unknown") hasUnknownBytes = true;
+    else
+      knownBytes = checkedBytes(
+        knownBytes + group.estimatedBytes,
+        estimateField,
+      );
+  }
+  return {
+    groups,
+    count: hasUnknownCount ? "unknown" : knownCount,
+    estimatedBytes: hasUnknownBytes ? "unknown" : knownBytes,
+  };
+}
+
+function normalizeTranscode(
+  declaration: TextureTranscodeDeclaration,
+): TextureTranscodeDeclaration {
+  if (
+    declaration === null ||
+    typeof declaration !== "object" ||
+    Array.isArray(declaration)
+  ) {
+    throw new RangeError("transcode must be a declaration");
+  }
+
+  const { status, target } = declaration;
+  switch (status) {
+    case "not-required":
+    case "unresolved":
+      if (target !== null) {
+        throw new RangeError(`transcode.target must be null for ${status}`);
+      }
+      return { status, target };
+    case "supported":
+    case "unsupported":
+      if (typeof target !== "string" || target.trim().length === 0) {
+        throw new RangeError(
+          `transcode.target must be a nonempty label for ${status}`,
+        );
+      }
+      return { status, target };
+    default:
+      throw new RangeError("unsupported transcode.status");
+  }
+}
+
 /** Estimates one texture's payloads, excluding driver allocation, alignment and cache effects. */
 export function estimateTextureWorkingSet(
   input: TextureWorkingSetInput,
@@ -110,7 +204,10 @@ export function estimateTextureWorkingSet(
     throw new RangeError("encoding must be a nonempty declared label");
   }
   if (encodedBytes !== "unknown") checkedBytes(encodedBytes, "encodedBytes");
-  if (!Object.hasOwn(residentLayouts, residentFormat)) {
+  if (
+    typeof residentFormat !== "string" ||
+    !Object.hasOwn(residentLayouts, residentFormat)
+  ) {
     throw new RangeError(
       "unsupported residentFormat; use unknown-transcode when unresolved",
     );
@@ -121,6 +218,7 @@ export function estimateTextureWorkingSet(
   const levelCount = mipLevels === "full" ? fullLevels : mipLevels;
   requireInteger(levelCount, 1, fullLevels, "mipLevels");
 
+  const transcode = normalizeTranscode(input.transcode);
   const staging = estimateCopies(input.stagingCopies, "stagingCopies");
   const decode = estimateCopies(input.decodeCopies, "decodeCopies");
   const layout = residentLayouts[residentFormat];
@@ -154,6 +252,7 @@ export function estimateTextureWorkingSet(
     encoding,
     encodedBytes,
     residentFormat,
+    transcode,
     levels,
     estimatedResidentBytes: layout === null ? "unknown" : residentBytes,
     staging,

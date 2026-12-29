@@ -2,6 +2,7 @@
 
 from contextlib import redirect_stdout
 from hashlib import sha256
+from importlib.util import module_from_spec, spec_from_file_location
 from io import StringIO
 import json
 import os
@@ -10,6 +11,7 @@ from platform import machine
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from textwrap import dedent
 import unittest
 from unittest.mock import patch
 
@@ -48,11 +50,18 @@ class MasterJobTest(unittest.TestCase):
                 params[field] = sha256(path.read_bytes()).hexdigest() if path.is_file() else "0" * 64
         return [argument for key, value in params.items() for argument in (f"--{key}", str(value))]
 
-    def invoke(self, launch=None, **changes):
+    def invoke(self, launch=None, *, popen=None, runner=run_master, **changes):
         args = self._argv(**changes)
         stdout = StringIO()
-        with redirect_stdout(stdout), patch.object(run_master.subprocess, "run", side_effect=launch or self.unexpected_launch):
-            code = run_master.main(args)
+        launch = launch or self.unexpected_launch
+
+        def stub_worker(command, work, env, timeout):
+            return launch(command, cwd=work, env=env, timeout=timeout).returncode, b"", False
+
+        worker = (patch.object(runner.subprocess, "Popen", side_effect=popen) if popen is not None
+                  else patch.object(runner, "_launch_worker", side_effect=stub_worker))
+        with redirect_stdout(stdout), patch.object(runner.subprocess, "run", side_effect=launch), worker:
+            code = runner.main(args)
         return code, json.loads(stdout.getvalue())
 
     def unexpected_launch(self, *_args, **_kwargs):
@@ -157,12 +166,12 @@ class MasterJobTest(unittest.TestCase):
     def fake_blender(self, build=None, verify=None, version="Blender 4.5.18 LTS\n\tbuild hash: 4b433dc91dcc\n"):
         def launch(command, **kwargs):
             cwd = kwargs["cwd"]
-            self.assertFalse(kwargs["shell"])
             self.assertEqual(command[0], str(self.blender.resolve()))
             self.assertEqual(Path(command[0]).read_bytes(), self.blender_bytes)
             self.assertEqual(cwd.parent, self.output.parent)
             self.assertNotEqual(cwd, self.root)
             if command[1:] == ["--version"]:
+                self.assertFalse(kwargs["shell"])
                 kwargs["stdout"].write(version.encode("ascii"))
                 return subprocess.CompletedProcess(command, 0)
             script = cwd / "adapter" / "pipelines" / "blender" / "scripts" / "build_master.py"
@@ -177,6 +186,51 @@ class MasterJobTest(unittest.TestCase):
             callback = {"build": build, "verify": verify}[command[9]]
             self.assertIsNotNone(callback, f"Unexpected worker phase {command[9]}")
             return subprocess.CompletedProcess(command, callback(cwd))
+
+        return launch
+
+    def python_worker(self, outcome):
+        popen = subprocess.Popen
+        source = dedent(r"""
+            import json
+            from pathlib import Path
+            import sys
+            from threading import Event
+
+            phase, script, outcome, report = sys.argv[1:]
+            if outcome == "timeout":
+                Event().wait()
+
+            sys.stdout.buffer.write(b"fixture stdout\n")
+            sys.stderr.buffer.write(b"fixture stderr: \xff\n")
+            if outcome == "startup-failure":
+                raise SystemExit(41)
+            if outcome == "verify-failure" and phase == "verify":
+                sys.stdout.buffer.write(b"x" * (64 * 1024))
+                sys.stderr.buffer.write(b"fixture stderr after cap\n" * (4 * 1024))
+                Path("verify.json").write_text(json.dumps({
+                    "status": "failed",
+                    "error": {"code": "scene-worker", "message": "missing editable mesh", "path": "$.meshes"},
+                }), encoding="utf-8")
+                raise SystemExit(23)
+
+            sys.path.insert(0, str(Path(script).parent))
+            from run_master import decode_candidate
+
+            decoded = decode_candidate(Path("descriptor.json").read_bytes(), Path("payload.bin").read_bytes())
+            report = json.loads(report)
+            for field in ("definitionId", "schemaVersion"):
+                report["scene"][field] = decoded.summary[field]
+            Path(f"{phase}.json").write_text(json.dumps(report), encoding="utf-8")
+            if phase == "build":
+                Path("master.blend").write_bytes(b"BLENDER subprocess fixture")
+        """)
+
+        def launch(command, **kwargs):
+            return popen([
+                sys.executable, "-IBu", "-c", source, command[9], command[7], outcome,
+                json.dumps(self.scene_report()),
+            ], **kwargs)
 
         return launch
 
@@ -209,6 +263,7 @@ class MasterJobTest(unittest.TestCase):
         self.assertEqual(code, 0, receipt)
         self.assertEqual(receipt["status"], "succeeded")
         self.assertEqual(receipt["stage"], "complete")
+        self.assertNotIn("workerDiagnostics", receipt)
         key_and_record = receipt["buildIdentity"]
         record = key_and_record["record"]
         canonical = json.dumps(record, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
@@ -262,6 +317,52 @@ class MasterJobTest(unittest.TestCase):
         self.output = self.output.with_name("same-input-new-output.blend")
         other, _, _ = self.assert_complete_identity(self.invoke(self.fake_blender(build, verify)))
         self.assertEqual(other, key)
+
+    def test_receipt_and_worker_use_pinned_reader_not_cached_checkout(self):
+        checkout = self.root.parent / "checkout"
+        scripts = "pipelines/blender/scripts"
+        core_name = "packages/core/python/lc_authored_scene.py"
+        for name in (*run_master._load_build_identity()._ADAPTER_FILES, f"{scripts}/master_build_identity.py"):
+            target = checkout / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((REPO / name).read_bytes())
+
+        core_path = checkout / core_name
+        reader_spec = spec_from_file_location("lc_authored_scene", core_path)
+        runner_spec = spec_from_file_location("_master_job_test_checkout", checkout / scripts / "run_master.py")
+        cached_reader = module_from_spec(reader_spec)
+        runner = module_from_spec(runner_spec)
+        with (
+            patch.dict(sys.modules, {reader_spec.name: cached_reader, runner_spec.name: runner}),
+            patch.object(sys, "path", sys.path.copy()),
+        ):
+            reader_spec.loader.exec_module(cached_reader)
+            # Keep the genuine first reader in the import cache while changing the bytes the job will pin.
+            pinned_source = core_path.read_bytes() + dedent("""
+                _original_decode_scene = decode_scene
+                def decode_scene(text, payload):
+                    decoded = _original_decode_scene(text, payload)
+                    decoded.summary["definitionId"] = "study/pinned-reader"
+                    decoded.descriptor["definitionId"] = "study/pinned-reader"
+                    return decoded
+            """).encode("ascii")
+            core_path.write_bytes(pinned_source)
+            runner_spec.loader.exec_module(runner)
+            cached_result = cached_reader.decode_scene(
+                self.descriptor.read_text(encoding="utf-8"), self.payload.read_bytes(),
+            )
+            self.assertEqual(cached_result.summary["definitionId"], "study/fan")
+            _, identity, receipt = self.assert_complete_identity(
+                self.invoke(self.fake_blender(), popen=self.python_worker("success"), runner=runner),
+            )
+
+        self.assertEqual(receipt["core"]["definitionId"], "study/pinned-reader")
+        self.assertEqual(receipt["scene"]["definitionId"], "study/pinned-reader")
+        reader_pin = next(entry["file"] for entry in identity["adapter"] if entry["name"] == core_name)
+        self.assertEqual(reader_pin["sha256"], sha256(pinned_source).hexdigest())
+        encoded_receipt = json.dumps(receipt)
+        self.assertNotIn("fixture stdout", encoded_receipt)
+        self.assertNotIn("fixture stderr", encoded_receipt)
 
     def test_pinned_build_record_adds_provenance_without_exporting_its_path(self):
         baseline, _, _ = self.assert_complete_identity(
@@ -337,11 +438,15 @@ class MasterJobTest(unittest.TestCase):
                 self.assert_failure(self.invoke(launch), stage, "identity-changed", "adapter")
                 self.assertFalse(self.output.exists())
 
-    def test_pinned_lts_banner_and_build_reach_scene_worker(self):
+    def test_pinned_lts_worker_exit_before_report_preserves_native_output(self):
         receipt = self.assert_failure(
-            self.invoke(self.fake_blender(build=lambda _cwd: 23)), "build", "worker-exit",
+            self.invoke(self.fake_blender(), popen=self.python_worker("startup-failure")), "build", "worker-exit",
         )
         self.assertEqual(receipt["blender"], {"version": "4.5.18", "buildHash": "4b433dc91dcc"})
+        self.assertEqual(receipt["error"]["message"], "Blender worker exited with status 41")
+        self.assertEqual(receipt["workerDiagnostics"], {
+            "phase": "build", "text": "fixture stdout\nfixture stderr: \ufffd\n", "truncated": False,
+        })
         self.assertFalse(self.output.exists())
 
     def test_wrong_release_or_build_does_not_launch_scene_worker(self):
@@ -359,10 +464,26 @@ class MasterJobTest(unittest.TestCase):
                 self.assertFalse(self.output.exists())
 
     def test_worker_timeout_leaves_no_output(self):
-        def timeout(_cwd):
-            raise subprocess.TimeoutExpired("blender", 60)
+        launch_worker = run_master._launch_worker
 
-        self.assert_failure(self.invoke(self.fake_blender(build=timeout)), "build", "timeout")
+        def expire_immediately(command, work, env, _timeout):
+            return launch_worker(command, work, env, 0)
+
+        with patch.object(run_master, "_launch_worker", side_effect=expire_immediately):
+            result = self.invoke(self.fake_blender(), popen=self.python_worker("timeout"))
+        self.assert_failure(result, "build", "timeout")
+        self.assertFalse(self.output.exists())
+
+    def test_worker_launch_failure_has_no_native_output(self):
+        popen = subprocess.Popen
+
+        def missing_worker(command, **kwargs):
+            return popen([str(self.root.parent / "missing-worker"), *command[1:]], **kwargs)
+
+        receipt = self.assert_failure(
+            self.invoke(self.fake_blender(), popen=missing_worker), "build", "launch",
+        )
+        self.assertNotIn("workerDiagnostics", receipt)
         self.assertFalse(self.output.exists())
 
     def test_worker_exit_cannot_be_reported_as_success(self):
@@ -390,24 +511,29 @@ class MasterJobTest(unittest.TestCase):
         return 0
 
     @staticmethod
-    def stub_report(cwd, phase, **overrides):
+    def scene_report(**overrides):
         scene = {
             "schemaVersion": 2, "definitionId": "study/fan",
             "counts": {"instances": 2}, "bounds": {"min": [-1, 0, 0], "max": [1, 1, 1]},
             "instances": [], "meshes": [], "materials": [], "dispositions": {},
         }
         scene.update(overrides)
-        (cwd / f"{phase}.json").write_text(json.dumps({"status": "succeeded", "scene": scene}), encoding="utf-8")
+        return {"status": "succeeded", "scene": scene}
 
-    def test_reopen_failure_leaves_no_output_and_keeps_diagnostic(self):
-        def failed_reopen(cwd):
-            (cwd / "verify.json").write_text(json.dumps({
-                "status": "failed", "error": {"code": "scene-worker", "message": "missing editable mesh"},
-            }), encoding="utf-8")
-            return 23
+    def stub_report(self, cwd, phase, **overrides):
+        (cwd / f"{phase}.json").write_text(json.dumps(self.scene_report(**overrides)), encoding="utf-8")
 
-        receipt = self.assert_failure(self.invoke(self.fake_blender(self.stub_build, failed_reopen)), "reopen", "scene-worker")
+    def test_reopen_failure_preserves_structured_report_and_bounded_native_output(self):
+        receipt = self.assert_failure(
+            self.invoke(self.fake_blender(), popen=self.python_worker("verify-failure")),
+            "reopen", "scene-worker", "$.meshes",
+        )
         self.assertEqual(receipt["error"]["message"], "missing editable mesh")
+        head = b"fixture stdout\nfixture stderr: \xff\n"
+        self.assertEqual(receipt["workerDiagnostics"], {
+            "phase": "verify", "text": (head + b"x" * 8192)[:8192].decode("utf-8", errors="replace"),
+            "truncated": True,
+        })
         self.assertFalse(self.output.exists())
 
     def test_reopened_scene_must_match_build_observation(self):

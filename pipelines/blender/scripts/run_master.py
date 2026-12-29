@@ -16,6 +16,8 @@ import stat
 import subprocess
 import sys
 from tempfile import TemporaryDirectory, TemporaryFile
+from time import monotonic
+from types import ModuleType
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -24,13 +26,14 @@ if TYPE_CHECKING:
 SCRIPTS = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPTS.parents[2]
 BUILD_SCRIPT = SCRIPTS / "build_master.py"
-CORE_PYTHON = REPO_ROOT / "packages" / "core" / "python"
+CORE_READER = Path("packages/core/python/lc_authored_scene.py")
 BLENDER_VERSION = "4.5.18"
 BLENDER_BUILD = "4b433dc91dcc"
 DESCRIPTOR_LIMIT = 1024 * 1024
 PAYLOAD_LIMIT = 16 * 1024 * 1024
 REPORT_LIMIT = 2 * 1024 * 1024
 ARTIFACT_LIMIT = 64 * 1024 * 1024
+WORKER_DIAGNOSTICS_LIMIT = 8192
 DIGEST = re.compile(r"[0-9a-f]{64}")
 DEVICE = re.compile(r"(?:con|prn|aux|nul|conin\$|conout\$|(?:com|lpt)[1-9¹²³])", re.IGNORECASE)
 
@@ -147,18 +150,40 @@ def pinned_inputs(descriptor, payload, descriptor_pin, payload_pin):
     )
 
 
-def decode_candidate(descriptor, payload):
-    from lc_authored_scene import SceneError, decode_scene
-
+def _decode_scene(reader, descriptor, payload):
     try:
-        decoded = decode_scene(descriptor.decode("utf-8"), payload)
+        decoded = reader.decode_scene(descriptor.decode("utf-8"), payload)
     except UnicodeDecodeError:
         raise JobError("encoding", "Descriptor must be UTF-8", "descriptor") from None
-    except SceneError as error:
+    except reader.SceneError as error:
         raise JobError(error.code, str(error), error.path) from None
     if decoded.summary["schemaVersion"] != 2:
         raise JobError("candidate-version", "This worker accepts only authored scene schema v2", "$.schemaVersion")
     return decoded
+
+
+def decode_candidate(descriptor, payload):
+    # The native worker imports the reader from its own staged source tree.
+    sys.path.insert(0, str((REPO_ROOT / CORE_READER).parent))
+    try:
+        import lc_authored_scene as reader
+    finally:
+        sys.path.pop(0)
+    return _decode_scene(reader, descriptor, payload)
+
+
+def _decode_with_reader(data, descriptor, payload):
+    # Execute the retained checkout source, not an import or a bytecode cache.
+    # Dataclasses need the module registered while its definitions are active.
+    reader = ModuleType("_lc_pinned_authored_scene")
+    name = reader.__name__ = f"{reader.__name__}_{id(reader):x}"
+    reader.__file__ = str(REPO_ROOT / CORE_READER)
+    sys.modules[name] = reader
+    try:
+        exec(compile(data, reader.__file__, "exec", dont_inherit=True), vars(reader))
+        return _decode_scene(reader, descriptor, payload)
+    finally:
+        del sys.modules[name]
 
 
 def artifact_report(path):
@@ -253,12 +278,107 @@ def _unique_keys(pairs):
     return result
 
 
-def _worker(blender, script, python_exit_code, work, env, mode, pins, core):
+def _worker_pipe_reader(pipe):
+    descriptor = pipe.fileno()
+    chunk_size = 64 * 1024
+    if os.name == "nt":
+        from _winapi import PeekNamedPipe
+        from msvcrt import get_osfhandle
+
+        handle = get_osfhandle(descriptor)
+
+        def read():
+            try:
+                available, _ = PeekNamedPipe(handle)
+            except BrokenPipeError:
+                return b""
+            return os.read(descriptor, min(available, chunk_size)) if available else None
+
+    else:
+        os.set_blocking(descriptor, False)
+
+        def read():
+            try:
+                return os.read(descriptor, chunk_size)
+            except BlockingIOError:
+                return None
+
+    return read
+
+
+def _launch_worker(command, work, env, timeout):
+    try:
+        process = subprocess.Popen(
+            command, cwd=work, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, bufsize=0, shell=False,
+        )
+    except OSError as error:
+        raise JobError("launch", error.strerror or "Could not launch Blender") from None
+
+    prefix = bytearray()
+    truncated = False
+    timed_out = False
+    deadline = monotonic() + timeout
+    with process:
+        try:
+            read = _worker_pipe_reader(process.stdout)
+
+            def drain():
+                nonlocal truncated
+                block = read()
+                if block and not truncated:
+                    remaining = WORKER_DIAGNOSTICS_LIMIT - len(prefix)
+                    prefix.extend(block[:remaining])
+                    truncated = len(block) > remaining
+                return block
+
+            try:
+                while process.poll() is None:
+                    remaining = deadline - monotonic()
+                    if remaining <= 0:
+                        process.wait(timeout=0)
+                        break
+                    block = drain()
+                    if block == b"":
+                        process.wait(timeout=remaining)
+                        break
+                    if block is None:
+                        try:
+                            process.wait(timeout=min(0.01, remaining))
+                        except subprocess.TimeoutExpired:
+                            pass
+            except subprocess.TimeoutExpired:
+                timed_out = True
+                process.kill()
+                process.wait()
+
+            # Do not wait for EOF: an inherited writer can outlive Blender.
+            while not truncated and drain():
+                pass
+        except BaseException:
+            process.kill()
+            raise
+    return None if timed_out else process.returncode, bytes(prefix), truncated
+
+
+def _worker(blender, script, python_exit_code, work, env, mode, pins, core, receipt):
     command = [
         str(blender), "--background", "--factory-startup", "--disable-autoexec",
         "--python-exit-code", str(python_exit_code), "--python", str(script), "--", mode, *pins,
     ]
-    exit_code = _launch(command, work, env, 60)
+    exit_code, prefix, truncated = _launch_worker(command, work, env, 60)
+    try:
+        if exit_code is None:
+            raise JobError("timeout", "Blender exceeded the phase time limit")
+        return _worker_report(work, mode, core, exit_code)
+    except JobError:
+        receipt["workerDiagnostics"] = {
+            "phase": mode, "text": prefix.decode("utf-8", errors="replace"), "truncated": truncated,
+        }
+        raise
+
+
+def _worker_report(work, mode, core, exit_code):
     try:
         report = json.loads(
             _bytes(work / f"{mode}.json", "worker-report", REPORT_LIMIT).decode("utf-8"),
@@ -288,21 +408,25 @@ def _write_private(path, data):
         stream.write(data)
 
 
+def _check_adapter_bytes(data: bytes, entry: "AdapterPin") -> None:
+    if len(data) != entry.file.byte_length or sha256(data).hexdigest() != entry.file.sha256:
+        raise JobError("identity-changed", f"Pinned adapter source changed: {entry.name}", "adapter")
+
+
 def _adapter_bytes(root: Path, entry: "AdapterPin") -> bytes:
     try:
         data = _bytes(root / entry.name, "adapter", entry.file.byte_length)
     except (OSError, JobError):
         raise JobError("identity-changed", f"Could not read pinned adapter source: {entry.name}", "adapter") from None
-    if len(data) != entry.file.byte_length or sha256(data).hexdigest() != entry.file.sha256:
-        raise JobError("identity-changed", f"Pinned adapter source changed: {entry.name}", "adapter")
+    _check_adapter_bytes(data, entry)
     return data
 
 
-def _stage_adapter(root: Path, adapter: tuple["AdapterPin", ...]) -> Path:
+def _stage_adapter(root: Path, adapter: tuple["AdapterPin", ...], reader_bytes: bytes) -> Path:
     # Mirror the source layout used by build_master.py and run_master.py.
     # Only pinned source files enter the stage, never checkout bytecode caches.
     for entry in adapter:
-        data = _adapter_bytes(REPO_ROOT, entry)
+        data = reader_bytes if entry.name == CORE_READER.as_posix() else _adapter_bytes(REPO_ROOT, entry)
         target = root / entry.name
         target.parent.mkdir(parents=True, exist_ok=True)
         _write_private(target, data)
@@ -355,7 +479,8 @@ def _run(args, receipt):
         "payload": {"file": args.payload.replace("\\", "/"), "bytes": len(payload_bytes), "sha256": pins[1]},
     }
     receipt["stage"] = "decode"
-    core = decode_candidate(descriptor_bytes, payload_bytes).summary
+    reader_bytes = _bytes(REPO_ROOT / CORE_READER, "adapter", identity_module.ADAPTER_LIMIT)
+    core = _decode_with_reader(reader_bytes, descriptor_bytes, payload_bytes).summary
     receipt["core"] = core
     record_bytes = None
     if args.build_record is not None:
@@ -377,6 +502,10 @@ def _run(args, receipt):
         )
     except identity_module.IdentityError as error:
         raise JobError("build-identity", str(error)) from None
+    # Keep early Core validation, but never launch a worker on a reader other
+    # than the one that decoded this receipt's summary.
+    reader_pin = next(entry for entry in identity.adapter if entry.name == CORE_READER.as_posix())
+    _check_adapter_bytes(reader_bytes, reader_pin)
 
     receipt["stage"] = "toolchain"
     with TemporaryDirectory(prefix=".lc-master-", dir=output.parent) as stage:
@@ -390,20 +519,20 @@ def _run(args, receipt):
 
         receipt["stage"] = "build"
         adapter_root = work / "adapter"
-        script = _stage_adapter(adapter_root, identity.adapter)
+        script = _stage_adapter(adapter_root, identity.adapter, reader_bytes)
         _write_private(work / "descriptor.json", descriptor_bytes)
         _write_private(work / "payload.bin", payload_bytes)
         _check_adapter(adapter_root, identity.adapter)
         _check_executable(blender, executable_stamp)
         exit_code = identity.profile.settings.python_exit_code
-        built = _worker(blender, script, exit_code, work, env, "build", pins, core)
+        built = _worker(blender, script, exit_code, work, env, "build", pins, core, receipt)
         staged = work / "master.blend"
         artifact = artifact_report(staged)
         _check_adapter(adapter_root, identity.adapter)
         _check_executable(blender, executable_stamp)
 
         receipt["stage"] = "reopen"
-        reopened = _worker(blender, script, exit_code, work, env, "verify", (*pins, artifact["sha256"]), core)
+        reopened = _worker(blender, script, exit_code, work, env, "verify", (*pins, artifact["sha256"]), core, receipt)
         _check_adapter(adapter_root, identity.adapter)
         _check_executable(blender, executable_stamp)
         if reopened != built or artifact_report(staged) != artifact:
@@ -452,8 +581,6 @@ def main(argv=None):
     print(json.dumps(receipt, allow_nan=False, sort_keys=True))
     return 0 if receipt["status"] == "succeeded" else 1
 
-
-sys.path.insert(0, str(CORE_PYTHON))
 
 if __name__ == "__main__":
     sys.dont_write_bytecode = True

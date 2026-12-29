@@ -66,6 +66,6 @@
   "scopeNotes": [
     "No listed mobile case is missing. Complete means reconciled, not all passed or #120 accepted.",
     "The initial desktop result (2 pass, 75 fail, 54 not run) is separate and is not included in the mobile totals.",
-    "The earlier no-CI launch executed no cases and is not a rerun that replaces these results."
+    "The earlier launch had CI set, so Playwright refused to reuse the existing server and executed no cases. It does not replace these results. Evidence: https://github.com/NeerajCodz/LC/issues/120#issuecomment-8137664485"
   ]
 }

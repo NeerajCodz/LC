@@ -166,6 +166,23 @@ function reportIdentityMatches(testCase, spec, suitePath) {
   );
 }
 
+function reportOutputDirMatches(reportProjects, project, expectedOutputDir) {
+  if (!Array.isArray(reportProjects)) return false;
+  let found = false;
+  for (const entry of reportProjects) {
+    if (entry?.id !== project && entry?.name !== project) continue;
+    if (
+      found ||
+      entry.id !== project ||
+      entry.name !== project ||
+      entry.outputDir !== expectedOutputDir
+    )
+      return false;
+    found = true;
+  }
+  return found;
+}
+
 function reportedOutcome(attempts, expectedStatus) {
   let expected = false;
   let unexpected = false;
@@ -190,9 +207,8 @@ function traceReference(path, directory, caseDirectory) {
     : null;
 }
 
-function attemptMetadata(results, directory, name) {
+function attemptMetadata(results, directory, name, caseDirectory) {
   requireEvidence(Array.isArray(results), `${name}: invalid attempts`);
-  const caseDirectory = name.slice(0, -".json".length);
   return results.map((result, index) => {
     requireEvidence(
       result?.retry === index &&
@@ -229,6 +245,18 @@ function initialResult(testCase, exit, directory, name) {
     reportIdentityMatches(testCase, spec, suitePath),
     `${name}: report identity does not match the listed case`,
   );
+  const caseDirectory = name.slice(0, -".json".length);
+  const outputDir = resolve(directory, caseDirectory);
+  // The runner passes a resolved native --output path. Pinned Playwright
+  // writes it with forward slashes, retaining the drive or UNC root.
+  requireEvidence(
+    reportOutputDirMatches(
+      report.config?.projects,
+      testCase.project,
+      sep === "\\" ? outputDir.replaceAll("\\", "/") : outputDir,
+    ),
+    `${name}: selected report project must have the matching isolated outputDir`,
+  );
   const test = spec.tests[0];
   requireEvidence(
     expectedStatuses.has(test.expectedStatus) &&
@@ -236,7 +264,7 @@ function initialResult(testCase, exit, directory, name) {
       typeof report.config?.failOnFlakyTests === "boolean",
     `${name}: invalid report outcome metadata`,
   );
-  const attempts = attemptMetadata(test.results, directory, name);
+  const attempts = attemptMetadata(test.results, directory, name, caseDirectory);
   const status = reportedOutcome(attempts, test.expectedStatus);
   const stats = Object.fromEntries(
     statKeys.map((key) => [key, report.stats?.[key]]),

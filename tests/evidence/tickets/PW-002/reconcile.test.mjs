@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { reconcile } from "./reconcile.mjs";
@@ -22,6 +22,7 @@ function browserCase(name, project = "desktop", listedProject = project) {
 
 function playwrightReport(
   testCase,
+  outputDir,
   {
     status = "expected",
     expectedStatus = "passed",
@@ -33,7 +34,17 @@ function playwrightReport(
   } = {},
 ) {
   return {
-    config: { failOnFlakyTests, rootDir: "/private/source-root" },
+    config: {
+      failOnFlakyTests,
+      rootDir: "/private/source-root",
+      projects: [
+        {
+          id: testCase.project,
+          name: testCase.project,
+          outputDir: outputDir.split(sep).join("/"),
+        },
+      ],
+    },
     suites: [
       {
         title: testCase.file,
@@ -78,15 +89,19 @@ function fixture(t, listing) {
     writeFileSync(location, JSON.stringify(data));
     return location;
   }
+  function report(testCase, label, options) {
+    return playwrightReport(testCase, join(dir, label), options);
+  }
   function record(testCase, number, options, exit = 0) {
-    const name = `${testCase.project}-${String(number).padStart(3, "0")}.json`;
-    const report = write(name, playwrightReport(testCase, options));
-    return { ...testCase, report, exit };
+    const label = `${testCase.project}-${String(number).padStart(3, "0")}`;
+    const location = write(`${label}.json`, report(testCase, label, options));
+    return { ...testCase, report: location, exit };
   }
   return {
     dir,
     listingPath,
     write,
+    report,
     record,
     ledger: (rows) => reconcile(listingPath, write("summary.json", rows)),
   };
@@ -338,7 +353,7 @@ test("combined listing rejects crossed summary and isolated report identities", 
     /matching project file/,
   );
 
-  const report = playwrightReport(mobile);
+  const report = f.report(mobile, "mobile-002");
   const {
     specs: [spec],
   } = report.suites[0];
@@ -359,6 +374,49 @@ test("combined listing rejects crossed summary and isolated report identities", 
   assert.throws(() => f.ledger([f.record(reversed, 1)]), /report identity/);
 });
 
+test("rejects a same-case diagnostic failure copied over the initial report", (t) => {
+  const first = browserCase("first");
+  const f = fixture(t, [first]);
+  const failure = { status: "unexpected", attempts: ["failed"] };
+  const result = f.record(first, 1, failure, 1);
+  assert.equal(f.ledger([result]).cases[0].disposition, "fail");
+
+  const diagnostic = playwrightReport(
+    first,
+    join(f.dir, "diagnostic", "desktop-001"),
+    failure,
+  );
+  f.write("desktop-001.json", diagnostic);
+  assert.throws(() => f.ledger([result]), /matching isolated outputDir/);
+});
+
+test("only the unique exact case project can bind the official output directory", (t) => {
+  const first = browserCase("first");
+  const f = fixture(t, [first]);
+  const result = f.record(first, 1);
+  const report = f.report(first, "desktop-001");
+  const [project] = report.config.projects;
+  const other = { ...project, id: "mobile", name: "mobile" };
+  const wrongOutput = { ...project, outputDir: "desktop-001" };
+
+  report.config.projects = [other, project];
+  f.write("desktop-001.json", report);
+  assert.equal(f.ledger([result]).cases[0].disposition, "pass");
+
+  for (const projects of [
+    undefined,
+    [other, wrongOutput],
+    [{ ...project, id: "mobile" }],
+    [{ ...project, name: "mobile" }],
+    [project, project],
+    [{ ...project, outputDir: `${project.outputDir}/../desktop-001` }],
+  ]) {
+    report.config.projects = projects;
+    f.write("desktop-001.json", report);
+    assert.throws(() => f.ledger([result]), /matching isolated outputDir/);
+  }
+});
+
 test("rejects summary or report divergence even with a passing summary exit", (t) => {
   const first = browserCase("first");
   const f = fixture(t, [first]);
@@ -373,10 +431,10 @@ test("rejects summary or report divergence even with a passing summary exit", (t
     { title: "other" },
     { project: "mobile" },
   ]) {
-    f.write("desktop-001.json", playwrightReport({ ...first, ...patch }));
+    f.write("desktop-001.json", f.report({ ...first, ...patch }, "desktop-001"));
     assert.throws(() => f.ledger([result]), /report identity/);
   }
-  const report = playwrightReport(first);
+  const report = f.report(first, "desktop-001");
   f.write("desktop-001.json", {
     ...report,
     suites: [...report.suites, ...report.suites],
@@ -389,17 +447,17 @@ test("rejects summary or report divergence even with a passing summary exit", (t
   assert.throws(() => f.ledger([result]), /stats disagree/);
   f.write(
     "desktop-001.json",
-    playwrightReport(first, { attempts: ["failed"] }),
+    f.report(first, "desktop-001", { attempts: ["failed"] }),
   );
   assert.throws(() => f.ledger([result]), /stats disagree/);
   f.write(
     "desktop-001.json",
-    playwrightReport(first, { status: "unexpected", attempts: ["failed"] }),
+    f.report(first, "desktop-001", { status: "unexpected", attempts: ["failed"] }),
   );
   assert.throws(() => f.ledger([result]), /exit does not match/);
   f.write(
     "desktop-001.json",
-    playwrightReport(first, {
+    f.report(first, "desktop-001", {
       status: "flaky",
       attempts: ["failed", "passed"],
     }),

@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@lc/react": "workspace:0.0.0-preview.1",
+    "@lc/species": "workspace:0.0.0-preview.1",
     "@lc/taxonomy": "workspace:0.0.0-preview.1",
     "@react-three/fiber": "9.7.0",
     "lucide-react": "1.43.0",

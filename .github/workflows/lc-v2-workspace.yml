@@ -12,6 +12,7 @@ on:
       - "tsconfig*.json"
       - "apps/web/**"
       - "packages/core/**"
+      - "packages/geometry/**"
       - "packages/species/**"
       - "packages/three/**"
       - "packages/react/**"
@@ -19,6 +20,7 @@ on:
       - "packages/registry/**"
       - "packages/taxonomy/**"
       - "tests/cli/**"
+      - "tests/geometry/**"
       - "tests/registry/**"
       - "tests/species/rose-three-study-host.test.mts"
       - "examples/workspace-consumer/**"
@@ -30,6 +32,11 @@ on:
       - "scripts/taxonomy/catalog-source.ts"
       - "lib/flowers/catalog.ts"
       - "lib/flowers/types.ts"
+      # Neutral geometry parity reads these live V1 sources.
+      - "lib/three/organicTube.ts"
+      - "lib/three/parametricShell.ts"
+      - "lib/three/geometry.ts"
+      - "lib/three/noise.ts"
       # The extractor validates the dispatcher and its tracked locator modules.
       - "components/flowers/**"
 
@@ -46,7 +53,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Fetch the pinned taxonomy evidence commits
+      - name: Fetch the pinned source evidence commits
         run: >-
           git fetch --no-tags --depth=1 origin
           6c3604f3b660f96d1cb708fa9261b44c0e8a78d5
@@ -57,6 +64,19 @@ jobs:
       - run: corepack enable
       - run: pnpm --version | grep -Fx "10.28.2"
       - run: pnpm install --frozen-lockfile
+      - name: Typecheck and emit neutral geometry
+        run: node node_modules/@typescript/native/bin/tsc -p tsconfig.geometry.json
+      - name: Test neutral geometry (CPU only)
+        run: >-
+          node --import tsx --test
+          tests/geometry/organic-tube/reference.test.mts
+          tests/geometry/organic-tube/validation.test.mts
+          tests/geometry/parametric-shell/parity.test.mts
+          tests/geometry/parametric-shell/topology.test.mts
+          tests/geometry/parametric-shell/validation.test.mts
+          tests/geometry/sealed-petal/kernel.test.mts
+          tests/geometry/sealed-petal/parity.test.mts
+          tests/geometry/sealed-petal/validation.test.mts
       - name: Check the generated authored catalog
         run: node --import tsx scripts/export-flower-catalog.ts --check-authored-module
       - run: pnpm run v2:typecheck

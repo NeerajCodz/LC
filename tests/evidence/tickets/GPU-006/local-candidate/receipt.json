@@ -1,0 +1,314 @@
+{
+  "schema": "lc.gpu006-cycles-local-candidate/1",
+  "ticket": "GPU-006",
+  "scope": "Local DEC-005 neutral-shell candidate only; not the BLD-005 reference or GPU-G1 signoff.",
+  "status": "measured",
+  "toolchain": {
+    "blender_version": "4.5.18 LTS",
+    "blender_build_hash": "4b433dc91dcc",
+    "blender_build_config_sha256": "fb67017b35703909296bfa6149d98275a539bcbad098d00b5a4388309320dbba",
+    "blender_background": true,
+    "openimageio_version": "3.0.19.1",
+    "decoder_api": "OpenImageIO.ImageInput.read_image",
+    "bundled_ocio_version": "2.4.1",
+    "bundled_ocio_config_sha256": "eaeb3b633cfc1ab190e0e7e1c9d6155ef43a08bb3b2e94fd5db7060bbfe59416"
+  },
+  "render_arms": {
+    "cpu": {
+      "status": "completed",
+      "backend": "CPU",
+      "model": "13th Gen Intel Core i7-13650HX",
+      "scene_device": "CPU",
+      "compute_device_type": "NONE",
+      "cpu_enabled": true,
+      "enabled_gpu_count": 0,
+      "native_cycles_sample_stamps": [8, 24, 64]
+    },
+    "optix": {
+      "status": "completed",
+      "backend": "OPTIX",
+      "model": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "scene_device": "GPU",
+      "compute_device_type": "OPTIX",
+      "explicit_gpu_selection": true,
+      "cpu_enabled": false,
+      "enabled_gpu_count": 1,
+      "native_cycles_sample_stamps": [8, 24, 64]
+    }
+  },
+  "enumeration_only": [
+    {
+      "backend": "OPTIX",
+      "status": "enumerated",
+      "gpu_model": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "enabled_gpu_count": 0,
+      "render_run_count": 0
+    },
+    {
+      "backend": "CUDA",
+      "status": "enumerated",
+      "gpu_model": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "enabled_gpu_count": 0,
+      "render_run_count": 0
+    }
+  ],
+  "wrong_device_control": {
+    "backend": "OPTIX",
+    "request": "nonexistent adapter",
+    "stage": "device_selection",
+    "status": "unsupported",
+    "reason": "requested_adapter_not_enumerated",
+    "render_run_count": 0,
+    "comparison_status": "unavailable"
+  },
+  "matched_render": {
+    "engine": "CYCLES",
+    "fixture_id": "neutral-closed-thickness-shell-v1",
+    "fixture_input_sha256": "d34f9e0165e404900236c37675161b07e49b2c6e098654f1613134b4d050698c",
+    "matched_config_sha256": "77f73624b322e4cda1680484a57daf3a52161ce97a0e90f6e3a6cc5ea95958a7",
+    "frame": 1,
+    "sample_order": [8, 24, 64],
+    "common_render": {
+      "resolution_x": 192,
+      "resolution_y": 144,
+      "resolution_percentage": 100,
+      "pixel_aspect_x": 1,
+      "pixel_aspect_y": 1,
+      "threads_mode": "FIXED",
+      "threads": 1,
+      "dither_intensity": 0,
+      "film_transparent": false,
+      "use_border": false,
+      "use_compositing": false,
+      "use_motion_blur": false,
+      "use_multiview": false,
+      "use_persistent_data": false,
+      "use_sequencer": false,
+      "use_stamp": false
+    },
+    "cycles_settings": {
+      "feature_set": "SUPPORTED",
+      "seed": 11057,
+      "max_bounces": 4,
+      "diffuse_bounces": 2,
+      "glossy_bounces": 2,
+      "transmission_bounces": 2,
+      "transparent_max_bounces": 4,
+      "volume_bounces": 0,
+      "shading_system": false,
+      "use_adaptive_sampling": false,
+      "use_animated_seed": false,
+      "use_denoising": false,
+      "use_guiding": false
+    },
+    "outputs": {
+      "linear_combined": {
+        "channels": "RGBA",
+        "float_bits": 32,
+        "compression": "ZIP",
+        "color_space": "scene-linear Rec.709",
+        "display_transform_applied": false
+      },
+      "display_preview": {
+        "channels": "RGBA",
+        "bits_per_channel": 8,
+        "compression": 15,
+        "view_transform": "AgX",
+        "display_device": "sRGB",
+        "look": "None",
+        "exposure": 0,
+        "gamma": 1,
+        "use_curve_mapping": false
+      }
+    }
+  },
+  "linear_measurement": {
+    "pass": "Combined",
+    "decoded_type": "float32",
+    "color_space": "scene-linear Rec.709",
+    "channels": ["R", "G", "B", "A"],
+    "rgb_channel_samples_per_comparison": 82944,
+    "alpha_samples_per_comparison": 27648,
+    "percentile_method": "nearest rank on absolute error across pooled RGB channel values",
+    "top_one_percent_count": 830,
+    "alpha_max_absolute_error_all_comparisons": 0,
+    "absent_passes": ["normal", "depth", "mask", "albedo", "component passes"]
+  },
+  "matched_samples": [
+    {
+      "samples": 8,
+      "output_container_sha256": {
+        "cpu": {
+          "linear_combined": "fa9f46b73e3f30af3bcc675fa4da90ac9e47337e70e8ec9429626752e12597a0",
+          "display_preview": "1bc86f069368e9a6f35656a2f1d3cbf414388e3846dbb64f595be8494fa1921f"
+        },
+        "optix": {
+          "linear_combined": "30c4d77ae1b7d523d502cf4ca3e3ea3953ce889ad7faa3d2e15607312eda7835",
+          "display_preview": "b10efe80982c7a5e2e9d96f6b6cce140fcc98471bfe9950e72f97955f05a649c"
+        }
+      },
+      "linear_rgb_optix_minus_cpu": {
+        "float32_bits_different": 12703,
+        "mean_absolute_error": 6.360017851190526e-8,
+        "rmse": 7.936175691628557e-7,
+        "absolute_error_percentiles": {
+          "p50": 0,
+          "p95": 4.172325134277344e-7,
+          "p99": 1.0728836059570312e-6,
+          "p99.9": 2.0265579223632812e-6
+        },
+        "top_one_percent_mean_absolute_error": 2.030256282852357e-6,
+        "max_absolute_error": 0.00012117624282836914
+      }
+    },
+    {
+      "samples": 24,
+      "output_container_sha256": {
+        "cpu": {
+          "linear_combined": "5fb784a4553348348ad72f552881cdc6c50fa2d8e80a73894adae3e454918b68",
+          "display_preview": "558d06e85d8cf85c9fd2b6eb2b030f0d13f614c9f1dcd66fb88a0ad820ba8133"
+        },
+        "optix": {
+          "linear_combined": "d87fe4015fb17ed7ccb65cc30c88158bd7cc62f2fc8c82697723fdf9b0748690",
+          "display_preview": "f867387c0276ec15e72e3b8e10405bb6f3a9ddc1417304bd5bff600a72ab6000"
+        }
+      },
+      "linear_rgb_optix_minus_cpu": {
+        "float32_bits_different": 12620,
+        "mean_absolute_error": 4.897963573270834e-8,
+        "rmse": 1.7558542450834208e-7,
+        "absolute_error_percentiles": {
+          "p50": 0,
+          "p95": 4.172325134277344e-7,
+          "p99": 8.344650268554688e-7,
+          "p99.9": 1.3709068298339844e-6
+        },
+        "top_one_percent_mean_absolute_error": 1.0881797376885473e-6,
+        "max_absolute_error": 7.152557373046875e-6
+      }
+    },
+    {
+      "samples": 64,
+      "output_container_sha256": {
+        "cpu": {
+          "linear_combined": "4c5c2345490531cf4fcc8bd11db60979dc88f24b704aa21b2f2f8e260ac35c42",
+          "display_preview": "cf806ba82f8e3b751feb10f3f41eaac19a5df68d4d3cc50022b397d8f99cf4f5"
+        },
+        "optix": {
+          "linear_combined": "d80cbf37b54278e827f902afdf5c4cc615616cfaac3c2533d7585c78fa8ca0d3",
+          "display_preview": "5fe2f8e2f3b77c4845c968155adabafc38dc748a3646ea1b6b26c14d6ee34945"
+        }
+      },
+      "linear_rgb_optix_minus_cpu": {
+        "float32_bits_different": 13154,
+        "mean_absolute_error": 4.734483584876598e-8,
+        "rmse": 1.5857525596241488e-7,
+        "absolute_error_percentiles": {
+          "p50": 0,
+          "p95": 3.5762786865234375e-7,
+          "p99": 7.152557373046875e-7,
+          "p99.9": 1.1324882507324219e-6
+        },
+        "top_one_percent_mean_absolute_error": 9.274985416825995e-7,
+        "max_absolute_error": 3.993511199951172e-6
+      }
+    }
+  ],
+  "same_arm_linear_rgb_higher_minus_lower": {
+    "cpu": [
+      {
+        "from_samples": 8,
+        "to_samples": 24,
+        "mean_absolute_error": 0.011388631658822609,
+        "rmse": 0.038306329422935256,
+        "absolute_error_percentiles": {
+          "p50": 0,
+          "p95": 0.0894889235496521,
+          "p99": 0.1833978295326233,
+          "p99.9": 0.2937474846839905
+        },
+        "top_one_percent_mean_absolute_error": 0.23313134561281607,
+        "max_absolute_error": 0.46089810132980347
+      },
+      {
+        "from_samples": 8,
+        "to_samples": 64,
+        "mean_absolute_error": 0.01061309376517009,
+        "rmse": 0.03564036126275495,
+        "absolute_error_percentiles": {
+          "p50": 5.960464477539063e-8,
+          "p95": 0.08589237928390503,
+          "p99": 0.17029345035552979,
+          "p99.9": 0.2659633159637451
+        },
+        "top_one_percent_mean_absolute_error": 0.21545806588178656,
+        "max_absolute_error": 0.4394662380218506
+      },
+      {
+        "from_samples": 24,
+        "to_samples": 64,
+        "mean_absolute_error": 0.005390622251272564,
+        "rmse": 0.018135567038889033,
+        "absolute_error_percentiles": {
+          "p50": 5.960464477539063e-8,
+          "p95": 0.04209059476852417,
+          "p99": 0.0881536602973938,
+          "p99.9": 0.13908052444458008
+        },
+        "top_one_percent_mean_absolute_error": 0.11142213077071202,
+        "max_absolute_error": 0.2787758409976959
+      }
+    ],
+    "optix": [
+      {
+        "from_samples": 8,
+        "to_samples": 24,
+        "mean_absolute_error": 0.011388645919430052,
+        "rmse": 0.038306371965112024,
+        "absolute_error_percentiles": {
+          "p50": 0,
+          "p95": 0.08948832750320435,
+          "p99": 0.18339771032333374,
+          "p99.9": 0.2937470078468323
+        },
+        "top_one_percent_mean_absolute_error": 0.233131496558886,
+        "max_absolute_error": 0.4608989953994751
+      },
+      {
+        "from_samples": 8,
+        "to_samples": 64,
+        "mean_absolute_error": 0.010613104911982068,
+        "rmse": 0.03564039351896445,
+        "absolute_error_percentiles": {
+          "p50": 5.960464477539063e-8,
+          "p95": 0.08589285612106323,
+          "p99": 0.17029350996017456,
+          "p99.9": 0.2659631371498108
+        },
+        "top_one_percent_mean_absolute_error": 0.21545821455228759,
+        "max_absolute_error": 0.43946564197540283
+      },
+      {
+        "from_samples": 24,
+        "to_samples": 64,
+        "mean_absolute_error": 0.005390625929808097,
+        "rmse": 0.01813557930551002,
+        "absolute_error_percentiles": {
+          "p50": 5.960464477539063e-8,
+          "p95": 0.04209017753601074,
+          "p99": 0.08815425634384155,
+          "p99.9": 0.13908040523529053
+        },
+        "top_one_percent_mean_absolute_error": 0.1114222202719335,
+        "max_absolute_error": 0.2787758409976959
+      }
+    ]
+  },
+  "limits": [
+    "Independent standalone Blender Cycles CPU and OptiX arms; one seed and one render per arm and sample count. Device selection is a configuration record, not allocation telemetry.",
+    "CUDA was enumerated only. Passes absent from the recipe do not establish device support or lack of support.",
+    "Only undenoised scene-linear Combined samples were compared. Display previews are represented by container hashes and were not compared pixelwise.",
+    "The RGB error tails are pooled over channel values, not measured over semantic regions. The deltas are descriptive; they do not establish parity, convergence, or acceptance. Higher sample counts are not ground truth.",
+    "Wall times are omitted: concurrent browser activity in the same application workspace made them uncontrolled and unsuitable as performance evidence."
+  ]
+}

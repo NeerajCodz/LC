@@ -66,7 +66,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Typecheck and emit neutral geometry
         run: node node_modules/@typescript/native/bin/tsc -p tsconfig.geometry.json
-      - name: Test neutral geometry (CPU only)
+      - name: Test neutral geometry and Three handoff (CPU only)
         run: >-
           node --import tsx --test
           tests/geometry/organic-tube/reference.test.mts
@@ -77,6 +77,7 @@ jobs:
           tests/geometry/sealed-petal/kernel.test.mts
           tests/geometry/sealed-petal/parity.test.mts
           tests/geometry/sealed-petal/validation.test.mts
+          tests/geometry/three-neutral/neutral-buffer-geometry.test.mts
       - name: Check the generated authored catalog
         run: node --import tsx scripts/export-flower-catalog.ts --check-authored-module
       - run: pnpm run v2:typecheck

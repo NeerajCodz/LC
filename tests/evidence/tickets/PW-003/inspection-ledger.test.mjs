@@ -204,17 +204,17 @@ function imageBody(name, body = png) {
   return { name, contentType: "image/png", body };
 }
 
-function boardFile(fixture, row) {
+function imageFile(fixture, row, name) {
   const path = join(
     fixture.root,
     fixture.reportLabelFor(row),
     "case",
     "attachments",
-    "specimen-seven-view-abc.png",
+    `${name.replaceAll(" ", "-")}-abc.png`,
   );
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, Buffer.from(png, "base64"));
-  return { name: "specimen-seven-view", contentType: "image/png", path };
+  return { name, contentType: "image/png", path };
 }
 
 function namedTiles(detail = "specimen") {
@@ -314,7 +314,7 @@ test("the merged desktop listing ID reconciles to a real project-local mobile ID
       results: [
         {
           status: "passed",
-          attachments: [...namedTiles(), boardFile(f, mobile)],
+          attachments: [...namedTiles(), imageFile(f, mobile, "specimen-seven-view")],
         },
       ],
     }),
@@ -383,7 +383,10 @@ test("does not combine retries into a complete seven-view attachment set", (t) =
     status: "flaky",
     results: [
       { status: "failed", attachments: tiles.slice(0, 4) },
-      { status: "passed", attachments: [...tiles.slice(4), boardFile(f, row)] },
+      {
+        status: "passed",
+        attachments: [...tiles.slice(4), imageFile(f, row, "specimen-seven-view")],
+      },
     ],
   });
   const captured = outputCase(f.ledger([result]), row);
@@ -393,10 +396,27 @@ test("does not combine retries into a complete seven-view attachment set", (t) =
   assert.equal(captured.capture.pngAttachments, 8);
 });
 
+test("retains a named PNG whose Playwright attachment filename contains a middle dot", (t) => {
+  const f = fixture(t, ["mobile"]);
+  const row = f.locate(focusFile, "mobile");
+  const result = f.record(row, {
+    results: [
+      {
+        status: "passed",
+        attachments: [imageFile(f, row, "specimen-1-Front · full")],
+      },
+    ],
+  });
+  const captured = outputCase(f.ledger([result]), row);
+  assert.equal(captured.capture.status, "retained");
+  assert.equal(captured.capture.pngAttachments, 1);
+  assert.deepEqual(captured.sevenView.retainedViews, ["Front · full"]);
+});
+
 test("ignores missing, escaped, linked and corrupt attachment payloads", (t) => {
   const f = fixture(t, ["desktop"]);
   const row = f.locate(focusFile, "desktop");
-  const board = boardFile(f, row);
+  const board = imageFile(f, row, "specimen-seven-view");
   const caseDirectory = join(f.root, f.reportLabelFor(row));
   const external = join(f.root, "unrelated-output");
   mkdirSync(external);

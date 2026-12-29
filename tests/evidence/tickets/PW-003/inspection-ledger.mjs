@@ -189,7 +189,7 @@ function localPath(pointer, directory) {
   const local = isAbsolute(pointer) ? relative(directory, pointer) : pointer;
   const parts = local.split(/[\\/]/);
   return parts.every(
-    (part) => /^[a-z\d_-][a-z\d._-]*$/i.test(part) && !part.endsWith("."),
+    (part) => /^[a-z\d_-][a-z\d._·-]*$/i.test(part) && !part.endsWith("."),
   )
     ? parts
     : null;

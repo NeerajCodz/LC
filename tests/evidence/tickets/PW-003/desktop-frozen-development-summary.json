@@ -8,7 +8,7 @@
   "ledgerSchemaVersion": 1,
   "sha256": {
     "sourceSummary": "31062e0cfc7e163bb8806e29e787121dc71ec25dc19adaa86c601f27a1833793",
-    "ledger": "e5f32244870fc0515591735ecabdf81bd579d21aebb7dae060f445c45930f727"
+    "ledger": "78165f5b91927859bd68025ec4311096c313b5f13f73999558ffbdf71aa784f2"
   },
   "status": "complete",
   "projects": {
@@ -21,8 +21,11 @@
       "flaky": 0,
       "not-run": 0,
       "captureCases": {
-        "retained": 91,
-        "noRetainedCapture": 64
+        "retained": 94,
+        "noRetainedCapture": 61
+      },
+      "attachments": {
+        "pngAttachments": 228
       }
     }
   },

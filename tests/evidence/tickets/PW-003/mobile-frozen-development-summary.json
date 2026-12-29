@@ -17,7 +17,7 @@
     "sourceContext": "8f975d92aa9c370250f45cf52a7a4e6479998672aa31061850459cd87cc318ef",
     "sourceListing": "0af947167f56e6f74278be26df2f10b8bccf0a342b4f0f79d6ae019052070b5a",
     "sourceSummary": "e6290f6f455aeab3179526f665d3a94942bb0e183397bc9abeed50624fb05aed",
-    "ledger": "4d6142ed391a1937acb245f73d74bfe19f392eca65b6f4d0edeeeda26423eaa9"
+    "ledger": "d09cfff00500a4f4e3b2828e32330443f21503c3e8cc3ce718b5a03ab1a124a3"
   },
   "status": "complete",
   "projects": {
@@ -31,11 +31,11 @@
       "not-run": 0,
       "readiness": "pass",
       "captureCases": {
-        "retained": 147,
-        "noRetainedCapture": 8
+        "retained": 153,
+        "noRetainedCapture": 2
       },
       "attachments": {
-        "pngAttachments": 471,
+        "pngAttachments": 483,
         "boardAttachments": 146,
         "coverageAttachments": 3,
         "readinessAttachments": 1,

@@ -35,6 +35,10 @@ export default function RoseStudyPage() {
         This private study shows a rose at three fixed bloom stages: bud,
         half-open, and open.
       </p>
+      <p>
+        Use Rose close-up to switch between the full rose and a closer view of
+        the flower crown.
+      </p>
       <RoseStudyCanvas />
       <p style={{ color: "var(--lc-muted)" }}>
         The poses do not animate between stages. This is not a core release or a

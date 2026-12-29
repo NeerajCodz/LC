@@ -5,6 +5,42 @@ const canvasName = "3D rose study";
 
 const bloomStage = (page: Page) =>
   page.getByRole("combobox", { name: "Bloom stage", exact: true });
+const closeUpToggle = (page: Page) =>
+  page.getByRole("button", { name: "Rose close-up", exact: true });
+
+async function activate(button: Locator, hasTouch: boolean) {
+  if (hasTouch) await button.tap();
+  else await button.click();
+}
+
+async function switchFrame(
+  page: Page,
+  hasTouch: boolean,
+  key: "Enter" | "Space",
+) {
+  const toggle = closeUpToggle(page);
+  if (hasTouch) {
+    await toggle.tap();
+    return;
+  }
+
+  for (let tabs = 0; tabs < 10; tabs++) {
+    if (await toggle.evaluate((element) => element.matches(":focus-visible"))) {
+      break;
+    }
+    await page.keyboard.press("Tab");
+  }
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveCSS("outline-style", "solid");
+  expect(
+    await toggle.evaluate((element) =>
+      parseFloat(getComputedStyle(element).outlineWidth),
+    ),
+    "keyboard focus has a visible outline",
+  ).toBeGreaterThan(0);
+  await page.keyboard.press(key);
+  await expect(toggle).toBeFocused();
+}
 
 function observePageErrors(page: Page) {
   const errors: string[] = [];
@@ -13,10 +49,17 @@ function observePageErrors(page: Page) {
 }
 
 async function expectRoseUnavailable(page: Page) {
-  await expect(page.getByRole("status")).toHaveText(
+  const status = page.getByRole("status");
+  await expect(status).toBeVisible();
+  await expect(status).toHaveText(
     "The 3D rose study is unavailable. A working WebGL 2 renderer is required.",
   );
   await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(bloomStage(page)).toBeEnabled();
+  await expect(closeUpToggle(page)).toBeEnabled();
+  await expect(
+    page.getByRole("button", { name: "Try 3D again", exact: true }),
+  ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Rose study", exact: true }),
   ).toBeVisible();
@@ -29,22 +72,29 @@ async function expectRoseUnavailable(page: Page) {
 }
 
 type PoseReference = { screenshot: Buffer; samePose?: true };
+type Crown = {
+  area: number;
+  bounds: { left: number; top: number; right: number; bottom: number };
+  edgeClearance: number;
+};
+type PaintedRose = {
+  screenshot: Buffer;
+  foreground: number;
+  changed: Record<string, number>;
+  crown: Crown;
+};
 
 async function expectPaintedRose(
   canvas: Locator,
   baselines: Record<string, PoseReference> = {},
-) {
+  { fullCrown, prompt = false }: { fullCrown?: Crown; prompt?: boolean } = {},
+): Promise<PaintedRose> {
   const references = Object.entries(baselines).map(
     ([pose, { screenshot }]) => [pose, screenshot.toString("base64")] as const,
   );
-  let painted!: {
-    screenshot: Buffer;
-    foreground: number;
-    changed: Record<string, number>;
-  };
-  await expect(async () => {
+  async function inspect() {
     const screenshot = await canvas.screenshot({ scale: "css" });
-    const { foreground, changed } = await canvas.page().evaluate(
+    const { foreground, crown, changed } = await canvas.page().evaluate(
       async ({ current, previous }) => {
         // Decode the compositor output, not the GPU buffer or a frame counter.
         const size = 64;
@@ -60,16 +110,35 @@ async function expectPaintedRose(
           return context.getImageData(0, 0, size, size).data;
         };
         const now = await sample(current);
+        // Sample the studio above the crown, away from rounded corners.
+        const studio = (2 * size + size / 2) * 4;
         let foreground = 0;
+        let area = 0;
+        let left = size;
+        let top = size;
+        let right = -1;
+        let bottom = -1;
         for (let i = 0; i < now.length; i += 4) {
-          // The corner is the studio background; ignore small color changes.
+          const red = now[i];
+          const green = now[i + 1];
+          const blue = now[i + 2];
           if (
-            Math.abs(now[i] - now[0]) +
-              Math.abs(now[i + 1] - now[1]) +
-              Math.abs(now[i + 2] - now[2]) >
+            Math.abs(red - now[studio]) +
+              Math.abs(green - now[studio + 1]) +
+              Math.abs(blue - now[studio + 2]) >
             65
           ) {
             foreground++;
+          }
+          // Mask the red/pink petal crown, not green foliage or studio beige.
+          if (red - green > 28 && red - blue > 14) {
+            const x = (i / 4) % size;
+            const y = Math.floor(i / 4 / size);
+            area++;
+            left = Math.min(left, x);
+            top = Math.min(top, y);
+            right = Math.max(right, x);
+            bottom = Math.max(bottom, y);
           }
         }
         const changed: Record<string, number> = {};
@@ -88,7 +157,20 @@ async function expectPaintedRose(
           }
           changed[pose] = count;
         }
-        return { foreground, changed };
+        return {
+          foreground,
+          changed,
+          crown: {
+            area,
+            bounds: { left, top, right, bottom },
+            edgeClearance: Math.min(
+              left,
+              top,
+              size - 1 - right,
+              size - 1 - bottom,
+            ),
+          },
+        };
       },
       {
         current: screenshot.toString("base64"),
@@ -99,11 +181,24 @@ async function expectPaintedRose(
       foreground,
       "visible Rose pixels against the studio background",
     ).toBeGreaterThan(32);
+    expect(crown.area, "visible petal crown pixels").toBeGreaterThan(12);
+    if (fullCrown) {
+      expect(crown.area, "close-up petal area vs. full view").toBeGreaterThan(
+        fullCrown.area * 1.5,
+      );
+      const closeWidth = crown.bounds.right - crown.bounds.left + 1;
+      const fullWidth = fullCrown.bounds.right - fullCrown.bounds.left + 1;
+      expect(closeWidth, "close-up crown width vs. full view").toBeGreaterThan(
+        fullWidth * 1.15,
+      );
+      expect(
+        crown.edgeClearance,
+        `close-up crown stays inside the canvas (${JSON.stringify(crown.bounds)})`,
+      ).toBeGreaterThanOrEqual(1);
+    }
     for (const [pose, count] of Object.entries(changed)) {
       if (baselines[pose].samePose) {
-        expect(count, `recovered canvas matches ${pose}`).toBeLessThanOrEqual(
-          32,
-        );
+        expect(count, `canvas matches ${pose}`).toBeLessThanOrEqual(32);
       } else {
         expect(
           count,
@@ -111,7 +206,23 @@ async function expectPaintedRose(
         ).toBeGreaterThan(32);
       }
     }
-    painted = { screenshot, foreground, changed };
+    return { screenshot, foreground, changed, crown };
+  }
+
+  if (prompt) {
+    // Give the demand renderer a paint opportunity, then sample once rather
+    // than polling until a view animation could happen to finish.
+    await canvas.page().evaluate(() => {
+      const { promise, resolve } = Promise.withResolvers<void>();
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      return promise;
+    });
+    return inspect();
+  }
+
+  let painted!: PaintedRose;
+  await expect(async () => {
+    painted = await inspect();
   }).toPass({ timeout: 20_000 });
   return painted;
 }
@@ -139,6 +250,11 @@ test("the canonical Rose study draws the selected authored pose", async ({
   ).toBeVisible();
 
   const stage = bloomStage(page);
+  const toggle = closeUpToggle(page);
+  const hasTouch = info.project.use.hasTouch === true;
+  await expect(toggle).toHaveJSProperty("tagName", "BUTTON");
+  await expect(toggle).toHaveAttribute("type", "button");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
   const poses = [
     { label: "Bud", value: "0", id: "bud" },
     { label: "Half-open", value: "0.5", id: "half-open" },
@@ -150,22 +266,69 @@ test("the canonical Rose study draws the selected authored pose", async ({
 
   const canvas = page.getByRole("img", { name: canvasName, exact: true });
   await expect(canvas).toBeVisible();
-  const baselines: Record<string, PoseReference> = {};
+  const original = await canvas.elementHandle();
+  const full: Record<string, PaintedRose> = {};
+  const close: Record<string, PaintedRose> = {};
   const pixels = [];
   for (const { label, value, id } of poses) {
     if (value !== "0") await stage.selectOption({ label });
     await expect(stage).toHaveValue(value);
-    const { screenshot, foreground, changed } = await expectPaintedRose(
-      canvas,
-      baselines,
-    );
-    baselines[id] = { screenshot };
-    pixels.push({ pose: id, bloom: value, foreground, changed });
-    await info.attach(`rose-${id}`, {
+    const frame = await expectPaintedRose(canvas, full);
+    full[id] = frame;
+    const { screenshot, ...metrics } = frame;
+    pixels.push({ view: "full", pose: id, bloom: value, ...metrics });
+    await info.attach(`rose-full-${id}`, {
       body: screenshot,
       contentType: "image/png",
     });
   }
+
+  await switchFrame(page, hasTouch, "Enter");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  const [bud, halfOpen, open] = poses;
+  for (const { label, value, id } of [open, bud, halfOpen]) {
+    if (id !== open.id) await stage.selectOption({ label });
+    await expect(stage).toHaveValue(value);
+    const frame = await expectPaintedRose(
+      canvas,
+      { ...close, [`full ${label}`]: full[id] },
+      { fullCrown: full[id].crown, prompt: id === open.id },
+    );
+    close[id] = frame;
+    const { screenshot, ...metrics } = frame;
+    expect(
+      await canvas.evaluate((element, before) => element === before, original),
+      "close-up and pose changes retain the canvas",
+    ).toBe(true);
+    pixels.push({ view: "close-up", pose: id, bloom: value, ...metrics });
+    await info.attach(`rose-close-up-${id}`, {
+      body: screenshot,
+      contentType: "image/png",
+    });
+  }
+
+  await switchFrame(page, hasTouch, "Space");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(stage).toHaveValue(halfOpen.value);
+  const restored = await expectPaintedRose(
+    canvas,
+    {
+      "initial full Half-open": {
+        screenshot: full[halfOpen.id].screenshot,
+        samePose: true,
+      },
+      "close-up Half-open": close[halfOpen.id],
+    },
+    { prompt: true },
+  );
+  expect(
+    await canvas.evaluate((element, before) => element === before, original),
+    "the full-view round trip retains the canvas",
+  ).toBe(true);
+  await info.attach("rose-full-half-open-round-trip", {
+    body: restored.screenshot,
+    contentType: "image/png",
+  });
   await info.attach("rose-pose-pixels", {
     body: JSON.stringify(pixels),
     contentType: "application/json",
@@ -173,7 +336,51 @@ test("the canonical Rose study draws the selected authored pose", async ({
   expect(errors).toEqual([]);
 });
 
-test("the Rose study remains readable without WebGL", async ({ page }) => {
+test("the Rose study switches static frames with reduced motion", async ({
+  page,
+}, { project }) => {
+  const errors = observePageErrors(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(roseRoute);
+  const toggle = closeUpToggle(page);
+  const canvas = page.getByRole("img", { name: canvasName, exact: true });
+  const hasTouch = project.use.hasTouch === true;
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  const full = await expectPaintedRose(canvas);
+  const original = await canvas.elementHandle();
+
+  await switchFrame(page, hasTouch, "Enter");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  const close = await expectPaintedRose(
+    canvas,
+    { "full Bud": full },
+    { fullCrown: full.crown, prompt: true },
+  );
+  await expectPaintedRose(
+    canvas,
+    { "first close-up Bud frame": { screenshot: close.screenshot, samePose: true } },
+    { prompt: true },
+  );
+  await switchFrame(page, hasTouch, "Space");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(bloomStage(page)).toHaveValue("0");
+  await expectPaintedRose(
+    canvas,
+    {
+      "original full Bud": { screenshot: full.screenshot, samePose: true },
+      "close-up Bud": close,
+    },
+    { prompt: true },
+  );
+  expect(
+    await canvas.evaluate((element, before) => element === before, original),
+  ).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test("the Rose study remains readable without WebGL", async ({
+  page,
+}, { project }) => {
   const errors = observePageErrors(page);
   await page.addInitScript(() => {
     const getContext = HTMLCanvasElement.prototype.getContext;
@@ -188,10 +395,15 @@ test("the Rose study remains readable without WebGL", async ({ page }) => {
   const response = await page.goto(roseRoute);
   expect(response?.status()).toBe(200);
   await expectRoseUnavailable(page);
+  const toggle = closeUpToggle(page);
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await activate(toggle, project.use.hasTouch === true);
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expectRoseUnavailable(page);
   expect(errors).toEqual([]);
 });
 
-test("explicit retry after native WebGL context loss redraws the retained Rose stage", async ({
+test("explicit retry after native WebGL context loss redraws the retained Rose stage and close-up", async ({
   page,
 }, info) => {
   const errors = observePageErrors(page);
@@ -201,10 +413,23 @@ test("explicit retry after native WebGL context loss redraws the retained Rose s
   const original = await canvas.elementHandle();
   const bud = await expectPaintedRose(canvas);
   const stage = bloomStage(page);
+  const toggle = closeUpToggle(page);
+  const hasTouch = info.project.use.hasTouch === true;
   await stage.selectOption({ label: "Half-open" });
   await expect(stage).toHaveValue("0.5");
   const halfOpen = await expectPaintedRose(canvas, { bud });
+  await activate(toggle, hasTouch);
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  const close = await expectPaintedRose(
+    canvas,
+    { "full Half-open": halfOpen },
+    { fullCrown: halfOpen.crown },
+  );
 
+  expect(
+    await canvas.evaluate((element, before) => element === before, original),
+    "the native context loss targets the current close-up canvas",
+  ).toBe(true);
   const lost = await original.evaluate(
     async (element): Promise<boolean | "unsupported"> => {
       const gl = (element as HTMLCanvasElement).getContext("webgl2")!;
@@ -220,26 +445,42 @@ test("explicit retry after native WebGL context loss redraws the retained Rose s
       return await promise;
     },
   );
+  await info.attach("rose-native-context-loss", {
+    body: JSON.stringify({ witness: lost }),
+    contentType: "application/json",
+  });
   test.skip(
     lost === "unsupported",
-    "Browser does not expose WEBGL_lose_context",
+    "Native context loss NOT VERIFIED: browser does not expose WEBGL_lose_context",
   );
   expect(lost).toBe(true);
   await expectRoseUnavailable(page);
+  await expect(page).toHaveURL(roseRoute);
   await expect(stage).toBeEnabled();
   await expect(stage).toHaveValue("0.5");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
 
   const retry = page.getByRole("button", { name: "Try 3D again", exact: true });
-  await retry.click();
+  await activate(retry, hasTouch);
   await expect(canvas).toBeVisible();
   await expect(retry).toHaveCount(0);
   expect(await original.evaluate((element) => element.isConnected)).toBe(false);
+  await expect(page).toHaveURL(roseRoute);
   await expect(stage).toHaveValue("0.5");
-  const recovered = await expectPaintedRose(canvas, {
-    bud,
-    "half-open": { screenshot: halfOpen.screenshot, samePose: true },
-  });
-  await info.attach("rose-half-open-after-retry", {
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  const recovered = await expectPaintedRose(
+    canvas,
+    {
+      bud,
+      "full Half-open": halfOpen,
+      "pre-loss close-up Half-open": {
+        screenshot: close.screenshot,
+        samePose: true,
+      },
+    },
+    { fullCrown: halfOpen.crown },
+  );
+  await info.attach("rose-close-up-half-open-after-retry", {
     body: recovered.screenshot,
     contentType: "image/png",
   });
@@ -311,7 +552,12 @@ test("a genuine Rose shader link failure leaves the study readable", async ({
   });
   await expectRoseUnavailable(page);
   const stage = bloomStage(page);
+  const toggle = closeUpToggle(page);
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
   await stage.selectOption({ label: "Half-open" });
+  await activate(toggle, info.project.use.hasTouch === true);
   await expect(stage).toHaveValue("0.5");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expectRoseUnavailable(page);
   expect(errors).toEqual([]);
 });

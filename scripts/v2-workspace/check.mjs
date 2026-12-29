@@ -190,12 +190,15 @@ const cliFields = [
   "bin",
   "exports",
   "files",
+  "dependencies",
 ];
 const cliFiles = [
   "bin/lc.mjs",
   "src/catalog/local-metadata.mjs",
   "src/commands/catalog.mjs",
   "src/commands/doctor.mjs",
+  "src/commands/download.mjs",
+  "src/commands/download-output.mjs",
   "src/commands/run.mjs",
 ];
 
@@ -407,8 +410,12 @@ function validateCliManifest(cli) {
     "CLI must retain its exact packed source allowlist",
   );
   required(
+    one(cli.dependencies, "@lc/registry", `workspace:${previewVersion}`),
+    "CLI must declare only the exact workspace Registry dependency",
+  );
+  required(
     Object.keys(cli).every((key) => cliFields.includes(key)),
-    "CLI must not declare dependencies, scripts, or other package metadata",
+    "CLI must not declare other dependencies, scripts, or package metadata",
   );
 }
 
@@ -447,6 +454,7 @@ function validateCohortManifests(manifests) {
     }
   }
   validateCliManifest(manifests.get("@lc/cli"));
+  result.edges.push(["@lc/cli", "@lc/registry"]);
   validateWebManifest(manifests.get("@lc/web"));
   result.edges.push(["@lc/web", "@lc/react"], ["@lc/web", "@lc/taxonomy"]);
   return result;

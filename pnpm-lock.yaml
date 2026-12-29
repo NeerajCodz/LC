@@ -150,7 +150,11 @@ importers:
         specifier: npm:typescript@7.0.2
         version: typescript@7.0.2
 
-  packages/cli: {}
+  packages/cli:
+    dependencies:
+      '@lc/registry':
+        specifier: workspace:0.0.0-preview.1
+        version: link:../registry
 
   packages/core:
     devDependencies:

@@ -102,6 +102,7 @@ test("the checker admits all ten exact members by identity and reports only runt
       ...baseResult.edges,
       ["@lc/three", "@lc/species"],
       ["@lc/react", "@lc/three"],
+      ["@lc/cli", "@lc/registry"],
       ["@lc/web", "@lc/react"],
       ["@lc/web", "@lc/taxonomy"],
     ],
@@ -712,6 +713,14 @@ for (const [name, member, mutate, pattern] of [
     ]),
   ]),
   [
+    "a public CLI manifest",
+    "@lc/cli",
+    (manifest) => {
+      manifest.private = false;
+    },
+    /invalid private workspace identity: @lc\/cli/,
+  ],
+  [
     "a substituted CLI executable",
     "@lc/cli",
     (manifest) => {
@@ -744,6 +753,14 @@ for (const [name, member, mutate, pattern] of [
     /explicitly closed JavaScript exports/,
   ],
   [
+    "an exported private CLI download leaf",
+    "@lc/cli",
+    (manifest) => {
+      manifest.exports["./download"] = "./src/commands/download.mjs";
+    },
+    /explicitly closed JavaScript exports/,
+  ],
+  [
     "a widened CLI engine range",
     "@lc/cli",
     (manifest) => {
@@ -759,18 +776,65 @@ for (const [name, member, mutate, pattern] of [
     },
     /exact packed source allowlist/,
   ],
-  ...[
-    "dependencies",
-    "optionalDependencies",
-    "peerDependencies",
-    "devDependencies",
-  ].map((scope) => [
-    `CLI ${scope}`,
+  ...["download.mjs", "download-output.mjs"].map((file) => [
+    `a CLI archive that replaces ${file} with other private source`,
     "@lc/cli",
     (manifest) => {
-      manifest[scope] = { react: "19.2.8" };
+      manifest.files[manifest.files.indexOf(`src/commands/${file}`)] =
+        "src/commands/private.mjs";
     },
-    /CLI must not declare dependencies/,
+    /exact packed source allowlist/,
+  ]),
+  [
+    "a CLI without its Registry workspace edge",
+    "@lc/cli",
+    (manifest) => {
+      delete manifest.dependencies["@lc/registry"];
+    },
+    /only the exact workspace Registry dependency/,
+  ],
+  ...["0.0.0-preview.1", "workspace:*", "workspace:^0.0.0-preview.1"].map(
+    (version) => [
+      `a CLI Registry dependency of ${version}`,
+      "@lc/cli",
+      (manifest) => {
+        manifest.dependencies["@lc/registry"] = version;
+      },
+      /only the exact workspace Registry dependency/,
+    ],
+  ),
+  ...[
+    ["react", "19.2.8"],
+    ["@lc/core", "workspace:0.0.0-preview.1"],
+    ["registry-alias", "link:../registry"],
+  ].map(([dependency, version]) => [
+    `an additional CLI runtime dependency on ${dependency}`,
+    "@lc/cli",
+    (manifest) => {
+      manifest.dependencies[dependency] = version;
+    },
+    /only the exact workspace Registry dependency/,
+  ]),
+  ...["optionalDependencies", "peerDependencies", "devDependencies"].map(
+    (scope) => [
+      `a duplicate CLI Registry pin in ${scope}`,
+      "@lc/cli",
+      (manifest) => {
+        manifest[scope] = { "@lc/registry": "workspace:0.0.0-preview.1" };
+      },
+      /CLI must not declare other dependencies/,
+    ],
+  ),
+  ...[
+    ["scripts", { prepare: "node ./bin/lc.mjs" }],
+    ["main", "./src/commands/download.mjs"],
+  ].map(([field, value]) => [
+    `CLI package metadata ${field}`,
+    "@lc/cli",
+    (manifest) => {
+      manifest[field] = value;
+    },
+    /CLI must not declare other dependencies, scripts, or package metadata/,
   ]),
   [
     "a public web app manifest",

@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { tsImport } from "tsx/esm/api";
 
 const emitted = process.env.LC_TAXONOMY_EMITTED === "1";
@@ -49,6 +51,91 @@ test("lists and selects private metadata without importing specimen implementati
       Object.isFrozen(rose.entrypoint) &&
       Object.isFrozen(subject.authoredCatalog),
   );
+});
+
+test("matches current V1 catalog membership, order, and authored labels", () => {
+  const root = fileURLToPath(new URL("../../../", import.meta.url));
+  const result = spawnSync(
+    process.execPath,
+    [
+      "--import",
+      "tsx",
+      "--input-type=commonjs",
+      "-e",
+      `const { readCatalogMetadata } = require("./scripts/taxonomy/catalog-source.ts");
+process.stdout.write(JSON.stringify(readCatalogMetadata(process.cwd())));`,
+    ],
+    { cwd: root, encoding: "utf8" },
+  );
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr || `signal: ${result.signal}`);
+  assert.deepEqual(
+    subject.authoredCatalog.map((row) => ({
+      slug: row.slug,
+      name: row.displayName,
+      scientificName: row.authoredScientificLabel,
+      family: row.authoredFamilyLabel,
+    })),
+    JSON.parse(result.stdout),
+  );
+});
+
+test("restored V1 specimens are selectable and searchable as authored metadata", () => {
+  const restored = [
+    [
+      "trillium",
+      "Great White Trillium",
+      "Trillium grandiflorum",
+      "Melanthiaceae",
+      "Trillium",
+    ],
+    ["datura", "Devil’s Trumpet", "Datura stramonium", "Solanaceae", "Datura"],
+    ["allium", "Giant Allium", "Allium giganteum", "Amaryllidaceae", "Allium"],
+    [
+      "grevillea",
+      "Rosemary Grevillea",
+      "Grevillea rosmarinifolia",
+      "Proteaceae",
+      "Grevillea",
+    ],
+    [
+      "calceolaria",
+      "Yellow Slipperwort",
+      "Calceolaria integrifolia",
+      "Calceolariaceae",
+      "Calceolaria",
+    ],
+  ];
+  for (const [
+    slug,
+    displayName,
+    authoredScientificLabel,
+    authoredFamilyLabel,
+    exportName,
+  ] of restored) {
+    assert.deepEqual(
+      subject.lookupAuthoredSpecimen(slug),
+      {
+        kind: "authored",
+        slug,
+        displayName,
+        authoredScientificLabel,
+        authoredFamilyLabel,
+        entrypoint: {
+          kind: "legacy-v1-module",
+          path: `components/flowers/${slug}/${exportName}.tsx`,
+          exportName,
+        },
+      },
+      slug,
+    );
+    assert(
+      subject
+        .searchAuthoredSpecimens(authoredScientificLabel)
+        .some((row) => row.slug === slug),
+      `missing search result for ${slug}`,
+    );
+  }
 });
 
 test("search uses authored labels, keeps stable source order, and bounds returned metadata", () => {

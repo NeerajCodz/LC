@@ -74,6 +74,13 @@ identity and evidence modules below remain package-local. This is not an
 npm publication or public SDK export. `dist/` is an ignored build output
 with JavaScript and declarations. Source tests use Node 24.
 
+The private authored view follows the current V1 [catalog
+records](../../lib/flowers/catalog.ts) and [declared
+order](../../lib/flowers/types.ts). The static exporter derives these records
+and their V1 locators without importing specimen implementations. The frozen V1
+catalog used by the identity fixtures below is historical evidence, not the
+source of this view.
+
 ## Pinned plan inputs, not approvals
 
 - Identity/evidence preparation [#586 at

@@ -515,6 +515,46 @@ class MasterJobTest(unittest.TestCase):
                 self.assertEqual(set(self.root.parent.iterdir()), before)
                 self.assertFalse(self.output.exists())
 
+    def test_unsafe_cache_roots_are_refused_without_launch_or_changes(self):
+        cache_file = self.root.parent / "not-a-directory"
+        cache_file.write_bytes(b"existing file")
+        foreign_root = self.root.parent / "foreign-directory"
+        foreign_root.mkdir()
+        owned_file = foreign_root / "keep"
+        owned_file.write_bytes(b"existing directory contents")
+        before = set(self.root.parent.iterdir())
+
+        for cache_root in (cache_file, foreign_root, cache_file / "nested", self.cache_root / "nested"):
+            with self.subTest(cache_root=cache_root):
+                self.assert_failure(self.invoke(**{"cache-root": cache_root}), "cache-restore", "cache", "cache-root")
+                self.assertEqual(set(self.root.parent.iterdir()), before)
+                self.assertEqual(cache_file.read_bytes(), b"existing file")
+                self.assertEqual(set(foreign_root.iterdir()), {owned_file})
+                self.assertEqual(owned_file.read_bytes(), b"existing directory contents")
+                self.assertFalse(self.output.exists())
+
+    def test_cache_root_and_its_ancestors_cannot_be_directory_links(self):
+        target = self.root.parent / "cache-target"
+        target.mkdir()
+        alias = self.root.parent / "cache-alias"
+        if os.name == "nt":
+            from _winapi import CreateJunction
+
+            CreateJunction(str(target), str(alias))
+        else:
+            try:
+                alias.symlink_to(target, target_is_directory=True)
+            except (NotImplementedError, OSError) as error:
+                self.skipTest(f"Directory symlinks unavailable: {error}")
+        before = alias.lstat()
+
+        for cache_root in (alias, alias / "nested"):
+            with self.subTest(cache_root=cache_root):
+                self.assert_failure(self.invoke(**{"cache-root": cache_root}), "cache-restore", "cache", "cache-root")
+                self.assertTrue(os.path.samestat(alias.lstat(), before))
+                self.assertEqual(list(target.iterdir()), [])
+                self.assertFalse(self.output.exists())
+
     def test_cache_hit_does_not_replace_an_existing_output(self):
         flags = {"cache-root": self.cache_root}
         self.assert_complete_identity(self.invoke(self.fake_blender(self.stub_build, self.stub_verify), **flags))
@@ -611,12 +651,14 @@ class MasterJobTest(unittest.TestCase):
             ("Blender 4.5.18 LTS extra", "4b433dc91dcc"),
             ("Blender 4.5.18 LTS", "000000000000\n\tbuild hash: 4b433dc91dcc"),
         ):
-            with self.subTest(banner=banner, build_hash=build_hash):
-                self.assert_failure(
-                    self.invoke(self.fake_blender(version=f"{banner}\n\tbuild hash: {build_hash}\n")),
-                    "toolchain", "toolchain", "blender",
-                )
-                self.assertFalse(self.output.exists())
+            for flags in ({}, {"cache-root": self.cache_root}):
+                with self.subTest(banner=banner, build_hash=build_hash, cache=bool(flags)):
+                    self.assert_failure(
+                        self.invoke(self.fake_blender(version=f"{banner}\n\tbuild hash: {build_hash}\n"), **flags),
+                        "toolchain", "toolchain", "blender",
+                    )
+                    self.assertFalse(self.output.exists())
+                    self.assertFalse(self.cache_root.exists())
 
     def test_worker_timeout_leaves_no_output(self):
         launch_worker = run_master._launch_worker

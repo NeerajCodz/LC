@@ -90,29 +90,50 @@ def _new_directory(path: Path) -> os.stat_result:
     return _directory(path)
 
 
-def _claim_root(root: Path) -> tuple[Path, os.stat_result]:
+def _root_exists(root: Path) -> bool:
     _directory_chain(root.parent)
     try:
         _directory(root)
     except FileNotFoundError:
-        _new_directory(root)
+        return False
+    return True
 
-    entries = root / _NAMESPACE
+
+def _namespace_stat(root: Path, entries: Path) -> os.stat_result | None:
     try:
-        return entries, _directory(entries)
+        return _directory(entries)
     except FileNotFoundError:
         pass
 
-    # The versioned, atomically created directory is the ownership marker and
-    # the only part of the root in which the cache creates files.
+    # Only an empty root can be claimed. Recheck the marker if another
+    # cooperating job may have claimed it between the lookup and the scan.
     with os.scandir(root) as children:
-        empty = next(children, None) is None
-    if empty:
-        return entries, _new_directory(entries)
+        if next(children, None) is None:
+            return None
     try:
-        return entries, _directory(entries)
+        return _directory(entries)
     except FileNotFoundError:
         raise CacheError("Refusing to claim a nonempty root without a cache namespace") from None
+
+
+def preflight_root(root: Path) -> None:
+    """Validate a potential cache root without creating or claiming it."""
+    root = _local_path(root, "Cache root")
+    try:
+        if _root_exists(root):
+            _namespace_stat(root, root / _NAMESPACE)
+    except OSError as error:
+        raise CacheError(f"Could not open cache root: {error.strerror or type(error).__name__}") from None
+
+
+def _claim_root(root: Path) -> tuple[Path, os.stat_result]:
+    if not _root_exists(root):
+        _new_directory(root)
+    # The versioned, atomically created ownership marker is the only part of
+    # the root in which the cache creates files.
+    entries = root / _NAMESPACE
+    info = _namespace_stat(root, entries)
+    return entries, info if info is not None else _new_directory(entries)
 
 
 def _entry_stat(path: Path) -> os.stat_result | None:

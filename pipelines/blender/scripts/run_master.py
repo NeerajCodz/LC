@@ -548,6 +548,17 @@ def _run(args, receipt):
     reader_pin = next(entry for entry in identity.adapter if entry.name == CORE_READER.as_posix())
     _check_adapter_bytes(reader_bytes, reader_pin)
 
+    if cache_root is not None:
+        receipt["stage"] = "cache-restore"
+        try:
+            cache_module = _load_master_cache()
+        except (OSError, JobError, SyntaxError):
+            raise JobError("cache", "Could not load the trusted local cache helper", "cache-root") from None
+        try:
+            cache_module.preflight_root(cache_root)
+        except cache_module.CacheError as error:
+            raise JobError("cache", str(error), "cache-root") from None
+
     receipt["stage"] = "toolchain"
     with TemporaryDirectory(prefix=".lc-master-", dir=output.parent) as stage:
         work = Path(stage)
@@ -569,10 +580,6 @@ def _run(args, receipt):
         master_cache = restored = None
         if cache_root is not None:
             receipt["stage"] = "cache-restore"
-            try:
-                cache_module = _load_master_cache()
-            except (OSError, JobError, SyntaxError):
-                raise JobError("cache", "Could not load the trusted local cache helper", "cache-root") from None
             try:
                 master_cache = cache_module.LocalMasterCache(cache_root, max_bytes=ARTIFACT_LIMIT)
                 receipt["scope"]["cache"] = "private-exact"

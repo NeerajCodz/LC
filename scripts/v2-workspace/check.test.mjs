@@ -104,6 +104,7 @@ test("the checker admits all ten exact members by identity and reports only runt
       ["@lc/react", "@lc/three"],
       ["@lc/cli", "@lc/registry"],
       ["@lc/web", "@lc/react"],
+      ["@lc/web", "@lc/species"],
       ["@lc/web", "@lc/taxonomy"],
     ],
     exports: [
@@ -844,7 +845,7 @@ for (const [name, member, mutate, pattern] of [
     },
     /invalid private workspace identity: @lc\/web/,
   ],
-  ...["@lc/react", "@lc/taxonomy"].flatMap((dep) => [
+  ...["@lc/react", "@lc/species", "@lc/taxonomy"].flatMap((dep) => [
     ...["0.0.0-preview.1", "workspace:*"].map((version) => [
       `a candidate app ${dep} dependency of ${version}`,
       "@lc/web",

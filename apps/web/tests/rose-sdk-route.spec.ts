@@ -10,6 +10,11 @@ import {
   type PaintedRose,
 } from "./rose-route-fixture";
 
+const studyDetails = (page: Page) =>
+  page.getByRole("main").locator("details").filter({
+    has: page.getByText("Study details", { exact: true }),
+  });
+
 async function activate(button: Locator, hasTouch: boolean) {
   if (hasTouch) await button.tap();
   else await button.click();
@@ -150,6 +155,7 @@ test("the canonical Rose study draws the selected authored pose", async ({
     body: JSON.stringify(pixels),
     contentType: "application/json",
   });
+  await expect(studyDetails(page).locator("summary")).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -217,7 +223,72 @@ test("the Rose study remains readable without WebGL", async ({
   await activate(toggle, project.use.hasTouch === true);
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await expectRoseUnavailable(page);
+  await expect(studyDetails(page).locator("summary")).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test.describe(() => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the server-rendered Rose study details open and close without JavaScript", async ({
+    page,
+    hasTouch,
+  }) => {
+    const response = await page.goto(roseRoute);
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveTitle("Rose study | Living Colors");
+    const main = page.getByRole("main");
+    await expect(
+      main.getByRole("heading", { name: "Rose study", exact: true }),
+    ).toBeVisible();
+
+    const details = studyDetails(page);
+    const summary = details.locator(":scope > summary");
+    const scientificLabel = details.getByText("Rosa × hybrida", { exact: true });
+    await expect(summary).toBeVisible();
+    await expect(details).toHaveJSProperty("open", false);
+    await expect(scientificLabel).toBeHidden();
+
+    if (hasTouch) {
+      await summary.tap();
+    } else {
+      for (let tabs = 0; tabs < 10; tabs++) {
+        await page.keyboard.press("Tab");
+        if (await summary.and(page.locator(":focus-visible")).count()) break;
+      }
+      await expect(summary).toBeFocused();
+      await page.keyboard.press("Enter");
+    }
+    await expect(details).toHaveJSProperty("open", true);
+    await expect(scientificLabel).toBeVisible();
+
+    // Assert the complete disclosure: just the authored Rose catalog labels
+    // and the limits recorded in the private Rose study metadata.
+    const fields = [
+      "Study details",
+      "Authored scientific label:?\\s*Rosa × hybrida",
+      "Authored family label:?\\s*Rosaceae",
+      "Taxon identity:?\\s*Unverified",
+      "Distribution rights:?\\s*Unresolved",
+      "Public artifact:?\\s*Not established",
+      "Motion:?\\s*Not supported",
+    ];
+    await expect(details).toHaveText(new RegExp(`^\\s*${fields.join("\\s*")}\\s*$`));
+    await expect(main.getByRole("link", { includeHidden: true })).toHaveCount(0);
+    await expect(main.locator("[download]")).toHaveCount(0);
+    await expect(
+      main.getByRole("button", { name: /download/i, includeHidden: true }),
+    ).toHaveCount(0);
+
+    if (hasTouch) {
+      await summary.tap();
+    } else {
+      await expect(summary).toBeFocused();
+      await page.keyboard.press("Space");
+    }
+    await expect(details).toHaveJSProperty("open", false);
+    await expect(scientificLabel).toBeHidden();
+  });
 });
 
 test("explicit retry after native WebGL context loss redraws the retained Rose stage and close-up", async ({

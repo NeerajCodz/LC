@@ -93,6 +93,9 @@ importers:
       '@lc/react':
         specifier: workspace:0.0.0-preview.1
         version: link:../../packages/react
+      '@lc/species':
+        specifier: workspace:0.0.0-preview.1
+        version: link:../../packages/species
       '@lc/taxonomy':
         specifier: workspace:0.0.0-preview.1
         version: link:../../packages/taxonomy

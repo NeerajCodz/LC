@@ -14,9 +14,18 @@ import {
 
 type Bloom = NonNullable<RoseStudyProps["bloom"]>;
 
-// The SDK-002 installed React witness frames all three poses with this camera.
-const cameraOptions = {
+// Preserve the original full-specimen framing from the SDK-002 React witness.
+const fullView = {
   position: [0.29, 0.29, 0.41] as [number, number, number],
+  target: [0, 0.145, 0] as [number, number, number],
+};
+// At 4:3, the fixed close-up keeps the crown within the frame at every stage.
+const closeUpView: typeof fullView = {
+  position: [0.076, 0.31, 0.114],
+  target: [0.004, 0.245, 0.013],
+};
+const cameraOptions = {
+  position: fullView.position,
   fov: 38,
   near: 0.02,
   far: 4,
@@ -62,6 +71,18 @@ const controlStyle = {
   font: "inherit",
   padding: "0.45rem 0.6rem",
 };
+const closeUpControlStyle: CSSProperties = {
+  ...controlStyle,
+  minBlockSize: 44,
+  cursor: "pointer",
+  touchAction: "manipulation",
+};
+const pressedCloseUpControlStyle: CSSProperties = {
+  ...closeUpControlStyle,
+  background: "var(--lc-ink)",
+  color: "var(--lc-bg)",
+  borderColor: "var(--lc-ink)",
+};
 
 function RoseUnavailable({ onRetry }: { onRetry: () => void }) {
   return (
@@ -99,15 +120,26 @@ class CanvasBoundary extends Component<{
 
 function RoseScene({
   bloom,
+  closeUp,
   onReady,
   onUnavailable,
 }: {
   bloom: Bloom;
+  closeUp: boolean;
   onReady: () => void;
   onUnavailable: () => void;
 }) {
   const renderer = useThree((state) => state.gl);
+  const camera = useThree((state) => state.camera);
+  const invalidate = useThree((state) => state.invalidate);
   const drewFrame = useRef(false);
+
+  useLayoutEffect(() => {
+    const { position, target } = closeUp ? closeUpView : fullView;
+    camera.position.set(...position);
+    camera.lookAt(...target);
+    invalidate();
+  }, [camera, closeUp, invalidate]);
 
   useLayoutEffect(() => {
     const canvas = renderer.domElement;
@@ -134,7 +166,14 @@ function RoseScene({
       return;
     }
 
-    if (!drewFrame.current) {
+    const canvas = gl.domElement;
+    if (
+      !drewFrame.current &&
+      gl.info.render.triangles > 0 &&
+      canvas.isConnected &&
+      canvas.width > 0 &&
+      canvas.height > 0
+    ) {
       drewFrame.current = true;
       onReady();
     }
@@ -152,7 +191,7 @@ function RoseScene({
 
 type CanvasStatus = "pending" | "ready" | "unavailable";
 
-function SafeCanvas({ bloom }: { bloom: Bloom }) {
+function SafeCanvas({ bloom, closeUp }: { bloom: Bloom; closeUp: boolean }) {
   const [{ epoch, status }, setAttempt] = useState<{
     epoch: number;
     status: CanvasStatus;
@@ -175,8 +214,7 @@ function SafeCanvas({ bloom }: { bloom: Bloom }) {
   }, [epoch]);
 
   const configureCanvas = useCallback(
-    ({ camera, gl }: RootState) => {
-      camera.lookAt(0, 0.145, 0);
+    ({ gl }: RootState) => {
       gl.domElement.setAttribute("role", "img");
       gl.domElement.setAttribute("aria-label", "3D rose study");
 
@@ -214,6 +252,7 @@ function SafeCanvas({ bloom }: { bloom: Bloom }) {
           >
             <RoseScene
               bloom={bloom}
+              closeUp={closeUp}
               onReady={markReady}
               onUnavailable={markUnavailable}
             />
@@ -231,24 +270,42 @@ function SafeCanvas({ bloom }: { bloom: Bloom }) {
 
 export function RoseStudyCanvas() {
   const [bloom, setBloom] = useState<Bloom>(0);
+  const [closeUp, setCloseUp] = useState(false);
 
   return (
     <>
-      <label style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-        Bloom stage
-        <select
-          value={bloom}
-          onChange={(event) =>
-            setBloom(Number(event.currentTarget.value) as Bloom)
-          }
-          style={controlStyle}
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          gap: "0.75rem",
+        }}
+      >
+        <label style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+          Bloom stage
+          <select
+            value={bloom}
+            onChange={(event) =>
+              setBloom(Number(event.currentTarget.value) as Bloom)
+            }
+            style={controlStyle}
+          >
+            <option value={0}>Bud</option>
+            <option value={0.5}>Half-open</option>
+            <option value={1}>Open</option>
+          </select>
+        </label>
+        <button
+          type="button"
+          aria-pressed={closeUp}
+          onClick={() => setCloseUp((pressed) => !pressed)}
+          style={closeUp ? pressedCloseUpControlStyle : closeUpControlStyle}
         >
-          <option value={0}>Bud</option>
-          <option value={0.5}>Half-open</option>
-          <option value={1}>Open</option>
-        </select>
-      </label>
-      <SafeCanvas bloom={bloom} />
+          Rose close-up
+        </button>
+      </div>
+      <SafeCanvas bloom={bloom} closeUp={closeUp} />
     </>
   );
 }

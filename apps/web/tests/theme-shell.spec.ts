@@ -292,6 +292,28 @@ test("the Rose fallback keeps Retry and its focus ring visible at narrow width w
   }
 });
 
+async function expectBodyPaint(page: Page, theme: Theme) {
+  // The outer gutter is bare body, outside the shell and the Rose studio.
+  const gutter = await page.screenshot({
+    clip: { x: 1, y: 1, width: 4, height: 4 },
+    scale: "css",
+  });
+  const pixel = await page.evaluate(async (png) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${png}`;
+    await image.decode();
+    const probe = document.createElement("canvas");
+    probe.width = probe.height = 1;
+    const context = probe.getContext("2d")!;
+    context.drawImage(image, -1, -1);
+    return Array.from(context.getImageData(0, 0, 1, 1).data);
+  }, gutter.toString("base64"));
+  const [r, g, b] = palette[theme].background.match(/\d+/g)!.map(Number);
+  expect(pixel, `${theme} body background in the compositor`).toEqual([
+    r, g, b, 255,
+  ]);
+}
+
 function inspectRosePixels(page: Page, screenshot: Buffer, reference?: Buffer) {
   return page.evaluate(
     async ({ png, previous }) => {
@@ -345,17 +367,23 @@ test("switching the shell theme leaves the selected Rose canvas and rendered pix
 }, { project }) => {
   await page.goto("/flower/rose/");
   await expectTheme(page, "current");
+  await expectBodyPaint(page, "current");
   const stage = page.getByRole("combobox", {
     name: "Bloom stage",
     exact: true,
   });
+  const toggle = page.getByRole("button", { name: "Rose close-up", exact: true });
+  const hasTouch = project.use.hasTouch === true;
   const canvas = page.getByRole("img", { name: "3D rose study", exact: true });
   await expect(canvas).toBeVisible();
   const original = await canvas.elementHandle();
   await stage.selectOption({ label: "Half-open" });
+  if (hasTouch) await toggle.tap();
+  else await toggle.click();
   await expect(stage).toHaveValue("0.5");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("Preparing the 3D rose study…")).toHaveCount(0);
-  // Let the demand renderer draw the selected pose before sampling its pixels.
+  // Let the demand renderer draw the selected pose and view before sampling.
   await page.evaluate(() => {
     const { promise, resolve } = Promise.withResolvers<void>();
     requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
@@ -371,15 +399,20 @@ test("switching the shell theme leaves the selected Rose canvas and rendered pix
     baseline = screenshot;
   }).toPass({ timeout: 20_000 });
 
-  await advanceTheme(page, project.use.hasTouch === true);
-  await expectTheme(page, "black");
-  await expect(stage).toHaveValue("0.5");
-  expect(
-    await canvas.evaluate((element, before) => element === before, original),
-  ).toBe(true);
-  const after = await canvas.screenshot({ scale: "css" });
-  expect(
-    await inspectRosePixels(page, after, baseline),
-    "the fixed Rose pose and studio pixels are unchanged",
-  ).toBe(true);
+  for (const theme of ["black", "white"] as const) {
+    await advanceTheme(page, hasTouch);
+    // Sample without polling or waiting for the indicator's animation.
+    await expectBodyPaint(page, theme);
+    await expectTheme(page, theme);
+    await expect(stage).toHaveValue("0.5");
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(
+      await canvas.evaluate((element, before) => element === before, original),
+    ).toBe(true);
+    const after = await canvas.screenshot({ scale: "css" });
+    expect(
+      await inspectRosePixels(page, after, baseline),
+      `the close-up Rose pose and studio pixels are unchanged in ${theme}`,
+    ).toBe(true);
+  }
 });

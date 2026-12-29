@@ -141,7 +141,7 @@ npm start
 
 The opt-in `apps/web` app serves a metadata-only authored collection at `/` and `/gallery/`. Its native GET search (`q`) matches authored slugs, display names, scientific labels, and family labels. Pagination uses the `page` URL parameter and keeps the search query. Search and pagination work without JavaScript. The scientific and family labels are authored catalog metadata, not reviewed taxonomic identities.
 
-Rose is the only interactive study. The exact home alias `/?flower=rose` redirects to [the Rose study](http://localhost:1607/flower/rose/), which shows seed `1234` at three fixed bloom stages (bud, half-open, and open). Other collection entries have no specimen routes. The preview offers no profiles or downloads and does not provide legacy viewer or garden parity.
+Rose is the only interactive study. The exact home alias `/?flower=rose` redirects to [the Rose study](http://localhost:1607/flower/rose/), which shows seed `1234` at three fixed bloom stages (bud, half-open, and open). The study opens in the full view; **Rose close-up** switches to a fixed view of the flower crown at any stage. Retrying 3D rendering keeps the selected stage and view. Other collection entries have no specimen routes. The preview offers no profiles or downloads and does not provide legacy viewer or garden parity.
 
 The default root app and its commands are unchanged. The candidate binds to `127.0.0.1:1607`; stop the root app before starting the candidate, and don't run both on port 1607.
 

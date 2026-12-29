@@ -6,12 +6,12 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   globalIgnores([
-    ".next/**",
+    "**/.next/**",
     "out/**",
     "dist/**",
-    "packages/taxonomy/dist/**",
-    "next-env.d.ts",
-    "test-results/**",
-    "playwright-report/**",
+    "packages/*/dist/**",
+    "**/next-env.d.ts",
+    "**/test-results/**",
+    "**/playwright-report/**",
   ]),
 ]);

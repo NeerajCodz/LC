@@ -27,6 +27,7 @@
   "exclude": [
     "node_modules",
     "dist",
+    "apps/web",
     "scripts/v2-boundaries",
     "examples/workspace-consumer",
     "packages/core/dist",

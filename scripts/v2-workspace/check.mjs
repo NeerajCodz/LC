@@ -12,6 +12,7 @@ const paths = new Map([
   ["@lc/three", "packages/three"],
   ["@lc/react", "packages/react"],
   ["@lc/cli", "packages/cli"],
+  ["@lc/web", "apps/web"],
 ]);
 const compiler = "npm:typescript@7.0.2";
 const previewVersion = "0.0.0-preview.1";
@@ -35,6 +36,14 @@ const closedPreviewFields = [
 ];
 const bundledDependencies = ["bundleDependencies", "bundledDependencies"];
 const rosePeerMetadataFields = ["peerDependenciesMeta", ...bundledDependencies];
+const webClosedFields = [
+  ...closedPreviewFields,
+  ...rosePeerMetadataFields,
+  "exports",
+  "files",
+  "directories",
+  "typesVersions",
+];
 
 const coreExports = [
   ["./preview", "./dist/index.d.ts", "./dist/index.js"],
@@ -127,6 +136,25 @@ const rosePackages = {
     },
   },
 };
+const webPins = {
+  dependencies: {
+    "@lc/react": roseWorkspace,
+    "@react-three/fiber": "9.7.0",
+    next: "16.3.4",
+    react: "19.2.8",
+    "react-dom": "19.2.8",
+    three: threeVersion,
+  },
+  devDependencies: {
+    "@playwright/test": "1.65.0-alpha-2026-10-08",
+    "@types/node": "26.5.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@types/three": threeTypes,
+    "@typescript/native": compiler,
+    typescript: "npm:@typescript/typescript6@^6.0.2",
+  },
+};
 const cliFields = [
   "name",
   "version",
@@ -165,6 +193,23 @@ function rejectRuntimeDependencies(manifest, name) {
     required(
       Object.keys(manifest[scope] ?? {}).length === 0,
       `unexpected ${name} runtime or peer dependency (${scope})`,
+    );
+  }
+}
+
+function validateDependencyPins(manifest, name, spec) {
+  for (const scope of dependencyScopes) {
+    const actual = Object.entries(manifest[scope] ?? {});
+    const expected = spec[scope];
+    required(
+      actual.length === (expected ? Object.keys(expected).length : 0) &&
+        actual.every(
+          ([dependency, version]) =>
+            expected &&
+            Object.hasOwn(expected, dependency) &&
+            expected[dependency] === version,
+        ),
+      `unexpected ${name} ${scope}`,
     );
   }
 }
@@ -218,8 +263,7 @@ export function validateManifests(root, core, taxonomy, consumer) {
             version === roseWorkspace &&
             (name === "@lc/species" || name === "@lc/three")) ||
           (!name.startsWith("@lc/") &&
-            !version.startsWith("workspace:") &&
-            !version.startsWith("npm:@lc/")),
+            !/^(?:workspace:|file:|link:|npm:@lc\/)/.test(version)),
       ),
       "V1 application must not depend on the workspace preview",
     );
@@ -302,20 +346,7 @@ function validateRoseManifest(manifest, name, spec) {
       missingFields(manifest, closedPreviewFields),
     `${name} must retain the exact Rose export and no implicit entrypoint`,
   );
-  for (const scope of dependencyScopes) {
-    const actual = Object.entries(manifest[scope] ?? {});
-    const expected = spec[scope];
-    required(
-      actual.length === (expected ? Object.keys(expected).length : 0) &&
-        actual.every(
-          ([dependency, version]) =>
-            expected &&
-            Object.hasOwn(expected, dependency) &&
-            expected[dependency] === version,
-        ),
-      `unexpected ${name} ${scope}`,
-    );
-  }
+  validateDependencyPins(manifest, name, spec);
   required(
     missingFields(manifest, rosePeerMetadataFields),
     `unexpected ${name} peer metadata or bundled dependencies`,
@@ -355,6 +386,16 @@ function validateCliManifest(cli) {
   );
 }
 
+function validateWebManifest(web) {
+  validateIdentity(web, "@lc/web");
+  required(web.version === "0.0.0", "unexpected @lc/web app version");
+  validateDependencyPins(web, "@lc/web", webPins);
+  required(
+    missingFields(web, webClosedFields),
+    "@lc/web must not declare package entrypoints, pack or publish configuration, or peer metadata",
+  );
+}
+
 function validateCohortManifests(manifests) {
   const core = manifests.get("@lc/core");
   const result = validateManifests(
@@ -380,6 +421,8 @@ function validateCohortManifests(manifests) {
     }
   }
   validateCliManifest(manifests.get("@lc/cli"));
+  validateWebManifest(manifests.get("@lc/web"));
+  result.edges.push(["@lc/web", "@lc/react"]);
   return result;
 }
 

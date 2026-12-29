@@ -7,5 +7,6 @@ packages:
   - packages/registry
   - packages/taxonomy
   - examples/workspace-consumer
+  - apps/web
 
 sharedWorkspaceLockfile: true

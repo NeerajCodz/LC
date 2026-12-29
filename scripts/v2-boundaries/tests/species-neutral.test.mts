@@ -5,11 +5,21 @@ import { fixture } from "./fixtures.mts";
 
 const roseEntry = "src/rose/sdk-entry.mts";
 const rosePath = `packages/species/${roseEntry}`;
+const roseDirectory = "packages/species/src/rose";
+const bridgePath = `${roseDirectory}/bridge.mjs`;
 
 function speciesFixture(t: TestContext) {
   const f = fixture();
   t.after(f.cleanup);
   f.unit("species", [roseEntry]);
+  return f;
+}
+
+function esmFixture(t: TestContext, source: string, module = "bridge.mjs") {
+  const f = speciesFixture(t);
+  Object.assign(f.manifest.compilerOptions, { allowJs: true });
+  f.put(rosePath, `export { value } from "./${module}";`);
+  f.put(`${roseDirectory}/${module}`, source);
   return f;
 }
 
@@ -104,4 +114,152 @@ test("species does not pass an unresolved node: import with no Node types", (t) 
   const result = audit(f.root, f.manifest);
   assert.equal(result.status, "incomplete", JSON.stringify(result));
   assert(result.problems.some((p) => p.code === "unresolved-import"));
+});
+
+test("species can follow an opted-in chain of portable ESM implementations", (t) => {
+  const f = esmFixture(
+    t,
+    `import { step } from "./numeric.mjs"; export const value = step ** 2;`,
+  );
+  const numericPath = `${roseDirectory}/numeric.mjs`;
+  f.put(numericPath, "export const step = 2;");
+  const result = audit(f.root, f.manifest);
+  assert.equal(result.status, "allow", JSON.stringify(result));
+  assert.deepEqual(result.edges, [
+    {
+      from: rosePath,
+      to: bridgePath,
+      specifier: "./bridge.mjs",
+      typeOnly: false,
+    },
+    {
+      from: bridgePath,
+      to: numericPath,
+      specifier: "./numeric.mjs",
+      typeOnly: false,
+    },
+  ]);
+});
+
+test("species cannot audit an .mjs implementation without opting in", (t) => {
+  const f = speciesFixture(t);
+  f.put(rosePath, `export { value } from "./bridge.mjs";`);
+  f.put(bridgePath, "export const value = 1;");
+  const result = audit(f.root, f.manifest);
+  assert.equal(result.status, "incomplete", JSON.stringify(result));
+});
+
+test("the ESM opt-in does not admit a reachable .js implementation", (t) => {
+  const f = esmFixture(t, "export const value = 1;", "bridge.js");
+  const result = audit(f.root, f.manifest);
+  assert.equal(result.status, "incomplete", JSON.stringify(result));
+  assert(
+    result.problems.some(
+      (p) =>
+        p.code === "unsupported-source" &&
+        p.file === `${roseDirectory}/bridge.js`,
+    ),
+    JSON.stringify(result),
+  );
+});
+
+test("an adjacent .d.mts cannot hide a host import in an .mjs implementation", (t) => {
+  const f = esmFixture(t, `import "react"; export const value = 1;`);
+  f.external("react");
+  const declarationPath = `${roseDirectory}/bridge.d.mts`;
+  f.put(declarationPath, "export declare const value: number;");
+  const result = audit(f.root, f.manifest);
+  assert.equal(result.status, "incomplete", JSON.stringify(result));
+  assert(
+    result.problems.some(
+      (p) => p.code === "unresolved-import" && p.file === rosePath,
+    ),
+    JSON.stringify(result),
+  );
+  assert.deepEqual(result.edges, [
+    {
+      from: rosePath,
+      to: declarationPath,
+      specifier: "./bridge.mjs",
+      typeOnly: false,
+    },
+  ]);
+});
+
+test("species cannot prove computed globalThis access in an .mjs implementation", (t) => {
+  const f = esmFixture(t, "export const value = (key) => globalThis[key];");
+  const result = audit(f.root, f.manifest);
+  assert.equal(result.status, "incomplete", JSON.stringify(result));
+  assert(
+    result.problems.some(
+      (p) => p.code === "unsupported-reference" && p.file === bridgePath,
+    ),
+    JSON.stringify(result),
+  );
+});
+
+test("species rejects destructuring document from globalThis without DOM types", (t) => {
+  const f = esmFixture(t, "export const { document: value } = globalThis;");
+  assertSpeciesDenial(f, bridgePath);
+});
+
+for (const [kind, typeOnly, source] of [
+  [
+    "ESM import",
+    false,
+    `import { absent as alias } from "./numeric.mjs"; export const value = alias;`,
+  ],
+  [
+    "JSDoc @import",
+    true,
+    [
+      `/** @import { Absent as Alias } from "./numeric.mjs" */`,
+      "/** @type {Alias | undefined} */",
+      "export const value = undefined;",
+    ].join("\n"),
+  ],
+] as const) {
+  test(`species cannot pass an unresolved named alias from ${kind}`, (t) => {
+    const f = esmFixture(t, source);
+    const numericPath = `${roseDirectory}/numeric.mjs`;
+    f.put(numericPath, "export const step = 2;");
+    const result = audit(f.root, f.manifest);
+    assert.equal(result.status, "incomplete", JSON.stringify(result));
+    assert(
+      result.edges.some(
+        (edge) =>
+          edge.from === bridgePath &&
+          edge.to === numericPath &&
+          edge.specifier === "./numeric.mjs" &&
+          edge.typeOnly === typeOnly,
+      ),
+      JSON.stringify(result),
+    );
+    assert(
+      result.problems.some(
+        (p) => p.code === "unresolved-declaration" && p.file === bridgePath,
+      ),
+      JSON.stringify(result),
+    );
+  });
+}
+
+test("species denies lowercase intrinsic JSX in unchecked .mjs", (t) => {
+  const f = esmFixture(t, "export const value = <div />;");
+  assertSpeciesDenial(f, bridgePath);
+});
+
+test("species cannot prove a computed dynamic import in an .mjs implementation", (t) => {
+  const f = esmFixture(
+    t,
+    "export const value = (specifier) => import(specifier);",
+  );
+  const result = audit(f.root, f.manifest);
+  assert.equal(result.status, "incomplete", JSON.stringify(result));
+  assert(
+    result.problems.some(
+      (p) => p.code === "unsupported-import" && p.file === bridgePath,
+    ),
+    JSON.stringify(result),
+  );
 });

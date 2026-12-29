@@ -334,6 +334,20 @@ const { isExpressionNode } = ts as typeof ts & {
   isExpressionNode(node: ts.Node): boolean;
 };
 
+const hostGlobals = new Set([
+  "window",
+  "document",
+  "navigator",
+  "process",
+  "Buffer",
+]);
+type HostReference = { line: number } & ({ file: string } | { name: string });
+
+function unparenthesized(node: ts.Expression): ts.Expression {
+  while (ts.isParenthesizedExpression(node)) node = node.expression;
+  return node;
+}
+
 /** Read-only source-graph audit using TypeScript. Never executes the audited modules. */
 export function audit(
   rootDirectory: string,
@@ -503,7 +517,7 @@ export function audit(
       string,
       { target: string; specifier: string; line: number; aliased: boolean }[]
     >();
-    const ambient = new Map<string, { file: string; line: number }[]>();
+    const ambient = new Map<string, HostReference[]>();
     const jsxFiles = new Map<string, number>();
     const declarationGraph = new Map<
       string,
@@ -602,7 +616,7 @@ export function audit(
         line: number;
         aliased: boolean;
       }[] = [];
-      const globals: { file: string; line: number }[] = [];
+      const globals: HostReference[] = [];
       graph.set(file, edges);
       ambient.set(file, globals);
       const declarationLinks: NonNullable<
@@ -611,10 +625,11 @@ export function audit(
       const declarationKeys = new Set<string>();
       const moduleSpecifiers = new Set<ts.Node>();
       declarationGraph.set(file, declarationLinks);
+      const lineOf = (node: ts.Node) =>
+        source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
       function reference(spec: ts.StringLiteralLike, typeOnly: boolean) {
         moduleSpecifiers.add(spec);
-        const line =
-          source!.getLineAndCharacterOfPosition(spec.getStart(source)).line + 1;
+        const line = lineOf(spec);
         const resolved = ts.resolveModuleName(
           spec.text,
           file,
@@ -647,6 +662,34 @@ export function audit(
           );
           return;
         }
+        // Extension substitution can prove a declaration without proving the
+        // adjacent file Node actually loads. Keep the compiler's declaration
+        // edge, but fail closed rather than silently equate the two files.
+        if (
+          config.options.allowJs &&
+          !typeOnly &&
+          spec.text.endsWith(".mjs") &&
+          (spec.text.startsWith("./") || spec.text.startsWith("../"))
+        ) {
+          const runtimePath = path.resolve(path.dirname(file), spec.text);
+          let runtimeProven = resolved.extension !== ts.Extension.Dmts;
+          if (runtimeProven && host.fileExists(runtimePath))
+            try {
+              const runtime = realpathSync(runtimePath);
+              runtimeProven =
+                runtime === target && owner(runtime) !== undefined;
+            } catch {
+              runtimeProven = false;
+            }
+          if (!runtimeProven)
+            finding(
+              problems,
+              "unresolved-import",
+              file,
+              `Cannot prove owned runtime for ${JSON.stringify(spec.text)} from its TypeScript resolution.`,
+              line,
+            );
+        }
         edges.push({
           target,
           specifier: spec.text,
@@ -668,6 +711,95 @@ export function audit(
             `Target ${relative(target)} has no declared unit or package identity.`,
             line,
           );
+      }
+      function unresolvedDeclaration(node: ts.Node, name: string) {
+        finding(
+          problems,
+          "unresolved-declaration",
+          file,
+          `Cannot resolve declaration for ${JSON.stringify(name)}.`,
+          lineOf(node),
+        );
+      }
+      function isGlobalThis(receiver: ts.Expression): boolean {
+        return (
+          globalThisSymbol !== undefined &&
+          ts.isIdentifier(receiver) &&
+          receiver.text === "globalThis" &&
+          checker.getSymbolAtLocation(receiver) === globalThisSymbol
+        );
+      }
+      function globalProperty(
+        receiver: ts.Expression,
+        site: ts.Node,
+        key: ts.Node | undefined,
+        computed: boolean,
+      ) {
+        if (key && ts.isComputedPropertyName(key)) {
+          key = key.expression;
+          computed = true;
+        }
+        while (key && ts.isParenthesizedExpression(key)) key = key.expression;
+        if (
+          !key ||
+          !(
+            ts.isStringLiteralLike(key) ||
+            ts.isNumericLiteral(key) ||
+            (!computed && ts.isIdentifier(key))
+          )
+        ) {
+          finding(
+            problems,
+            "unsupported-reference",
+            file,
+            "Computed or rest access to globalThis requires explicit analysis.",
+            lineOf(site),
+          );
+          return;
+        }
+        const symbol = checker.getPropertyOfType(
+          checker.getTypeAtLocation(receiver),
+          key.text,
+        );
+        if (symbol) declarationsFor(key, symbol);
+        else if (hostGlobals.has(key.text))
+          globals.push({ name: key.text, line: lineOf(key) });
+        else unresolvedDeclaration(key, key.text);
+      }
+      function inspectGlobalReads(node: ts.Node) {
+        if (
+          ts.isPropertyAccessExpression(node) ||
+          ts.isElementAccessExpression(node)
+        ) {
+          const receiver = unparenthesized(node.expression);
+          if (!isGlobalThis(receiver)) return;
+          if (ts.isPropertyAccessExpression(node))
+            globalProperty(receiver, node, node.name, false);
+          else globalProperty(receiver, node, node.argumentExpression, true);
+        } else if (ts.isObjectBindingPattern(node) && node.parent.initializer) {
+          const receiver = unparenthesized(node.parent.initializer);
+          if (!isGlobalThis(receiver)) return;
+          for (const element of node.elements)
+            globalProperty(
+              receiver,
+              element,
+              element.dotDotDotToken
+                ? undefined
+                : (element.propertyName ??
+                    (ts.isIdentifier(element.name) ? element.name : undefined)),
+              false,
+            );
+        } else if (
+          ts.isBinaryExpression(node) &&
+          node.operatorToken.kind === ts.SyntaxKind.EqualsToken
+        ) {
+          const pattern = unparenthesized(node.left);
+          if (!ts.isObjectLiteralExpression(pattern)) return;
+          const receiver = unparenthesized(node.right);
+          if (!isGlobalThis(receiver)) return;
+          for (const element of pattern.properties)
+            globalProperty(receiver, element, element.name, false);
+        }
       }
       function visit(node: ts.Node) {
         if (
@@ -773,105 +905,53 @@ export function audit(
                 .line + 1,
             );
         }
+        if (esm) inspectGlobalReads(node);
         if (ts.isIdentifier(node) || ts.isStringLiteralLike(node)) {
           const parent = node.parent;
           const shorthand =
             esm &&
             ts.isShorthandPropertyAssignment(parent) &&
             parent.name === node;
-          let rawSymbol = shorthand
+          const rawSymbol = shorthand
             ? checker.getShorthandAssignmentValueSymbol(parent)
             : checker.getSymbolAtLocation(node);
+          const alias =
+            rawSymbol !== undefined &&
+            (rawSymbol.flags & ts.SymbolFlags.Alias) !== 0;
+          const symbol = alias
+            ? checker.getAliasedSymbol(rawSymbol)
+            : rawSymbol;
           if (esm) {
-            const member =
-              (ts.isPropertyAccessExpression(parent) && parent.name === node) ||
-              (ts.isElementAccessExpression(parent) &&
-                parent.argumentExpression === node &&
-                ts.isStringLiteralLike(node));
-            let globalMember = false;
-            if (member && globalThisSymbol) {
-              let receiver = parent.expression;
-              while (ts.isParenthesizedExpression(receiver))
-                receiver = receiver.expression;
-              if (checker.getSymbolAtLocation(receiver) === globalThisSymbol) {
-                globalMember = true;
-                rawSymbol = checker.getPropertyOfType(
-                  checker.getTypeAtLocation(receiver),
-                  node.text,
-                );
-              }
-            }
-            // JavaScript is not type-checked by this audit. Unbound value and
-            // type references still cannot prove portability.
-            if (
+            const memberName =
+              ts.isPropertyAccessExpression(parent) && parent.name === node;
+            const intrinsic =
+              ts.isJsxNamespacedName(parent) ||
+              ((ts.isJsxOpeningLikeElement(parent) ||
+                ts.isJsxClosingElement(parent)) &&
+                parent.tagName === node &&
+                /^[a-z]|-/.test(node.text));
+            // Unchecked JavaScript does not report missing value/type bindings
+            // or missing exports behind an otherwise resolved import alias.
+            if (alias && symbol && checker.isUnknownSymbol(symbol))
+              unresolvedDeclaration(node, node.text);
+            else if (
               !rawSymbol &&
-              (globalMember ||
-                shorthand ||
-                (!member &&
+              (shorthand ||
+                (!memberName &&
+                  !intrinsic &&
                   ts.isIdentifier(node) &&
                   !ts.isMetaProperty(parent) &&
                   (ts.isPartOfTypeNode(node) ||
                     ts.isTypeQueryNode(parent) ||
                     (!(node.flags & ts.NodeFlags.JSDoc) &&
                       isExpressionNode(node)))))
-            )
-              finding(
-                problems,
-                "unresolved-declaration",
-                file,
-                `Cannot resolve declaration for ${JSON.stringify(node.text)}.`,
-                source!.getLineAndCharacterOfPosition(node.getStart(source))
-                  .line + 1,
-              );
-          }
-          const symbol =
-            rawSymbol && rawSymbol.flags & ts.SymbolFlags.Alias
-              ? checker.getAliasedSymbol(rawSymbol)
-              : rawSymbol;
-          for (const decl of symbol?.declarations ?? []) {
-            const declarationSource = decl.getSourceFile();
-            const declarationFile = realpathSync(declarationSource.fileName);
-            if (declarationFile === file) continue; // Local names are not ambient dependencies.
-            const line =
-              source!.getLineAndCharacterOfPosition(node.getStart(source))
-                .line + 1;
-            let classification: DeclarationReference["classification"];
-            if (hostFile(declarationFile)) {
-              classification = "host";
-              globals.push({ file: declarationFile, line });
-            } else {
-              // The import graph already accounts for module specifiers. Symbols
-              // used through those imports still retain their declaration provenance.
-              if (moduleSpecifiers.has(node)) continue;
-              if (
-                program.isSourceFileDefaultLibrary(declarationSource) &&
-                inside(libraryDirectory, declarationFile)
-              )
-                classification = "standard-library";
-              else if (owner(declarationFile)) {
-                classification = "owned";
-                queued.push(declarationFile);
-              } else classification = "opaque";
+            ) {
+              if (hostGlobals.has(node.text))
+                globals.push({ name: node.text, line: lineOf(node) });
+              else unresolvedDeclaration(node, node.text);
             }
-            const name = symbol!.getName();
-            const key = JSON.stringify([declarationFile, name, line]);
-            if (declarationKeys.has(key)) continue;
-            declarationKeys.add(key);
-            declarationLinks.push({
-              target: declarationFile,
-              symbol: name,
-              line,
-              classification,
-              isGlobal: !ts.isExternalModule(declarationSource),
-            });
-            result.declarations.push({
-              from: relative(file),
-              to: relative(declarationFile),
-              symbol: name,
-              line,
-              classification,
-            });
           }
+          if (symbol) declarationsFor(node, symbol);
         }
         // The compiler's normal child traversal does not visit attached JSDoc.
         if (esm)
@@ -879,6 +959,51 @@ export function audit(
             .jsDoc ?? [])
             visit(doc);
         ts.forEachChild(node, visit);
+      }
+      function declarationsFor(node: ts.Node, symbol: ts.Symbol) {
+        let line: number | undefined;
+        for (const decl of symbol.declarations ?? []) {
+          const declarationSource = decl.getSourceFile();
+          const declarationFile = realpathSync(declarationSource.fileName);
+          if (declarationFile === file) continue; // Local names are not ambient dependencies.
+          line ??= lineOf(node);
+          let classification: DeclarationReference["classification"];
+          if (hostFile(declarationFile)) {
+            classification = "host";
+            globals.push({ file: declarationFile, line });
+          } else {
+            // The import graph already accounts for module specifiers. Symbols
+            // used through those imports still retain their declaration provenance.
+            if (moduleSpecifiers.has(node)) continue;
+            if (
+              program.isSourceFileDefaultLibrary(declarationSource) &&
+              inside(libraryDirectory, declarationFile)
+            )
+              classification = "standard-library";
+            else if (owner(declarationFile)) {
+              classification = "owned";
+              queued.push(declarationFile);
+            } else classification = "opaque";
+          }
+          const name = symbol.getName();
+          const key = JSON.stringify([declarationFile, name, line]);
+          if (declarationKeys.has(key)) continue;
+          declarationKeys.add(key);
+          declarationLinks.push({
+            target: declarationFile,
+            symbol: name,
+            line,
+            classification,
+            isGlobal: !ts.isExternalModule(declarationSource),
+          });
+          result.declarations.push({
+            from: relative(file),
+            to: relative(declarationFile),
+            symbol: name,
+            line,
+            classification,
+          });
+        }
       }
       visit(source);
     }
@@ -897,6 +1022,10 @@ export function audit(
             : origin.role === "blender"
               ? "host-code-in-blender"
               : undefined);
+        const ambientCode =
+          origin.role === "taxonomy" ? "renderer-in-taxonomy" : portabilityCode;
+        const ambientOrigin =
+          origin.role === "taxonomy" ? "taxonomy" : origin.id;
         for (const entry of origin.entries) {
           // Declaration provenance is not a new public export. Only real import
           // paths can justify a cross-unit package boundary for a referenced type.
@@ -931,22 +1060,15 @@ export function audit(
                 "JSX host syntax is not a portable/data-only contract.",
                 jsxLine,
               );
-            if (portabilityCode)
+            if (ambientCode)
               for (const global of ambient.get(file) ?? [])
                 finding(
                   violations,
-                  portabilityCode,
+                  ambientCode,
                   file,
-                  `Resolved host declaration reached from ${origin.id}: ${relative(global.file)}.`,
-                  global.line,
-                );
-            if (origin.role === "taxonomy")
-              for (const global of ambient.get(file) ?? [])
-                finding(
-                  violations,
-                  "renderer-in-taxonomy",
-                  file,
-                  `Resolved host declaration reached from taxonomy: ${relative(global.file)}.`,
+                  "file" in global
+                    ? `Resolved host declaration reached from ${ambientOrigin}: ${relative(global.file)}.`
+                    : `Known host global ${JSON.stringify(global.name)} reached from ${ambientOrigin}.`,
                   global.line,
                 );
             for (const declaration of declarationGraph.get(file) ?? []) {

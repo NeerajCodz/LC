@@ -1,0 +1,328 @@
+{
+  "schema": "lc-qa-m9-signoff/1",
+  "gateId": "QA-M9",
+  "issue": 159,
+  "issueState": "OPEN",
+  "sourceRevision": "b57775dfdd1bf7ebb54cda9286ca53b8abea7c57",
+  "recordedOn": "2026-12-29",
+  "scope": "Static, source-only assessment of #159 against bounded private SDK, local Registry, and CLI evidence. Issue states are the live GitHub states observed on the record date, not readiness or approval signals. The source revision anchors the assessment, not a new execution or a common revision for the cited historical results.",
+  "review": {
+    "status": "static-evidence-only",
+    "designatedReviewer": "NeerajCodz",
+    "humanSignoff": "not-recorded",
+    "independentHumanReview": "not-recorded",
+    "verification": "No gate checks were run for this ledger. Cited results retain their original source, platform, fixtures and limits. Pull request merges and tracker state are not QA-M9 review or approval."
+  },
+  "mergedEvidence": [
+    {
+      "pullRequest": 669,
+      "mergeRevision": "946f4959bb5929edc39228329ed803bc8b7502f6",
+      "url": "https://github.com/NeerajCodz/LC/pull/669",
+      "scope": "Historical private six-pack and detached host observations at 0cb8348930079d15d3c338a48fa985852dfcbe05. The Windows symlink skip is not a pass."
+    },
+    {
+      "pullRequest": 671,
+      "mergeRevision": "105772a22ce7beaea5990c05db0fc5c0bfb30355",
+      "url": "https://github.com/NeerajCodz/LC/pull/671",
+      "scope": "Historical Windows stock-catalog receipt only; retained JSON SHA-256 fb99b375b4dc4454ddb45a46cb35824fc4d40acb75a6f0160d1e2c57954579be."
+    },
+    {
+      "pullRequest": 672,
+      "mergeRevision": "43a9227fce11a2775928a3d1a615d02ccb16bf90",
+      "url": "https://github.com/NeerajCodz/LC/pull/672",
+      "scope": "Synthetic private SQLite staging, immutable bytes/manifests, independent pointer contenders, compare-and-swap refusal, rollback and restore. PR reports 76 scoped Registry tests."
+    },
+    {
+      "pullRequest": 674,
+      "mergeRevision": "b0a673f69585db57aced5b71e2054071f92b7b63",
+      "url": "https://github.com/NeerajCodz/LC/pull/674",
+      "scope": "Synthetic selected local reads across an independent Node/SQLite restart, retained rollback, explicit fallback consent and changed/missing/corrupt data rejection. PR reports 93 Registry tests."
+    },
+    {
+      "pullRequest": 676,
+      "mergeRevision": "72c95061a8d2b541b722b1acd5ce8a6e59ad6853",
+      "url": "https://github.com/NeerajCodz/LC/pull/676",
+      "scope": "Separate private Species pack and metadata-only Node and browser-target bundle evidence. The new pack is not the Species archive from #669."
+    },
+    {
+      "pullRequest": 678,
+      "mergeRevision": "043503e89b500dc9bcf3137c70cddce36e13677",
+      "url": "https://github.com/NeerajCodz/LC/pull/678",
+      "scope": "Pure versioned cache path selection. PR reports 101 Registry tests on Windows; POSIX path spellings exercised as inputs, not on native POSIX hosts."
+    }
+  ],
+  "entry": {
+    "id": "QA-M8",
+    "issue": 158,
+    "issueState": "OPEN",
+    "disposition": "not-established",
+    "observed": "#158 requires a reviewed, hash-bound cross-morphology pilot signoff. No accepted QA-M8 entry receipt is established by the cited evidence. QA-M8 is milestone entry context for #159, not a fourth direct prerequisite.",
+    "missing": [
+      "Accepted QA-M8 pilot matrix with CAT-001, CAT-002 and the required specimen master, portable and runtime outcomes, bound to exact artifacts and reviewed comparisons.",
+      "Reviewed M8 identity, permission and uncertainty dispositions and resolution of applicable P0s; legacy fixtures and the SDK's discrete Rose study do not substitute."
+    ],
+    "evidence": [
+      "https://github.com/NeerajCodz/LC/issues/158",
+      "https://github.com/NeerajCodz/LC/issues/159"
+    ]
+  },
+  "directPrerequisites": [
+    {
+      "id": "CLI-006",
+      "issue": 43,
+      "disposition": "not-met",
+      "requirement": "The fresh/offline/frozen, interrupted/corrupt, concurrent and Windows CLI integrity matrix is not established."
+    },
+    {
+      "id": "REG-004",
+      "issue": 163,
+      "disposition": "not-met",
+      "requirement": "The scoped local synthetic transaction evidence does not establish the receipt-bound staged release, full failure matrix and recovery required by #163."
+    },
+    {
+      "id": "SDK-002",
+      "issue": 186,
+      "disposition": "not-met",
+      "requirement": "The historical six-pack cohort and separate metadata leaf evidence do not establish the full clean-host, export, peer, lifecycle and license/attribution matrix for an exact current cohort."
+    }
+  ],
+  "exits": [
+    {
+      "id": "CLI-001",
+      "issue": 38,
+      "issueState": "OPEN",
+      "disposition": "partial",
+      "observed": "#671 retains a historical Windows checkout result: caller-pinned local authored metadata, 92 rows, five specimen lookups, tamper refusal and a non-executing doctor. #669 separately records installed catalog/doctor and the native Windows launcher for the private pack.",
+      "missing": [
+        "Installed and cached list modes and a pinned artifact-info fixture with authoritative version, profile, digest, identity, references, license and format metadata.",
+        "Full discovery matrix including an explicit taxonomy-only result, metadata cache-miss behavior and optional tool capability evidence beyond read-only detection."
+      ],
+      "evidence": [
+        "https://github.com/NeerajCodz/LC/issues/38",
+        "https://github.com/NeerajCodz/LC/pull/669",
+        "https://github.com/NeerajCodz/LC/pull/671",
+        "https://github.com/NeerajCodz/LC/blob/105772a22ce7beaea5990c05db0fc5c0bfb30355/tests/evidence/tickets/CLI-001/current-catalog-checkout.json"
+      ]
+    },
+    {
+      "id": "CLI-002",
+      "issue": 39,
+      "issueState": "OPEN",
+      "disposition": "not-established",
+      "observed": "The packed CLI evidence is catalog/doctor only. Private Registry byte checks and selected local reads do not execute a CLI download.",
+      "missing": [
+        "End-to-end exact pinned download and explicit compatible fallback, verified commit and offline cache hit/miss from a clean consumer.",
+        "Command-level interrupted, truncated, altered, concurrent and unsafe archive cases, including no script execution or unrelated project mutation."
+      ],
+      "evidence": [
+        "https://github.com/NeerajCodz/LC/issues/39",
+        "https://github.com/NeerajCodz/LC/blob/b57775dfdd1bf7ebb54cda9286ca53b8abea7c57/packages/cli/bin/lc.mjs",
+        "https://github.com/NeerajCodz/LC/pull/674"
+      ]
+    },
+    {
+      "id": "CLI-003",
+      "issue": 40,
+      "issueState": "OPEN",
+      "disposition": "not-established",
+      "observed": "The private CLI does not dispatch add or update; Registry object or pointer atomicity does not establish project file and lockfile atomicity.",
+      "missing": [
+        "Consumer add/update fixtures with dry-run diffs, explicit conflict decisions, exact lock entries, verified offline inputs and frozen drift refusal.",
+        "Failure and concurrency fixtures preserving project files and pins, with Windows paths/quoting and inert manifest and lifecycle hooks."
+      ],
+      "evidence": [
+        "https://github.com/NeerajCodz/LC/issues/40",
+        "https://github.com/NeerajCodz/LC/blob/b57775dfdd1bf7ebb54cda9286ca53b8abea7c57/packages/cli/bin/lc.mjs"
+      ]
+    },
+    {
+      "id": "CLI-004",
+      "issue": 41,
+      "issueState": "OPEN",
+      "disposition": "not-established",
+      "observed": "The detached SDK host demonstrated discrete Rose poses, not CLI generation, portable export or rendering. Historical doctor evidence did not execute or verify optional tools.",
+      "missing": [
+        "Command-level deterministic generation with provenance, validated portable export with capability reporting, and render outputs recording requested and actual settings/backend.",
+        "Headless and missing/incompatible Blender or device cases for those commands, without automatic installation, substitution or project dependency changes."
+      ],
+      "evidence": [
+        "https://github.com/NeerajCodz/LC/issues/41",
+        "https://github.com/NeerajCodz/LC/pull/669",
+        "https://github.com/NeerajCodz/LC/pull/671",
+        "https://github.com/NeerajCodz/LC/blob/b57775dfdd1bf7ebb54cda9286ca53b8abea7c57/packages/cli/bin/lc.mjs"
+      ]
+    },
+    {
+      "id": "CLI-005",
+      "issue": 42,
+      "issueState": "OPEN",
+      "disposition": "not-established",
+      "observed": "The private CLI does not dispatch validate, inspect or cache. Read-only authored metadata queries and a Registry reachability plan do not establish those commands.",
+      "missing": [
+        "Artifact-bound validation and inert deterministic inspection with specific nonzero errors for invalid or unsupported inputs.",
+        "CLI cache list, dry-run, cancellation and confirmed owned cleanup under contention, preserving pinned/reachable objects and user files without implicit downloads or code execution."
+      ],
+      "evidence": [
+        "https://github.com/NeerajCodz/LC/issues/42",
+        "https://github.com/NeerajCodz/LC/blob/b57775dfdd1bf7ebb54cda9286ca53b8abea7c57/packages/cli/bin/lc.mjs",
+        "https://github.com/NeerajCodz/LC/blob/946f4959bb5929edc39228329ed803bc8b7502f6/tests/registry/cache-reachability-plan.test.ts"
+      ]
+    },
+    {
+      "id": "CLI-006",
+      "issue": 43,
+      "issueState": "OPEN",
+      "disposition": "partial",
+      "observed": "The historical private host verified a native Windows launcher and local pinned-metadata tamper refusal; #671 records a separate checkout-only Windows result. Neither exercises the required CLI install and output matrix.",
+      "missing": [
+        "Fresh/repeat, offline and frozen CLI project installs with identical pinned lock fields and verified bytes; package-manager offline install is not this CLI workflow.",
+        "Command-level interrupted, corrupt, incompatible, unsupported, unsafe archive and concurrent outcomes; Windows destination and quoting for downloads and generation/export.",
+        "Immutable per-case matrix distinguishing pass, failure, skip and not-run across supported hosts."
+      ],
+      "evidence": [
+        "https://github.com/NeerajCodz/LC/issues/43",
+        "https://github.com/NeerajCodz/LC/pull/671",
+        "https://github.com/NeerajCodz/LC/blob/946f4959bb5929edc39228329ed803bc8b7502f6/tests/evidence/tickets/SDK-002/private-six-pack-observed.json"
+      ]
+    },
+    {
+      "id": "REG-001",
+      "issue": 160,
+      "issueState": "OPEN",
+      "disposition": "partial",
+      "observed": "The private fixtures distinguish target-only taxonomy, authored variants and published records, reject placeholder hashes and unknown schema, and pin historical resolution. #674 adds explicitly consented compatible fallback to local selection.",
+      "missing": [
+        "Accepted pilot-backed approval/capability matrix, supported older Registry schema migration and evidence that an SDK package version change leaves pinned specimen identity unchanged.",
+        "Full reviewed Registry schema and artifact-bound validation evidence with actual identity, license, attribution and published capability records."
+      ],
+      "evidence": [
+        "https://github.com/NeerajCodz/LC/issues/160",
+        "https://github.com/NeerajCodz/LC/blob/946f4959bb5929edc39228329ed803bc8b7502f6/tests/registry/manifest-schema.test.ts",
+        "https://github.com/NeerajCodz/LC/blob/946f4959bb5929edc39228329ed803bc8b7502f6/tests/registry/resolve-published.test.ts",
+        "https://github.com/NeerajCodz/LC/pull/674"
+      ]
+    },
+    {
+      "id": "REG-002",
+      "issue": 161,
+      "issueState": "OPEN",
+      "disposition": "not-established",
+      "observed": "Private SQLite rollback and restoration are local mechanics, not a selected durable provider, an operational restore drill or an owner-approved trust policy.",
+      "missing": [
+        "Owner-reviewed candidate comparison and explicit provider/topology decision or owner-recorded no-go, including allowed data placement, access, reliability, delivery and control.",
+        "Approved backup/retention policy and restore drill from retained inputs without temporary workers.",
+        "Recorded signing/trust-root decision and rotation/revocation evidence where applicable, or an explicit unsigned-policy limitation. Byte checksums do not authenticate metadata."
+      ],
+      "evidence": [
+        "https://github.com/NeerajCodz/LC/issues/161",
+        "https://github.com/NeerajCodz/LC/pull/672"
+      ]
+    },
+    {
+      "id": "REG-003",
+      "issue": 162,
+      "issueState": "OPEN",
+      "disposition": "partial",
+      "observed": "#669 records a private pinned local object read and target-only non-resolution. #674 gives local selected reads with explicit fallback consent and rejection of changed, missing or corrupt bytes, not trusted remote delivery.",
+      "missing": [
+        "Pinned identity/origin/profile and capability-difference results from the applicable HTTPS delivery matrix, including truncated, interrupted and concurrent cases.",
+        "Applicable trust-policy and authenticity proof, unsafe archive rejection and inert manifest hook cases for the actual client, with hash-bound results and unsigned limitations where applicable."
+      ],
+      "evidence": [
+        "https://github.com/NeerajCodz/LC/issues/162",
+        "https://github.com/NeerajCodz/LC/pull/669",
+        "https://github.com/NeerajCodz/LC/pull/674",
+        "https://github.com/NeerajCodz/LC/blob/b0a673f69585db57aced5b71e2054071f92b7b63/tests/registry/read-selected-local-artifact.test.ts"
+      ]
+    },
+    {
+      "id": "REG-004",
+      "issue": 163,
+      "issueState": "OPEN",
+      "disposition": "partial",
+      "observed": "#672 and #674 cover synthetic immutable local objects/manifests, SQLite pointer advancement, failure preserving prior selection, retained rollback and exact restoration/selected reads. The source-level proof is not a release candidate with accepted specimen receipts.",
+      "missing": [
+        "Complete staged verified-only hierarchy and failure-injection results for the intended release flow, including every required boundary and reviewed candidate validation.",
+        "Receipt-bound specimen and risk-to-evidence matrix covering dossier/permission, master, derivative/import, package and Registry outcomes; restoration of an approved staged release under a reviewed retention policy."
+      ],
+      "evidence": [
+        "https://github.com/NeerajCodz/LC/issues/163",
+        "https://github.com/NeerajCodz/LC/pull/672",
+        "https://github.com/NeerajCodz/LC/pull/674",
+        "https://github.com/NeerajCodz/LC/blob/43a9227fce11a2775928a3d1a615d02ccb16bf90/tests/registry/publish-transaction.test.ts"
+      ]
+    },
+    {
+      "id": "REG-005",
+      "issue": 164,
+      "issueState": "OPEN",
+      "disposition": "partial",
+      "observed": "Private fixtures cover owned digest storage, wrong bytes/length, interrupted writes and read-only reachability planning. #678 covers pure versioned path selection for Windows, Linux and macOS input forms, without creation or deletion.",
+      "missing": [
+        "Integrated exact offline resolver and owned cache on actual hosts, including pin/unpin and lock-safe cleanup that proves reachable objects and project files are preserved.",
+        "Full offline, interruption, concurrency, archive and unsafe path matrix, with native platform gaps and skipped cases explicitly separated from passes."
+      ],
+      "evidence": [
+        "https://github.com/NeerajCodz/LC/issues/164",
+        "https://github.com/NeerajCodz/LC/blob/946f4959bb5929edc39228329ed803bc8b7502f6/tests/registry/local-object-store.test.ts",
+        "https://github.com/NeerajCodz/LC/blob/946f4959bb5929edc39228329ed803bc8b7502f6/tests/registry/cache-reachability-plan.test.ts",
+        "https://github.com/NeerajCodz/LC/pull/678"
+      ]
+    },
+    {
+      "id": "SDK-001",
+      "issue": 185,
+      "issueState": "OPEN",
+      "disposition": "partial",
+      "observed": "#669 supplies six private package surfaces with workspace boundary checks, explicit leaves and a DOM-free Core host. #676 separately proves an isolated, dependency-free Rose metadata leaf. These are private surfaces, not the promised public API.",
+      "missing": [
+        "Reviewed API and declaration coverage for meaningful FlowerProps, controlled and imperative behavior, lifecycle, errors and cancellation.",
+        "Complete versioning and compatibility contracts, including independent pinned asset/schema behavior, supported peers and public package/license/access disposition."
+      ],
+      "evidence": [
+        "https://github.com/NeerajCodz/LC/issues/185",
+        "https://github.com/NeerajCodz/LC/pull/669",
+        "https://github.com/NeerajCodz/LC/pull/676"
+      ]
+    },
+    {
+      "id": "SDK-002",
+      "issue": 186,
+      "issueState": "OPEN",
+      "disposition": "partial",
+      "observed": "#669 records two identical packs per package for six private archives and detached Node, vanilla Three and React hosts with a prepared dependency cache; the receipt records exact hashes, strict types and emitted bundle composition. Host playback is limited to Rose seed 1234 at bloom 0, 0.5 and 1. #676 separately checked a new Species archive and a metadata-only bundle; these results are not a single latest-revision cohort.",
+      "missing": [
+        "One exact current six-archive cohort with the full detached host, strict API and peer/renderer compatibility matrix, including package license and attribution findings.",
+        "Full adapter quality, pose and lifecycle/error coverage and the applicable unsupported export results; one study does not establish general API, species or host support."
+      ],
+      "evidence": [
+        "https://github.com/NeerajCodz/LC/issues/186",
+        "https://github.com/NeerajCodz/LC/pull/669",
+        "https://github.com/NeerajCodz/LC/blob/946f4959bb5929edc39228329ed803bc8b7502f6/tests/evidence/tickets/SDK-002/private-six-pack-observed.json",
+        "https://github.com/NeerajCodz/LC/pull/676",
+        "https://github.com/NeerajCodz/LC/blob/72c95061a8d2b541b722b1acd5ce8a6e59ad6853/tests/evidence/tickets/SDK-002/private-species-metadata-host.mjs"
+      ]
+    }
+  ],
+  "unresolvedReviews": {
+    "externalProviderAndTrustPolicy": "Unresolved; no owner-approved durable provider, topology, recovery policy or signing/trust-root disposition is established by the local Registry work.",
+    "specimenIdentity": "Unresolved; the private Rose metadata marks taxon identity unverified and the reviewed QA-M8 entry is not established.",
+    "distributionRightsAndPackageAccess": "Unresolved; no applicable license/attribution clearance, distribution authorization, or availability/ownership of the @lc namespace is established by private packs or a staged fixture.",
+    "evidence": [
+      "https://github.com/NeerajCodz/LC/issues/158",
+      "https://github.com/NeerajCodz/LC/issues/159",
+      "https://github.com/NeerajCodz/LC/issues/161",
+      "https://github.com/NeerajCodz/LC/blob/72c95061a8d2b541b722b1acd5ce8a6e59ad6853/packages/species/src/rose/metadata.mts"
+    ]
+  },
+  "decision": {
+    "verdict": "NO-GO",
+    "reason": "The direct dependency conjunction CLI-006 AND REG-004 AND SDK-002 is not met. The separate QA-M8 milestone entry is not established. #159 AC1, AC2 and AC3 remain incomplete, and enumerating the 13 AC4 exits does not satisfy their missing applicable evidence or resolve applicable P0s.",
+    "unlocked": [],
+    "withheld": "No WEB-001 migration or DOC-001 consumer documentation unlock, no production publication, no rights or namespace clearance, and no GPU or Playwright/browser signoff.",
+    "evidence": [
+      "https://github.com/NeerajCodz/LC/issues/159",
+      "https://github.com/NeerajCodz/LC/issues/158"
+    ]
+  }
+}

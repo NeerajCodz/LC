@@ -25,6 +25,12 @@ on:
       - "scripts/v2-catalog.mjs"
       - "scripts/v2-doctor.mjs"
       - "scripts/v2-workspace/**"
+      - "scripts/export-flower-catalog.ts"
+      - "scripts/taxonomy/catalog-source.ts"
+      - "lib/flowers/catalog.ts"
+      - "lib/flowers/types.ts"
+      # The extractor validates the dispatcher and its tracked locator modules.
+      - "components/flowers/**"
 
 permissions:
   contents: read
@@ -50,6 +56,8 @@ jobs:
       - run: corepack enable
       - run: pnpm --version | grep -Fx "10.28.2"
       - run: pnpm install --frozen-lockfile
+      - name: Check the generated authored catalog
+        run: node --import tsx scripts/export-flower-catalog.ts --check-authored-module
       - run: pnpm run v2:typecheck
       - run: pnpm run v2:test
       - run: pnpm run v2:rose:typecheck

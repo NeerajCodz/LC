@@ -92,6 +92,23 @@ test("valid flat endpoints with collapsed interpolation are not a valid sampled 
     /0\.5.*triangle/,
   );
 });
+test("the folded endpoint preserves stored coordinates despite cancellation", () => {
+  const m = samplePetal(job, {
+    ...scroll,
+    prepare: () => (u, t) => ({
+      open: [2 ** 60 * (1 + u), t, 0],
+      folded: [u, t, 0],
+      color: [0.8, 0.8, 0.8],
+    }),
+  });
+
+  const pose = evaluatePetalPose(m, 1);
+  assert.deepEqual(pose.position, new Float64Array(m.foldedPosition));
+  const next = evaluatePetalPose(m, 1);
+  assert.notEqual(pose.position.buffer, pose.normal.buffer);
+  assert.notEqual(pose.position.buffer, next.position.buffer);
+  assert.notEqual(pose.normal.buffer, next.normal.buffer);
+});
 const mutations: readonly [string, (m: Petal) => void, RegExp][] = [
   [
     "flipped rim",

@@ -32,6 +32,11 @@ on:
       - "scripts/taxonomy/catalog-source.ts"
       - "lib/flowers/catalog.ts"
       - "lib/flowers/types.ts"
+      # Neutral geometry parity reads these live V1 sources.
+      - "lib/three/organicTube.ts"
+      - "lib/three/parametricShell.ts"
+      - "lib/three/geometry.ts"
+      - "lib/three/noise.ts"
       # The extractor validates the dispatcher and its tracked locator modules.
       - "components/flowers/**"
 

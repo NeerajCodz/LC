@@ -132,12 +132,18 @@ function blend(p: Petal, weight: number) {
   const m = p.metadata;
   const position = new Float64Array(p.position.length);
   const normal = new Float64Array(p.position.length);
+  const atFoldedEndpoint = weight === 1;
   for (let i = 0; i < position.length; i += 3) {
     let norm2 = 0;
     for (let k = i; k < i + 3; k++) {
-      const a = p.position[k]!,
-        b = p.normal[k]!;
-      position[k] = a + weight * (p.foldedPosition[k]! - a);
+      // Subtracting a much larger open coordinate can erase the folded value.
+      if (atFoldedEndpoint) {
+        position[k] = p.foldedPosition[k]!;
+      } else {
+        const a = p.position[k]!;
+        position[k] = a + weight * (p.foldedPosition[k]! - a);
+      }
+      const b = p.normal[k]!;
       normal[k] = b + weight * (p.foldedNormal[k]! - b);
       norm2 += normal[k]! ** 2;
     }

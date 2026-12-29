@@ -10,11 +10,13 @@ import * as localReleases from "@lc/registry/preview/local-releases";
 assert.deepEqual(Object.keys(localReleases), [
   "createLocalReleaseTransaction",
   "openLocalReleasePointer",
+  "openReadOnlyLocalRelease",
   "readSelectedLocalArtifact",
 ]);
 const {
   createLocalReleaseTransaction,
   openLocalReleasePointer,
+  openReadOnlyLocalRelease,
   readSelectedLocalArtifact,
 } = localReleases;
 
@@ -229,7 +231,7 @@ try {
 
   await withRelease(async ({ pointer, release, read }) => {
     assert.deepEqual(await pointer.read(), next);
-    assert.deepEqual(await read(compatibility), {
+    const expectedExact = {
       status: "resolved",
       mode: "exact",
       requested: wanted,
@@ -237,7 +239,25 @@ try {
       artifact: exact.record,
       capabilityChanges: [],
       bytes: exact.bytes,
+    };
+    assert.deepEqual(await read(compatibility), expectedExact);
+
+    const reader = await openReadOnlyLocalRelease({
+      pointerRoot,
+      objectsRoot,
+      manifestsRoot,
+      maxObjectBytes: 64 * 1024,
+      maxManifestBytes: 64 * 1024,
     });
+    try {
+      assert.deepEqual(
+        await reader.read(wanted, { compatibility }),
+        expectedExact,
+      );
+    } finally {
+      reader.close();
+    }
+
     await assert.rejects(
       read(compatibility, { ...wanted, profileRevision: undefined }),
       /request\.profileRevision/,

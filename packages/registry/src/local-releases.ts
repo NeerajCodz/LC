@@ -1,4 +1,5 @@
 export { openLocalReleasePointer } from "./local-release-pointer.js";
+export { openReadOnlyLocalRelease } from "./local-release-reader.js";
 export {
   createLocalReleaseTransaction,
   type LocalReleaseIdentity,

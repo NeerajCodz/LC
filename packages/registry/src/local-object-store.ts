@@ -17,6 +17,13 @@ import { types } from "node:util";
 type ObjectAddress = Readonly<{ sha256: string; byteLength: number }>;
 type OperationOptions = Readonly<{ signal?: AbortSignal }>;
 
+type RootPaths = { root: string; parents: string[] };
+type StoreLayout = RootPaths & {
+  objects: string;
+  ownedRoot: BigIntStats;
+  ownedObjects: BigIntStats;
+};
+
 export type LocalObjectStore = Readonly<{
   put(
     expected: ObjectAddress,
@@ -84,7 +91,7 @@ async function withRegularFile<T>(
   }
 }
 
-function getRootPaths(root: string): { root: string; parents: string[] } {
+function getRootPaths(root: string): RootPaths {
   const windows = process.platform === "win32";
   if (typeof root !== "string" || !isAbsolute(root) || root.includes("\0")) {
     throw new TypeError("Object store root must be an absolute local path");
@@ -146,20 +153,17 @@ async function matchMarker(path: string): Promise<true | null> {
   });
 }
 
-/** @internal Inspect an existing store without provisioning it. */
-export async function inspectLocalObjectStoreLayout(
-  path: string,
-): Promise<string> {
+async function inspectExistingLayout(path: string): Promise<StoreLayout> {
   const { root, parents } = getRootPaths(path);
   await checkParents(parents);
-  requireDirectory(root, await inspect(root));
+  const ownedRoot = requireDirectory(root, await inspect(root));
 
   const marker = join(root, markerName);
   if (!(await matchMarker(marker))) {
     throw new Error(`Missing object store marker: ${marker}`);
   }
   const objects = join(root, objectDirectory);
-  requireDirectory(objects, await inspect(objects));
+  const ownedObjects = requireDirectory(objects, await inspect(objects));
 
   // Check the actual names too, even on case-insensitive filesystems.
   let hasMarker = false;
@@ -174,7 +178,14 @@ export async function inspectLocalObjectStoreLayout(
     throw new Error(`Incomplete object store layout: ${root}`);
   }
 
-  return objects;
+  return { root, parents, objects, ownedRoot, ownedObjects };
+}
+
+/** @internal Inspect an existing store without provisioning it. */
+export async function inspectLocalObjectStoreLayout(
+  path: string,
+): Promise<string> {
+  return (await inspectExistingLayout(path)).objects;
 }
 
 /** @internal Check a digest before using it as an object filename. */
@@ -184,6 +195,56 @@ export function isLocalObjectDigest(digest: unknown): digest is string {
     digest.length === 64 &&
     /^[0-9a-f]{64}$/.test(digest)
   );
+}
+
+function requireMaxObjectBytes(maxObjectBytes: number): void {
+  if (
+    !Number.isSafeInteger(maxObjectBytes) ||
+    maxObjectBytes < 1 ||
+    maxObjectBytes > bufferConstants.MAX_LENGTH
+  ) {
+    throw new RangeError(
+      "maxObjectBytes must be a positive supported byte count",
+    );
+  }
+}
+
+async function checkStore({
+  root,
+  parents,
+  objects,
+  ownedRoot,
+  ownedObjects,
+}: StoreLayout): Promise<void> {
+  await checkParents(parents);
+  const currentRoot = requireDirectory(root, await inspect(root));
+  if (!isSameEntry(ownedRoot, currentRoot)) {
+    throw new Error("Object store root was replaced");
+  }
+  const currentObjects = requireDirectory(objects, await inspect(objects));
+  if (!isSameEntry(ownedObjects, currentObjects)) {
+    throw new Error("Object store object directory was replaced");
+  }
+}
+
+function address(
+  expected: ObjectAddress,
+  maxObjectBytes: number,
+): ObjectAddress {
+  const { sha256, byteLength } = expected;
+  if (!isLocalObjectDigest(sha256)) {
+    throw new TypeError(
+      "Object SHA-256 must be 64 lowercase hexadecimal digits",
+    );
+  }
+  if (
+    !Number.isSafeInteger(byteLength) ||
+    byteLength < 0 ||
+    byteLength > maxObjectBytes
+  ) {
+    throw new RangeError("Object byte length is outside the configured limit");
+  }
+  return { sha256, byteLength };
 }
 
 function requireSize(actual: bigint, expected: ObjectAddress): void {
@@ -225,6 +286,44 @@ async function verifyObject(
   }
 }
 
+function makeObjectRead(
+  layout: StoreLayout,
+  maxObjectBytes: number,
+): LocalObjectStore["read"] {
+  return async (expected, { signal } = {}) => {
+    signal?.throwIfAborted();
+    const target = address(expected, maxObjectBytes);
+    await checkStore(layout);
+    signal?.throwIfAborted();
+    const result = await withRegularFile(
+      join(layout.objects, target.sha256),
+      async (file, stats) => {
+        requireSize(stats.size, target);
+        signal?.throwIfAborted();
+        const bytes = new Uint8Array(target.byteLength);
+        await verifyObject(file, target, signal, bytes);
+        return bytes;
+      },
+    );
+    signal?.throwIfAborted();
+    return result;
+  };
+}
+
+/**
+ * @internal Open an existing store for verified reads without provisioning it.
+ * Callers must control the root and its ancestors for the reader's lifetime.
+ */
+export async function openLocalObjectReader(options: {
+  root: string;
+  maxObjectBytes: number;
+}): Promise<Pick<LocalObjectStore, "read">> {
+  const { maxObjectBytes } = options;
+  requireMaxObjectBytes(maxObjectBytes);
+  const layout = await inspectExistingLayout(options.root);
+  return { read: makeObjectRead(layout, maxObjectBytes) };
+}
+
 async function removeIfPresent(
   remove: (path: string) => Promise<void>,
   path: string,
@@ -253,15 +352,7 @@ export async function createLocalObjectStore(options: {
   maxObjectBytes: number;
 }): Promise<LocalObjectStore> {
   const { maxObjectBytes } = options;
-  if (
-    !Number.isSafeInteger(maxObjectBytes) ||
-    maxObjectBytes < 1 ||
-    maxObjectBytes > bufferConstants.MAX_LENGTH
-  ) {
-    throw new RangeError(
-      "maxObjectBytes must be a positive supported byte count",
-    );
-  }
+  requireMaxObjectBytes(maxObjectBytes);
   const { root, parents } = getRootPaths(options.root);
 
   await checkParents(parents);
@@ -295,42 +386,12 @@ export async function createLocalObjectStore(options: {
     objectsStats = await inspect(objects);
   }
   const ownedObjects = requireDirectory(objects, objectsStats);
-
-  async function checkStore() {
-    await checkParents(parents);
-    const currentRoot = requireDirectory(root, await inspect(root));
-    if (!isSameEntry(ownedRoot, currentRoot)) {
-      throw new Error("Object store root was replaced");
-    }
-    const currentObjects = requireDirectory(objects, await inspect(objects));
-    if (!isSameEntry(ownedObjects, currentObjects)) {
-      throw new Error("Object store object directory was replaced");
-    }
-  }
-
-  function address(expected: ObjectAddress): ObjectAddress {
-    const { sha256, byteLength } = expected;
-    if (!isLocalObjectDigest(sha256)) {
-      throw new TypeError(
-        "Object SHA-256 must be 64 lowercase hexadecimal digits",
-      );
-    }
-    if (
-      !Number.isSafeInteger(byteLength) ||
-      byteLength < 0 ||
-      byteLength > maxObjectBytes
-    ) {
-      throw new RangeError(
-        "Object byte length is outside the configured limit",
-      );
-    }
-    return { sha256, byteLength };
-  }
+  const layout = { root, parents, objects, ownedRoot, ownedObjects };
 
   return {
     async put(expected, bytes, { signal } = {}) {
       signal?.throwIfAborted();
-      const target = address(expected);
+      const target = address(expected, maxObjectBytes);
       if (
         !types.isUint8Array(bytes) ||
         bytes.byteLength !== target.byteLength
@@ -339,7 +400,7 @@ export async function createLocalObjectStore(options: {
           "Object bytes must be a Uint8Array of the expected byte length",
         );
       }
-      await checkStore();
+      await checkStore(layout);
       signal?.throwIfAborted();
       const destination = join(objects, target.sha256);
       const stage = await mkdtemp(join(objects, ".stage-"));
@@ -398,23 +459,6 @@ export async function createLocalObjectStore(options: {
       }
     },
 
-    async read(expected, { signal } = {}) {
-      signal?.throwIfAborted();
-      const target = address(expected);
-      await checkStore();
-      signal?.throwIfAborted();
-      const result = await withRegularFile(
-        join(objects, target.sha256),
-        async (file, stats) => {
-          requireSize(stats.size, target);
-          signal?.throwIfAborted();
-          const bytes = new Uint8Array(target.byteLength);
-          await verifyObject(file, target, signal, bytes);
-          return bytes;
-        },
-      );
-      signal?.throwIfAborted();
-      return result;
-    },
+    read: makeObjectRead(layout, maxObjectBytes),
   };
 }

@@ -74,6 +74,32 @@ function referencedObjects(records: RegistryRecords) {
   return references;
 }
 
+/** @internal Validate bytes already verified against the manifest identity. */
+export function parseCanonicalLocalReleaseManifest(
+  bytes: Uint8Array,
+  identity: LocalReleaseIdentity,
+) {
+  let input: unknown;
+  let text: string;
+  try {
+    text = decoder.decode(bytes);
+    input = JSON.parse(text);
+  } catch (cause) {
+    throw new Error(
+      `Local release manifest ${identity.sha256} is not valid UTF-8 JSON`,
+      { cause },
+    );
+  }
+  const records = parseRegistryRecords(input);
+  // The schema parser reconstructs every record in fixed field order and preserves array order.
+  if (JSON.stringify(records) !== text) {
+    throw new Error(
+      `Local release manifest ${identity.sha256} is not canonical JSON`,
+    );
+  }
+  return { records, references: referencedObjects(records) };
+}
+
 async function requireStored(
   store: LocalObjectStore,
   identity: LocalReleaseIdentity,
@@ -109,25 +135,11 @@ export function createLocalReleaseTransaction(options: {
     identity: LocalReleaseIdentity,
   ): Promise<RegistryRecords> {
     const bytes = await requireStored(manifests, identity, "manifest");
-    let input: unknown;
-    let text: string;
-    try {
-      text = decoder.decode(bytes);
-      input = JSON.parse(text);
-    } catch (cause) {
-      throw new Error(
-        `Local release manifest ${identity.sha256} is not valid UTF-8 JSON`,
-        { cause },
-      );
-    }
-    const records = parseRegistryRecords(input);
-    // The schema parser reconstructs every record in fixed field order and preserves array order.
-    if (JSON.stringify(records) !== text) {
-      throw new Error(
-        `Local release manifest ${identity.sha256} is not canonical JSON`,
-      );
-    }
-    for (const address of referencedObjects(records).values()) {
+    const { records, references } = parseCanonicalLocalReleaseManifest(
+      bytes,
+      identity,
+    );
+    for (const address of references.values()) {
       await requireStored(objects, address, "object");
     }
     return records;

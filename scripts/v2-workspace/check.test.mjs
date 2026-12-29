@@ -499,17 +499,17 @@ for (const [name, member, mutate, pattern] of [
       /registry must retain its exact preview exports/,
     ]),
   ),
-  [
-    "an exported registry release implementation module",
+  ...["resolve-compatible", "local-release-reader"].map((module) => [
+    `an exported registry release implementation module: ${module}`,
     "@lc/registry",
     (manifest) => {
-      manifest.exports["./preview/resolve-compatible"] = {
-        types: "./dist/resolve-compatible.d.ts",
-        import: "./dist/resolve-compatible.js",
+      manifest.exports[`./preview/${module}`] = {
+        types: `./dist/${module}.d.ts`,
+        import: `./dist/${module}.js`,
       };
     },
     /registry must retain its exact preview exports/,
-  ],
+  ]),
   [
     "an unexpected registry release archive file",
     "@lc/registry",
@@ -518,16 +518,18 @@ for (const [name, member, mutate, pattern] of [
     },
     /registry must retain its exact packed dist allowlist/,
   ],
-  [
-    "a missing registry release implementation file",
+  ...[
+    "dist/resolve-compatible.js",
+    "dist/local-release-reader.d.ts",
+    "dist/local-release-reader.js",
+  ].map((missing) => [
+    `a missing registry release implementation file: ${missing}`,
     "@lc/registry",
     (manifest) => {
-      manifest.files = manifest.files.filter(
-        (file) => file !== "dist/resolve-compatible.js",
-      );
+      manifest.files = manifest.files.filter((file) => file !== missing);
     },
     /registry must retain its exact packed dist allowlist/,
-  ],
+  ]),
   [
     "the registry local-object store substituted for the pure leaf",
     "@lc/registry",

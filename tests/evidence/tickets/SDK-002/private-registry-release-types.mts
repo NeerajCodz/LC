@@ -7,6 +7,7 @@ import {
 import {
   createLocalReleaseTransaction,
   openLocalReleasePointer,
+  openReadOnlyLocalRelease,
   readSelectedLocalArtifact,
   type CompatibilityOptions,
   type CompatibleResolution,
@@ -60,6 +61,31 @@ export async function consume(
     return resolution;
   } finally {
     pointer.close();
+  }
+}
+
+export async function consumeReadOnly(
+  roots: { objects: string; manifests: string; pointer: string },
+  request: PublishedArtifactRequest,
+  compatibility: CompatibilityOptions,
+  signal: AbortSignal,
+) {
+  const reader = await openReadOnlyLocalRelease({
+    pointerRoot: roots.pointer,
+    objectsRoot: roots.objects,
+    manifestsRoot: roots.manifests,
+    maxObjectBytes: 64 * 1024,
+    maxManifestBytes: 64 * 1024,
+  });
+  try {
+    const result = await reader.read(request, { compatibility, signal });
+    if (result.status !== "resolved") return result;
+    const resolution: CompatibleResolution = result;
+    const bytes: Uint8Array = result.bytes;
+    const selectedRequest: PublishedArtifactRequest = result.selected;
+    return { resolution, bytes, selectedRequest };
+  } finally {
+    reader.close();
   }
 }
 

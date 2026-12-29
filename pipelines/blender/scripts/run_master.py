@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from master_build_identity import AdapterPin
+    from master_cache import CachedMaster
 
 SCRIPTS = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPTS.parents[2]
@@ -33,6 +34,7 @@ DESCRIPTOR_LIMIT = 1024 * 1024
 PAYLOAD_LIMIT = 16 * 1024 * 1024
 REPORT_LIMIT = 2 * 1024 * 1024
 ARTIFACT_LIMIT = 64 * 1024 * 1024
+CACHE_SCRIPT_LIMIT = 1024 * 1024
 WORKER_DIAGNOSTICS_LIMIT = 8192
 DIGEST = re.compile(r"[0-9a-f]{64}")
 DEVICE = re.compile(r"(?:con|prn|aux|nul|conin\$|conout\$|(?:com|lpt)[1-9¹²³])", re.IGNORECASE)
@@ -103,6 +105,20 @@ def _output(value, input_root):
     except FileNotFoundError:
         return target
     raise JobError("output-exists", "Refusing to replace an existing output", "output")
+
+
+def _cache_root(value, input_root, output):
+    path = Path(value)
+    if not path.is_absolute():
+        raise JobError("cache", "Cache root must be an explicit absolute directory", "cache-root")
+    try:
+        resolved = path.resolve(strict=False)
+    except (OSError, RuntimeError, ValueError):
+        raise JobError("cache", "Cache root could not be resolved", "cache-root") from None
+    if any(resolved.is_relative_to(other) or other.is_relative_to(resolved) for other in (input_root, output)):
+        raise JobError("cache", "Cache root must not overlap the approved input root or output", "cache-root")
+    # Still pass the original path to the cache for its no-link checks.
+    return path
 
 
 def _is_regular(info: os.stat_result) -> bool:
@@ -202,6 +218,10 @@ def artifact_report(path):
         if stream.read(1):
             raise JobError("changed-file", "Output size changed while reading it", "output")
     return {"bytes": size, "sha256": digest.hexdigest()}
+
+
+def _cached_artifact_report(artifact: "CachedMaster") -> dict:
+    return {"bytes": artifact.byte_length, "sha256": artifact.sha256}
 
 
 def _blender_executable(value):
@@ -462,6 +482,23 @@ def _load_build_identity():
     return module
 
 
+@cache
+def _load_master_cache():
+    # -B prevents writes, not reads, of bytecode. Execute only the regular
+    # helper source next to this checkout's runner.
+    path = SCRIPTS / "master_cache.py"
+    spec = spec_from_file_location("_lc_master_cache", path)
+    module = module_from_spec(spec)
+    sys.modules[spec.name] = module
+    try:
+        source = _bytes(path, "cache-root", CACHE_SCRIPT_LIMIT)
+        exec(compile(source, str(path), "exec", dont_inherit=True), vars(module))
+    except BaseException:
+        del sys.modules[spec.name]
+        raise
+    return module
+
+
 def _run(args, receipt):
     identity_module = _load_build_identity()
 
@@ -489,6 +526,10 @@ def _run(args, receipt):
         record_bytes = _read_pinned(record, "build-record", identity_module.BUILD_RECORD_LIMIT, args.build_record_sha256)
     receipt["stage"] = "output"
     output = _output(args.output, root)
+    cache_root = None
+    if args.cache_root is not None:
+        receipt["stage"] = "cache-restore"
+        cache_root = _cache_root(args.cache_root, root, output)
     receipt["stage"] = "toolchain"
     blender = _blender_executable(args.blender)
     executable_stamp = _executable_stamp(blender)
@@ -507,6 +548,17 @@ def _run(args, receipt):
     reader_pin = next(entry for entry in identity.adapter if entry.name == CORE_READER.as_posix())
     _check_adapter_bytes(reader_bytes, reader_pin)
 
+    if cache_root is not None:
+        receipt["stage"] = "cache-restore"
+        try:
+            cache_module = _load_master_cache()
+        except (OSError, JobError, SyntaxError):
+            raise JobError("cache", "Could not load the trusted local cache helper", "cache-root") from None
+        try:
+            cache_module.preflight_root(cache_root)
+        except cache_module.CacheError as error:
+            raise JobError("cache", str(error), "cache-root") from None
+
     receipt["stage"] = "toolchain"
     with TemporaryDirectory(prefix=".lc-master-", dir=output.parent) as stage:
         work = Path(stage)
@@ -522,22 +574,55 @@ def _run(args, receipt):
         script = _stage_adapter(adapter_root, identity.adapter, reader_bytes)
         _write_private(work / "descriptor.json", descriptor_bytes)
         _write_private(work / "payload.bin", payload_bytes)
+        staged = work / "master.blend"
+        key = identity.key
+
+        master_cache = restored = None
+        if cache_root is not None:
+            receipt["stage"] = "cache-restore"
+            try:
+                master_cache = cache_module.LocalMasterCache(cache_root, max_bytes=ARTIFACT_LIMIT)
+                receipt["scope"]["cache"] = "private-exact"
+                restored = master_cache.restore(key, staged)
+            except cache_module.CacheError as error:
+                raise JobError("cache", str(error), "cache-root") from None
+
+        receipt["stage"] = "build"
         _check_adapter(adapter_root, identity.adapter)
         _check_executable(blender, executable_stamp)
         exit_code = identity.profile.settings.python_exit_code
-        built = _worker(blender, script, exit_code, work, env, "build", pins, core, receipt)
-        staged = work / "master.blend"
-        artifact = artifact_report(staged)
-        _check_adapter(adapter_root, identity.adapter)
-        _check_executable(blender, executable_stamp)
+        built = None
+        if restored is None:
+            built = _worker(blender, script, exit_code, work, env, "build", pins, core, receipt)
+            artifact = artifact_report(staged)
+            _check_adapter(adapter_root, identity.adapter)
+            _check_executable(blender, executable_stamp)
+            receipt["stage"] = "reopen"
+        else:
+            artifact = _cached_artifact_report(restored)
+            receipt["stage"] = "cache-restore"
 
-        receipt["stage"] = "reopen"
-        reopened = _worker(blender, script, exit_code, work, env, "verify", (*pins, artifact["sha256"]), core, receipt)
-        _check_adapter(adapter_root, identity.adapter)
-        _check_executable(blender, executable_stamp)
-        if reopened != built or artifact_report(staged) != artifact:
-            raise JobError("reopen-mismatch", "Reopened scene or staged output did not match the build")
-        identity_receipt = {"key": identity.key, "record": asdict(identity)}
+        try:
+            reopened = _worker(blender, script, exit_code, work, env, "verify", (*pins, artifact["sha256"]), core, receipt)
+            _check_adapter(adapter_root, identity.adapter)
+            _check_executable(blender, executable_stamp)
+            if (built is not None and reopened != built) or artifact_report(staged) != artifact:
+                raise JobError("reopen-mismatch", "Reopened scene or staged output did not match the build")
+        except (OSError, JobError) as error:
+            if restored is None:
+                raise
+            code = error.detail["code"][:64] if isinstance(error, JobError) else "local-io"
+            raise JobError("cache", f"Cached master failed native verification ({code})", "cache-root") from None
+
+        cache_artifact = restored
+        if master_cache is not None and restored is None:
+            receipt["stage"] = "cache-publish"
+            try:
+                cache_artifact = master_cache.publish(key, staged, byte_length=artifact["bytes"], sha256=artifact["sha256"])
+            except cache_module.CacheError as error:
+                raise JobError("cache", str(error), "cache-root") from None
+
+        identity_receipt = {"key": key, "record": asdict(identity)}
         receipt["stage"] = "promote"
         try:
             os.link(staged, output)
@@ -547,6 +632,11 @@ def _run(args, receipt):
             raise JobError("output-promote", error.strerror or "No-replace promotion failed", "output") from None
         receipt.update(status="succeeded", stage="complete", artifact={"file": output.name, **artifact},
                        scene=reopened, buildIdentity=identity_receipt)
+        if cache_artifact is not None:
+            # On a concurrent miss the winning cache artifact may differ from
+            # the fresh, independently verified output.
+            receipt["cache"] = {"result": "miss" if restored is None else "hit", "key": key,
+                                "artifact": _cached_artifact_report(cache_artifact)}
 
 
 def main(argv=None):
@@ -563,6 +653,7 @@ def main(argv=None):
         parser.add_argument(f"--{flag}", required=True, help=help_text)
     parser.add_argument("--build-record", help="relative .json build record within the approved directory")
     parser.add_argument("--build-record-sha256", help="SHA-256 of the exact build-record bytes")
+    parser.add_argument("--cache-root", help="operator-approved absolute directory for the private exact master cache")
     receipt = {
         "schema": "lc.blender.master-job.v1",
         "status": "failed",

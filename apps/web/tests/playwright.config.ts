@@ -12,7 +12,11 @@ if (
 
 export default defineConfig({
   testDir: ".",
-  testMatch: ["**/rose-sdk-route.spec.ts", "**/authored-collection.spec.ts"],
+  testMatch: [
+    "**/rose-sdk-route.spec.ts",
+    "**/authored-collection.spec.ts",
+    "**/theme-shell.spec.ts",
+  ],
   timeout: 60_000,
   expect: { timeout: 15_000 },
   workers: 1,

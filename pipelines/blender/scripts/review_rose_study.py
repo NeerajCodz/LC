@@ -27,6 +27,12 @@ LIGHT_DIRECTIONS = {
     "back": (0.42, -1, 0.37),
 }
 HEAD_ROLES = {"petal", "sepal"}
+REVIEW_FORMAT = "lc-rose-blender-review/1"
+S1_STUDIO_RECEIPTS = {
+    "macro": "36928ff8dd47c555c5c34cf6efa8e3b68a3e1784e5b8206e96dab3e65278eb51",
+    "insertion": "f130c75194d925eaebb5c17ed4b949f51433a21efcbda993918389e1173e78e9",
+}
+S1_RENDER = (768, 24, 4)
 
 
 def parse_args():
@@ -34,7 +40,8 @@ def parse_args():
         prog=Path(__file__).name,
         description=__doc__,
         usage="blender -b STUDY.blend --python-exit-code 1 --python %(prog)s -- "
-        "--output NEW_DIRECTORY --view VIEW --light LIGHT --size N --samples N [--threads N]",
+        "--output NEW_DIRECTORY --view VIEW --light LIGHT --size N --samples N [--threads N] "
+        "[--studio-from-receipt RECEIPT_JSON]",
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--view", choices=VIEW_DIRECTIONS, required=True)
@@ -42,6 +49,9 @@ def parse_args():
     parser.add_argument("--size", type=int, required=True, help="Square resolution in pixels")
     parser.add_argument("--samples", type=int, required=True, help="Cycles samples per pixel")
     parser.add_argument("--threads", type=int, default=0, help="CPU threads (0: Blender automatic)")
+    parser.add_argument("--studio-from-receipt", type=Path, metavar="RECEIPT_JSON",
+                        help="Reuse the original local S1 full-open macro or insertion grazing "
+                        "studio (requires --size 768 --samples 24 --threads 4)")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     if not 4 <= args.size <= 65536:
         parser.error("--size must be between 4 and 65536")
@@ -49,7 +59,88 @@ def parse_args():
         parser.error("--samples must be between 1 and 16777216")
     if not 0 <= args.threads <= 1024:
         parser.error("--threads must be between 0 and 1024")
+    if args.studio_from_receipt is not None:
+        if args.view not in S1_STUDIO_RECEIPTS or args.light != "grazing":
+            parser.error("--studio-from-receipt requires macro or insertion with --light grazing")
+        if (args.size, args.samples, args.threads) != S1_RENDER:
+            parser.error("--studio-from-receipt requires --size 768 --samples 24 --threads 4")
     return args
+
+
+def _bounded_number(value, low, high):
+    return type(value) in (int, float) and low <= value <= high
+
+
+def _bounded_vector(values, length, low, high):
+    return (isinstance(values, list) and len(values) == length
+            and all(_bounded_number(value, low, high) for value in values))
+
+
+def _load_s1_studio(args, source, tool):
+    def require(condition, message):
+        if not condition:
+            raise SystemExit(f"--studio-from-receipt: {message}")
+
+    path = args.studio_from_receipt
+    try:
+        require(path.is_file(), "expected a local receipt JSON file")
+        with path.open("rb") as stream:
+            data = stream.read(8193)
+        require(len(data) <= 8192, "expected a receipt no larger than 8 KiB")
+        receipt = json.loads(data)
+    except (OSError, ValueError, RecursionError):
+        raise SystemExit("--studio-from-receipt: could not read a receipt JSON file") from None
+
+    require(isinstance(receipt, dict) and receipt.get("format") == REVIEW_FORMAT,
+            f"expected {REVIEW_FORMAT}")
+    fields = ("source", "tool", "camera", "key", "world", "render", "display", "images")
+    require(all(isinstance(receipt.get(field), dict) for field in fields),
+            "missing or malformed review fields")
+    require((receipt.get("view"), receipt.get("light")) == (args.view, args.light),
+            "receipt view/light does not match the requested review")
+    prior_source = receipt["source"]
+    require((prior_source.get("bloom"), prior_source.get("frame"), prior_source.get("subframe"))
+            == (source["lc_bloom"], source.frame_current, source.frame_subframe) == (1, 1, 0),
+            "receipt and opened study must be full-open at frame 1, subframe 0")
+    prior_tool = receipt["tool"]
+    require((tool["blender_version"], tool["blender_build_hash"],
+             prior_tool.get("blender_version"), prior_tool.get("blender_build_hash"))
+            == ("4.5.18 LTS", "4b433dc91dcc", "4.5.18 LTS", "4b433dc91dcc"),
+            "receipt and runtime must use pinned Blender 4.5.18 LTS (4b433dc91dcc)")
+    require(all(prior_tool.get(field) == tool[field] for field in
+                ("python_version", "ocio_version", "bundled_ocio_file_sha256")),
+            "bundled native runtime/color configuration does not match the original review")
+    render = receipt["render"]
+    require((render.get("resolution_px"), render.get("resolution_percent"),
+             render.get("pixel_aspect"), render.get("samples"),
+             render.get("threads_mode"), render.get("threads"))
+            == ([768, 768], 100, [1, 1], 24, "FIXED", 4),
+            "receipt does not record the original square render viewport and sampling")
+
+    camera, key = receipt["camera"], receipt["key"]
+    historical_roles = ["collar"] if args.view == "insertion" else sorted(HEAD_ROLES)
+    require(camera.get("type") == "ORTHO" and camera.get("depth_of_field") is False
+            and camera.get("framed_roles") == historical_roles
+            and key.get("type") == "AREA" and key.get("shape") == "DISK",
+            "unexpected orthographic camera or disk light settings")
+    clip = camera.get("clip_m")
+    scale = camera.get("ortho_scale_m")
+    require(_bounded_vector(clip, 2, 0.0001, 2) and _bounded_number(scale, 0.001, 1)
+            and clip[0] < scale < clip[1]
+            and _bounded_number(key.get("size_m"), 0.001, 1)
+            and _bounded_number(key.get("energy_w"), 0.001, 100)
+            and all(_bounded_vector(obj.get("target_m"), 3, -1, 1)
+                    and _bounded_vector(obj.get("location_m"), 3, -1, 1)
+                    and _bounded_vector(obj.get("rotation_euler_xyz_rad"), 3, -3.142, 3.142)
+                    for obj in (camera, key)),
+            "camera or key transforms, clipping, or physical values are out of bounds")
+
+    # Lock the original receipt bytes, not a file name or arbitrary lookalike. No
+    # blend, image, OCIO path or other asset named by the receipt is ever opened.
+    digest = hashlib.sha256(data).hexdigest()
+    require(digest == S1_STUDIO_RECEIPTS[args.view],
+            "receipt is not the pinned original S1 review for this view")
+    return receipt, digest
 
 
 class Bounds:
@@ -111,8 +202,30 @@ def frame_study(study, view):
     return target, location, scale, clip_end, head.center, head_scale, right, backward
 
 
-def make_studio(source, study, args):
-    target, location, scale, clip_end, head, head_scale, right, backward = frame_study(study, args.view)
+def make_studio(source, study, args, prior=None):
+    if prior is None:
+        target, location, scale, clip_end, head, head_scale, right, backward = frame_study(study, args.view)
+        camera_rotation = (-backward).to_track_quat("-Z", "Y").to_euler()
+        clip_start = 0.001
+        # Keep the same key distance, size and power when comparing directions or crops.
+        horizontal_backward = Vector((backward.x, backward.y, 0)).normalized()
+        x, y, z = LIGHT_DIRECTIONS[args.light]
+        key_direction = (x * right + y * horizontal_backward + Vector((0, 0, z))).normalized()
+        key_location = head + key_direction * (2.8 * head_scale)
+        key_rotation = (-key_direction).to_track_quat("-Z", "Y").to_euler()
+        key_size, key_energy = 0.9 * head_scale, 100 * head_scale ** 2
+    else:
+        # The joined study has no visible collar to auto-frame. Only reuse
+        # transforms and optical settings; keep the study's existing visibility.
+        camera_pose, key_pose = prior["camera"], prior["key"]
+        target, location = camera_pose["target_m"], camera_pose["location_m"]
+        camera_rotation = camera_pose["rotation_euler_xyz_rad"]
+        scale = camera_pose["ortho_scale_m"]
+        clip_start, clip_end = camera_pose["clip_m"]
+        head, key_location = key_pose["target_m"], key_pose["location_m"]
+        key_rotation = key_pose["rotation_euler_xyz_rad"]
+        key_size, key_energy = key_pose["size_m"], key_pose["energy_w"]
+
     scene = bpy.data.scenes.new("LC Rose Study Review")
     scene.collection.children.link(study)
     scene.frame_set(source.frame_current, subframe=source.frame_subframe)
@@ -121,26 +234,22 @@ def make_studio(source, study, args):
     camera = bpy.data.objects.new(camera_data.name, camera_data)
     scene.collection.objects.link(camera)
     camera.location = location
-    camera.rotation_euler = (-backward).to_track_quat("-Z", "Y").to_euler()
+    camera.rotation_euler = camera_rotation
     camera_data.type = "ORTHO"
     camera_data.ortho_scale = scale
-    camera_data.clip_start = 0.001
+    camera_data.clip_start = clip_start
     camera_data.clip_end = clip_end
     camera_data.dof.use_dof = False
     scene.camera = camera
 
-    # Keep the same key distance, size and power when comparing directions or crops.
-    horizontal_backward = Vector((backward.x, backward.y, 0)).normalized()
-    x, y, z = LIGHT_DIRECTIONS[args.light]
-    key_direction = (x * right + y * horizontal_backward + Vector((0, 0, z))).normalized()
     light_data = bpy.data.lights.new("Review key", "AREA")
     key = bpy.data.objects.new(light_data.name, light_data)
     scene.collection.objects.link(key)
-    key.location = head + key_direction * (2.8 * head_scale)
-    key.rotation_euler = (-key_direction).to_track_quat("-Z", "Y").to_euler()
+    key.location = key_location
+    key.rotation_euler = key_rotation
     light_data.shape = "DISK"
-    light_data.size = 0.9 * head_scale
-    light_data.energy = 100 * head_scale ** 2
+    light_data.size = key_size
+    light_data.energy = key_energy
     light_data.color = (1, 1, 1)
 
     world = bpy.data.worlds.new("Review neutral studio")
@@ -294,15 +403,30 @@ def main():
                   for f in sorted(ocio.rglob("*")) if f.is_file()}
     if "config.ocio" not in ocio_files:
         raise SystemExit("Bundled OpenColorIO configuration was not found.")
+    tool = {
+        "script": Path(__file__).name,
+        "sha256": sha256(Path(__file__)),
+        "blender_version": bpy.app.version_string,
+        "blender_build_hash": bpy.app.build_hash.decode("ascii"),
+        "python_version": sys.version.split()[0],
+        "ocio_version": bpy.app.ocio.version_string.strip(),
+        "bundled_ocio_file_sha256": ocio_files,
+    }
+    prior = None
+    if args.studio_from_receipt is not None:
+        prior, studio_digest = _load_s1_studio(args, source, tool)
+
     blend = Path(bpy.data.filepath)
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    scene, studio = make_studio(source, study, args)
+    scene, studio = make_studio(source, study, args, prior)
+    if prior is not None and any(value != prior[field] for field, value in studio.items()):
+        raise SystemExit("--studio-from-receipt: native studio settings differ from the source receipt")
 
     print(f"Rose study diagnostic: bloom={bloom:g}, {args.view}/{args.light}, "
           f"{args.size}x{args.size}, {args.samples} CPU Cycles samples", flush=True)
     receipt = {
-        "format": "lc-rose-blender-review/1",
+        "format": REVIEW_FORMAT,
         "scope": "Authored static pose diagnostic; not calibrated or production validation.",
         "source": {
             "blend": blend.name,
@@ -312,20 +436,18 @@ def main():
             "frame": source.frame_current,
             "subframe": source.frame_subframe,
         },
-        "tool": {
-            "script": Path(__file__).name,
-            "sha256": sha256(Path(__file__)),
-            "blender_version": bpy.app.version_string,
-            "blender_build_hash": bpy.app.build_hash.decode("ascii"),
-            "python_version": sys.version.split()[0],
-            "ocio_version": bpy.app.ocio.version_string.strip(),
-            "bundled_ocio_file_sha256": ocio_files,
-        },
+        "tool": tool,
         "view": args.view,
         "light": args.light,
         **studio,
         **render_review(scene, args, output),
     }
+    if prior is not None:
+        receipt["studio_from_receipt"] = {
+            "sha256": studio_digest,
+            "framed_roles_refer_to_source_review": True,
+            "scope": "Camera, key and world settings only; no source geometry imported or re-framed.",
+        }
     (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote review.exr, review.png and receipt.json to {output}", flush=True)
 

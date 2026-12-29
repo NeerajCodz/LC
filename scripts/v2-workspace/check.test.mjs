@@ -107,6 +107,7 @@ test("the checker admits all nine exact members by identity and reports only run
       "@lc/registry/preview",
       "@lc/registry/preview/local-objects",
       "@lc/species/rose",
+      "@lc/species/rose/metadata",
       "@lc/three/rose",
       "@lc/react/rose",
     ],
@@ -490,6 +491,47 @@ for (const [name, member, mutate, pattern] of [
     },
     /registry must retain its exact preview exports/,
   ],
+  [
+    "a missing Species Rose metadata leaf",
+    "@lc/species",
+    (manifest) => {
+      delete manifest.exports["./rose/metadata"];
+    },
+    /exact Rose export/,
+  ],
+  ...["types", "import"].flatMap((condition) => [
+    [
+      `a Species Rose metadata ${condition} target aliased to the evaluator`,
+      "@lc/species",
+      (manifest) => {
+        manifest.exports["./rose/metadata"][condition] =
+          manifest.exports["./rose"][condition];
+      },
+      /exact Rose export/,
+    ],
+    [
+      `a missing Species Rose metadata ${condition} file`,
+      "@lc/species",
+      (manifest) => {
+        const file = manifest.exports["./rose/metadata"][condition].slice(2);
+        manifest.files = manifest.files.filter((entry) => entry !== file);
+      },
+      /exact packed dist allowlist/,
+    ],
+  ]),
+  ...["node", "default", "require"].map((condition) => [
+    `a Species Rose metadata ${condition} condition routing to the evaluator`,
+    "@lc/species",
+    (manifest) => {
+      const { types, import: runtime } = manifest.exports["./rose/metadata"];
+      manifest.exports["./rose/metadata"] = {
+        types,
+        [condition]: manifest.exports["./rose"].import,
+        import: runtime,
+      };
+    },
+    /exact Rose export/,
+  ]),
   [
     "a Species runtime external",
     "@lc/species",

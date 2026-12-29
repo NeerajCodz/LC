@@ -139,6 +139,7 @@ const rosePackages = {
 const webPins = {
   dependencies: {
     "@lc/react": roseWorkspace,
+    "@lc/taxonomy": `workspace:${previewVersion}`,
     "@react-three/fiber": "9.7.0",
     next: "16.3.4",
     react: "19.2.8",
@@ -422,7 +423,7 @@ function validateCohortManifests(manifests) {
   }
   validateCliManifest(manifests.get("@lc/cli"));
   validateWebManifest(manifests.get("@lc/web"));
-  result.edges.push(["@lc/web", "@lc/react"]);
+  result.edges.push(["@lc/web", "@lc/react"], ["@lc/web", "@lc/taxonomy"]);
   return result;
 }
 

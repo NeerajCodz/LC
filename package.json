@@ -27,8 +27,8 @@
     "v2:rose:test": "corepack pnpm@10.28.2 run v2:rose:build && node --test tests/species/rose-three-study-host.test.mts",
     "v2:test": "corepack pnpm@10.28.2 run v2:build && corepack pnpm@10.28.2 -r --filter @lc/workspace-consumer-fixture... test",
     "v2:consumer": "corepack pnpm@10.28.2 run v2:build && corepack pnpm@10.28.2 --filter @lc/workspace-consumer-fixture test",
-    "v2:web:build": "corepack pnpm@10.28.2 run v2:rose:build && corepack pnpm@10.28.2 --filter @lc/web build",
-    "v2:web:dev": "corepack pnpm@10.28.2 run v2:rose:build && corepack pnpm@10.28.2 --filter @lc/web dev",
+    "v2:web:build": "corepack pnpm@10.28.2 -r --filter \"@lc/web^...\" --workspace-concurrency=1 run build && corepack pnpm@10.28.2 --filter @lc/web build",
+    "v2:web:dev": "corepack pnpm@10.28.2 -r --filter \"@lc/web^...\" --workspace-concurrency=1 run build && corepack pnpm@10.28.2 --filter @lc/web dev",
     "v2:web:start": "corepack pnpm@10.28.2 --filter @lc/web start",
     "v2:boundaries": "corepack pnpm@10.28.2 run v2:build && (corepack pnpm@10.28.2 -r list --depth -1 --json | node scripts/v2-workspace/check.mjs) && node --test scripts/v2-workspace/check.test.mjs && node scripts/v2-boundaries/cli.mts . scripts/v2-workspace/boundary-manifest.json --resolve-only && node scripts/v2-boundaries/cli.mts . scripts/v2-workspace/boundary-manifest.json && node scripts/v2-boundaries/taxonomy-metadata.mts"
   },

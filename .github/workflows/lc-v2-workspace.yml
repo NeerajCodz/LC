@@ -58,6 +58,7 @@ jobs:
       - run: pnpm run v2:sdk:build
       - run: pnpm --filter @lc/web typecheck
       - run: pnpm --filter @lc/web build
+      - run: node --test apps/web/tests/authored-collection.test.mts
       - run: node --import tsx --test tests/registry/*.test.ts tests/cli/*.test.mjs
       - run: pnpm run v2:boundaries
       - run: node --test scripts/v2-boundaries/tests/*.test.mts

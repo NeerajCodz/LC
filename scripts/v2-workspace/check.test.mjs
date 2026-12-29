@@ -103,6 +103,7 @@ test("the checker admits all ten exact members by identity and reports only runt
       ["@lc/three", "@lc/species"],
       ["@lc/react", "@lc/three"],
       ["@lc/web", "@lc/react"],
+      ["@lc/web", "@lc/taxonomy"],
     ],
     exports: [
       ...baseResult.exports,
@@ -684,22 +685,24 @@ for (const [name, member, mutate, pattern] of [
     },
     /invalid private workspace identity: @lc\/web/,
   ],
-  ...["0.0.0-preview.1", "workspace:*"].map((version) => [
-    `a candidate app React SDK dependency of ${version}`,
-    "@lc/web",
-    (manifest) => {
-      manifest.dependencies["@lc/react"] = version;
-    },
-    /unexpected @lc\/web dependencies/,
+  ...["@lc/react", "@lc/taxonomy"].flatMap((dep) => [
+    ...["0.0.0-preview.1", "workspace:*"].map((version) => [
+      `a candidate app ${dep} dependency of ${version}`,
+      "@lc/web",
+      (manifest) => {
+        manifest.dependencies[dep] = version;
+      },
+      /unexpected @lc\/web dependencies/,
+    ]),
+    [
+      `a web app without its ${dep} workspace edge`,
+      "@lc/web",
+      (manifest) => {
+        delete manifest.dependencies[dep];
+      },
+      /unexpected @lc\/web dependencies/,
+    ],
   ]),
-  [
-    "a web app without its React SDK workspace edge",
-    "@lc/web",
-    (manifest) => {
-      delete manifest.dependencies["@lc/react"];
-    },
-    /unexpected @lc\/web dependencies/,
-  ],
   [
     "a web app edge bypassing the React SDK",
     "@lc/web",

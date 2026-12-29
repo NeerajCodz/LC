@@ -41,6 +41,7 @@
     "packages/three/src/rose",
     "tests/evidence/tickets/CORE-001/evaluation-contract",
     "tests/evidence/tickets/SDK-002/private-registry-types.mts",
+    "tests/evidence/tickets/SDK-002/private-registry-release-types.mts",
     "tests/evidence/tickets/SDK-002/private-rose-react.tsx",
     "tests/evidence/tickets/SDK-002/private-species-metadata-types.mts",
     "tests/species/rose-three-study-host.test.mts"

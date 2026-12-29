@@ -109,6 +109,7 @@ test("the checker admits all ten exact members by identity and reports only runt
       ...baseResult.exports,
       "@lc/registry/preview",
       "@lc/registry/preview/local-objects",
+      "@lc/registry/preview/local-releases",
       "@lc/species/rose",
       "@lc/species/rose/metadata",
       "@lc/three/rose",
@@ -480,6 +481,54 @@ for (const [name, member, mutate, pattern] of [
     /registry must retain its exact preview exports/,
   ],
   [
+    "a missing registry local-release leaf",
+    "@lc/registry",
+    (manifest) => {
+      delete manifest.exports["./preview/local-releases"];
+    },
+    /registry must retain its exact preview exports/,
+  ],
+  ...["./preview", "./preview/local-objects"].flatMap((subpath) =>
+    ["types", "import"].map((condition) => [
+      `the registry local-release ${condition} target aliased to ${subpath}`,
+      "@lc/registry",
+      (manifest) => {
+        manifest.exports["./preview/local-releases"][condition] =
+          manifest.exports[subpath][condition];
+      },
+      /registry must retain its exact preview exports/,
+    ]),
+  ),
+  [
+    "an exported registry release implementation module",
+    "@lc/registry",
+    (manifest) => {
+      manifest.exports["./preview/resolve-compatible"] = {
+        types: "./dist/resolve-compatible.d.ts",
+        import: "./dist/resolve-compatible.js",
+      };
+    },
+    /registry must retain its exact preview exports/,
+  ],
+  [
+    "an unexpected registry release archive file",
+    "@lc/registry",
+    (manifest) => {
+      manifest.files.push("dist/local-release-internals.js");
+    },
+    /registry must retain its exact packed dist allowlist/,
+  ],
+  [
+    "a missing registry release implementation file",
+    "@lc/registry",
+    (manifest) => {
+      manifest.files = manifest.files.filter(
+        (file) => file !== "dist/resolve-compatible.js",
+      );
+    },
+    /registry must retain its exact packed dist allowlist/,
+  ],
+  [
     "the registry local-object store substituted for the pure leaf",
     "@lc/registry",
     (manifest) => {
@@ -497,12 +546,14 @@ for (const [name, member, mutate, pattern] of [
     },
     /registry must retain its exact preview exports/,
   ],
-  ...["./preview", "./preview/local-objects"].map((subpath) => [
-    `runtime-first conditions for registry ${subpath}`,
-    "@lc/registry",
-    (manifest) => putRuntimeFirst(manifest, subpath),
-    /registry must retain its exact preview exports/,
-  ]),
+  ...["./preview", "./preview/local-objects", "./preview/local-releases"].map(
+    (subpath) => [
+      `runtime-first conditions for registry ${subpath}`,
+      "@lc/registry",
+      (manifest) => putRuntimeFirst(manifest, subpath),
+      /registry must retain its exact preview exports/,
+    ],
+  ),
   [
     "an implicit registry entrypoint",
     "@lc/registry",

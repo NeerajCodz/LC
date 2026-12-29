@@ -1,0 +1,587 @@
+"""Run the local Blender master candidate from two pinned authored-scene files."""
+
+import argparse
+from contextlib import contextmanager
+from dataclasses import asdict
+from functools import cache
+from hashlib import sha256
+from importlib.util import module_from_spec, spec_from_file_location
+import json
+from math import isfinite
+import os
+from pathlib import Path
+from platform import machine
+import re
+import stat
+import subprocess
+import sys
+from tempfile import TemporaryDirectory, TemporaryFile
+from time import monotonic
+from types import ModuleType
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from master_build_identity import AdapterPin
+
+SCRIPTS = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPTS.parents[2]
+BUILD_SCRIPT = SCRIPTS / "build_master.py"
+CORE_READER = Path("packages/core/python/lc_authored_scene.py")
+BLENDER_VERSION = "4.5.18"
+BLENDER_BUILD = "4b433dc91dcc"
+DESCRIPTOR_LIMIT = 1024 * 1024
+PAYLOAD_LIMIT = 16 * 1024 * 1024
+REPORT_LIMIT = 2 * 1024 * 1024
+ARTIFACT_LIMIT = 64 * 1024 * 1024
+WORKER_DIAGNOSTICS_LIMIT = 8192
+DIGEST = re.compile(r"[0-9a-f]{64}")
+DEVICE = re.compile(r"(?:con|prn|aux|nul|conin\$|conout\$|(?:com|lpt)[1-9¹²³])", re.IGNORECASE)
+
+
+class JobError(ValueError):
+    def __init__(self, code, message, path=None):
+        super().__init__(message)
+        self.detail = {"code": code, "message": message}
+        if path is not None:
+            self.detail["path"] = path
+
+
+class JobParser(argparse.ArgumentParser):
+    def error(self, message):
+        raise JobError("arguments", message)
+
+
+def _directory(value, field):
+    path = Path(value)
+    if not path.is_absolute():
+        raise JobError("path", "Expected an absolute directory", field)
+    try:
+        path = path.resolve(strict=True)
+    except (OSError, RuntimeError):
+        raise JobError("path", "Directory could not be resolved", field) from None
+    if not path.is_dir():
+        raise JobError("path", "Expected an existing directory", field)
+    return path
+
+
+def _relative_parts(value, suffix, field):
+    parts = value.replace("\\", "/").split("/")
+    if any(
+        not part or part.endswith((" ", "."))
+        or any(ord(char) < 32 or char in '<>:"|?*' for char in part)
+        or DEVICE.fullmatch(part.partition(".")[0].rstrip(" "))
+        for part in parts
+    ) or Path(parts[-1]).suffix != suffix:
+        raise JobError("path", f"Expected an exact relative {suffix} file path", field)
+    return parts
+
+
+def _input(root, name, suffix, field):
+    parts = _relative_parts(name, suffix, field)
+    try:
+        path = root.joinpath(*parts).resolve(strict=True)
+    except (FileNotFoundError, NotADirectoryError):
+        raise JobError("input-missing", "Input file does not exist", field) from None
+    except (OSError, RuntimeError):
+        raise JobError("path", "Input path could not be resolved", field) from None
+    if not path.is_relative_to(root) or path.suffix != suffix:
+        raise JobError("path", f"Expected a resolved {suffix} file inside the approved input root", field)
+    return path
+
+
+def _output(value, input_root):
+    path = Path(value)
+    if not path.is_absolute():
+        raise JobError("path", "Expected an absolute .blend output path", "output")
+    _relative_parts(path.name, ".blend", "output")
+    parent = _directory(path.parent, "output")
+    if parent.is_relative_to(input_root):
+        raise JobError("path", "Output must be outside the approved input root", "output")
+    target = parent / path.name
+    try:
+        target.lstat()
+    except FileNotFoundError:
+        return target
+    raise JobError("output-exists", "Refusing to replace an existing output", "output")
+
+
+def _is_regular(info: os.stat_result) -> bool:
+    return stat.S_ISREG(info.st_mode) and not (
+        getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+    )
+
+
+@contextmanager
+def _open_regular(path, field, limit):
+    before = path.lstat()
+    if not _is_regular(before):
+        raise JobError("not-regular", "Expected a regular file", field)
+    flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0)
+    with os.fdopen(os.open(path, flags), "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if not _is_regular(info) or not os.path.samestat(before, info):
+            raise JobError("changed-file", "File changed while opening it", field)
+        if not 0 < info.st_size <= limit:
+            raise JobError("byte-limit", f"Expected between 1 and {limit} bytes", field)
+        yield stream, info.st_size
+
+
+def _bytes(path, field, limit):
+    with _open_regular(path, field, limit) as (stream, size):
+        data = stream.read(size + 1)
+    if len(data) != size:
+        raise JobError("changed-file", "File size changed while reading it", field)
+    return data
+
+
+def _read_pinned(path: Path, field: str, limit: int, pin: str) -> bytes:
+    if not DIGEST.fullmatch(pin):
+        raise JobError("pin", "Expected a lowercase SHA-256 digest", field)
+    content = _bytes(path, field, limit)
+    if sha256(content).hexdigest() != pin:
+        raise JobError("pin-mismatch", "File bytes do not match the approved SHA-256", field)
+    return content
+
+
+def pinned_inputs(descriptor, payload, descriptor_pin, payload_pin):
+    return (
+        _read_pinned(descriptor, "descriptor", DESCRIPTOR_LIMIT, descriptor_pin),
+        _read_pinned(payload, "payload", PAYLOAD_LIMIT, payload_pin),
+    )
+
+
+def _decode_scene(reader, descriptor, payload):
+    try:
+        decoded = reader.decode_scene(descriptor.decode("utf-8"), payload)
+    except UnicodeDecodeError:
+        raise JobError("encoding", "Descriptor must be UTF-8", "descriptor") from None
+    except reader.SceneError as error:
+        raise JobError(error.code, str(error), error.path) from None
+    if decoded.summary["schemaVersion"] != 2:
+        raise JobError("candidate-version", "This worker accepts only authored scene schema v2", "$.schemaVersion")
+    return decoded
+
+
+def decode_candidate(descriptor, payload):
+    # The native worker imports the reader from its own staged source tree.
+    sys.path.insert(0, str((REPO_ROOT / CORE_READER).parent))
+    try:
+        import lc_authored_scene as reader
+    finally:
+        sys.path.pop(0)
+    return _decode_scene(reader, descriptor, payload)
+
+
+def _decode_with_reader(data, descriptor, payload):
+    # Execute the retained checkout source, not an import or a bytecode cache.
+    # Dataclasses need the module registered while its definitions are active.
+    reader = ModuleType("_lc_pinned_authored_scene")
+    name = reader.__name__ = f"{reader.__name__}_{id(reader):x}"
+    reader.__file__ = str(REPO_ROOT / CORE_READER)
+    sys.modules[name] = reader
+    try:
+        exec(compile(data, reader.__file__, "exec", dont_inherit=True), vars(reader))
+        return _decode_scene(reader, descriptor, payload)
+    finally:
+        del sys.modules[name]
+
+
+def artifact_report(path):
+    with _open_regular(path, "output", ARTIFACT_LIMIT) as (stream, size):
+        magic = stream.read(7)
+        if magic != b"BLENDER":
+            raise JobError("artifact", "Expected an uncompressed Blender file", "output")
+        digest = sha256(magic)
+        remaining = size - len(magic)
+        while remaining:
+            block = stream.read(min(remaining, 1024 * 1024))
+            if not block:
+                raise JobError("changed-file", "Output size changed while reading it", "output")
+            digest.update(block)
+            remaining -= len(block)
+        if stream.read(1):
+            raise JobError("changed-file", "Output size changed while reading it", "output")
+    return {"bytes": size, "sha256": digest.hexdigest()}
+
+
+def _blender_executable(value):
+    path = Path(value)
+    executable_name = "blender.exe" if os.name == "nt" else "blender"
+    if not path.is_absolute() or path.name.lower() != executable_name:
+        raise JobError("toolchain", f"Expected an absolute path to {executable_name}", "blender")
+    try:
+        path = path.resolve(strict=True)
+    except (OSError, RuntimeError):
+        raise JobError("toolchain", "Blender executable could not be resolved", "blender") from None
+    if not path.is_file() or (os.name == "nt" and path.suffix.lower() != ".exe") or not os.access(path, os.X_OK):
+        raise JobError("toolchain", "Blender must be a regular executable file", "blender")
+    return path
+
+
+def _executable_stamp(path: Path) -> tuple[int, ...]:
+    # Correlate the installed executable's byte pin across subprocesses without
+    # copying its installation. These are change checks, not an execution lock.
+    try:
+        info = path.lstat()
+    except OSError:
+        raise JobError("identity-changed", "The pinned Blender executable is no longer readable", "blender") from None
+    if not _is_regular(info):
+        raise JobError("identity-changed", "The pinned Blender executable is no longer a regular file", "blender")
+    return info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
+def _check_executable(path: Path, expected: tuple[int, ...]) -> None:
+    if _executable_stamp(path) != expected:
+        raise JobError("identity-changed", "The pinned Blender executable changed during the job", "blender")
+
+
+def _launch(command, work, env, timeout, stdout=subprocess.DEVNULL):
+    try:
+        return subprocess.run(
+            command, cwd=work, env=env, stdin=subprocess.DEVNULL, stdout=stdout,
+            stderr=subprocess.STDOUT, timeout=timeout, shell=False, check=False,
+        ).returncode
+    except subprocess.TimeoutExpired:
+        raise JobError("timeout", "Blender exceeded the phase time limit") from None
+    except OSError as error:
+        raise JobError("launch", error.strerror or "Could not launch Blender") from None
+
+
+def _check_version(blender, work, env, expected_version: str, expected_build: str) -> tuple[str, str]:
+    with TemporaryFile(dir=work) as log:
+        exit_code = _launch([str(blender), "--version"], work, env, 15, log)
+        log.seek(0)
+        version = log.read(4096).decode("ascii", errors="replace")
+    lines = version.splitlines()
+    build_lines = [line.strip() for line in lines[1:] if line.strip().startswith("build hash:")]
+    if (exit_code or not lines or lines[0] != f"Blender {expected_version} LTS"
+            or build_lines != [f"build hash: {expected_build}"]):
+        raise JobError("toolchain", f"Expected Blender {expected_version} LTS, build {expected_build}", "blender")
+    return lines[0].removeprefix("Blender ").removesuffix(" LTS"), build_lines[0].removeprefix("build hash: ")
+
+
+def _invalid_json_constant(value):
+    raise ValueError(f"Invalid JSON constant: {value}")
+
+
+def _finite_float(value):
+    number = float(value)
+    if not isfinite(number):
+        _invalid_json_constant(value)
+    return number
+
+
+def _unique_keys(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Duplicate report keys")
+    return result
+
+
+def _worker_pipe_reader(pipe):
+    descriptor = pipe.fileno()
+    chunk_size = 64 * 1024
+    if os.name == "nt":
+        from _winapi import PeekNamedPipe
+        from msvcrt import get_osfhandle
+
+        handle = get_osfhandle(descriptor)
+
+        def read():
+            try:
+                available, _ = PeekNamedPipe(handle)
+            except BrokenPipeError:
+                return b""
+            return os.read(descriptor, min(available, chunk_size)) if available else None
+
+    else:
+        os.set_blocking(descriptor, False)
+
+        def read():
+            try:
+                return os.read(descriptor, chunk_size)
+            except BlockingIOError:
+                return None
+
+    return read
+
+
+def _launch_worker(command, work, env, timeout):
+    try:
+        process = subprocess.Popen(
+            command, cwd=work, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, bufsize=0, shell=False,
+        )
+    except OSError as error:
+        raise JobError("launch", error.strerror or "Could not launch Blender") from None
+
+    prefix = bytearray()
+    truncated = False
+    timed_out = False
+    deadline = monotonic() + timeout
+    with process:
+        try:
+            read = _worker_pipe_reader(process.stdout)
+
+            def drain():
+                nonlocal truncated
+                block = read()
+                if block and not truncated:
+                    remaining = WORKER_DIAGNOSTICS_LIMIT - len(prefix)
+                    prefix.extend(block[:remaining])
+                    truncated = len(block) > remaining
+                return block
+
+            try:
+                while process.poll() is None:
+                    remaining = deadline - monotonic()
+                    if remaining <= 0:
+                        process.wait(timeout=0)
+                        break
+                    block = drain()
+                    if block == b"":
+                        process.wait(timeout=remaining)
+                        break
+                    if block is None:
+                        try:
+                            process.wait(timeout=min(0.01, remaining))
+                        except subprocess.TimeoutExpired:
+                            pass
+            except subprocess.TimeoutExpired:
+                timed_out = True
+                process.kill()
+                process.wait()
+
+            # Do not wait for EOF: an inherited writer can outlive Blender.
+            while not truncated and drain():
+                pass
+        except BaseException:
+            process.kill()
+            raise
+    return None if timed_out else process.returncode, bytes(prefix), truncated
+
+
+def _worker(blender, script, python_exit_code, work, env, mode, pins, core, receipt):
+    command = [
+        str(blender), "--background", "--factory-startup", "--disable-autoexec",
+        "--python-exit-code", str(python_exit_code), "--python", str(script), "--", mode, *pins,
+    ]
+    exit_code, prefix, truncated = _launch_worker(command, work, env, 60)
+    try:
+        if exit_code is None:
+            raise JobError("timeout", "Blender exceeded the phase time limit")
+        return _worker_report(work, mode, core, exit_code)
+    except JobError:
+        receipt["workerDiagnostics"] = {
+            "phase": mode, "text": prefix.decode("utf-8", errors="replace"), "truncated": truncated,
+        }
+        raise
+
+
+def _worker_report(work, mode, core, exit_code):
+    try:
+        report = json.loads(
+            _bytes(work / f"{mode}.json", "worker-report", REPORT_LIMIT).decode("utf-8"),
+            parse_constant=_invalid_json_constant, parse_float=_finite_float, object_pairs_hook=_unique_keys,
+        )
+    except (OSError, ValueError, RecursionError):
+        report = None
+    if isinstance(report, dict) and report.get("status") == "failed":
+        error = report.get("error")
+        if (isinstance(error, dict) and isinstance(error.get("code"), str) and error["code"]
+                and isinstance(error.get("message"), str) and error["message"]
+                and ("path" not in error or isinstance(error["path"], str))):
+            raise JobError(error["code"], error["message"], error.get("path"))
+    if exit_code:
+        raise JobError("worker-exit", f"Blender worker exited with status {exit_code}")
+    scene = report.get("scene") if isinstance(report, dict) and report.get("status") == "succeeded" else None
+    if (not isinstance(scene, dict) or scene.get("definitionId") != core["definitionId"]
+            or type(scene.get("schemaVersion")) is not int or scene["schemaVersion"] != core["schemaVersion"]
+            or not isinstance(scene.get("counts"), dict) or not isinstance(scene.get("bounds"), dict)
+            or not {"meshes", "instances", "materials", "dispositions"}.issubset(scene)):
+        raise JobError("worker-report", "Blender did not produce a valid success report for the decoded scene")
+    return scene
+
+
+def _write_private(path, data):
+    with path.open("xb") as stream:
+        stream.write(data)
+
+
+def _check_adapter_bytes(data: bytes, entry: "AdapterPin") -> None:
+    if len(data) != entry.file.byte_length or sha256(data).hexdigest() != entry.file.sha256:
+        raise JobError("identity-changed", f"Pinned adapter source changed: {entry.name}", "adapter")
+
+
+def _adapter_bytes(root: Path, entry: "AdapterPin") -> bytes:
+    try:
+        data = _bytes(root / entry.name, "adapter", entry.file.byte_length)
+    except (OSError, JobError):
+        raise JobError("identity-changed", f"Could not read pinned adapter source: {entry.name}", "adapter") from None
+    _check_adapter_bytes(data, entry)
+    return data
+
+
+def _stage_adapter(root: Path, adapter: tuple["AdapterPin", ...], reader_bytes: bytes) -> Path:
+    # Mirror the source layout used by build_master.py and run_master.py.
+    # Only pinned source files enter the stage, never checkout bytecode caches.
+    for entry in adapter:
+        data = reader_bytes if entry.name == CORE_READER.as_posix() else _adapter_bytes(REPO_ROOT, entry)
+        target = root / entry.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        _write_private(target, data)
+    return root / BUILD_SCRIPT.relative_to(REPO_ROOT)
+
+
+def _check_adapter(root: Path, adapter: tuple["AdapterPin", ...]) -> None:
+    # Source hashes are checked on both sides of the native phases, not just
+    # against checkout paths that the worker no longer reads.
+    for entry in adapter:
+        cache = (root / entry.name).parent / "__pycache__"
+        try:
+            cache.lstat()
+        except FileNotFoundError:
+            pass
+        else:
+            raise JobError("identity-changed", "Unexpected bytecode cache in the private adapter", "adapter")
+        _adapter_bytes(root, entry)
+
+
+@cache
+def _load_build_identity():
+    # Isolated Python omits the script directory. Load only the checkout's
+    # exact helper file, and leave the staged Blender worker's import lazy.
+    spec = spec_from_file_location("_lc_master_build_identity", SCRIPTS / "master_build_identity.py")
+    module = module_from_spec(spec)
+    sys.modules[spec.name] = module
+    try:
+        spec.loader.exec_module(module)
+    except BaseException:
+        del sys.modules[spec.name]
+        raise
+    return module
+
+
+def _run(args, receipt):
+    identity_module = _load_build_identity()
+
+    if (args.build_record is None) != (args.build_record_sha256 is None):
+        raise JobError("arguments", "Expected --build-record and --build-record-sha256 together", "build-record")
+
+    receipt["stage"] = "inputs"
+    root = _directory(args.input_root, "input-root")
+    descriptor = _input(root, args.descriptor, ".json", "descriptor")
+    payload = _input(root, args.payload, ".bin", "payload")
+    pins = (args.descriptor_sha256, args.payload_sha256)
+    descriptor_bytes, payload_bytes = pinned_inputs(descriptor, payload, *pins)
+    receipt["inputs"] = {
+        "descriptor": {"file": args.descriptor.replace("\\", "/"), "bytes": len(descriptor_bytes), "sha256": pins[0]},
+        "payload": {"file": args.payload.replace("\\", "/"), "bytes": len(payload_bytes), "sha256": pins[1]},
+    }
+    receipt["stage"] = "decode"
+    reader_bytes = _bytes(REPO_ROOT / CORE_READER, "adapter", identity_module.ADAPTER_LIMIT)
+    core = _decode_with_reader(reader_bytes, descriptor_bytes, payload_bytes).summary
+    receipt["core"] = core
+    record_bytes = None
+    if args.build_record is not None:
+        receipt["stage"] = "build-record"
+        record = _input(root, args.build_record, ".json", "build-record")
+        record_bytes = _read_pinned(record, "build-record", identity_module.BUILD_RECORD_LIMIT, args.build_record_sha256)
+    receipt["stage"] = "output"
+    output = _output(args.output, root)
+    receipt["stage"] = "toolchain"
+    blender = _blender_executable(args.blender)
+    executable_stamp = _executable_stamp(blender)
+    profile = identity_module.MasterProfile("core-v2-editable-master", 1, identity_module.MasterSettings())
+    receipt["stage"] = "identity"
+    try:
+        identity = identity_module.build_identity(
+            descriptor=descriptor_bytes, payload=payload_bytes, blender_executable=blender,
+            runtime=identity_module.BlenderRuntime(BLENDER_VERSION, BLENDER_BUILD, sys.platform, machine()),
+            profile=profile, build_record=record_bytes, build_record_sha256=args.build_record_sha256,
+        )
+    except identity_module.IdentityError as error:
+        raise JobError("build-identity", str(error)) from None
+    # Keep early Core validation, but never launch a worker on a reader other
+    # than the one that decoded this receipt's summary.
+    reader_pin = next(entry for entry in identity.adapter if entry.name == CORE_READER.as_posix())
+    _check_adapter_bytes(reader_bytes, reader_pin)
+
+    receipt["stage"] = "toolchain"
+    with TemporaryDirectory(prefix=".lc-master-", dir=output.parent) as stage:
+        work = Path(stage)
+        env = {key: value for key, value in os.environ.items() if not key.upper().startswith(("BLENDER_", "PYTHON"))}
+        env.update(BLENDER_USER_RESOURCES=str(work / "user"), TEMP=stage, TMP=stage, TMPDIR=stage)
+        _check_executable(blender, executable_stamp)
+        version, build = _check_version(blender, work, env, identity.runtime.version, identity.runtime.build_hash)
+        _check_executable(blender, executable_stamp)
+        receipt["blender"] = {"version": version, "buildHash": build}
+
+        receipt["stage"] = "build"
+        adapter_root = work / "adapter"
+        script = _stage_adapter(adapter_root, identity.adapter, reader_bytes)
+        _write_private(work / "descriptor.json", descriptor_bytes)
+        _write_private(work / "payload.bin", payload_bytes)
+        _check_adapter(adapter_root, identity.adapter)
+        _check_executable(blender, executable_stamp)
+        exit_code = identity.profile.settings.python_exit_code
+        built = _worker(blender, script, exit_code, work, env, "build", pins, core, receipt)
+        staged = work / "master.blend"
+        artifact = artifact_report(staged)
+        _check_adapter(adapter_root, identity.adapter)
+        _check_executable(blender, executable_stamp)
+
+        receipt["stage"] = "reopen"
+        reopened = _worker(blender, script, exit_code, work, env, "verify", (*pins, artifact["sha256"]), core, receipt)
+        _check_adapter(adapter_root, identity.adapter)
+        _check_executable(blender, executable_stamp)
+        if reopened != built or artifact_report(staged) != artifact:
+            raise JobError("reopen-mismatch", "Reopened scene or staged output did not match the build")
+        identity_receipt = {"key": identity.key, "record": asdict(identity)}
+        receipt["stage"] = "promote"
+        try:
+            os.link(staged, output)
+        except FileExistsError:
+            raise JobError("output-exists", "Refusing to replace an existing output", "output") from None
+        except OSError as error:
+            raise JobError("output-promote", error.strerror or "No-replace promotion failed", "output") from None
+        receipt.update(status="succeeded", stage="complete", artifact={"file": output.name, **artifact},
+                       scene=reopened, buildIdentity=identity_receipt)
+
+
+def main(argv=None):
+    parser = JobParser(description=__doc__, allow_abbrev=False)
+    for flag, help_text in (
+        ("blender", f"absolute path to the trusted Blender {BLENDER_VERSION} executable"),
+        ("input-root", "operator-approved absolute directory containing the authored inputs"),
+        ("descriptor", "relative .json descriptor within the approved directory"),
+        ("payload", "relative .bin payload within the approved directory"),
+        ("descriptor-sha256", "SHA-256 of the exact descriptor bytes"),
+        ("payload-sha256", "SHA-256 of the exact payload bytes"),
+        ("output", "absolute path to a new local .blend outside the approved input directory"),
+    ):
+        parser.add_argument(f"--{flag}", required=True, help=help_text)
+    parser.add_argument("--build-record", help="relative .json build record within the approved directory")
+    parser.add_argument("--build-record-sha256", help="SHA-256 of the exact build-record bytes")
+    receipt = {
+        "schema": "lc.blender.master-job.v1",
+        "status": "failed",
+        "stage": "arguments",
+        "scope": {"kind": "local-candidate", "cache": "unavailable", "opticalRenderer": "unavailable"},
+    }
+    try:
+        _run(parser.parse_args(argv), receipt)
+    except JobError as error:
+        receipt["error"] = error.detail
+    except (OSError, RuntimeError) as error:
+        if receipt["status"] == "succeeded":
+            receipt["warning"] = {"code": "stage-cleanup", "message": "The verified output was promoted but private cleanup failed"}
+        else:
+            receipt["error"] = {"code": "local-io", "message": getattr(error, "strerror", None) or type(error).__name__}
+    print(json.dumps(receipt, allow_nan=False, sort_keys=True))
+    return 0 if receipt["status"] == "succeeded" else 1
+
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+    raise SystemExit(main())

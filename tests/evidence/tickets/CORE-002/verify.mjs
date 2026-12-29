@@ -25,7 +25,7 @@ const python =
   process.argv[2] ?? (process.platform === "win32" ? "python" : "python3");
 const reader = fileURLToPath(
   new URL(
-    "../../../../packages/core/tests/authored_scene/reader.py",
+    "../../../../packages/core/python/lc_authored_scene.py",
     import.meta.url,
   ),
 );
@@ -53,15 +53,37 @@ function callPython(operation, descriptor, payload, options = {}) {
 }
 
 function original(version) {
-  const json = fixtures(`fan-v${version}.json`);
-  const bin = fixtures(`fan-v${version}.bin`);
-  const text = readFileSync(json, "utf8");
-  const bytes = readFileSync(bin);
+  const name = `fan-v${version}`;
+  const known = pin.versions[String(version)];
+  let descriptorBytes = readFileSync(fixtures(`${name}.json`));
+  let descriptorDigest = digest(descriptorBytes);
+  if (descriptorDigest !== known.descriptorSha256) {
+    // A Git checkout can expand LF to CRLF. Undo only that byte-level
+    // conversion on the golden descriptor, and require its canonical hash.
+    descriptorBytes = Buffer.from(
+      descriptorBytes.toString("latin1").replaceAll("\r\n", "\n"),
+      "latin1",
+    );
+    descriptorDigest = digest(descriptorBytes);
+  }
+  assert.equal(
+    descriptorDigest,
+    known.descriptorSha256,
+    "golden descriptor changed",
+  );
+  const bytes = readFileSync(fixtures(`${name}.bin`));
+  assert.equal(digest(bytes), known.payloadSha256, "golden payload changed");
+  assert.equal(
+    bytes.byteLength,
+    known.byteLength,
+    "golden payload length changed",
+  );
+  const text = descriptorBytes.toString("utf8");
   return {
     descriptor: JSON.parse(text),
     text,
     bytes,
-    files: [fileURLToPath(json), fileURLToPath(bin)],
+    files: writeCase(name, descriptorBytes, bytes),
   };
 }
 
@@ -445,7 +467,7 @@ function sourceEvidence() {
     "src/index.ts",
     ...moduleNames.map((name) => `src/authored-scene/${name}`),
     "test/authored-scene.test.mjs",
-    "tests/authored_scene/reader.py",
+    "python/lc_authored_scene.py",
     "tests/authored_scene/test_reader.py",
   ];
   const version = spawnSync(
@@ -468,8 +490,6 @@ function sourceEvidence() {
   };
 }
 
-const v1 = original(1);
-const v2 = original(2);
 const pin = parseLocal("binary-layout-fixture.json");
 
 const temp = mkdtempSync(join(tmpdir(), "lc-core002-verification-"));
@@ -481,26 +501,13 @@ function writeCase(name, text, bytes) {
   return [json, bin];
 }
 try {
+  const v1 = original(1);
+  const v2 = original(2);
   const readResults = [];
   const decoded = [];
   for (const fixture of [v1, v2]) {
     const v = fixture.descriptor.schemaVersion;
     const known = pin.versions[String(v)];
-    assert.equal(
-      digest(fixture.text),
-      known.descriptorSha256,
-      "golden descriptor changed",
-    );
-    assert.equal(
-      digest(fixture.bytes),
-      known.payloadSha256,
-      "golden payload changed",
-    );
-    assert.equal(
-      fixture.bytes.byteLength,
-      known.byteLength,
-      "golden payload length changed",
-    );
     const expected = {
       schemaVersion: v,
       definitionId: "study/fan",

@@ -10,9 +10,11 @@ import subprocess
 import sys
 import unittest
 
-import reader
+CORE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(CORE / "python"))
+import lc_authored_scene as reader
 
-FIXTURES = Path(__file__).resolve().parents[4] / "tests/evidence/tickets/CORE-002/fixtures"
+FIXTURES = CORE.parents[1] / "tests/evidence/tickets/CORE-002/fixtures"
 MESH = "$.snapshot.meshes[0]"
 VIEWS = MESH + ".views"
 BUFFER = "$.snapshot.buffer"
@@ -67,7 +69,8 @@ class ReaderTest(unittest.TestCase):
                 })
 
     def test_reflection_changes_local_winding_and_tangent_parity(self):
-        scene = reader._read(self.v1_text, self.v1_payload)
+        scene = reader.decode_scene(self.v2_text, self.v2_payload)
+        self.assertEqual(scene.descriptor, json.loads(self.v2_text))
         stalk, blade = scene.geometry
         self.assertEqual(stalk.triangles, ((0, 2, 1), (0, 3, 2)))
         self.assertEqual(blade.triangles, ((0, 2, 1), (0, 3, 2), (0, 4, 3)))
@@ -90,7 +93,7 @@ class ReaderTest(unittest.TestCase):
             "min": [0.1875, 0.5, 0.0625],
             "max": [0.3125, 0.625, 0.1875],
         }
-        blade = reader._read(json.dumps(self.descriptor), self.payload).geometry[1]
+        blade = reader.decode_scene(json.dumps(self.descriptor), self.payload).geometry[1]
         self.assertEqual(blade.positions[1], (0.1875, 0.5625, 0.1875))
         self.assertEqual(blade.deltas[1], (-0.015625, 0, 0.015625))
         unit = 1 / sqrt(2)
@@ -105,8 +108,8 @@ class ReaderTest(unittest.TestCase):
         self.assertEqual(result["bytes"], self.v2_payload)
         self.assertEqual(result["unsupported"], [])
         self.assertEqual(
-            reader._read(self.v1_text, self.v1_payload).geometry,
-            reader._read(json.dumps(result["descriptor"]), result["bytes"]).geometry,
+            reader.decode_scene(self.v1_text, self.v1_payload).geometry,
+            reader.decode_scene(json.dumps(result["descriptor"]), result["bytes"]).geometry,
         )
 
     def test_v1_migration_resolves_material_order_before_summary_sort(self):

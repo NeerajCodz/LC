@@ -73,6 +73,11 @@ const registryExports = [
     "./dist/local-objects.d.ts",
     "./dist/local-objects.js",
   ],
+  [
+    "./preview/local-releases",
+    "./dist/local-releases.d.ts",
+    "./dist/local-releases.js",
+  ],
 ];
 const registryFiles = [
   "dist/cache-reachability-plan.d.ts",
@@ -81,10 +86,20 @@ const registryFiles = [
   "dist/local-object-store.js",
   "dist/local-objects.d.ts",
   "dist/local-objects.js",
+  "dist/local-release-pointer.d.ts",
+  "dist/local-release-pointer.js",
+  "dist/local-release-transaction.d.ts",
+  "dist/local-release-transaction.js",
+  "dist/local-releases.d.ts",
+  "dist/local-releases.js",
   "dist/manifest-schema.d.ts",
   "dist/manifest-schema.js",
   "dist/preview.d.ts",
   "dist/preview.js",
+  "dist/read-selected-local-artifact.d.ts",
+  "dist/read-selected-local-artifact.js",
+  "dist/resolve-compatible.d.ts",
+  "dist/resolve-compatible.js",
   "dist/resolve-published.d.ts",
   "dist/resolve-published.js",
 ];

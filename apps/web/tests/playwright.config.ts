@@ -14,6 +14,8 @@ export default defineConfig({
   testDir: ".",
   testMatch: [
     "**/rose-sdk-route.spec.ts",
+    "**/rose-startup-faults.spec.ts",
+    "**/rose-draw-faults.spec.ts",
     "**/authored-collection.spec.ts",
     "**/theme-shell.spec.ts",
   ],

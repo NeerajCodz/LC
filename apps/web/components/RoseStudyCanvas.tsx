@@ -10,6 +10,7 @@ import {
   useState,
   type CSSProperties,
   type ReactNode,
+  type RefObject,
 } from "react";
 
 type Bloom = NonNullable<RoseStudyProps["bloom"]>;
@@ -121,11 +122,13 @@ class CanvasBoundary extends Component<{
 function RoseScene({
   bloom,
   closeUp,
+  failed,
   onReady,
   onUnavailable,
 }: {
   bloom: Bloom;
   closeUp: boolean;
+  failed: RefObject<boolean>;
   onReady: () => void;
   onUnavailable: () => void;
 }) {
@@ -158,13 +161,18 @@ function RoseScene({
   // RoseStudy invalidates on pose changes. Own the demand draw to report its
   // first frame and contain exceptions outside React's error boundaries.
   useFrame(({ gl, scene, camera }) => {
+    if (failed.current) return;
+
     try {
       gl.render(scene, camera);
     } catch (error) {
-      console.warn("The Rose study renderer could not draw a frame.", error);
       onUnavailable();
+      console.warn("The Rose study renderer could not draw a frame.", error);
       return;
     }
+
+    // Three can report a shader link failure without throwing from render.
+    if (failed.current) return;
 
     const canvas = gl.domElement;
     if (
@@ -191,27 +199,28 @@ function RoseScene({
 
 type CanvasStatus = "pending" | "ready" | "unavailable";
 
-function SafeCanvas({ bloom, closeUp }: { bloom: Bloom; closeUp: boolean }) {
-  const [{ epoch, status }, setAttempt] = useState<{
-    epoch: number;
-    status: CanvasStatus;
-  }>({ epoch: 0, status: "pending" });
+function SafeCanvas({
+  bloom,
+  closeUp,
+  onRetry,
+}: {
+  bloom: Bloom;
+  closeUp: boolean;
+  onRetry: () => void;
+}) {
+  const [status, setStatus] = useState<CanvasStatus>("pending");
+  const failed = useRef(false);
 
   const markReady = useCallback(() => {
-    setAttempt((current) =>
-      current.epoch === epoch && current.status === "pending"
-        ? { epoch, status: "ready" }
-        : current,
-    );
-  }, [epoch]);
+    if (failed.current) return;
+    setStatus((current) => (current === "pending" ? "ready" : current));
+  }, []);
 
   const markUnavailable = useCallback(() => {
-    setAttempt((current) =>
-      current.epoch === epoch && current.status !== "unavailable"
-        ? { epoch, status: "unavailable" }
-        : current,
-    );
-  }, [epoch]);
+    if (failed.current) return;
+    failed.current = true;
+    setStatus("unavailable");
+  }, []);
 
   const configureCanvas = useCallback(
     ({ gl }: RootState) => {
@@ -226,24 +235,24 @@ function SafeCanvas({ bloom, closeUp }: { bloom: Bloom; closeUp: boolean }) {
         if (previousShaderError) {
           previousShaderError.call(debug, context, program, vertex, fragment);
         } else {
-          console.warn("The Rose study shader program could not link.");
+          console.warn("The Rose study shader program could not link.", {
+            program: context.getProgramInfoLog(program),
+            vertex: context.getShaderInfoLog(vertex),
+            fragment: context.getShaderInfoLog(fragment),
+          });
         }
       };
     },
     [markUnavailable],
   );
 
-  function retry() {
-    setAttempt((current) => ({ epoch: current.epoch + 1, status: "pending" }));
-  }
-
   const unavailable = status === "unavailable";
   return (
     <div style={unavailable ? studioFrameStyle : studioStyle}>
       {unavailable ? (
-        <RoseUnavailable onRetry={retry} />
+        <RoseUnavailable onRetry={onRetry} />
       ) : (
-        <CanvasBoundary key={epoch} onUnavailable={markUnavailable}>
+        <CanvasBoundary onUnavailable={markUnavailable}>
           <Canvas
             camera={cameraOptions}
             dpr={1}
@@ -253,6 +262,7 @@ function SafeCanvas({ bloom, closeUp }: { bloom: Bloom; closeUp: boolean }) {
             <RoseScene
               bloom={bloom}
               closeUp={closeUp}
+              failed={failed}
               onReady={markReady}
               onUnavailable={markUnavailable}
             />
@@ -271,6 +281,7 @@ function SafeCanvas({ bloom, closeUp }: { bloom: Bloom; closeUp: boolean }) {
 export function RoseStudyCanvas() {
   const [bloom, setBloom] = useState<Bloom>(0);
   const [closeUp, setCloseUp] = useState(false);
+  const [epoch, setEpoch] = useState(0);
 
   return (
     <>
@@ -305,7 +316,12 @@ export function RoseStudyCanvas() {
           Rose close-up
         </button>
       </div>
-      <SafeCanvas bloom={bloom} closeUp={closeUp} />
+      <SafeCanvas
+        key={epoch}
+        bloom={bloom}
+        closeUp={closeUp}
+        onRetry={() => setEpoch((current) => current + 1)}
+      />
     </>
   );
 }

@@ -4,7 +4,9 @@ import { RoseStudy, type RoseStudyProps } from "@lc/react/rose";
 import { Canvas, useFrame, useThree, type RootState } from "@react-three/fiber";
 import {
   Component,
+  memo,
   useCallback,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -14,6 +16,15 @@ import {
 } from "react";
 
 type Bloom = NonNullable<RoseStudyProps["bloom"]>;
+type StudyView = { bloom: Bloom; closeUp: boolean };
+type StudyState = {
+  controls: StudyView;
+  // Null until this attempt is first in view, then retained while offscreen.
+  sceneView: StudyView | null;
+  visible: boolean;
+  epoch: number;
+};
+const initialView: StudyView = { bloom: 0, closeUp: false };
 
 // Preserve the original full-specimen framing from the SDK-002 React witness.
 const fullView = {
@@ -32,17 +43,18 @@ const cameraOptions = {
   far: 4,
 };
 
-const studioFrameStyle = {
+const studioStyle: CSSProperties = {
   marginBlockStart: "1rem",
   border: "1px solid var(--lc-line)",
   borderRadius: "0.5rem",
   background: "#eee9e4",
-};
-const studioStyle: CSSProperties = {
-  ...studioFrameStyle,
   position: "relative",
   aspectRatio: "4 / 3",
-  overflow: "hidden",
+};
+const canvasStyle: CSSProperties = {
+  position: "absolute",
+  inset: 0,
+  borderRadius: "inherit",
 };
 const statusSurfaceStyle = {
   background: "var(--lc-panel)",
@@ -120,14 +132,16 @@ class CanvasBoundary extends Component<{
 }
 
 function RoseScene({
-  bloom,
-  closeUp,
+  view: { bloom, closeUp },
+  visible,
+  intersecting,
   failed,
   onReady,
   onUnavailable,
 }: {
-  bloom: Bloom;
-  closeUp: boolean;
+  view: StudyView;
+  visible: boolean;
+  intersecting: RefObject<boolean>;
   failed: RefObject<boolean>;
   onReady: () => void;
   onUnavailable: () => void;
@@ -138,11 +152,12 @@ function RoseScene({
   const drewFrame = useRef(false);
 
   useLayoutEffect(() => {
+    if (!visible) return;
     const { position, target } = closeUp ? closeUpView : fullView;
     camera.position.set(...position);
     camera.lookAt(...target);
     invalidate();
-  }, [camera, closeUp, invalidate]);
+  }, [camera, closeUp, invalidate, visible]);
 
   useLayoutEffect(() => {
     const canvas = renderer.domElement;
@@ -158,10 +173,10 @@ function RoseScene({
       canvas.removeEventListener("webglcontextlost", handleContextLoss);
   }, [renderer, onUnavailable]);
 
-  // RoseStudy invalidates on pose changes. Own the demand draw to report its
-  // first frame and contain exceptions outside React's error boundaries.
+  // Own the draw to report readiness and catch errors outside React. The
+  // observer ref also blocks queued frames before React commits the pause.
   useFrame(({ gl, scene, camera }) => {
-    if (failed.current) return;
+    if (failed.current || !visible || !intersecting.current) return;
 
     try {
       gl.render(scene, camera);
@@ -199,13 +214,15 @@ function RoseScene({
 
 type CanvasStatus = "pending" | "ready" | "unavailable";
 
-function SafeCanvas({
-  bloom,
-  closeUp,
+const SafeCanvas = memo(function SafeCanvas({
+  view,
+  visible,
+  intersecting,
   onRetry,
 }: {
-  bloom: Bloom;
-  closeUp: boolean;
+  view: StudyView | null;
+  visible: boolean;
+  intersecting: RefObject<boolean>;
   onRetry: () => void;
 }) {
   const [status, setStatus] = useState<CanvasStatus>("pending");
@@ -246,42 +263,98 @@ function SafeCanvas({
     [markUnavailable],
   );
 
-  const unavailable = status === "unavailable";
+  if (status === "unavailable") return <RoseUnavailable onRetry={onRetry} />;
+
   return (
-    <div style={unavailable ? studioFrameStyle : studioStyle}>
-      {unavailable ? (
-        <RoseUnavailable onRetry={onRetry} />
-      ) : (
+    <>
+      {view ? (
         <CanvasBoundary onUnavailable={markUnavailable}>
           <Canvas
             camera={cameraOptions}
             dpr={1}
-            frameloop="demand"
+            frameloop={visible ? "demand" : "never"}
             onCreated={configureCanvas}
+            style={canvasStyle}
           >
             <RoseScene
-              bloom={bloom}
-              closeUp={closeUp}
+              view={view}
+              visible={visible}
+              intersecting={intersecting}
               failed={failed}
               onReady={markReady}
               onUnavailable={markUnavailable}
             />
           </Canvas>
         </CanvasBoundary>
-      )}
+      ) : null}
       {status === "pending" ? (
         <p role="status" style={pendingStyle}>
           Preparing the 3D rose study…
         </p>
       ) : null}
-    </div>
+    </>
   );
-}
+});
 
 export function RoseStudyCanvas() {
-  const [bloom, setBloom] = useState<Bloom>(0);
-  const [closeUp, setCloseUp] = useState(false);
-  const [epoch, setEpoch] = useState(0);
+  const frame = useRef<HTMLDivElement>(null);
+  const intersecting = useRef(false);
+  const [{ controls, sceneView, visible, epoch }, setStudy] =
+    useState<StudyState>({
+      controls: initialView,
+      sceneView: null,
+      visible: false,
+      epoch: 0,
+    });
+
+  useEffect(() => {
+    const node = frame.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        const visible =
+          entry.isIntersecting &&
+          entry.intersectionRect.width > 0 &&
+          entry.intersectionRect.height > 0;
+        if (visible === intersecting.current) return;
+        intersecting.current = visible;
+        setStudy((current) => ({
+          ...current,
+          visible,
+          sceneView: visible ? current.controls : current.sceneView,
+        }));
+      },
+      // Edge contact can report isIntersecting at zero area. Also observe the
+      // transition from touching the edge to a positive intersection.
+      { threshold: [0, Number.EPSILON] },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  function updateControls(update: (current: StudyView) => StudyView) {
+    const inView = intersecting.current;
+    setStudy((current) => {
+      const controls = update(current.controls);
+      return {
+        ...current,
+        controls,
+        // Keep the last applied SDK pose until the viewer is back on screen.
+        sceneView: inView && current.visible ? controls : current.sceneView,
+      };
+    });
+  }
+
+  const retry = useCallback(() => {
+    const inView = intersecting.current;
+    setStudy((current) => ({
+      ...current,
+      epoch: current.epoch + 1,
+      sceneView: inView && current.visible ? current.controls : null,
+    }));
+  }, []);
 
   return (
     <>
@@ -296,10 +369,11 @@ export function RoseStudyCanvas() {
         <label style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
           Bloom stage
           <select
-            value={bloom}
-            onChange={(event) =>
-              setBloom(Number(event.currentTarget.value) as Bloom)
-            }
+            value={controls.bloom}
+            onChange={(event) => {
+              const bloom = Number(event.currentTarget.value) as Bloom;
+              updateControls((current) => ({ ...current, bloom }));
+            }}
             style={controlStyle}
           >
             <option value={0}>Bud</option>
@@ -309,19 +383,29 @@ export function RoseStudyCanvas() {
         </label>
         <button
           type="button"
-          aria-pressed={closeUp}
-          onClick={() => setCloseUp((pressed) => !pressed)}
-          style={closeUp ? pressedCloseUpControlStyle : closeUpControlStyle}
+          aria-pressed={controls.closeUp}
+          onClick={() =>
+            updateControls((current) => ({
+              ...current,
+              closeUp: !current.closeUp,
+            }))
+          }
+          style={
+            controls.closeUp ? pressedCloseUpControlStyle : closeUpControlStyle
+          }
         >
           Rose close-up
         </button>
       </div>
-      <SafeCanvas
-        key={epoch}
-        bloom={bloom}
-        closeUp={closeUp}
-        onRetry={() => setEpoch((current) => current + 1)}
-      />
+      <div ref={frame} data-rose-study-frame="" style={studioStyle}>
+        <SafeCanvas
+          key={epoch}
+          view={sceneView}
+          visible={visible}
+          intersecting={intersecting}
+          onRetry={retry}
+        />
+      </div>
     </>
   );
 }

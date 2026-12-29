@@ -16,6 +16,8 @@ export default defineConfig({
     "**/rose-sdk-route.spec.ts",
     "**/rose-startup-faults.spec.ts",
     "**/rose-draw-faults.spec.ts",
+    "**/rose-viewport-retention.spec.ts",
+    "**/rose-viewport-faults.spec.ts",
     "**/authored-collection.spec.ts",
     "**/theme-shell.spec.ts",
   ],

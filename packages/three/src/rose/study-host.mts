@@ -1,5 +1,11 @@
 // Private preview of the original authored keys. No interpolation or renderer parity.
-import { evaluateRose } from "@lc/species/rose";
+import {
+  evaluateRose,
+  middleCompoundLeafRachisId,
+  type RoseBloom,
+  type RoseMesh,
+  type RoseRole,
+} from "@lc/species/rose";
 import {
   BufferAttribute,
   BufferGeometry,
@@ -9,14 +15,29 @@ import {
   type Object3D,
 } from "three";
 
-type Bloom = 0 | 0.5 | 1;
-type Role = keyof ReturnType<typeof evaluateRose>["materials"];
 type Organ = Mesh<BufferGeometry, MeshStandardMaterial>;
-type Pose = { bloom: Bloom; stem: Organ; geometries: BufferGeometry[] };
+type RootPoint = readonly [number, number, number];
+
+export type RoseOrganView = Readonly<{
+  bloom: RoseBloom;
+  key: "middle-compound-leaf";
+  bounds: Readonly<{ min: RootPoint; max: RootPoint }>;
+  insertion: Readonly<{ parentId: string; point: RootPoint }>;
+  organs: readonly Readonly<{ id: string; role: "rachis" | "leaflet" }>[];
+}>;
+
+type Pose = {
+  bloom: RoseBloom;
+  stem: Organ;
+  geometries: BufferGeometry[];
+  organData: RoseMesh[] | RoseOrganView;
+};
 
 export interface RoseStudyHost {
   readonly root: Group;
-  readonly bloom: Bloom;
+  readonly bloom: RoseBloom;
+  /** Lazy snapshot in authored study-root metres; null after disposal. */
+  readonly organView: RoseOrganView | null;
   attach(parent: Object3D): void;
   setBloom(bloom: number): void;
   dispose(): void;
@@ -32,14 +53,49 @@ class RoseStudyDisposedError extends Error {
   override name = "RoseStudyDisposedError";
 }
 
-function requireBloom(bloom: number): asserts bloom is Bloom {
+function requireBloom(bloom: number): asserts bloom is RoseBloom {
   if (bloom !== 0 && bloom !== 0.5 && bloom !== 1)
     throw new RoseStudyBloomError("Use Rose study bloom 0, 0.5 or 1");
 }
 
+function buildOrganView(bloom: RoseBloom, meshes: RoseMesh[]): RoseOrganView {
+  const rachis = meshes.find(({ id }) => id === middleCompoundLeafRachisId)!;
+  const min: RoseMesh["anchor"] = [...rachis.bounds.min];
+  const max: RoseMesh["anchor"] = [...rachis.bounds.max];
+  const organs: RoseOrganView["organs"][number][] = [
+    Object.freeze({ id: rachis.id, role: "rachis" }),
+  ];
+
+  // Authored bounds and anchors are already in root space, before rebasing.
+  for (const { id, parent, role, bounds } of meshes) {
+    if (parent !== rachis.id || role !== "leaflet") continue;
+    min[0] = Math.min(min[0], bounds.min[0]);
+    min[1] = Math.min(min[1], bounds.min[1]);
+    min[2] = Math.min(min[2], bounds.min[2]);
+    max[0] = Math.max(max[0], bounds.max[0]);
+    max[1] = Math.max(max[1], bounds.max[1]);
+    max[2] = Math.max(max[2], bounds.max[2]);
+    organs.push(Object.freeze({ id, role }));
+  }
+
+  return Object.freeze({
+    bloom,
+    key: "middle-compound-leaf",
+    bounds: Object.freeze({
+      min: Object.freeze(min),
+      max: Object.freeze(max),
+    }),
+    insertion: Object.freeze({
+      parentId: rachis.parent!,
+      point: Object.freeze([...rachis.anchor] as const),
+    }),
+    organs: Object.freeze(organs),
+  });
+}
+
 function buildPose(
-  bloom: Bloom,
-  materials: Map<Role, MeshStandardMaterial>,
+  bloom: RoseBloom,
+  materials: Map<RoseRole, MeshStandardMaterial>,
 ): Pose {
   const study = evaluateRose({ bloom });
   const organs = new Map<string, Organ>();
@@ -83,7 +139,7 @@ function buildPose(
     if (parent === null) stem = organ;
     else organs.get(parent)!.add(organ);
   }
-  return { bloom, stem, geometries };
+  return { bloom: study.bloom, stem, geometries, organData: study.meshes };
 }
 
 function disposeGeometry(pose: Pose) {
@@ -98,7 +154,7 @@ export function createRoseStudyHost({
   requireBloom(bloom);
   const root = new Group();
   root.name = "Rose study";
-  const materials = new Map<Role, MeshStandardMaterial>();
+  const materials = new Map<RoseRole, MeshStandardMaterial>();
   let pose: Pose | undefined = buildPose(bloom, materials);
   root.add(pose.stem);
 
@@ -111,6 +167,13 @@ export function createRoseStudyHost({
     root,
     get bloom() {
       return activePose().bloom;
+    },
+    get organView() {
+      if (!pose) return null;
+      const source = pose.organData;
+      return Array.isArray(source)
+        ? (pose.organData = buildOrganView(pose.bloom, source))
+        : source;
     },
     // Keep the cut base in the new parent's local frame.
     attach(parent: Object3D) {
@@ -131,8 +194,8 @@ export function createRoseStudyHost({
       requireBloom(bloom);
       if (bloom === previous.bloom) return;
       const next = buildPose(bloom, materials);
-      pose = next;
       root.remove(previous.stem).add(next.stem);
+      pose = next;
       disposeGeometry(previous);
     },
     dispose() {

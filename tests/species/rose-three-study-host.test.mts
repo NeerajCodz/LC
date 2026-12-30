@@ -5,6 +5,7 @@ import { createRoseStudyHost } from "@lc/three/rose";
 import {
   Box3,
   Group,
+  Matrix4,
   Mesh,
   Scene,
   Vector3,
@@ -159,6 +160,84 @@ test("the private Three host switches authored scenes and owns only its own reso
     host.dispose();
     peer.dispose();
   }
+});
+
+test("the middle compound leaf view matches the installed root-space subtree at every pose", () => {
+  const host = createRoseStudyHost({ bloom: 0 });
+  const parent = new Group();
+  parent.position.set(0.25, -0.5, 0.125);
+  parent.rotation.set(0.2, -0.5, 0.1);
+  parent.scale.set(0.7, 1.4, 2);
+
+  try {
+    host.attach(parent);
+    const worldToRoot = new Matrix4();
+    const organToRoot = new Matrix4();
+    const bounds = new Box3();
+    const point = new Vector3();
+    const reported = new Vector3();
+    let previous: typeof host.organView = null;
+
+    for (const bloom of [0, 0.5, 1] as const) {
+      host.setBloom(bloom);
+      const view = host.organView;
+      assert.ok(view);
+      assert.notEqual(view, previous);
+      assert.equal(view.bloom, bloom);
+      assert.equal(view.key, "middle-compound-leaf");
+      for (const part of [
+        view,
+        view.bounds,
+        view.bounds.min,
+        view.bounds.max,
+        view.insertion,
+        view.insertion.point,
+        view.organs,
+        ...view.organs,
+      ]) {
+        assert.ok(Object.isFrozen(part));
+      }
+
+      const rachis = host.root.getObjectByName("jvfkscr");
+      assert.ok(rachis instanceof Mesh);
+      assert.equal(rachis.children.length, 5);
+      const subtree = [rachis, ...rachis.children];
+      assert.deepEqual(
+        view.organs,
+        subtree.map(({ name, userData }) => ({ id: name, role: userData.role })),
+      );
+
+      host.root.updateWorldMatrix(true, true);
+      worldToRoot.copy(host.root.matrixWorld).invert();
+      assert.equal(view.insertion.parentId, rachis.parent?.name);
+      assert.ok(
+        point.setFromMatrixPosition(organToRoot.multiplyMatrices(worldToRoot, rachis.matrixWorld))
+          .distanceTo(reported.set(...view.insertion.point)) < 1e-12,
+      );
+
+      bounds.makeEmpty();
+      for (const organ of subtree) {
+        assert.ok(organ instanceof Mesh);
+        organToRoot.multiplyMatrices(worldToRoot, organ.matrixWorld);
+        const position = organ.geometry.getAttribute("position");
+        for (let i = 0; i < position.count; i++) {
+          bounds.expandByPoint(point.fromBufferAttribute(position, i).applyMatrix4(organToRoot));
+        }
+      }
+      assert.ok(reported.set(...view.bounds.min).distanceTo(bounds.min) < 2e-8);
+      assert.ok(reported.set(...view.bounds.max).distanceTo(bounds.max) < 2e-8);
+
+      host.setBloom(bloom);
+      assert.equal(host.organView, view);
+      previous = view;
+    }
+
+    assert.throws(() => host.setBloom(0.75), { name: "RoseStudyBloomError" });
+    assert.equal(host.organView, previous);
+  } finally {
+    host.dispose();
+  }
+  assert.equal(host.organView, null);
 });
 
 test("the private Three host rejects alternate seeds and non-authored keys", () => {

@@ -1,5 +1,6 @@
 // Independent cut-stem study, metres, right-handed Y-up. No engine types.
 // Keys identify persistent organs, not array offsets or scientific identities.
+export const middleCompoundLeafRachisId = "jvfkscr";
 const axis = "vcavqwu";
 const shoots = [
   {
@@ -12,7 +13,7 @@ const shoots = [
     size: 0.96,
   },
   {
-    id: "jvfkscr",
+    id: middleCompoundLeafRachisId,
     blades: ["ypkhdbr", "rzgucqh", "fajyomw", "optudie", "zcmyqvd"],
     node: 0.465,
     az: -0.24,

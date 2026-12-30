@@ -1,47 +1,179 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { createHash, randomUUID } from "node:crypto";
+import { readFile, realpath } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
+import { extname, isAbsolute, parse, relative, sep } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-const root = new URL("../../../../", import.meta.url);
-const require = createRequire(import.meta.url);
-const manifest = JSON.parse(
-  await readFile(new URL("frozen-sources.json", import.meta.url), "utf8"),
-);
+const manifest: { revision: string; three: string; sha256: Record<string, string> } =
+  JSON.parse(await readFile(new URL("frozen-sources.json", import.meta.url), "utf8"));
+const external = process.env.BORAGE_FROZEN_CHECKOUT;
+const root = external === undefined
+  ? new URL("../../../../", import.meta.url)
+  : await frozenCheckout(external);
+const frozenBytes = external === undefined ? undefined : new Map<string, Buffer>();
 for (const [path, expected] of Object.entries(manifest.sha256)) {
-  const bytes = await readFile(new URL(path, root));
+  const url = new URL(path, root);
+  const bytes = await readFile(frozenBytes ? await checkoutFile(root, url) : url);
   const digest = createHash("sha256").update(bytes).digest("hex");
-  if (digest === expected) continue;
-  const text = bytes.toString("utf8").replaceAll("\r\n", "\n");
-  const exactCrlf = bytes.equals(Buffer.from(text.replaceAll("\n", "\r\n")));
-  assert.equal(
-    exactCrlf ? createHash("sha256").update(text).digest("hex") : digest,
-    expected,
-    `Frozen oracle drift: ${path}`,
-  );
+  if (digest !== expected) {
+    const text = bytes.toString("utf8").replaceAll("\r\n", "\n");
+    const exactCrlf = bytes.equals(Buffer.from(text.replaceAll("\n", "\r\n")));
+    assert.equal(
+      exactCrlf ? createHash("sha256").update(text).digest("hex") : digest,
+      expected,
+      `Frozen oracle drift: ${path}`,
+    );
+  }
+  frozenBytes?.set(url.href, bytes);
 }
-const threeEntry = require.resolve("three");
-const threeManifest = JSON.parse(
-  await readFile(new URL("../package.json", pathToFileURL(threeEntry)), "utf8"),
-);
+const threePackage = frozenBytes
+  ? await checkoutFile(root, new URL("node_modules/three/package.json", root))
+  : new URL("../package.json", pathToFileURL(createRequire(import.meta.url).resolve("three")));
+const threeManifest = JSON.parse(await readFile(threePackage, "utf8"));
 assert.equal(
   threeManifest.version,
   manifest.three,
   "Oracle requires frozen Three.js version",
 );
+if (frozenBytes) assert.equal(threeManifest.name, "three", "Frozen oracle Three.js package");
 
 // Dynamic imports follow the hash/version guards: this is the real frozen evaluator,
 // not a second transcription of the new buffer sampler.
-const { BORAGE_MODEL } =
-  await import("../../../../components/flowers/borage/borageGeometry.js");
-const { createSurfaceBatch, surfaceBatchGroups } =
-  await import("../../../../lib/three/surfaceBatch.js");
-const { createSurfaceBatchPoses, surfaceBatchVertex, surfaceBatchNormal } =
-  await import("../../../../lib/three/surfaceBatchPose.js");
+const { borage, specimen, batch, pose, three } = frozenBytes
+  ? await loadExternalOracle(frozenBytes, new URL(".", threePackage))
+  : {
+    borage: await import("../../../../components/flowers/borage/borageGeometry.js"),
+    batch: await import("../../../../lib/three/surfaceBatch.js"),
+    pose: await import("../../../../lib/three/surfaceBatchPose.js"),
+    three: await import("three"),
+    specimen: await import("../../../../lib/three/specimenModel.js"),
+  };
+const { BORAGE_MODEL, BORAGE_STALKS, borageCymeAxis } = borage;
+const { specimenClusterPoint } = specimen;
+const { createSurfaceBatch, surfaceBatchGroups } = batch;
+const { createSurfaceBatchPoses, surfaceBatchVertex, surfaceBatchNormal } = pose;
 const {
-  BufferGeometry, Float32BufferAttribute, Vector3, Matrix3, Matrix4, Object3D,
-} = await import("three");
+  BufferGeometry, Euler, Float32BufferAttribute, Vector3, Matrix3, Matrix4, Object3D,
+} = three;
+
+export const frozenOracleSources = {
+  BORAGE_MODEL,
+  BORAGE_STALKS,
+  borageCymeAxis,
+  specimenClusterPoint,
+  three: { Euler, Matrix3, Matrix4, Vector3 },
+};
+
+async function frozenCheckout(path: string) {
+  assert.ok(
+    isAbsolute(path) && (process.platform !== "win32" || parse(path).root.length > 1),
+    "BORAGE_FROZEN_CHECKOUT must be an absolute checkout path",
+  );
+  const checkout = await realpath(path);
+  const env: NodeJS.ProcessEnv = { ...process.env };
+  for (const key of Object.keys(env)) {
+    if (/^GIT_/i.test(key)) delete env[key];
+  }
+  const [gitRoot, head] = execFileSync("git", ["rev-parse", "--show-toplevel", "HEAD"], {
+    cwd: checkout, encoding: "utf8", env,
+  }).trimEnd().split(/\r?\n/);
+  assert.equal(await realpath(gitRoot), checkout, "BORAGE_FROZEN_CHECKOUT must be the Git root");
+  assert.equal(head, manifest.revision, "BORAGE_FROZEN_CHECKOUT must be at the frozen revision");
+  return pathToFileURL(checkout.endsWith(sep) ? checkout : checkout + sep);
+}
+
+async function checkoutFile(base: URL, url: URL) {
+  const path = await realpath(url);
+  const within = relative(fileURLToPath(base), path);
+  assert.ok(
+    within && within !== ".." && !within.startsWith(`..${sep}`) && !isAbsolute(within),
+    `Frozen oracle file leaves its checkout or package: ${url.href}`,
+  );
+  return pathToFileURL(path);
+}
+
+async function loadExternalOracle(bytes: Map<string, Buffer>, threeRoot: URL): Promise<{
+  borage: typeof import("../../../../components/flowers/borage/borageGeometry.js");
+  specimen: typeof import("../../../../lib/three/specimenModel.js");
+  batch: typeof import("../../../../lib/three/surfaceBatch.js");
+  pose: typeof import("../../../../lib/three/surfaceBatchPose.js");
+  three: typeof import("three");
+}> {
+  const { registerHooks, stripTypeScriptTypes } = await import("node:module");
+  assert.ok(
+    typeof registerHooks === "function" && typeof stripTypeScriptTypes === "function",
+    "BORAGE_FROZEN_CHECKOUT requires Node with synchronous module hooks and TypeScript stripping",
+  );
+  // Node 24 can transform the frozen parameter properties; the installed Node 26
+  // types only declare strip mode.
+  const transformTypeScript = stripTypeScriptTypes as typeof stripTypeScriptTypes & (
+    (code: string, options: { mode: "transform" }) => string
+  );
+
+  // Give this graph its own module-cache identities and resolve its pinned files
+  // here, before tsx can apply the caller's @/ aliases or package resolution.
+  const identity = randomUUID();
+  const moduleURL = (path: string, base?: URL | string) => {
+    const url = new URL(path, base);
+    url.hash = identity;
+    return url.href;
+  };
+  const sources = new Map<string, Buffer>();
+  for (const [url, source] of bytes) sources.set(moduleURL(url), source);
+  const threeImports = new Map([
+    ["three", "build/three.module.js"],
+    ["three/addons/utils/BufferGeometryUtils.js", "examples/jsm/utils/BufferGeometryUtils.js"],
+  ]);
+  for (const path of [...threeImports.values(), "build/three.core.js"]) {
+    const url = new URL(path, threeRoot);
+    sources.set(moduleURL(url.href), await readFile(await checkoutFile(threeRoot, url)));
+  }
+
+  const hooks = registerHooks({
+    resolve(specifier, context, nextResolve) {
+      if (sources.has(specifier)) return { url: specifier, shortCircuit: true };
+      const parent = context.parentURL;
+      if (!parent || !sources.has(parent)) return nextResolve(specifier, context);
+      const dependency = threeImports.get(specifier);
+      const url = dependency ? moduleURL(dependency, threeRoot)
+        : specifier.startsWith("@/") ? sourceURL(specifier.slice(2), root)
+        : specifier.startsWith("./") || specifier.startsWith("../")
+          ? sourceURL(specifier, parent)
+          : undefined;
+      assert.ok(url && sources.has(url), `Unpinned frozen oracle import: ${specifier} from ${parent}`);
+      return { url, shortCircuit: true };
+    },
+    load(url, context, nextLoad) {
+      const source = sources.get(url);
+      if (!source) return nextLoad(url, context);
+      return {
+        format: "module",
+        shortCircuit: true,
+        source: new URL(url).pathname.endsWith(".ts")
+          ? transformTypeScript(source.toString("utf8"), { mode: "transform" })
+          : source,
+      };
+    },
+  });
+
+  function sourceURL(path: string, base: URL | string) {
+    return moduleURL(extname(path) ? path : `${path}.ts`, base);
+  }
+
+  try {
+    return {
+      borage: await import(moduleURL("components/flowers/borage/borageGeometry.ts", root)),
+      specimen: await import(moduleURL("lib/three/specimenModel.ts", root)),
+      batch: await import(moduleURL("lib/three/surfaceBatch.ts", root)),
+      pose: await import(moduleURL("lib/three/surfaceBatchPose.ts", root)),
+      three: await import(moduleURL("build/three.module.js", threeRoot)),
+    };
+  } finally {
+    hooks.deregister();
+  }
+}
 
 export const sourceOrdinals = [0, 1, 4, 7, 10, 13] as const;
 export type Quality = "overview" | "low" | "medium" | "high" | "ultra";

@@ -1,13 +1,16 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { oracle, sourceOrdinals, type Quality } from "./oracle.mjs";
+import {
+  frozenOracleSources,
+  oracle,
+  sourceOrdinals,
+  type Quality,
+} from "./oracle.mjs";
 
-// oracle.mts guards all nine source hashes and the Three version before these imports.
-const { BORAGE_MODEL, BORAGE_STALKS, borageCymeAxis } =
-  await import("../../../../components/flowers/borage/borageGeometry.js");
-const { specimenClusterPoint } =
-  await import("../../../../lib/three/specimenModel.js");
-const { Euler, Matrix3, Matrix4, Vector3 } = await import("three");
+const {
+  BORAGE_MODEL, BORAGE_STALKS, borageCymeAxis, specimenClusterPoint,
+  three: { Euler, Matrix3, Matrix4, Vector3 },
+} = frozenOracleSources;
 const runtime: typeof import("../../src/borage/legacy-corolla-preview/index.mjs") =
   await import(
     process.env.BORAGE_PREVIEW_MODULE ??

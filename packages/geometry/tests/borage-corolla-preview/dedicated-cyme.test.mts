@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { oracleClusterOrgans, oracleSceneSurfaceSamples } from "./oracle.mjs";
+import {
+  frozenOracleSources,
+  oracleClusterOrgans,
+  oracleSceneSurfaceSamples,
+} from "./oracle.mjs";
 
-// These imports follow the legacy source and Three version guards in oracle.mts.
-const { BORAGE_MODEL, BORAGE_STALKS } =
-  await import("../../../../components/flowers/borage/borageGeometry.js");
+const { BORAGE_MODEL, BORAGE_STALKS } = frozenOracleSources;
 const emittedEntry = process.env.BORAGE_PREVIEW_MODULE;
 const previewEntry = new URL(
   emittedEntry || "../../src/borage/legacy-corolla-preview/index.mts",

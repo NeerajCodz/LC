@@ -41,15 +41,24 @@ const { createSurfaceBatch } =
   await import("../../../../lib/three/surfaceBatch.js");
 const { surfaceBatchVertex, surfaceBatchNormal } =
   await import("../../../../lib/three/surfaceBatchPose.js");
-const { Vector3, Matrix3, Matrix4 } = await import("three");
+const { BufferGeometry, Float32BufferAttribute, Vector3, Matrix3, Matrix4 } =
+  await import("three");
 
 export const sourceOrdinals = [0, 1, 4, 7, 10, 13] as const;
 export type Quality = "overview" | "low" | "medium" | "high" | "ultra";
 export function oracle(quality: Quality, bloom: number) {
-  return sourceOrdinals.map((ordinal) => {
+  return oracleSurfaces(quality, bloom, sourceOrdinals);
+}
+
+function oracleSurfaces(
+  quality: Quality,
+  bloom: number,
+  ordinals: readonly number[],
+) {
+  return ordinals.map((ordinal) => {
     const surface = BORAGE_MODEL.surfaces[ordinal];
-    assert.equal(surface.cluster, 1);
-    assert.equal(surface.delay, 0);
+    assert.equal(surface.cluster, 1, `frozen surface ${ordinal}/cluster`);
+    assert.equal(surface.delay, 0, `frozen surface ${ordinal}/delay`);
     const geometry = specimenGeometry(surface, quality);
     const batch = createSurfaceBatch(
       [{ surface, index: ordinal }],
@@ -104,6 +113,73 @@ export function oracle(quality: Quality, bloom: number) {
     geometry.dispose();
     batch.dispose();
     return result;
+  });
+}
+
+const calyxSurfaceOrdinals = [2, 3, 5, 6, 8, 9, 11, 12, 14, 15] as const;
+
+export function oracleCalyxSurfaces(quality: Quality, bloom: number) {
+  // The unit folded and pressure deltas isolate the two coefficients in
+  // the real CPU evaluator without copying its easing or subtracting twice.
+  // Only this coefficient probe uses unit pressure; the shell comparison is unpressed.
+  const probe = new BufferGeometry();
+  const start = new Float32BufferAttribute([0], 1);
+  probe.setAttribute("lcBloomStart", start);
+  probe.setAttribute("position", new Float32BufferAttribute([0, 0, 0], 3));
+  probe.setAttribute(
+    "lcClosedPosition",
+    new Float32BufferAttribute([1, 0, 0], 3),
+  );
+  probe.setAttribute(
+    "lcPressedPosition",
+    new Float32BufferAttribute([0, 1, 0], 3),
+  );
+  const uniforms = {
+    uBatchBloom: { value: bloom },
+    uBatchPressure: { value: 1 },
+  };
+  const target = new Vector3();
+  const matrix = new Matrix4();
+  const result = oracleSurfaces(quality, bloom, calyxSurfaceOrdinals).map(
+    (shell) => {
+      start.setX(0, shell.bloomStart);
+      // These open-sided UV grids run u=0..1 per row, once for each shell side.
+      const columns =
+        shell.uv.findIndex((u, i) => i % 2 === 0 && u === 1) / 2;
+      const { x: closedWeight, y: openWeight } = surfaceBatchVertex(
+        probe,
+        0,
+        uniforms,
+        target,
+        matrix,
+      );
+      return {
+        descriptor: BORAGE_MODEL.surfaces[shell.sourceSurfaceOrdinal],
+        shell,
+        columns,
+        rows: shell.uv.length / (4 * (columns + 1)) - 1,
+        openWeight,
+        closedWeight,
+      };
+    },
+  );
+  probe.dispose();
+  return result;
+}
+
+export function oracleCalyxBristles() {
+  return [13, 17, 21, 25, 29].map((sourceOrganOrdinal, lobe) => {
+    const carrierSurfaceOrdinal = calyxSurfaceOrdinals[2 * lobe + 1];
+    // The frozen bristle's authored UV is private to the first cyme node's
+    // closure. That node's loop index is zero, so the index term vanishes.
+    const rootUV = [0.5, 0.36 + ((lobe * 7) % 5) * 0.08] as const;
+    return {
+      sourceOrganOrdinal,
+      carrierSurfaceOrdinal,
+      rootUV,
+      organ: BORAGE_MODEL.organs[sourceOrganOrdinal],
+      carrierSample: BORAGE_MODEL.surfaces[carrierSurfaceOrdinal].sample,
+    };
   });
 }
 

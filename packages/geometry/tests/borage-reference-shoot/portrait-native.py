@@ -42,9 +42,10 @@ CALYX_GREEN, CALYX_INTERIOR = (0.156, 0.29, 0.077), (0.104, 0.187, 0.048)
 LEAF_UPPER, LEAF_LOWER = (0.078, 0.210, 0.056), (0.200, 0.335, 0.145)
 BRACT_UPPER, BRACT_LOWER = (0.119, 0.251, 0.068), (0.211, 0.332, 0.125)
 FOLIAGE_MARGIN, FOLIAGE_RIB = (0.110, 0.237, 0.060), (0.275, 0.392, 0.129)
-RIM_WINE = (0.34, 0.062, 0.245)
-BLUE_VIOLET, PERIWINKLE = (0.123, 0.105, 0.46), (0.306, 0.395, 0.88)
-PETAL_TIP, THROAT = (0.393, 0.476, 0.96), (0.79, 0.78, 0.82)
+STALK_ROSE, STALK_AMBER = (0.51, 0.215, 0.164), (0.65, 0.385, 0.174)
+SEPAL_MAROON, SEPAL_MARGIN = (0.40, 0.077, 0.128), (0.54, 0.56, 0.39)
+BLUE_VIOLET, PERIWINKLE = (0.123, 0.105, 0.46), (0.311, 0.423, 0.98)
+PETAL_TIP, THROAT = (0.452, 0.527, 1.0), (0.79, 0.78, 0.82)
 IVORY, BRISTLE_IVORY = (0.89, 0.85, 0.74), (0.92, 0.895, 0.805, 1.0)
 MATURE_DONOR = "borage-original/cluster/1/"
 YOUNG_DONOR = "borage-reference-head/young/"
@@ -56,12 +57,23 @@ def ramp(start, end, value):
     return t * t * (3 - 2 * t)
 
 
+def wave(angle):
+    return 0.5 + 0.5 * math.cos(angle)
+
+
 def sepal_color(mix, side, lobe, t, q):
-    green = mix(CALYX_INTERIOR if side == "inner" else CALYX_GREEN, STEM_LIME, 0.36 * t)
-    # Favor the free edges, but interrupt and stagger the wash along each side.
-    wash = 0.5 + 0.5 * math.cos(1.87 * lobe + 4.4 * t + 1.1 * q)
-    fade = ramp(0, 0.36, t) * (1 - 0.85 * ramp(0.58, 1, t))
-    return mix(green, RIM_WINE, 0.54 * abs(q) ** 3 * fade * (0.20 + 0.80 * wash))
+    inner = side == "inner"
+    green = mix(CALYX_INTERIOR if inner else CALYX_GREEN, STEM_LIME, 0.36 * t)
+    across = abs(q)
+    # Leave a green keel and a pale free edge on either side of the stained
+    # channels. Carry a smaller trace along the center as the chart narrows.
+    channel = ramp(0.17, 0.51, across) * (1 - ramp(0.73, 0.98, across))
+    channel = max(channel, 0.66 * (1 - ramp(0.08, 0.34, across)) * ramp(0.56, 0.77, t))
+    wash = 0.78 + 0.22 * wave(1.87 * lobe + 4.4 * t + 1.1 * q)
+    fade = ramp(0.10, 0.33, t) * (1 - 0.82 * ramp(0.79, 1, t))
+    stained = mix(green, SEPAL_MAROON, (0.74 if inner else 0.92) * channel * wash * fade)
+    edge = ramp(0.78, 1, across) * ramp(0.12, 0.43, t) * (1 - 0.85 * ramp(0.82, 1, t))
+    return mix(stained, SEPAL_MARGIN, (0.57 if inner else 0.69) * edge)
 
 
 def mature_color(mix, owner, chart):
@@ -120,8 +132,9 @@ def young_color(mix, owner, chart):
     if owner.startswith("calyx/sepal/"):
         if chart[0] == "tip":
             return mix(CALYX_GREEN, STEM_LIME, 0.32)
-        side, row, slot = chart  # Eight blade rows with six intervals across.
-        return sepal_color(mix, side, int(owner.split("/")[-1]), (int(row) + 1) / 9, int(slot) / 3 - 1)
+        side, row, slot = chart  # Eight blade rows with six uneven intervals.
+        across = (-1, -0.62, -0.15, 0, 0.15, 0.62, 1)[int(slot)]
+        return sepal_color(mix, side, int(owner.split("/")[-1]), (int(row) + 1) / 9, across)
     if owner == "calyx":
         return CALYX_GREEN if chart[:2] == ["shoulder", "outer"] else CALYX_INTERIOR
     if owner == "receptacle":
@@ -129,44 +142,55 @@ def young_color(mix, owner, chart):
     raise ValueError(f"No young portrait pigment for {owner}/v/{'/'.join(chart)}")
 
 
-def carrier_color(mix, owner, chart, trunk_last, pedicels):
+def stalk_color(mix, green, t, angle, amount):
+    # Broad rose-brown flanks with narrower, wavering amber runs. Angles wrap
+    # with the shaft chart; the muted intervals retain the green substrate.
+    channel = angle - 0.27 * math.sin(math.tau * t) - 0.11 * math.sin(2 * math.tau * t + 2 * angle)
+    flank = max(wave(channel), 0.91 * wave(channel - 2.75))
+    streak = max(wave(channel - 0.37) ** 9, 0.84 * wave(channel - 2.48) ** 9)
+    flow = 0.56 + 0.44 * wave(1.4 * math.tau * t + 0.8 * math.sin(channel))
+    stain = 0.14 + 0.84 * ramp(0.39, 0.88, flank)
+    pigment = mix(STALK_ROSE, STALK_AMBER, 0.92 * streak * flow)
+    return mix(green, pigment, amount * stain * (0.77 + 0.23 * flow))
+
+
+def cyme_color(mix, position):
+    # A position field also covers the inserted seat pins, whose slot numbers
+    # run around the cut mouth instead of around the parent branch.
+    x, y, z = map(float, position)
+    flow = 20 * x + 13 * y + 55 * z
+    amber = wave(flow + 0.55 * math.sin(13 * y - 5 * x)) ** 7
+    return mix(CYME_GREEN, mix(STALK_ROSE, STALK_AMBER, 0.74 * amber), 0.28 + 0.55 * wave(flow))
+
+
+def carrier_color(mix, owner, chart, position, trunk_last, pedicels):
     kind, _, site = owner.partition("/")
     if kind == "trunk":
         if chart[0] == "cap":
-            return STEM_LIME
+            return STEM_GREEN
         row, slot = map(int, chart)
-        t, phase = row / trunk_last, math.tau * slot / 24
-        glow = 0.5 + 0.5 * math.cos(phase - 0.65 + 0.55 * t)
-        rib = 0.5 + 0.5 * math.cos(5 * phase - t)
-        # Broad sap-green wash suggests translucent tissue without changing optics.
-        return mix(STEM_GREEN, STEM_LIME, 0.14 + 0.22 * t + 0.36 * glow + 0.10 * rib)
+        t, angle = row / trunk_last, math.tau * slot / 24 + 1.35
+        green = mix(STEM_GREEN, STEM_LIME, 0.14 + 0.23 * wave(angle - 0.4))
+        color = stalk_color(mix, green, t, angle, 0.68 + 0.27 * ramp(0.05, 0.58, t))
+        if t > 0.94:  # The terminal cyme takes over at the shared top ring.
+            color = mix(color, cyme_color(mix, position), ramp(0.94, 1, t))
+        return color
     if kind == "cyme":
-        return CYME_GREEN
-    if kind == "collar":
-        return mix(STEM_GREEN, CYME_GREEN, ramp(0, 5, int(chart[0])))
-    if kind == "pedicel-collar":
-        return mix(CYME_GREEN, PEDICEL_GREEN, ramp(0, 5, int(chart[0])))
+        return cyme_color(mix, position)
     if kind == "pedicel":
         row, slot = map(int, chart)
         last, phase = pedicels[site]
         t, angle = row / last, math.tau * slot / 24 - phase
-        green = mix(PEDICEL_GREEN, CALYX_GREEN, ramp(0.56, 1, t))
-        first = (0.5 + 0.5 * math.cos(angle - 0.62 * t)) ** 4
-        second = (0.5 + 0.5 * math.cos(angle - 2.4 + 0.38 * t)) ** 4
-        wash = 0.5 + 0.5 * math.cos(math.tau * t + phase)
-        fade = ramp(0.04, 0.26, t) * (1 - ramp(0.76, 1, t))
-        return mix(green, RIM_WINE, 0.58 * max(first, 0.58 * second) * fade * (0.29 + 0.71 * wash))
+        socket = ramp(0.69, 1, t)
+        green = mix(PEDICEL_GREEN, CALYX_GREEN, socket)
+        return stalk_color(mix, green, t, angle, 0.96 * (1 - socket))
     raise ValueError(f"No carrier portrait pigment for {owner}")
 
 
-def foliage_colors(mix, foliage, ids, trunk_last, pedicels):
-    parent = foliage["parentOwner"].removeprefix(CARRIER)
-    root = [carrier_color(mix, parent, ids[v].rpartition("/v/")[2].split("/"), trunk_last, pedicels)
-            for v in foliage["rim"]]
-    base = tuple(sum(channel) / len(root) for channel in zip(*root))
+def color_foliage(mix, foliage, rgba):
+    base = rgba[foliage["rim"], :3].mean(axis=0, dtype=np.float64)
     upper, lower = (LEAF_UPPER, LEAF_LOWER) if foliage["role"] == "cauline-leaf" else (BRACT_UPPER, BRACT_LOWER)
     sections = foliage["sections"]
-    colors = {}
     for row, section in enumerate(sections):
         t = (row + 1) / len(sections)
         for pin, vertex in enumerate(section):
@@ -178,38 +202,86 @@ def foliage_colors(mix, foliage, ids, trunk_last, pedicels):
             tissue = mix(FOLIAGE_MARGIN, surface, ramp(0, 0.53, amount))
             rib = (0.23 if cross > 0 else 0.33) * amount ** 12 * (1 - 0.51 * t)
             tissue = mix(tissue, FOLIAGE_RIB, rib)
-            colors[vertex] = mix(base, tissue, ramp(0, 0.32, t))
-    colors[foliage["tip"]] = FOLIAGE_MARGIN
-    return colors
+            rgba[vertex, :3] = mix(base, tissue, ramp(0, 0.32, t))
+    rgba[foliage["tip"], :3] = FOLIAGE_MARGIN
 
 
-def corner_colors(mix, data, triangles):
+def corner_colors(mix, data, positions, triangles):
     carrier = data["carrier"]
     trunk_last = len(carrier["trunkSections"]) - 1
     # Stable site names vary the phase, never face traversal, pose, or visibility.
     pedicels = {p["id"]: (len(p["sections"]) - 1, math.tau * int(sha256(p["id"].encode()).hexdigest()[:4], 16) / 65536)
                 for p in carrier["pedicels"]}
+    bridges = {a["collarOwner"]: (a["mouth"], a["throat"])
+               for a in carrier["attachments"] if "collarOwner" in a}
+    # Pedicel throats are the first serialized sections; their parent-side
+    # pins are serialized as indexed cyme vertex IDs, not root records.
+    pedicel_mouths = {p["id"]: {} for p in carrier["pedicels"]}
+    bridges.update((p["collarOwner"], (pedicel_mouths[p["id"]], p["sections"][0])) for p in carrier["pedicels"])
+    foliage_owners = {graft["owner"] for graft in carrier["foliage"]}
     ids = data["mesh"]["vertexIds"]
-    foliage_vertices = {}
-    for graft in carrier["foliage"]:
-        foliage_vertices.update(foliage_colors(mix, graft, ids, trunk_last, pedicels))
     rgba = np.ones((len(ids), 4), dtype=np.float32)
+    collar_vertices = []
     # One pigment per indexed vertex keeps role boundaries and welded rims continuous.
     for v, vertex in enumerate(ids):
-        if v in foliage_vertices:
-            rgba[v, :3] = foliage_vertices[v]
-            continue
         owner, _, key = vertex.rpartition("/v/")
+        if owner in foliage_owners:
+            continue
         chart = key.split("/")
+        if chart[0] == "pedicel-seat":
+            _, site, slot = chart
+            pedicel_mouths[site][int(slot)] = v
+        if owner in bridges:
+            row, slot = map(int, chart)
+            mouth, throat = bridges[owner]
+            collar_vertices.append((v, row, slot, mouth, throat))
+            continue
         donor = owner.partition("/head/")[2]
         if donor.startswith(MATURE_DONOR):
             rgb = mature_color(mix, donor.removeprefix(MATURE_DONOR), chart)
         elif donor.startswith(YOUNG_DONOR):
             rgb = young_color(mix, donor.removeprefix(YOUNG_DONOR), chart)
         else:
-            rgb = carrier_color(mix, owner.removeprefix(CARRIER), chart, trunk_last, pedicels)
+            rgb = carrier_color(mix, owner.removeprefix(CARRIER), chart, positions[v], trunk_last, pedicels)
         rgba[v, :3] = rgb
+    for v, row, slot, mouth, throat in collar_vertices:
+        rgba[v, :3] = mix(rgba[mouth[slot], :3], rgba[throat[slot], :3], ramp(0, 5, row))
+    for graft in carrier["foliage"]:
+        color_foliage(mix, graft, rgba)
     return rgba[triangles.ravel()]
+
+
+def pigment_witness(data, triangles, pigment):
+    ids = data["mesh"]["vertexIds"]
+    corners = triangles.ravel()
+
+    def read_pin(v, weld_at=None):
+        loops = np.flatnonzero(corners == v)
+        rgb = pigment[loops[0], :3]
+        if (not np.all(pigment[loops, :3] == rgb)
+                or (weld_at is not None and not (loops[0] // 3 < weld_at <= loops[-1] // 3))):
+            raise ValueError(f"Reopened pigment is discontinuous at {ids[v]}")
+        return rgb.tolist()
+
+    report = {}
+    pedicel = data["carrier"]["pedicels"][0]
+    for tissue, sections in (("trunk", data["carrier"]["trunkSections"]), ("pedicel", pedicel["sections"])):
+        ring = [v for v in sections[len(sections) // 2] if v >= 0]
+        colors = [read_pin(v) for v in ring]
+        green, warm = min(colors, key=lambda c: c[0] - c[1]), max(colors, key=lambda c: c[0] - c[1])
+        if green[0] >= green[1] or warm[0] <= warm[1]:
+            raise ValueError(f"Reopened {tissue} lost its green or warm flank")
+        report[tissue] = {"green": green, "warm": warm}
+
+    for stage, donor, sepal in (("mature", MATURE_DONOR, "sepal"), ("bud", YOUNG_DONOR, "calyx/sepal")):
+        head = next(h for h in data["heads"] if h["stage"] == stage)
+        prefix = f"{head['owner']}/{donor}"
+        keel, stain, edge = [read_pin(ids.index(f"{prefix}{sepal}/0/v/outer/4/{slot}")) for slot in (3, 5, 6)]
+        if not (keel[1] > keel[0] and stain[0] > stain[1] and edge[1] > stain[1] and edge[2] > stain[2]):
+            raise ValueError(f"Reopened {stage} sepal lost its green keel, maroon channel, or pale margin")
+        report[stage] = {"keel": keel, "channel": stain, "margin": edge,
+                         "welded_inlet": read_pin(head["mount"]["rim"][0], head["faceStart"])}
+    return report
 
 
 def shared_recipe(data):
@@ -236,7 +308,7 @@ def make_subject(native, data, positions, triangles, normals, collection):
         mesh[f"lc_{name}"] = json.dumps(data["mesh"][name], separators=(",", ":"))
     for name in ("foliage", "attachments"):
         mesh[f"lc_{name}"] = json.dumps(data["carrier"][name], separators=(",", ":"))
-    colors = corner_colors(native.mix, data, triangles)
+    colors = corner_colors(native.mix, data, positions, triangles)
     mesh.color_attributes.new(name="Study pigment", type="FLOAT_COLOR", domain="CORNER").data.foreach_set("color", colors.ravel())
     mesh.materials.append(native.material("Authored tissue pigment", CALYX_GREEN, 0.61, "Study pigment"))
     subject = bpy.data.objects.new(SUBJECT, mesh)
@@ -272,6 +344,7 @@ def geometry_readback(native, data, positions, triangles, normals, pigment_sha):
     report["authored_normal_f32le_sha256"] = native.digest(source_normals.astype("<f4", copy=False).tobytes())
     report["reference_position_f64le_sha256"] = tags["referencePositionSha256"]
     report["face_pigment_sha256"] = pigment_sha
+    report["pigment_witness_scene_linear_rgb"] = pigment_witness(data, triangles, pigment)
     report["bristle_source_face_u32le_sha256"] = native.digest(np.asarray(samples["faceIndices"], dtype="<u4").tobytes())
     return report
 
@@ -870,7 +943,7 @@ def main():
             "The fixed front and +45° proof share the final geometry; macro cameras crop the view, not the mesh.",
             "Crown-gap witnesses compare indexed triangle projections on the fixed study cameras, not a photographic match or acceptance.",
             "Portrait fringe witnesses measure brightening over the renderer's fixed background near projected reopened pale curves, not the original photo's silhouette or hair visibility.",
-            "Pigment is authored from indexed tissue charts, not sampled or photometrically matched; the green wash does not model tissue transmission.",
+            "Pigment is authored from tissue charts and positions, not sampled or photometrically matched. The washes do not model wetness or tissue transmission.",
             "Each control changes only hair visibility. No source photograph, calibration, automatic resemblance score, or public artifact is included.",
         ],
     }

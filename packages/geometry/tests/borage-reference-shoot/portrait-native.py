@@ -30,6 +30,10 @@ PHOTO = {
 PHOTO_H = PHOTO["approximate_crop_y_px"][1] - PHOTO["approximate_crop_y_px"][0]
 PORTRAIT_SIZE = (904, 1358)
 MACRO_SIZE = (1200, 960)
+FRINGE_GROUPS = ("mature-calyx", "bud-calyx", "trunk", "cyme-branches", "pedicels", "foliage")
+MATURE_FRINGE, BUD_FRINGE, TRUNK_FRINGE, CYME_FRINGE, PEDICEL_FRINGE, FOLIAGE_FRINGE = range(len(FRINGE_GROUPS))
+FRINGE_BACKGROUND_TOLERANCE = 1.5 / 255
+FRINGE_PIXEL_HALF_DIAGONAL = math.sqrt(0.5)
 
 # Authored scene-linear RGB, not samples from the photograph.
 STEM_GREEN, STEM_LIME = (0.155, 0.31, 0.078), (0.30, 0.51, 0.14)
@@ -270,6 +274,153 @@ def geometry_readback(native, data, positions, triangles, normals, pigment_sha):
     report["face_pigment_sha256"] = pigment_sha
     report["bristle_source_face_u32le_sha256"] = native.digest(np.asarray(samples["faceIndices"], dtype="<u4").tobytes())
     return report
+
+
+def portrait_fringe_curves(native, data):
+    # Group by the actual indexed source triangle, not by the curve object's
+    # sampler region (one stem object contains both trunk and branch curves).
+    tags, carrier = data["mesh"], data["carrier"]
+    owners = {CARRIER + "trunk": TRUNK_FRINGE}
+    for attachment in carrier["attachments"]:
+        owners[attachment["childOwner"]] = CYME_FRINGE
+        if attachment.get("collarOwner"):
+            owners[attachment["collarOwner"]] = CYME_FRINGE
+    for pedicel in carrier["pedicels"]:
+        owners[pedicel["owner"]] = owners[pedicel["collarOwner"]] = PEDICEL_FRINGE
+    for graft in carrier["foliage"]:
+        owners[graft["owner"]] = FOLIAGE_FRINGE
+    groups = np.fromiter((owners.get(o, -1) for o in tags["faceOwners"]), dtype=np.int8)
+    for head in data["heads"]:
+        groups[head_faces(head)] = MATURE_FRINGE if head["stage"] == "mature" else BUD_FRINGE
+
+    points, radii, sources = [], [], []
+    for region in REGIONS:
+        curves = bpy.data.objects[f"Bristles | {region}"].data
+        points.append(native.read_values(curves.position_data, "vector", np.float32, 3).reshape((-1, 3, 3)))
+        radii.append(native.read_values(curves.attributes["radius"].data, "value", np.float32).reshape((-1, 3)))
+        sources.append(native.read_values(curves.attributes["lc_source_face"].data, "value", np.int32))
+    source_faces = np.concatenate(sources)
+    cohorts = groups[source_faces]
+    assigned = {
+        "calyx": (MATURE_FRINGE,), "bud": (BUD_FRINGE,),
+        "stem": (TRUNK_FRINGE, CYME_FRINGE), "pedicel": (PEDICEL_FRINGE,),
+        "leaf": (FOLIAGE_FRINGE,), "bract": (FOLIAGE_FRINGE,),
+    }
+    for region, faces in zip(REGIONS, sources, strict=True):
+        if not np.all(np.isin(groups[faces], assigned[region])):
+            raise ValueError(f"Reopened {region} bristles have mismatched indexed source tissue")
+    return np.concatenate(points), np.concatenate(radii), source_faces, cohorts
+
+
+def projected_fringe(scene, pair, points, radii):
+    width, height = pair["settings"]["resolution_px"]
+    inverse = np.asarray(scene.camera.matrix_world.inverted(), dtype=np.float64)
+    frame = np.asarray(scene.camera.data.view_frame(scene=scene))[:, :2]
+    low = frame.min(axis=0)
+    scale = np.asarray((width, height)) / (frame.max(axis=0) - low)
+    xy = (points @ inverse[:2, :3].T + inverse[:2, 3] - low) * scale
+    # Subdivide the two Catmull-Rom spans in the existing orthographic view.
+    # The match is a projected trace of reopened curves, not a pixel ID pass.
+    t = np.linspace(0, 1, (1 << pair["settings"]["cycles_curves_subdivisions"]) + 1)
+    t2, t3 = t * t, t * t * t
+    basis = 0.5 * np.stack((-t + 2 * t2 - t3, 2 - 5 * t2 + 3 * t3,
+                            t + 4 * t2 - 3 * t3, -t2 + t3), axis=1)
+    root_span = basis[:-1] @ xy[:, (0, 0, 1, 2)]
+    tip_span = basis @ xy[:, (0, 1, 2, 2)]
+    widths = np.concatenate((
+        radii[:, :1] * (1 - t[:-1]) + radii[:, 1:2] * t[:-1],
+        radii[:, 1:2] * (1 - t) + radii[:, 2:3] * t,
+    ), axis=1) * scale.max()
+    return np.concatenate((root_span, tip_span), axis=1), widths
+
+
+def portrait_fringe_contrast(native, data, scene, pair, output, label, curves):
+    width, height = pair["settings"]["resolution_px"]
+    hidden, visible = (
+        native.luminance(output / pair["renders"][tag]["file"], [width, height])
+        for tag in ("without-bristles", "with-bristles")
+    )
+    delta = visible - hidden
+    background = float(np.median(hidden[:12, :12]))
+    clear = np.abs(hidden - background) <= FRINGE_BACKGROUND_TOLERANCE
+    signal = np.zeros_like(clear)
+    # As in the macro proof, exclude the mesh silhouette and its AA band.
+    signal[1:-1, 1:-1] = (delta[1:-1, 1:-1] >= native.CONTRAST) & np.logical_and.reduce([
+        clear[y:height - 2 + y, x:width - 2 + x] for y in range(3) for x in range(3)
+    ])
+
+    points, radii, source_faces, groups = curves
+    xy, widths = projected_fringe(scene, pair, points, radii)
+    padding = widths[:, :1] + FRINGE_PIXEL_HALF_DIAGONAL
+    lows = np.maximum(np.floor(xy.min(axis=1) - padding).astype(np.int32), 0)
+    highs = np.minimum(np.ceil(xy.max(axis=1) + padding).astype(np.int32), (width, height))
+    claims = np.zeros_like(signal, dtype=np.uint8)
+    distance = np.full(signal.shape, np.inf)
+    nearest = np.full(signal.shape, -1, dtype=np.int32)
+    for i, ((x0, y0), (x1, y1)) in enumerate(zip(lows, highs, strict=True)):
+        if x0 >= x1 or y0 >= y1:
+            continue
+        y, x = np.nonzero(signal[y0:y1, x0:x1])
+        if not len(x):
+            continue
+        y, x = y + y0, x + x0
+        pixel = np.stack((x + 0.5, y + 0.5), axis=1)
+        a, steps = xy[i, :-1], np.diff(xy[i], axis=0)
+        rel = pixel[:, None] - a
+        squared = np.einsum("ij,ij->i", steps, steps)
+        along = np.divide(np.einsum("pij,ij->pi", rel, steps), squared,
+                          out=np.zeros(rel.shape[:2]), where=squared > 0).clip(0, 1)
+        r = widths[i, :-1] + along * np.diff(widths[i])
+        d = np.linalg.norm(rel - along[:, :, None] * steps, axis=2)
+        matched = np.where(d <= r + FRINGE_PIXEL_HALF_DIAGONAL, d, np.inf).min(axis=1)
+        hits = np.isfinite(matched)
+        claims[y[hits], x[hits]] |= 1 << int(groups[i])
+        closer = matched < distance[y, x]
+        distance[y[closer], x[closer]] = matched[closer]
+        nearest[y[closer], x[closer]] = i
+
+    tags = data["mesh"]
+    report = {}
+    # Foliage participates in attribution but its existing acceptance gate
+    # is separate. Never give competing regional traces credit for one pixel.
+    for group, name in enumerate(FRINGE_GROUPS[:FOLIAGE_FRINGE]):
+        rooted = groups == group
+        regional_sources = np.unique(source_faces[rooted])
+        y, x = np.nonzero(claims == (1 << group))
+        matched = nearest[y, x]
+        # Keep the strongest distinct strand hits; a single long trace
+        # cannot satisfy the minimum distinct-strand threshold on its own.
+        distinct = {}
+        for j in np.argsort(-delta[y, x], kind="stable"):
+            distinct.setdefault(int(matched[j]), j)
+        if len(distinct) < native.MIN_VISIBLE_STRANDS:
+            raise ValueError(f"{label} {name} has only {len(distinct)} rooted high-contrast silhouette witnesses")
+        reach = np.linalg.norm(np.stack((x + 0.5, y + 0.5), axis=1) - xy[matched, 0], axis=1)
+        witnesses = []
+        for i, j in itertools.islice(distinct.items(), 8):
+            f, yy, xx = source_faces[i], y[j], x[j]
+            witnesses.append({
+                "source_face_id": tags["faceIds"][f], "source_owner": tags["faceOwners"][f],
+                "xy_from_lower_left": [int(xx), int(yy)],
+                "hidden_luma": float(hidden[yy, xx]), "visible_luma": float(visible[yy, xx]),
+                "luma_gain": float(delta[yy, xx]),
+                "distance_from_projected_root_px": float(reach[j]),
+                "distance_from_projected_trace_px": float(distance[yy, xx]),
+            })
+        report[name] = {
+            "rooted_curves": int(rooted.sum()), "distinct_root_faces": len(regional_sources),
+            "matched_high_contrast_pixels": len(matched), "distinct_matched_strands": len(distinct),
+            "distinct_matched_root_faces": len(np.unique(source_faces[matched])),
+            "base_diameter_px_median_and_95th": np.percentile(2 * widths[rooted, 0], (50, 95)).tolist(),
+            "matched_root_distance_px_median_and_95th": np.percentile(reach, (50, 95)).tolist(),
+            "witnesses": witnesses,
+        }
+    return {
+        "pair_settings_sha256": pair["settings_sha256"], "baseline_background_luma": background,
+        "high_contrast_background_pixels": int(signal.sum()),
+        "excluded_cross_region_pixels": int(np.count_nonzero(claims & (claims - 1))),
+        "by_region": report,
+    }
 
 
 def portrait_camera(rig, label, angle):
@@ -682,8 +833,9 @@ def main():
     bpy.context.view_layer.update()
     readback = geometry_readback(native, data, positions, triangles, normals, pigment_sha)
     metrics = shape_metrics(data, positions, triangles)
+    curves = portrait_fringe_curves(native, data)
     hair = bpy.data.collections[native.BRISTLES]
-    pairs = {}
+    pairs, fringe_views = {}, {}
     for key, scene_name in zip(labels, scene_names, strict=True):
         scene = bpy.data.scenes[scene_name]
         bpy.context.window.scene = scene
@@ -692,7 +844,9 @@ def main():
                 or scene["Bristle sampler seed"] != data["bristleSeed"]
                 or hair.hide_render or native.camera_and_settings(scene) != before[key]):
             raise ValueError(f"Reopened {key} lost its fixed condition, seed or render settings")
-        pairs[key] = native.render_pair(scene, hair, output, key)
+        pair = pairs[key] = native.render_pair(scene, hair, output, key)
+        if key in ("front", "three-quarter"):
+            fringe_views[key] = portrait_fringe_contrast(native, data, scene, pair, output, key, curves)
     evidence = {
         "schema": "lc-private-borage-reference-portrait-review-v1",
         "condition": data["condition"], "precision": data["precision"],
@@ -703,10 +857,19 @@ def main():
         "shape_metrics": metrics,
         "macro_focus": focus,
         "pairs": pairs,
+        "portrait_fringe": {
+            "gain_threshold_display_luma": native.CONTRAST,
+            "minimum_distinct_witnesses_per_region_and_view": native.MIN_VISIBLE_STRANDS,
+            "background_tolerance_display_luma": FRINGE_BACKGROUND_TOLERANCE,
+            "clear_background_neighborhood_px": 3,
+            "projected_pixel_half_diagonal_px": FRINGE_PIXEL_HALF_DIAGONAL,
+            "views": fringe_views,
+        },
         "limits": [
             "The photo guide is approximate projected proportion only; H is an authored crop unit, not physical scale.",
             "The fixed front and +45° proof share the final geometry; macro cameras crop the view, not the mesh.",
             "Crown-gap witnesses compare indexed triangle projections on the fixed study cameras, not a photographic match or acceptance.",
+            "Portrait fringe witnesses measure brightening over the renderer's fixed background near projected reopened pale curves, not the original photo's silhouette or hair visibility.",
             "Pigment is authored from indexed tissue charts, not sampled or photometrically matched; the green wash does not model tissue transmission.",
             "Each control changes only hair visibility. No source photograph, calibration, automatic resemblance score, or public artifact is included.",
         ],

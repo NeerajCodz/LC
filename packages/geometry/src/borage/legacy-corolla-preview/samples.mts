@@ -1,8 +1,17 @@
 /** Frozen authored corolla formulas, not measured botanical units or a full plant. */
 export type Point = readonly [number, number, number];
 export type Sample = (u: number, v: number, endpoint: 0 | 1) => Point;
+export type AuthoredSample = (u: number, v: number, stage: number) => Point;
 
-export const tube: Sample = (u, v, open) => {
+/** The young flowers use the same form but reach only 0.04 of its authored opening. */
+export function corollaSample(
+  sample: AuthoredSample,
+  young: boolean,
+): AuthoredSample {
+  return young ? (u, v, stage) => sample(u, v, stage * 0.04) : sample;
+}
+
+export const tube: AuthoredSample = (u, v, open) => {
   const angle = u * Math.PI * 2;
   const radius = 0.042 + (0.013 + 0.023 * open) * v;
   return [
@@ -12,7 +21,7 @@ export const tube: Sample = (u, v, open) => {
   ];
 };
 
-export function lobe(index: number): Sample {
+export function lobe(index: number): AuthoredSample {
   const angle = (index * Math.PI * 2) / 5;
   const sinA = Math.sin(angle),
     cosA = Math.cos(angle);

@@ -148,7 +148,25 @@ function calyxSurfaceOrdinals(cluster: number) {
 }
 
 export function oracleCalyxSurfaces(quality: Quality, cluster: number) {
-  const batch = createOracleBatch(quality, calyxSurfaceOrdinals(cluster));
+  return createOracleWeightedBatch(quality, calyxSurfaceOrdinals(cluster));
+}
+
+export function oracleClusterCorolla(quality: Quality, cluster: number) {
+  const ordinals = BORAGE_MODEL.surfaces.flatMap((surface, ordinal) =>
+    surface.cluster === cluster &&
+    (surface.role === "tube" ||
+      surface.name === "pointed borage star corolla lobe")
+      ? [ordinal]
+      : [],
+  );
+  return createOracleWeightedBatch(quality, ordinals);
+}
+
+function createOracleWeightedBatch(
+  quality: Quality,
+  ordinals: readonly number[],
+) {
+  const batch = createOracleBatch(quality, ordinals);
   // Only this coefficient probe uses unit pressure, to recover the real CPU
   // folded and open weights without reproducing the implementation's easing.
   const probe = new BufferGeometry();
@@ -170,13 +188,15 @@ export function oracleCalyxSurfaces(quality: Quality, cluster: number) {
   const target = new Vector3();
   const matrix = new Matrix4();
   const surfaces = batch.shells.map((shell) => {
-    // These open-sided UV grids run u=0..1 per row, once for each shell side.
-    const columns = shell.uv.findIndex((u, i) => i % 2 === 0 && u === 1) / 2;
+    // The first positive v in the real UVs starts row two, even for a
+    // periodic tube whose first row never reaches u=1.
+    const nextRowV = shell.uv.findIndex((value, i) => i % 2 === 1 && value > 0);
+    const stride = (nextRowV - 1) / 2;
     return {
       descriptor: BORAGE_MODEL.surfaces[shell.sourceSurfaceOrdinal],
       shell,
-      columns,
-      rows: shell.uv.length / (4 * (columns + 1)) - 1,
+      columns: stride - (shell.periodic ? 0 : 1),
+      rows: shell.uv.length / (4 * stride) - 1,
       openWeight: 0,
       closedWeight: 0,
     };

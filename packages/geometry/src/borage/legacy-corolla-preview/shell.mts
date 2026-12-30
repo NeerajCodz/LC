@@ -131,9 +131,13 @@ export function shell(
 }
 
 /** The frozen ambient renderer stores its start in a Float32 attribute. */
-export function ambientWeights(sourceSurfaceOrdinal: number, bloom: number) {
-  // Keep the global ordinal even though each preview is a subset with delay 0.
-  const bloomStart = Math.fround(sourceSurfaceOrdinal * 0.31 * 0.004);
+export function ambientWeights(
+  sourceSurfaceOrdinal: number,
+  bloom: number,
+  delay = 0,
+) {
+  const start = Math.min(0.8, Math.max(0, delay + sourceSurfaceOrdinal * 0.31 * 0.004));
+  const bloomStart = Math.fround(start);
   const t = Math.max(0, Math.min(1, (bloom - bloomStart) / (1 - bloomStart)));
   return { bloomStart, openWeight: t * t * (3 - 2 * t) };
 }

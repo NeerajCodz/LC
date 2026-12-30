@@ -35,8 +35,6 @@ assert.equal(
 // not a second transcription of the new buffer sampler.
 const { BORAGE_MODEL } =
   await import("../../../../components/flowers/borage/borageGeometry.js");
-const { specimenGeometry } =
-  await import("../../../../lib/three/specimenModel.js");
 const { createSurfaceBatch } =
   await import("../../../../lib/three/surfaceBatch.js");
 const { surfaceBatchVertex, surfaceBatchNormal } =
@@ -47,81 +45,112 @@ const { BufferGeometry, Float32BufferAttribute, Vector3, Matrix3, Matrix4 } =
 export const sourceOrdinals = [0, 1, 4, 7, 10, 13] as const;
 export type Quality = "overview" | "low" | "medium" | "high" | "ultra";
 export function oracle(quality: Quality, bloom: number) {
-  return oracleSurfaces(quality, bloom, sourceOrdinals);
+  const { shells, poseAt, dispose } = createOracleBatch(quality, sourceOrdinals);
+  try {
+    poseAt(bloom);
+    return shells;
+  } finally {
+    dispose();
+  }
 }
 
-function oracleSurfaces(
-  quality: Quality,
-  bloom: number,
-  ordinals: readonly number[],
-) {
-  return ordinals.map((ordinal) => {
-    const surface = BORAGE_MODEL.surfaces[ordinal];
-    assert.equal(surface.cluster, 1, `frozen surface ${ordinal}/cluster`);
-    assert.equal(surface.delay, 0, `frozen surface ${ordinal}/delay`);
-    const geometry = specimenGeometry(surface, quality);
-    const batch = createSurfaceBatch(
-      [{ surface, index: ordinal }],
-      undefined,
-      quality,
-    );
-    const position = new Float32Array(geometry.getAttribute("position").array);
-    const closedPosition = new Float32Array(
-      geometry.morphAttributes.position![0].array,
-    );
-    const normal = new Float32Array(geometry.getAttribute("normal").array);
-    const closedNormal = new Float32Array(
-      geometry.morphAttributes.normal![0].array,
-    );
-    const evaluatedPosition = new Float32Array(position.length);
-    const evaluatedNormal = new Float32Array(position.length);
-    const target = new Vector3(),
-      matrix = new Matrix4(),
-      normalMatrix = new Matrix3();
-    const uniforms = {
-      uBatchBloom: { value: bloom },
-      uBatchPressure: { value: 0 },
-    };
-    for (let i = 0; i < position.length / 3; i++) {
-      surfaceBatchVertex(batch, i, uniforms, target, matrix).toArray(
-        evaluatedPosition,
-        i * 3,
-      );
-      surfaceBatchNormal(batch, i, uniforms, target, normalMatrix).toArray(
-        evaluatedNormal,
-        i * 3,
-      );
-    }
-    const result = {
-      sourceSurfaceOrdinal: ordinal,
+function createOracleBatch(quality: Quality, ordinals: readonly number[]) {
+  // No cluster poses: the local endpoints and the unpressed CPU morph are
+  // both in the authored flower's coordinates. Sample each V1 shell once.
+  const batch = createSurfaceBatch(
+    ordinals.map((index) => ({ surface: BORAGE_MODEL.surfaces[index], index })),
+    undefined,
+    quality,
+  );
+  const array = (name: string) => batch.getAttribute(name).array as Float32Array;
+  const tissueSide = array("tissueSide");
+  const bloomStarts = array("lcBloomStart");
+  const indices = batch.index!.array;
+  const evaluatedPosition = new Float32Array(3 * tissueSide.length);
+  const evaluatedNormal = new Float32Array(evaluatedPosition.length);
+
+  let firstVertex = 0;
+  let firstIndex = 0;
+  const shells = ordinals.map((sourceSurfaceOrdinal) => {
+    const surface = BORAGE_MODEL.surfaces[sourceSurfaceOrdinal];
+    // Each batch part contributes one outer and one inner vertex run, then
+    // the merge appends the next part with its indices offset.
+    const inner = tissueSide.indexOf(-1, firstVertex);
+    const nextVertex = inner + (inner - firstVertex);
+    let nextIndex = firstIndex;
+    while (nextIndex < indices.length && indices[nextIndex] < nextVertex)
+      nextIndex++;
+    const index = new Uint16Array(nextIndex - firstIndex);
+    for (let i = firstIndex; i < nextIndex; i++)
+      index[i - firstIndex] = indices[i] - firstVertex;
+
+    const view = (buffer: Float32Array, stride: number) =>
+      buffer.subarray(firstVertex * stride, nextVertex * stride);
+    const shell = {
+      sourceSurfaceOrdinal,
       name: surface.name,
       role: surface.role,
       periodic: surface.periodic ?? false,
       thickness: surface.thickness,
-      bloomStart: batch.getAttribute("lcBloomStart").getX(0),
-      index: new Uint16Array(geometry.index!.array),
-      uv: new Float32Array(geometry.getAttribute("uv").array),
-      color: new Float32Array(geometry.getAttribute("color").array),
-      tissueSide: new Float32Array(geometry.getAttribute("tissueSide").array),
-      position,
-      normal,
-      closedPosition,
-      closedNormal,
-      evaluatedPosition,
-      evaluatedNormal,
+      bloomStart: bloomStarts[firstVertex],
+      index,
+      uv: view(array("uv"), 2),
+      color: view(array("color"), 3),
+      tissueSide: view(tissueSide, 1),
+      position: view(array("position"), 3),
+      normal: view(array("normal"), 3),
+      closedPosition: view(array("lcClosedPosition"), 3),
+      closedNormal: view(array("lcClosedNormal"), 3),
+      evaluatedPosition: view(evaluatedPosition, 3),
+      evaluatedNormal: view(evaluatedNormal, 3),
     };
-    geometry.dispose();
-    batch.dispose();
-    return result;
+    firstVertex = nextVertex;
+    firstIndex = nextIndex;
+    return shell;
   });
+  assert.equal(firstVertex, tissueSide.length, "frozen batch vertex partition");
+  assert.equal(firstIndex, indices.length, "frozen batch index partition");
+
+  const target = new Vector3();
+  const matrix = new Matrix4();
+  const normalMatrix = new Matrix3();
+  const uniforms = {
+    uBatchBloom: { value: 0 },
+    uBatchPressure: { value: 0 },
+  };
+  return {
+    shells,
+    poseAt(bloom: number) {
+      uniforms.uBatchBloom.value = bloom;
+      for (let i = 0; i < tissueSide.length; i++) {
+        surfaceBatchVertex(batch, i, uniforms, target, matrix).toArray(
+          evaluatedPosition,
+          i * 3,
+        );
+        surfaceBatchNormal(batch, i, uniforms, target, normalMatrix).toArray(
+          evaluatedNormal,
+          i * 3,
+        );
+      }
+    },
+    dispose: () => batch.dispose(),
+  };
 }
 
-const calyxSurfaceOrdinals = [2, 3, 5, 6, 8, 9, 11, 12, 14, 15] as const;
+function calyxSurfaceOrdinals(cluster: number) {
+  return BORAGE_MODEL.surfaces.flatMap((surface, ordinal) =>
+    surface.cluster === cluster &&
+    (surface.name === "white notched borage faucal scale" ||
+      surface.name === "hairy persistent borage calyx lobe")
+      ? [ordinal]
+      : [],
+  );
+}
 
-export function oracleCalyxSurfaces(quality: Quality, bloom: number) {
-  // The unit folded and pressure deltas isolate the two coefficients in
-  // the real CPU evaluator without copying its easing or subtracting twice.
-  // Only this coefficient probe uses unit pressure; the shell comparison is unpressed.
+export function oracleCalyxSurfaces(quality: Quality, cluster: number) {
+  const batch = createOracleBatch(quality, calyxSurfaceOrdinals(cluster));
+  // Only this coefficient probe uses unit pressure, to recover the real CPU
+  // folded and open weights without reproducing the implementation's easing.
   const probe = new BufferGeometry();
   const start = new Float32BufferAttribute([0], 1);
   probe.setAttribute("lcBloomStart", start);
@@ -135,44 +164,59 @@ export function oracleCalyxSurfaces(quality: Quality, bloom: number) {
     new Float32BufferAttribute([0, 1, 0], 3),
   );
   const uniforms = {
-    uBatchBloom: { value: bloom },
+    uBatchBloom: { value: 0 },
     uBatchPressure: { value: 1 },
   };
   const target = new Vector3();
   const matrix = new Matrix4();
-  const result = oracleSurfaces(quality, bloom, calyxSurfaceOrdinals).map(
-    (shell) => {
-      start.setX(0, shell.bloomStart);
-      // These open-sided UV grids run u=0..1 per row, once for each shell side.
-      const columns =
-        shell.uv.findIndex((u, i) => i % 2 === 0 && u === 1) / 2;
-      const { x: closedWeight, y: openWeight } = surfaceBatchVertex(
-        probe,
-        0,
-        uniforms,
-        target,
-        matrix,
-      );
-      return {
-        descriptor: BORAGE_MODEL.surfaces[shell.sourceSurfaceOrdinal],
-        shell,
-        columns,
-        rows: shell.uv.length / (4 * (columns + 1)) - 1,
-        openWeight,
-        closedWeight,
-      };
+  const surfaces = batch.shells.map((shell) => {
+    // These open-sided UV grids run u=0..1 per row, once for each shell side.
+    const columns = shell.uv.findIndex((u, i) => i % 2 === 0 && u === 1) / 2;
+    return {
+      descriptor: BORAGE_MODEL.surfaces[shell.sourceSurfaceOrdinal],
+      shell,
+      columns,
+      rows: shell.uv.length / (4 * (columns + 1)) - 1,
+      openWeight: 0,
+      closedWeight: 0,
+    };
+  });
+  return {
+    surfaces,
+    poseAt(bloom: number) {
+      batch.poseAt(bloom);
+      uniforms.uBatchBloom.value = bloom;
+      for (const reference of surfaces) {
+        start.setX(0, reference.shell.bloomStart);
+        const { x, y } = surfaceBatchVertex(probe, 0, uniforms, target, matrix);
+        reference.closedWeight = x;
+        reference.openWeight = y;
+      }
     },
-  );
-  probe.dispose();
-  return result;
+    dispose() {
+      probe.dispose();
+      batch.dispose();
+    },
+  };
 }
 
-export function oracleCalyxBristles() {
-  return [13, 17, 21, 25, 29].map((sourceOrganOrdinal, lobe) => {
-    const carrierSurfaceOrdinal = calyxSurfaceOrdinals[2 * lobe + 1];
-    // The frozen bristle's authored UV is private to the first cyme node's
-    // closure. That node's loop index is zero, so the index term vanishes.
-    const rootUV = [0.5, 0.36 + ((lobe * 7) % 5) * 0.08] as const;
+export function oracleCalyxBristles(cluster: number) {
+  const carriers = calyxSurfaceOrdinals(cluster).filter(
+    (ordinal) => BORAGE_MODEL.surfaces[ordinal].role === "calyx",
+  );
+  const sourceOrganOrdinals = BORAGE_MODEL.organs.flatMap((organ, ordinal) =>
+    organ.cluster === cluster && organ.name === "borage calyx bristle hair"
+      ? [ordinal]
+      : [],
+  );
+  return sourceOrganOrdinals.map((sourceOrganOrdinal, lobe) => {
+    const carrierSurfaceOrdinal = carriers[lobe];
+    // This UV is private to the frozen node's closure. Its real attachment
+    // is checked against both frozen organ endpoints and the carrier sampler.
+    const rootUV = [
+      0.5,
+      0.36 + ((lobe * 7 + (cluster - 1) * 3) % 5) * 0.08,
+    ] as const;
     return {
       sourceOrganOrdinal,
       carrierSurfaceOrdinal,

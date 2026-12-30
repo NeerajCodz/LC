@@ -7,6 +7,9 @@ import {
   type BoragePreviewQuality,
 } from "./shell.mjs";
 
+// The authored surface can be sampled between the endpoints used by the shell.
+type AuthoredSample = (u: number, v: number, stage: number) => Point;
+
 type AuthoredSurface = {
   name: string;
   role: "petal" | "calyx";
@@ -14,15 +17,40 @@ type AuthoredSurface = {
   overviewColumns: number;
   overviewRows: number;
   thickness: number;
-  sample: Sample;
+  sample: AuthoredSample;
 };
 
-/** Extra local specimens from frozen cluster 1, separate from the corolla/cyme APIs. */
+// Frozen cyme node order and absolute organ offsets, without constructing cyme frames.
+// Ten stalk/bract organs precede these slots; each has 15 stamens/appendages/anthers,
+// five (mature) or three (young) bristles, then a style and an ovary.
+const floralSlots = [
+  { delay: 0, young: false, firstOrganOrdinal: 10 },
+  { delay: 0.03, young: false, firstOrganOrdinal: 32 },
+  { delay: 0.06, young: false, firstOrganOrdinal: 54 },
+  { delay: 0.09, young: false, firstOrganOrdinal: 76 },
+  { delay: 0.12, young: true, firstOrganOrdinal: 98 },
+  { delay: 0.14, young: true, firstOrganOrdinal: 118 },
+] as const;
+
+/** Opt-in specimens in one frozen flower's local space, separate from the corolla/cyme APIs. */
 export function evaluateBorageCalyxPreview(
   quality: BoragePreviewQuality,
   bloom: number,
+  sourceClusterOrdinal = 1,
 ) {
   const [tierColumns, tierRows] = previewResolution(quality, bloom);
+  if (
+    !Number.isInteger(sourceClusterOrdinal) ||
+    sourceClusterOrdinal < 1 ||
+    sourceClusterOrdinal > floralSlots.length
+  ) {
+    throw new RangeError("Unsupported Borage preview cluster ordinal");
+  }
+  const nodeIndex = sourceClusterOrdinal - 1;
+  const { delay, young, firstOrganOrdinal } = floralSlots[nodeIndex];
+  const openingScale = young ? 0.04 : 1;
+  // A tube plus five triples of corolla lobe, faucal scale and calyx lobe.
+  const firstSurfaceOrdinal = nodeIndex * 16;
   const overview = quality === "overview";
 
   function evaluateSurface(
@@ -38,12 +66,12 @@ export function evaluateBorageCalyxPreview(
       authored.sample,
       authored.thickness,
     );
-    const weights = ambientWeights(sourceSurfaceOrdinal, bloom);
+    const weights = ambientWeights(sourceSurfaceOrdinal, bloom, delay);
     return {
       id: "borage-preview/surface/" + sourceSurfaceOrdinal,
       sourceSurfaceOrdinal,
-      cluster: 1 as const,
-      delay: 0,
+      cluster: sourceClusterOrdinal,
+      delay,
       ...authored,
       columns,
       rows,
@@ -56,7 +84,7 @@ export function evaluateBorageCalyxPreview(
   const surfaces: ReturnType<typeof evaluateSurface>[] = [];
   const bristles: ReturnType<typeof calyxBristle>[] = [];
   for (let lobe = 0; lobe < 5; lobe++) {
-    const scaleOrdinal = 2 + 3 * lobe;
+    const scaleOrdinal = firstSurfaceOrdinal + 2 + 3 * lobe;
     const calyxAngle = ((lobe + 0.5) * Math.PI * 2) / 5;
     const sinA = Math.sin(calyxAngle);
     const cosA = Math.cos(calyxAngle);
@@ -64,9 +92,9 @@ export function evaluateBorageCalyxPreview(
       name: "hairy persistent borage calyx lobe",
       role: "calyx",
       overviewColumns: 1,
-      overviewRows: 2,
+      overviewRows: young ? 1 : 2,
       thickness: 0.009,
-      sample: matureCalyxLobe(sinA, cosA),
+      sample: calyxLobe(sinA, cosA, openingScale),
     });
     surfaces.push(
       evaluateSurface(scaleOrdinal, {
@@ -76,14 +104,21 @@ export function evaluateBorageCalyxPreview(
         overviewColumns: 1,
         overviewRows: 1,
         thickness: 0.008,
-        sample: matureFaucalScale(lobe),
+        sample: faucalScale(lobe, openingScale),
       }),
       calyx,
     );
-    bristles.push(calyxBristle(lobe, sinA, cosA, calyx));
+    if (!young || lobe < 3) {
+      // Each bristle follows the lobe's three reproductive organs.
+      const sourceOrganOrdinal = firstOrganOrdinal + 4 * lobe + 3;
+      bristles.push(calyxBristle(sourceOrganOrdinal, lobe, sinA, cosA, calyx));
+    }
   }
   return {
-    coordinateSpace: "first-mature-flower-local" as const,
+    coordinateSpace:
+      sourceClusterOrdinal === 1
+        ? ("first-mature-flower-local" as const)
+        : ("borage-flower-local" as const),
     units: "legacy-authored-units-unresolved" as const,
     quality,
     bloom,
@@ -92,11 +127,12 @@ export function evaluateBorageCalyxPreview(
   };
 }
 
-function matureFaucalScale(index: number): Sample {
+function faucalScale(index: number, openingScale: number): AuthoredSample {
   const angle = (index * Math.PI * 2) / 5;
   const sinA = Math.sin(angle);
   const cosA = Math.cos(angle);
-  return (u, v, open) => {
+  return (u, v, stage) => {
+    const open = stage * openingScale;
     const w = 2 * u - 1;
     const notch = 1 - 0.26 * Math.exp(-w * w * 14);
     const halfWidth =
@@ -115,8 +151,13 @@ function matureFaucalScale(index: number): Sample {
   };
 }
 
-function matureCalyxLobe(sinA: number, cosA: number): Sample {
-  return (u, v, open) => {
+function calyxLobe(
+  sinA: number,
+  cosA: number,
+  openingScale: number,
+): AuthoredSample {
+  return (u, v, stage) => {
+    const open = stage * openingScale;
     const w = 2 * u - 1;
     const halfWidth =
       (0.022 * (1 - v) + 0.015 * Math.sin(Math.PI * v) ** 0.8 + 0.003) *
@@ -138,19 +179,20 @@ function matureCalyxLobe(sinA: number, cosA: number): Sample {
 }
 
 function calyxBristle(
+  sourceOrganOrdinal: number,
   lobe: number,
   sinA: number,
   cosA: number,
   carrier: {
     id: string;
     sourceSurfaceOrdinal: number;
-    cluster: 1;
+    cluster: number;
     sample: Sample;
   },
 ) {
-  // Cluster 1 has frozen cyme-node index 0. This is an analytic sampler root,
-  // not a vertex of, or attachment constraint on, the offset shell.
-  const rootUV = [0.5, 0.36 + ((lobe * 7) % 5) * 0.08] as const;
+  // The source roots hairs on the analytic sampler, not the offset shell grid.
+  const nodeIndex = carrier.cluster - 1;
+  const rootUV = [0.5, 0.36 + ((lobe * 7 + nodeIndex * 3) % 5) * 0.08] as const;
   const dirScale = 0.022 + 0.006 * (lobe % 2);
   const hairPoints = (open: 0 | 1): [Point, Point] => {
     const root = carrier.sample(...rootUV, open);
@@ -163,9 +205,6 @@ function calyxBristle(
       ],
     ];
   };
-  // Ten stalk/bract organs precede the first cluster; each lobe adds three
-  // reproductive organs followed by its bristle.
-  const sourceOrganOrdinal = 13 + 4 * lobe;
   return {
     id: "borage-preview/organ/" + sourceOrganOrdinal,
     sourceOrganOrdinal,

@@ -13,7 +13,7 @@ from mathutils import Matrix, Vector
 
 
 SUBJECT = "Borage | neutral indexed portrait"
-REGIONS = ("stem", "pedicel", "calyx", "bud")
+REGIONS = ("stem", "pedicel", "calyx", "bud", "leaf", "bract")
 RENDER_SEED = 95051
 PHOTO = {
     "image_size_px": [452, 679],
@@ -35,6 +35,9 @@ MACRO_SIZE = (1200, 960)
 STEM_GREEN, STEM_LIME = (0.155, 0.31, 0.078), (0.30, 0.51, 0.14)
 CYME_GREEN, PEDICEL_GREEN = (0.167, 0.29, 0.082), (0.184, 0.30, 0.092)
 CALYX_GREEN, CALYX_INTERIOR = (0.156, 0.29, 0.077), (0.104, 0.187, 0.048)
+LEAF_UPPER, LEAF_LOWER = (0.078, 0.210, 0.056), (0.200, 0.335, 0.145)
+BRACT_UPPER, BRACT_LOWER = (0.119, 0.251, 0.068), (0.211, 0.332, 0.125)
+FOLIAGE_MARGIN, FOLIAGE_RIB = (0.110, 0.237, 0.060), (0.275, 0.392, 0.129)
 RIM_WINE = (0.34, 0.062, 0.245)
 BLUE_VIOLET, PERIWINKLE = (0.123, 0.105, 0.46), (0.306, 0.395, 0.88)
 PETAL_TIP, THROAT = (0.393, 0.476, 0.96), (0.79, 0.78, 0.82)
@@ -152,6 +155,30 @@ def carrier_color(mix, owner, chart, trunk_last, pedicels):
     raise ValueError(f"No carrier portrait pigment for {owner}")
 
 
+def foliage_colors(mix, foliage, ids, trunk_last, pedicels):
+    parent = foliage["parentOwner"].removeprefix(CARRIER)
+    root = [carrier_color(mix, parent, ids[v].rpartition("/v/")[2].split("/"), trunk_last, pedicels)
+            for v in foliage["rim"]]
+    base = tuple(sum(channel) / len(root) for channel in zip(*root))
+    upper, lower = (LEAF_UPPER, LEAF_LOWER) if foliage["role"] == "cauline-leaf" else (BRACT_UPPER, BRACT_LOWER)
+    sections = foliage["sections"]
+    colors = {}
+    for row, section in enumerate(sections):
+        t = (row + 1) / len(sections)
+        for pin, vertex in enumerate(section):
+            # The indexed ring's margins (pins 1 and 7) belong to both sides.
+            # Blend inward to the distinct upper and lower lamina, not across a hard edge.
+            cross = math.sin((pin + 5) * math.pi / 6)
+            amount = 0 if pin in (1, 7) else abs(cross)
+            surface = upper if cross > 0 else lower
+            tissue = mix(FOLIAGE_MARGIN, surface, ramp(0, 0.53, amount))
+            rib = (0.23 if cross > 0 else 0.33) * amount ** 12 * (1 - 0.51 * t)
+            tissue = mix(tissue, FOLIAGE_RIB, rib)
+            colors[vertex] = mix(base, tissue, ramp(0, 0.32, t))
+    colors[foliage["tip"]] = FOLIAGE_MARGIN
+    return colors
+
+
 def corner_colors(mix, data, triangles):
     carrier = data["carrier"]
     trunk_last = len(carrier["trunkSections"]) - 1
@@ -159,9 +186,15 @@ def corner_colors(mix, data, triangles):
     pedicels = {p["id"]: (len(p["sections"]) - 1, math.tau * int(sha256(p["id"].encode()).hexdigest()[:4], 16) / 65536)
                 for p in carrier["pedicels"]}
     ids = data["mesh"]["vertexIds"]
+    foliage_vertices = {}
+    for graft in carrier["foliage"]:
+        foliage_vertices.update(foliage_colors(mix, graft, ids, trunk_last, pedicels))
     rgba = np.ones((len(ids), 4), dtype=np.float32)
     # One pigment per indexed vertex keeps role boundaries and welded rims continuous.
     for v, vertex in enumerate(ids):
+        if v in foliage_vertices:
+            rgba[v, :3] = foliage_vertices[v]
+            continue
         owner, _, key = vertex.rpartition("/v/")
         chart = key.split("/")
         donor = owner.partition("/head/")[2]
@@ -197,6 +230,7 @@ def make_subject(native, data, positions, triangles, normals, collection):
     native.put_attribute(mesh, "lc_face_ordinal", "INT", "FACE", "value", np.arange(len(triangles), dtype=np.int32))
     for name in ("faceIds", "faceOwners", "faceRoles"):
         mesh[f"lc_{name}"] = json.dumps(data["mesh"][name], separators=(",", ":"))
+    mesh["lc_foliage"] = json.dumps(data["carrier"]["foliage"], separators=(",", ":"))
     colors = corner_colors(native.mix, data, triangles)
     mesh.color_attributes.new(name="Study pigment", type="FLOAT_COLOR", domain="CORNER").data.foreach_set("color", colors.ravel())
     mesh.materials.append(native.material("Authored tissue pigment", CALYX_GREEN, 0.61, "Study pigment"))
@@ -225,6 +259,9 @@ def geometry_readback(native, data, positions, triangles, normals, pigment_sha):
         if json.loads(readback) != tags[name]:
             raise ValueError(f"Reopened mesh lost its ordered {name}")
         report[f"{name}_sha256"] = native.digest(readback.encode("utf-8"))
+    if json.loads(mesh["lc_foliage"]) != data["carrier"]["foliage"]:
+        raise ValueError("Reopened mesh lost its indexed foliage grafts")
+    report["foliage_sha256"] = native.digest(mesh["lc_foliage"].encode("utf-8"))
     report["authored_normal_f32le_sha256"] = native.digest(source_normals.astype("<f4", copy=False).tobytes())
     report["reference_position_f64le_sha256"] = tags["referencePositionSha256"]
     report["face_pigment_sha256"] = pigment_sha
@@ -283,6 +320,11 @@ def head_faces(head):
     return np.arange(head["faceStart"], head["faceStart"] + head["faceCount"], dtype=np.int32)
 
 
+def foliage_root(positions, graft):
+    rim = graft["rim"]
+    return positions[[rim[2], rim[5]]].mean(axis=0, dtype=np.float64)
+
+
 def ring_widths(positions, ring):
     points = positions[ring].astype(np.float64)
     return np.linalg.norm(points[:len(ring) // 2] - points[len(ring) // 2:], axis=1)
@@ -318,8 +360,24 @@ def shape_metrics(data, positions, triangles):
                                          for cyme in carrier["cymes"]},
         "trunk_crop_core_H": span_range(ring_widths(positions, trunk[0])),
         "trunk_core_photo_height_band_H": span_range(np.concatenate(cores)),
+        "foliage": {},
         "heads": {},
     }
+    sample_counts = np.bincount(data["bristles"]["faceIndices"], minlength=len(triangles))
+    for graft in carrier["foliage"]:
+        points, _ = source_points(positions, triangles, np.asarray(graft["faces"], dtype=np.int32))
+        root = foliage_root(positions, graft)
+        tip = positions[graft["tip"]].astype(np.float64)
+        rings = positions[graft["sections"]].astype(np.float64)
+        report["foliage"][graft["id"]] = {
+            "role": graft["role"], "parent_owner": graft["parentOwner"],
+            "retired_wall_face_ids": graft["retiredFaceIds"],
+            "shared_rim_vertex_ids": [tags["vertexIds"][v] for v in graft["rim"]],
+            "root_H": root.tolist(), "tip_H": tip.tolist(), "root_to_tip_H": math.dist(root, tip),
+            "maximum_margin_span_H": float(np.linalg.norm(rings[:, 1] - rings[:, 7], axis=1).max()),
+            "projection_H": {key: bounds(points @ basis.T) for key, basis in views.items()},
+            "bristle_count": int(sample_counts[graft["faces"]].sum()),
+        }
     for head in data["heads"]:
         stage, mount, id_ = head["stage"], head["mount"], head["id"]
         faces = head_faces(head)
@@ -374,6 +432,52 @@ def macro(native, data, positions, triangles, rig, stage):
     }}
 
 
+def foliage_insertion(native, data, positions, triangles, rig):
+    carrier, tags = data["carrier"], data["mesh"]
+    graft = next(g for g in carrier["foliage"] if g["id"] == "lower-cauline")
+    rim, sections = graft["rim"], graft["sections"]
+    root = foliage_root(positions, graft)
+    # Fit the actual welded junction and the start of its blade, not a detached proxy.
+    centers = positions[sections].mean(axis=1, dtype=np.float64)
+    proximal = np.flatnonzero(np.linalg.norm(centers - root, axis=1) <= 0.050)
+    blade_vertices = np.asarray(sections[:proximal[-1] + 1]).ravel()
+    first, last = graft["rows"]
+    trunk_vertices = [v for ring in carrier["trunkSections"][first - 4:last + 6] for v in ring if v >= 0]
+    stalk = positions[trunk_vertices]
+    departure = Vector(centers[proximal[-1]] - root).normalized()
+    up = Vector((0, 1, 0))
+    side = up.cross(departure).normalized()
+    if side.z < 0:
+        side.negate()
+    view = 0.53 * departure + 0.85 * side
+    camera = native.make_camera(rig, "Lower cauline | indexed insertion",
+                                np.concatenate((stalk, positions[rim], positions[blade_vertices])),
+                                view, up, MACRO_SIZE, 1.19)
+    rim_edges = {frozenset((a, b)) for a, b in zip(rim, rim[1:] + rim[:1], strict=True)}
+    retained = []
+    graft_faces = set(graft["faces"])
+    for face, owner in enumerate(tags["faceOwners"]):
+        if owner != graft["parentOwner"]:
+            continue
+        a, b, c = triangles[face]
+        if any(frozenset(pair) in rim_edges for pair in ((a, b), (b, c), (c, a))):
+            retained.append(tags["faceIds"][face])
+    window = set(blade_vertices)
+    focused_sources = [tags["faceIds"][f] for f in sorted(set(data["bristles"]["faceIndices"]) & graft_faces)
+                       if all(v in window for v in triangles[f])]
+    if len(retained) != len(rim_edges) or not focused_sources:
+        raise ValueError("Foliage insertion focus lost its retained wall mates or rooted blade samples")
+    return camera, {
+        "foliage_id": graft["id"],
+        "shared_rim_vertex_ids": [tags["vertexIds"][v] for v in rim],
+        "retired_wall_face_ids": graft["retiredFaceIds"],
+        "retained_wall_face_ids": retained,
+        "blade_bristle_source_faces_in_focus": {
+            "distinct_faces": len(focused_sources), "first_face_ids": focused_sources[:12],
+        },
+    }
+
+
 def main():
     input_path, expected_sha = sys.argv[sys.argv.index("--") + 1:]
     input_path = Path(input_path).resolve()
@@ -389,7 +493,9 @@ def main():
         raise ValueError("Wrong portrait schema, condition, or renderer recipe")
     output = input_path.parent
     report_path, blend = output / "review.json", output / "portrait-neutral.blend"
-    labels = ("front", "three-quarter", "mature-macro", "young-macro")
+    labels = ["front", "three-quarter", "mature-macro", "young-macro"]
+    if data["foliageInsertion"]:
+        labels.append("foliage-insertion")
     renders = [output / f"{key}-{control}.png" for key in labels for control in ("without-bristles", "with-bristles")]
     if any(p.exists() for p in (report_path, blend, *renders)):
         raise FileExistsError("Refusing to overwrite an existing portrait study")
@@ -419,9 +525,14 @@ def main():
     world = native.world_and_lights(rig)
     mature, mature_focus = macro(native, data, positions, triangles, rig, "mature")
     young, young_focus = macro(native, data, positions, triangles, rig, "bud")
-    scenes = (front, bpy.data.scenes.new("Borage | +45° proof"), bpy.data.scenes.new("Borage | mature macro"),
-              bpy.data.scenes.new("Borage | young macro"))
-    cameras = (portrait_camera(rig, "Fixed +Z", 0), portrait_camera(rig, "Fixed +45°", math.pi / 4), mature, young)
+    scenes = [front, bpy.data.scenes.new("Borage | +45° proof"), bpy.data.scenes.new("Borage | mature macro"),
+              bpy.data.scenes.new("Borage | young macro")]
+    cameras = [portrait_camera(rig, "Fixed +Z", 0), portrait_camera(rig, "Fixed +45°", math.pi / 4), mature, young]
+    focus = {"mature-macro": mature_focus, "young-macro": young_focus}
+    if data["foliageInsertion"]:
+        camera, focus["foliage-insertion"] = foliage_insertion(native, data, positions, triangles, rig)
+        scenes.append(bpy.data.scenes.new("Borage | lower cauline insertion"))
+        cameras.append(camera)
     before = {}
     for i, (key, scene, camera) in enumerate(zip(labels, scenes, cameras, strict=True)):
         size, count = (PORTRAIT_SIZE, 28) if i < 2 else (MACRO_SIZE, 48)
@@ -468,7 +579,7 @@ def main():
         "input": {"file": input_path.name, "sha256": expected_sha, "sources": data["sources"], "donors": data["donors"]},
         "editable_study": {"file": blend.name, "sha256": native.digest(blend.read_bytes()), "readback_after_reopen": readback},
         "shape_metrics": shape_metrics(data, positions, triangles),
-        "macro_focus": {"mature-macro": mature_focus, "young-macro": young_focus},
+        "macro_focus": focus,
         "pairs": pairs,
         "limits": [
             "The photo guide is approximate projected proportion only; H is an authored crop unit, not physical scale.",

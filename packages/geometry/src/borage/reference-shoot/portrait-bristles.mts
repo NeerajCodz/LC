@@ -18,6 +18,21 @@ const pedicel: BristleCarrier = {
   charts: wall,
   style: { region: "pedicel", density: 45500, minLength: 0.36, maxLength: 0.76, radiusScale: 0.77 },
 };
+// A blade band is much broader than a stem ring. Shorter, finer strands
+// keep the dense foliage nap from becoming a second opaque silhouette.
+const leaf: BristleCarrier = {
+  charts: ["blade"],
+  style: { region: "leaf", density: 42000, minLength: 0.027, maxLength: 0.067, radiusScale: 0.53 },
+};
+const bract: BristleCarrier = {
+  charts: leaf.charts,
+  style: { region: "bract", density: 64000, minLength: 0.090, maxLength: 0.215, radiusScale: 0.53 },
+};
+ // The tiny blade needs one more sample in its rounded chart count to cover the underside.
+ const smallerBract: BristleCarrier = {
+   ...bract,
+   style: { ...bract.style, density: 66000 },
+ };
 const matureCup: BristleCarrier = {
   charts: outer,
   style: { region: "calyx", density: 92000, minLength: 0.13, maxLength: 0.29, radiusScale: 0.64 },
@@ -46,6 +61,9 @@ function portraitCarrier(owner: string): BristleCarrier | undefined {
   if (part === "trunk") return trunk;
   if (/^(?:cyme|collar)\/[^/]+$/.test(part)) return cyme;
   if (/^pedicel(?:-collar)?\/[^/]+$/.test(part)) return pedicel;
+   if (part === "foliage/lower-cauline" || part === "foliage/upper-cauline") return leaf;
+   if (part === "foliage/larger-terminal") return bract;
+   if (part === "foliage/smaller-terminal") return smallerBract;
   if (!part.startsWith("pedicel/")) return;
 
   // Each mounted copy preserves the donor owner and chart after its own

@@ -2,19 +2,20 @@ import { buildBorageOriginalCymeBracts } from "../first-cyme-bract/index.mjs";
 import { extractBorageReferenceMatureHead } from "../reference-head/mature.mjs";
 import { buildBorageReferenceYoungHead } from "../reference-head/young.mjs";
 import { add, cross, mul, sub, type Vec } from "../rooted-fork/path.mjs";
+import { graftBorageReferenceFoliage, verifyBorageReferenceFoliageContacts } from "./foliage.mjs";
 import { buildBorageReferenceShoot } from "./index.mjs";
 import { referencePedicels } from "./inflorescences.mjs";
 import { buildBorageReferencePedicels } from "./pedicels.mjs";
 
 const sides = 24;
 const maturePrefix = "borage-original/cluster/1/";
-type Carrier = ReturnType<typeof buildBorageReferencePedicels>;
+type Carrier = ReturnType<typeof graftBorageReferenceFoliage>;
 type Pedicel = Carrier["pedicels"][number];
 type Young = ReturnType<typeof buildBorageReferenceYoungHead>;
 type Precision = "float32" | "float64";
 type Points = Float32Array | Float64Array;
 type Indices = Uint16Array | Uint32Array;
-type CarrierRole = "trunk" | "cyme" | "collar" | "pedicel" | "crop" | "axis-tip";
+type CarrierRole = "trunk" | "cyme" | "collar" | "pedicel" | "crop" | "axis-tip" | Carrier["foliage"][number]["role"];
 type MatureRole = "calyx" | "corolla" | "faucal-scale" | "androecium" | "gynoecium";
 type FaceRole = CarrierRole | MatureRole | Young["faceRoles"][number];
 
@@ -85,11 +86,12 @@ function buildTemplates() {
 let templates: ReturnType<typeof buildTemplates> | undefined;
 
 function prepareCarrier(carrier: Carrier, faceRoles: FaceRole[]) {
-  const { index, faceIds, faceOwners, pedicels, trunk, cymes, attachments, ports } = carrier;
+  const { index, faceIds, faceOwners, pedicels, trunk, cymes, attachments, ports, foliage } = carrier;
   const owners = new Map<string, CarrierRole>([[trunk.owner, "trunk"]]);
   const caps = new Map(ports.map(({ id, owner }) => [owner, `${owner}/f/cap/${id}/`]));
   for (const { owner } of cymes) owners.set(owner, "cyme");
   for (const { collarOwner } of attachments) if (collarOwner) owners.set(collarOwner, "collar");
+  for (const { owner, role } of foliage) owners.set(owner, role);
 
   const necks = pedicels.map((): number[] => []);
   const pedicelByOwner = new Map<string, number>();
@@ -360,16 +362,16 @@ function measureClearance(reference: Float64Array, render: Float32Array, index: 
 }
 
 /** Static normalized scene, not a growth or motion model. The nearest-pair
- * report covers head/head and head/pedicel-shaft surfaces in either stream.
- * It excludes incident triangles on the true shared rim, and is not a test
- * for self-contact, collision with the rest of the shoot, or swept CCD.
+ * report covers head/head and head/pedicel-shaft surfaces in either stream,
+ * excluding incident triangles on the true shared rims. The separate exact
+ * foliage gate covers the new patches against the entire finished surface.
  */
 export function buildBorageReferencePortrait({ precision = "float32" }: { precision?: Precision } = {}) {
-  const base = buildBorageReferencePedicels(buildBorageReferenceShoot(), referencePedicels);
+  const base = graftBorageReferenceFoliage(buildBorageReferencePedicels(buildBorageReferenceShoot(), referencePedicels));
   const { mature, bud, matureDonor, youngDonor } = templates ??= buildTemplates();
-  const { coordinateSpace, units, viewDirection, viewUp, trunk, cymes, attachments, ports, pedicels } = base;
+  const { coordinateSpace, units, viewDirection, viewUp, trunk, cymes, attachments, ports, pedicels, foliage } = base;
   const carrier = {
-    coordinateSpace, units, viewDirection, viewUp, trunk, cymes, attachments, ports, pedicels,
+    coordinateSpace, units, viewDirection, viewUp, trunk, cymes, attachments, ports, pedicels, foliage,
     vertexCount: base.vertexIds.length, faceCount: base.faceIds.length,
   };
   let vertexCount = carrier.vertexCount, faceCount = carrier.faceCount;
@@ -441,6 +443,7 @@ export function buildBorageReferencePortrait({ precision = "float32" }: { precis
     }
   }
   const position = new Float32Array(referencePosition);
+  verifyBorageReferenceFoliageContacts({ referencePosition, position, index, faceIds }, foliage);
   const normals = makeNormals(referencePosition, position, index, precision);
   return {
     coordinateSpace, units, viewDirection, viewUp, precision,

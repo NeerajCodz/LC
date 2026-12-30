@@ -19,7 +19,7 @@ export const referencePedicels: readonly BorageReferencePedicelSite[] = [
   {
     id: "apex-inner-left", cymeId: "terminal", stage: "bud", station: 0.34,
     outward: [-0.64, 0.12, 0.79],
-    controls: [[0.012, 0.942, 0.013], [-0.015, 0.911, 0.034]],
+    controls: [[0.009, 0.951, 0.001], [-0.002, 0.938, 0.002]],
     axis: [-0.12, -0.97, 0.19], radius: budInletRadius,
   },
   {

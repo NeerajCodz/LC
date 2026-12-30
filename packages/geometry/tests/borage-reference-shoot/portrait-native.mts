@@ -9,7 +9,10 @@ import { buildBorageReferencePortrait } from "../../src/borage/reference-shoot/p
 import { buildBorageReferencePortraitBristles } from "../../src/borage/reference-shoot/portrait-bristles.mjs";
 
 const { values } = parseArgs({
-  options: { blender: { type: "string" }, "artifact-root": { type: "string" }, output: { type: "string" } },
+  options: {
+    blender: { type: "string" }, "artifact-root": { type: "string" }, output: { type: "string" },
+    "foliage-insertion": { type: "boolean", default: false },
+  },
 });
 const hash = (bytes: string | Buffer) => createHash("sha256").update(bytes).digest("hex");
 const file = (path: string) => fileURLToPath(new URL(path, import.meta.url));
@@ -44,12 +47,14 @@ const sources = {
   recipe: hash(readFileSync(script)),
   sharedRecipe: hash(readFileSync(shared)),
   portraitBuilder: hash(readFileSync(file("../../src/borage/reference-shoot/portrait.mts"))),
+  foliageBuilder: hash(readFileSync(file("../../src/borage/reference-shoot/foliage.mts"))),
   bristleBuilder: hash(readFileSync(file("../../src/borage/reference-shoot/portrait-bristles.mts"))),
 };
 const metadata = {
   schema: "lc-private-borage-reference-portrait-v1",
   condition: "neutral",
   precision: portrait.precision,
+  foliageInsertion: values["foliage-insertion"],
   bristleSeed: "FNV-1a-style UTF-16 owner/chart, forced odd, then xorshift32",
   sources,
   donors: {
@@ -63,6 +68,7 @@ const metadata = {
     trunkSections: portrait.carrier.trunk.sections,
     cymes: portrait.carrier.cymes.map(({ id, landmark }) => ({ id, landmark })),
     pedicels: portrait.carrier.pedicels.map(({ id, owner, sections }) => ({ id, owner, sections })),
+    foliage: portrait.carrier.foliage,
   },
 };
 const mesh = {

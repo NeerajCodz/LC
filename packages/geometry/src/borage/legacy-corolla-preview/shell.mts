@@ -1,11 +1,40 @@
 import type { Sample } from "./samples.mjs";
 
+export type BoragePreviewQuality =
+  "overview" | "low" | "medium" | "high" | "ultra";
+
+const grids = {
+  overview: [6, 6],
+  low: [12, 16],
+  medium: [20, 24],
+  high: [32, 32],
+  ultra: [48, 44],
+} as const;
+
+export function previewResolution(quality: BoragePreviewQuality, bloom: number) {
+  if (typeof quality !== "string" || !Object.hasOwn(grids, quality)) {
+    throw new RangeError("Unsupported Borage preview quality");
+  }
+  if (
+    typeof bloom !== "number" ||
+    !Number.isFinite(bloom) ||
+    bloom < 0 ||
+    bloom > 1
+  ) {
+    throw new RangeError(
+      "Borage preview bloom must be a finite number in [0, 1]",
+    );
+  }
+  return grids[quality];
+}
+
 /** Internal fixed-size shell builder. All indices fit Uint16 for the five tiers. */
 export function shell(
   columns: number,
   rows: number,
   periodic: boolean,
   sample: Sample,
+  thickness: number,
 ) {
   const stride = periodic ? columns : columns + 1;
   const count = stride * (rows + 1);
@@ -74,7 +103,7 @@ export function shell(
             nz = ux * vy - uy * vx;
           const inverseLength =
             1 / (Math.sqrt(nx * nx + ny * ny + nz * nz) || 1);
-          const offset = 0.0085 * (1 - 0.2 * v) * (side ? -0.5 : 0.5);
+          const offset = thickness * (1 - 0.2 * v) * (side ? -0.5 : 0.5);
           const n = (side * count + j * stride + i) * 3;
           position[n] = p[0] + nx * inverseLength * offset;
           position[n + 1] = p[1] + ny * inverseLength * offset;
@@ -99,6 +128,39 @@ export function shell(
     closedPosition: closed.position,
     closedNormal: closed.normal,
   };
+}
+
+/** The frozen ambient renderer stores its start in a Float32 attribute. */
+export function ambientWeights(sourceSurfaceOrdinal: number, bloom: number) {
+  // Keep the global ordinal even though each preview is a subset with delay 0.
+  const bloomStart = Math.fround(sourceSurfaceOrdinal * 0.31 * 0.004);
+  const t = Math.max(0, Math.min(1, (bloom - bloomStart) / (1 - bloomStart)));
+  return { bloomStart, openWeight: t * t * (3 - 2 * t) };
+}
+
+export function morphShell(
+  { position, normal, closedPosition, closedNormal }: ReturnType<typeof shell>,
+  openWeight: number,
+) {
+  const closedWeight = 1 - openWeight;
+  const evaluatedPosition = new Float32Array(position.length);
+  const evaluatedNormal = new Float32Array(normal.length);
+  for (let i = 0; i < evaluatedPosition.length; i++) {
+    const p = position[i];
+    evaluatedPosition[i] = p + (closedPosition[i] - p) * closedWeight;
+  }
+  for (let i = 0; i < evaluatedNormal.length; i += 3) {
+    const x = normal[i] + (closedNormal[i] - normal[i]) * closedWeight;
+    const y =
+      normal[i + 1] + (closedNormal[i + 1] - normal[i + 1]) * closedWeight;
+    const z =
+      normal[i + 2] + (closedNormal[i + 2] - normal[i + 2]) * closedWeight;
+    const inverseLength = 1 / (Math.sqrt(x * x + y * y + z * z) || 1);
+    evaluatedNormal[i] = x * inverseLength;
+    evaluatedNormal[i + 1] = y * inverseLength;
+    evaluatedNormal[i + 2] = z * inverseLength;
+  }
+  return { evaluatedPosition, evaluatedNormal };
 }
 
 /** Match frozen indexed area-weighted accumulation, including every Float32 store. */

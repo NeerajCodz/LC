@@ -1,0 +1,45 @@
+{
+  "scope": "TAX-001 R3/AC3 synthetic structural checks only, not full issue acceptance or a biological assessment",
+  "schema": "lc-taxonomy-trait-evidence/1",
+  "startingPoint": {
+    "main": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+    "draft": "04e828d5dda86fe8b74f95a3d122cfe415c427d2",
+    "composition": "Integrated history, source-qualified envelope, specimen roles and this trait ledger. These are not results for the unmodified draft."
+  },
+  "runtime": {
+    "node": "24.24.0",
+    "typescriptCli": "7.0.2",
+    "typescriptApi": "6.0.3",
+    "prerequisites": "Installed lockfile dependencies, Python 3 and the pinned historical Git objects required by the earlier tests."
+  },
+  "checks": [
+    {
+      "command": "node --test packages/taxonomy/tests/trait-evidence.test.mjs",
+      "passed": 177
+    },
+    {
+      "command": "npm --prefix packages/taxonomy run build",
+      "exit": 0
+    },
+    {
+      "command": "LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/trait-evidence.test.mjs",
+      "passed": 177
+    },
+    {
+      "command": "node --test packages/taxonomy/tests/*.test.mjs packages/taxonomy/tests/plan/*.test.mjs",
+      "passed": 402,
+      "includes": "225 predecessor and 177 trait tests"
+    },
+    {
+      "command": "LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/identity-records.test.mjs packages/taxonomy/tests/specimen-roles.test.mjs packages/taxonomy/tests/trait-evidence.test.mjs",
+      "passed": 336,
+      "includes": "65 envelope, 94 roles and 177 traits; the older static history imports are not part of this command."
+    },
+    {
+      "command": "npm run test:taxonomy",
+      "passed": 6
+    }
+  ],
+  "coverage": "Overlapping runs, not independent totals. Status and grade distinctions, absent/cross-scoped evidence, competing contextual interpretations, unit and interval errors, scale versus appearance calibration, sampled tissue protocol, role immutability, eight focused transitions and a strict source/emitted TypeScript consumer.",
+  "limitations": "No live sources, signal acquisition, uncertainty estimation, rights decision, species approvals, persisted migrations or production workspace wiring."
+}

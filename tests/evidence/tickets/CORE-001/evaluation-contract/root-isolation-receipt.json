@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "core001-task-a-root-isolation-1",
+  "checkedDateUTC": "2026-12-11",
+  "baseline": {
+    "currentMain": "cbc9626a7bf5e8e860df492ca0b47d94443342d7",
+    "existingDraftHead": "24ab9e7c7e51833804fc39600c72a9d3ca54a4a0",
+    "existingDraftBase": "abc269038af204ba517df5a0657e35babd1a3430",
+    "description": "Same current main plus the existing ten-file CORE-001 draft; only Task A changes between controls"
+  },
+  "correction": {
+    "file": "tsconfig.json",
+    "addedExclusion": "tests/evidence/tickets/CORE-001/evaluation-contract",
+    "otherOptionsIncludesAndExclusionsUnchanged": true,
+    "beforeSha256": "6e5eca419513f6f2b54eb7a822e02c1a2e1ee3a1bd34b64cdbb1372e97e30d92",
+    "afterSha256": "3010aa34c0b6e29522750004d99464ca2812b4e6d96dba76c94c35886df56224"
+  },
+  "compilers": {
+    "typescript6": "6.0.3 actual implementation",
+    "nativeTypeScript": "7.0.2",
+    "rootCommands": [
+      "node node_modules/typescript/bin/tsc6 --noEmit --incremental false",
+      "node node_modules/@typescript/native/bin/tsc --noEmit --incremental false"
+    ],
+    "dedicatedCommands": [
+      "node tests/evidence/tickets/CORE-001/evaluation-contract/verify-typechecker.mjs \"$DEPS/@typescript/native\"",
+      "node \"$DEPS/typescript/bin/tsc6\" -p tests/evidence/tickets/CORE-001/evaluation-contract/tsconfig.json"
+    ]
+  },
+  "rootFiles": {
+    "ts6": {
+      "files": 605,
+      "rootSetIdenticalToCleanBaseline": true,
+      "sha256OfSortedRelativeRootPaths": "292c46c837c41c01b73b4074b8e7ad4697fa1c1f4c1bc6c6d750314394db5218"
+    },
+    "ts7": {
+      "files": 605,
+      "rootSetIdenticalToCleanBaseline": true,
+      "sha256OfSortedRelativeRootPaths": "292c46c837c41c01b73b4074b8e7ad4697fa1c1f4c1bc6c6d750314394db5218"
+    }
+  },
+  "controls": [
+    {
+      "case": "pre-A integrated baseline",
+      "typescript6": "pass",
+      "nativeTypeScript": "pass",
+      "evidenceLocalModules": false
+    },
+    {
+      "case": "unchanged original A patch",
+      "typescript6": "fails TS2307 and TS5097",
+      "nativeTypeScript": "fails TS2307 and TS5097",
+      "evidenceLocalModules": false
+    },
+    {
+      "case": "narrow exclusion only",
+      "typescript6": "pass",
+      "nativeTypeScript": "pass",
+      "evidenceLocalModules": false
+    },
+    {
+      "case": "deliberate string-to-number fault appended inside A contract.mts",
+      "rootTypeScript6": "pass",
+      "rootNativeTypeScript": "pass",
+      "rootEvidenceLocalModules": false,
+      "dedicatedTypeScript6": "fails TS2322",
+      "dedicatedNativeTypeScript": "fails TS2322",
+      "dedicatedEvidenceLocalModules": "supported private setup only"
+    },
+    {
+      "case": "deliberate string-to-number fault appended to existing lib/flowers/catalog.ts",
+      "rootTypeScript6": "fails TS2322",
+      "rootNativeTypeScript": "fails TS2322",
+      "evidenceLocalModules": false
+    },
+    {
+      "case": "all temporary faults restored byte-exact",
+      "rootTypeScript6": "pass",
+      "rootNativeTypeScript": "pass",
+      "evidenceLocalModules": false,
+      "dedicatedTypeScript6": "pass with supported setup",
+      "dedicatedNativeTypeScript": "pass with supported setup",
+      "taskARuntimeTests": {
+        "passed": 51,
+        "failed": 0
+      },
+      "originalCpuReceipt": "byte-identical"
+    }
+  ],
+  "functionalArtifactsUnchangedSha256": {
+    "consumer-types.mts": "125c83b1e1218ee3269f912467737a9cdfaf791522bf2807c6d5e0cd66180789",
+    "contract.mts": "455a05ce8a2fa87d1803dfd319da578b259b23e1ca95726656e6914103c3f866",
+    "contract.test.mjs": "62d4555a8e3e54f5807cac3cb9b2d4c98774e2d6922f220f9110f87133cf2204",
+    "fixtures.mjs": "2507be69461277bd82d534982707bc1a4cb09065e31e8b81f6f946358185ddff",
+    "frames-seed.test.mjs": "71a97e305fc087859b7c6cc5627d7aa2643937c47f0d34bb9e309743b0018d6a",
+    "frozen-oracle.d.mts": "3f446d230508fab4728862279799bfe32d7505d3a73c0562407a0348fc59a828",
+    "frozen-oracle.mjs": "17f929326281c4d9e1dacaeb4dc68a50db0dbd22657bff6360a99d39effebac9",
+    "instance-witness.mts": "6378682a7ea3aae33a2a47299ac59475dda32eac6e037a5bff50b722052fe52f",
+    "instance.test.mjs": "9434085d01c88082fb717ef23ad42a8192b725049d78b3c1e20fbf3402e374c9",
+    "receipt.json": "a8acead384fefa899474ab608d25c17bdcea4cb9e7cf1dbbc0aee5b7e787a537",
+    "replay.mjs": "7ecb39e7f0966132dc990767f196b391c8f47f432c6246304c7b2747ce909d6d",
+    "source-lock.json": "6c88df845e7e686b0c6229b9904eb71fdd3a1021f71e2824db616d0369c3f4c4",
+    "tsconfig.json": "625682d810c4f907e70b98928942977732d44f8da1ad358ba6746dba8feba322",
+    "verify-typechecker.mjs": "9d9406424b43ba89f72bac4037a555a5af6365cb0231b0f404105747d18b3062"
+  },
+  "limits": [
+    "Root checks intentionally exclude Task A; run its explicit dedicated verifier after isolated setup.",
+    "No broad test-suite rerun, browser/GPU result, new dependency, new root option, runtime change, issue closure or public publication.",
+    "Private setup links and fault probes are not patch contents."
+  ]
+}

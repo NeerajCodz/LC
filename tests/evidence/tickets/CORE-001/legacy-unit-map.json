@@ -1,0 +1,45 @@
+{
+  "status": "draft",
+  "source": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "legacy": {
+    "reference": "lib/three/specimenModel.ts: anchoredHeadCluster(0) default anchorY=0; position origin (visual units)",
+    "headLocalPoint": [
+      0,
+      0,
+      0
+    ],
+    "metersPerSourceUnit": null,
+    "dimensionalReference": null,
+    "uncertaintyMeters": null,
+    "legacyToSI": null
+  },
+  "synthetic": {
+    "reference": "constructed 0.10 m axis, exact test input (not observed)",
+    "units": [
+      "m",
+      "rad",
+      "s"
+    ],
+    "root": [
+      0,
+      0,
+      0
+    ],
+    "head": [
+      0,
+      0.1,
+      0
+    ],
+    "headLocalPoint": [
+      0.02,
+      0.01,
+      0
+    ],
+    "rootRelativePoint": [
+      0.02,
+      0.11,
+      0
+    ],
+    "operation": "rootRelative = head + headLocal; inverse subtracts head"
+  }
+}

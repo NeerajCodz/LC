@@ -1,0 +1,88 @@
+{
+  "baseCommit": "b989cc7757e0e108570841719d5faa00b9ac2a8d",
+  "fixtureHashes": {
+    "fan-v1.json": "9f023e43d4b878ce5f28c71a150a318167f30dec249b466deda83d02e06d44c3",
+    "fan-v1.bin": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+    "fan-v2.json": "6939afb238e0e7fd26626e0bad899b469e2b9ec8b736932b2b51f150890145a1",
+    "fan-v2.bin": "95bc7291b7e63438ab1f2908603256f75f64346a2854e9a39d2448037e8b3b22"
+  },
+  "node": "v24.24.0",
+  "flags": [
+    "--no-global-search-paths",
+    "--no-strip-types"
+  ],
+  "globalsAbsent": [
+    "window",
+    "document",
+    "HTMLElement",
+    "HTMLCanvasElement",
+    "OffscreenCanvas",
+    "GPU",
+    "GPUBuffer",
+    "bpy",
+    "navigator.gpu"
+  ],
+  "hostCrypto": "Web Crypto (Node built-in)",
+  "unavailable": [
+    "next",
+    "react",
+    "react-dom",
+    "three",
+    "canvas",
+    "webgpu",
+    "@webgpu/types",
+    "vgpu",
+    "bpy"
+  ],
+  "unexported": [
+    "@lc/core",
+    "@lc/core/dist/authored-scene/index.js",
+    "@lc/core/preview/authored-scene/index.js"
+  ],
+  "resolved": [
+    {
+      "from": "driver.mjs",
+      "specifier": "./consumer/dist/authored-proof.js",
+      "to": "consumer/dist/authored-proof.js"
+    },
+    {
+      "from": "consumer/dist/authored-proof.js",
+      "specifier": "@lc/core/preview",
+      "to": "node_modules/@lc/core/dist/index.js"
+    },
+    {
+      "from": "consumer/dist/authored-proof.js",
+      "specifier": "@lc/core/preview/authored-scene",
+      "to": "node_modules/@lc/core/dist/authored-scene/index.js"
+    },
+    {
+      "from": "node_modules/@lc/core/dist/authored-scene/index.js",
+      "specifier": "../index.js",
+      "to": "node_modules/@lc/core/dist/index.js"
+    }
+  ],
+  "loaded": [
+    "consumer/dist/authored-proof.js",
+    "node_modules/@lc/core/dist/index.js",
+    "node_modules/@lc/core/dist/authored-scene/index.js"
+  ],
+  "plantedBlocked": [
+    {
+      "from": "planted-renderer.mjs",
+      "specifier": "three"
+    }
+  ],
+  "detachedRepeat": {
+    "processCount": 2,
+    "exact": true,
+    "stdoutSha256": "07d250485d44a4b026284793d036419e6587a6eee67df730958e9dba35e0f155"
+  },
+  "stagedHashes": {
+    "node_modules/@lc/core/package.json": "ce055ddd4203d4886878a4353de90d501f86c26eea19e506481db0338b7be117",
+    "node_modules/@lc/core/dist/index.js": "57ec2dc3657256ad1b49bcca444e701db977761a8dc3f6c7d66d8197bd17f36b",
+    "node_modules/@lc/core/dist/authored-scene/index.js": "af3b644caff4040aac81138518dd3d9619473c4cbc1e2957b8ad21116537139e",
+    "consumer/package.json": "41b80956bce557e5b8c4ebe58b32f379a5606561534b74a47368af720911ff52",
+    "consumer/dist/authored-proof.js": "5f0c7b7555244491b9b3b5e89ec88c60e5f287df653727165f49794bd7727b4a"
+  },
+  "scope": "Emitted package graph only. Harness I/O, source reference and Python are separate."
+}

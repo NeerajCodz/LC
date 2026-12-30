@@ -1,0 +1,38 @@
+{
+  "status": "frozen-public-repository-statements-only",
+  "checkedAt": "2026-12-11T13:41:11.479219+00:00",
+  "sourceCommit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "sourceBlobs": {
+    "lib/flowers/catalog.ts": "a8a2a8de3b6a3641eb74bdc9782f176b0c450608",
+    "data/taxonomy/source.json": "405120e1d1394bed80a02c44cf5227e13cea3d84",
+    "data/taxonomy/inventory.json": "63f22290513e5460330f4f7474e0d5056abb8a79",
+    "docs/botanical-references.md": "d81cbd149c96f801758806bdd8e0b0090b1b5625",
+    "docs/research/tuberose.md": "49e2379fce6dbc15419ea1d577e25c5df001d09d"
+  },
+  "syntheticTargetPlan": {
+    "commit": "8e143fbc5531ed5df3953d2fdfc14bc9f54ef710",
+    "path": "tests/evidence/tickets/TAX-001/fixtures.py",
+    "blob": "b2b3bfa95d88f87e7703c0c2083a613e0c0dee85",
+    "meaning": "Reuse only the explicitly synthetic target/concept values and false implementation/download expectations; this is not schema migration."
+  },
+  "identityIds": "All fixture local IDs are synthetic examples, not production ID assignment. No ID factory or slug-to-taxon lookup exists.",
+  "roseAndLily": "Frozen catalog display names are retained only as comparison metadata. Both envelope identities remain unresolved with no inferred taxon/cultivar.",
+  "tuberose": {
+    "WFO": "2026-06 candidate wfo-0001425429 / Agave amica as recorded by the pinned repository dossier. Synonym list unknown; not inferred from POWO.",
+    "POWO": "urn:lsid:ipni.org:names:318009-2, accepting Polianthes tuberosa and listing Agave amica among synonyms, solely as reported by the October 13, 2026 repository dossier.",
+    "dateMeaning": "2026-10-13 is a repository-documented review date, not a POWO dataset release or current lookup.",
+    "conflict": "Preserved without a winner or universal synonym direction."
+  },
+  "targetOnly": "Exact synthetic target/concept expectations adapted from pinned #586; no real inventory row is branded unimplemented. Adaptation is not migration.",
+  "externalLookupPerformed": false,
+  "newThirdPartyMaterialCopied": false,
+  "rights": "No permission/consent/distribution decision. Source metadata attribution, licenses, provenance URLs and names do not certify any source is currently accessible, correct or reusable.",
+  "biology": "Syntax/link validation cannot determine truth, authority priority, unrecorded conflicts, or whether a caller chose a justified version meaning.",
+  "scope": [
+    "No specimen geometry/assets or fresh biological authority claims",
+    "No trait/measured/calibration certification",
+    "No core InstanceId cast, engine or migration integration",
+    "No package/asset publication or whole #189 closure"
+  ],
+  "inputBoundary": "Plain data, such as parsed JSON, not arbitrary live JavaScript objects. Reflective inspection may execute Proxy traps; ordinary accessor rejection is not a security or isolation sandbox."
+}

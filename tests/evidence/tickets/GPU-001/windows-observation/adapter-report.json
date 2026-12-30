@@ -1,0 +1,225 @@
+{
+  "ticket": "GPU-001",
+  "startedUtc": "2026-12-27T06:22:15.701Z",
+  "finishedUtc": "2026-12-27T06:22:22.281Z",
+  "source": {
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "tree": "45c9666a11dc78126da860bbe083c381940292fa",
+    "files": {
+      "package.json": {
+        "bas001Sha256": "c0fef69393db63a9e8beb0ceb306ea91ad7d010e666f455c5fb67a6406ca0be0",
+        "checkoutSha256": "9f30fb5b40433db03b380cb1134182b83daf8633089828272642a51a1b6480d9"
+      },
+      "pnpm-lock.yaml": {
+        "bas001Sha256": "27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b",
+        "checkoutSha256": "fbda95cd23ef06288880893a9334d5a4c2c844d43d4b3c8dafa91aaf24091783"
+      },
+      "lib/flowers/catalog.ts": {
+        "bas001Sha256": "fa218dc7d9dc892948f4f0538102d2ac4009c1048b61f71abfb7a956c4ecacc2",
+        "checkoutSha256": "1d6a4e224e0d929271b8c4019db95950fd3085a2019606cd9566ca1e73dc3787"
+      }
+    }
+  },
+  "baselineContext": {
+    "bas001ObservedNode": "24.22.3",
+    "projectPackageManager": "pnpm@10.28.2",
+    "dependencyPins": {
+      "next": "16.3.4",
+      "react": "19.2.8",
+      "react-dom": "19.2.8",
+      "three": "0.185.0",
+      "@react-three/fiber": "9.7.0",
+      "@react-three/drei": "10.7.8",
+      "@react-three/postprocessing": "3.1.1",
+      "postprocessing": "6.39.4",
+      "vgpu": "0.4.1"
+    },
+    "playwrightPin": "1.65.0-alpha-2026-10-08",
+    "port": 1607,
+    "catalog": {
+      "source": "lib/flowers/catalog.ts",
+      "declaredSlugsInBAS001": 87
+    },
+    "qualityLabels": [
+      "overview",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+    ]
+  },
+  "runtime": {
+    "name": "Node.js",
+    "version": "24.16.0",
+    "arch": "x64",
+    "browser": null,
+    "installedVgpu": "0.4.1"
+  },
+  "host": {
+    "platform": "win32",
+    "kernelType": "Windows_NT",
+    "kernelRelease": "10.0.26300",
+    "architecture": "x86_64",
+    "source": "Windows CIM (operating system, computer model, video controllers)",
+    "osName": "Microsoft Windows 11 Home Single Language",
+    "osVersion": "10.0.26300",
+    "systemVendor": "LENOVO",
+    "systemModel": "83DV",
+    "videoControllers": [
+      {
+        "model": "Intel(R) UHD Graphics",
+        "vendor": "Intel Corporation",
+        "driverVersion": "32.0.101.7026"
+      },
+      {
+        "model": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "vendor": "NVIDIA",
+        "driverVersion": "32.0.16.2124"
+      }
+    ],
+    "identityLimit": "OS-listed controllers and system model are not linked to the Dawn adapter or proof of a physical target."
+  },
+  "doctor": {
+    "argv": [
+      "node",
+      "--import",
+      "data:text/javascript,delete%20globalThis.fetch",
+      "node_modules/.pnpm/vgpu@0.4.1_three@0.185.0/node_modules/vgpu/bin/vgpu.js",
+      "doctor",
+      "--pretty"
+    ],
+    "workingDirectory": "BAS-001 checkout root",
+    "stdout": "vgpu-doctor.stdout",
+    "stderr": "vgpu-doctor.stderr",
+    "exitCode": 0,
+    "signal": null,
+    "spawnError": null,
+    "status": "healthy",
+    "adapter": {
+      "name": "D3D12 driver version 32.0.16.2124",
+      "type": "unknown"
+    }
+  },
+  "nativeQuery": {
+    "binding": "Installed vgpu dependency chain: @vgpu/adapter-node -> stock webgpu@0.4.0 (Dawn)",
+    "nodeFlags": [
+      "--experimental-import-meta-resolve"
+    ],
+    "requestOptions": {},
+    "context": {
+      "flagsSource": "Dawn defaults",
+      "displaySet": false,
+      "vulkanDriverOverrideSet": false,
+      "vgpuBinaryOverrideSet": false,
+      "vgpuAdapterOverrideSet": false
+    },
+    "stdout": "native-query.stdout",
+    "stderr": "native-query.stderr",
+    "exitCode": 0,
+    "signal": null,
+    "spawnError": null,
+    "status": "adapter-present",
+    "stage": "request-adapter",
+    "adapter": {
+      "info": {
+        "vendor": "nvidia",
+        "architecture": "ampere",
+        "device": "nvidia-geforce-rtx-3050-6gb-laptop-gpu",
+        "description": "D3D12 driver version 32.0.16.2124",
+        "backendType": null,
+        "adapterType": null,
+        "type": null,
+        "driver": null,
+        "driverDescription": null,
+        "driverVersion": null
+      },
+      "adapterKind": "not-established",
+      "isFallbackAdapter": false,
+      "features": [
+        "bgra8unorm-storage",
+        "clip-distances",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "depth32float-stencil8",
+        "dual-source-blending",
+        "float32-blendable",
+        "float32-filterable",
+        "indirect-first-instance",
+        "primitive-index",
+        "rg11b10ufloat-renderable",
+        "texture-component-swizzle",
+        "texture-compression-bc",
+        "texture-compression-bc-sliced-3d",
+        "texture-formats-tier1",
+        "texture-formats-tier2",
+        "timestamp-query"
+      ],
+      "limits": {
+        "maxBindGroups": 4,
+        "maxBindGroupsPlusVertexBuffers": 24,
+        "maxBindingsPerBindGroup": 1000,
+        "maxBufferSize": 2147483648,
+        "maxColorAttachmentBytesPerSample": 128,
+        "maxColorAttachments": 8,
+        "maxComputeInvocationsPerWorkgroup": 1024,
+        "maxComputeWorkgroupSizeX": 1024,
+        "maxComputeWorkgroupSizeY": 1024,
+        "maxComputeWorkgroupSizeZ": 64,
+        "maxComputeWorkgroupStorageSize": 32768,
+        "maxComputeWorkgroupsPerDimension": 65535,
+        "maxDynamicStorageBuffersPerPipelineLayout": 8,
+        "maxDynamicUniformBuffersPerPipelineLayout": 10,
+        "maxImmediateSize": 0,
+        "maxInterStageShaderVariables": 30,
+        "maxSampledTexturesPerShaderStage": 48,
+        "maxSamplersPerShaderStage": 16,
+        "maxStorageBufferBindingSize": 2147483648,
+        "maxStorageBuffersInFragmentStage": 16,
+        "maxStorageBuffersInVertexStage": 16,
+        "maxStorageBuffersPerShaderStage": 16,
+        "maxStorageTexturesInFragmentStage": 8,
+        "maxStorageTexturesInVertexStage": 8,
+        "maxStorageTexturesPerShaderStage": 8,
+        "maxTextureArrayLayers": 2048,
+        "maxTextureDimension1D": 16384,
+        "maxTextureDimension2D": 16384,
+        "maxTextureDimension3D": 2048,
+        "maxUniformBufferBindingSize": 65536,
+        "maxUniformBuffersPerShaderStage": 12,
+        "maxVertexAttributes": 30,
+        "maxVertexBufferArrayStride": 2048,
+        "maxVertexBuffers": 8,
+        "minStorageBufferOffsetAlignment": 256,
+        "minUniformBufferOffsetAlignment": 256
+      },
+      "bufferLimits": {
+        "maxBufferSize": 2147483648,
+        "maxUniformBufferBindingSize": 65536,
+        "maxStorageBufferBindingSize": 2147483648,
+        "minUniformBufferOffsetAlignment": 256,
+        "minStorageBufferOffsetAlignment": 256
+      },
+      "timestampQuery": true,
+      "textureFormats": {
+        "status": "unavailable",
+        "reason": "GPUAdapter does not enumerate supported texture formats or their usages. No validation probes were run."
+      }
+    }
+  },
+  "applicationFallback": {
+    "disposition": "source-declared",
+    "observed": false,
+    "tissue": "CPU atlas with procedural GLSL safety net, sampled by WebGL; optional vgpu bake can replace the atlas.",
+    "studio": "CPU radiance texture with WebGL PMREM; vgpu baking is optional.",
+    "sources": [
+      "lib/gpu/tissue-atlas.ts",
+      "lib/gpu/tissue-fallback.ts",
+      "lib/three/studio-environment.ts"
+    ]
+  },
+  "validation": {
+    "shaders": "not-run",
+    "browser": "not-run",
+    "performance": "not-measured"
+  }
+}

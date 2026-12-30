@@ -1,0 +1,93 @@
+name: LC private V2 workspace
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/lc-v2-workspace.yml"
+      - ".gitattributes"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "tsconfig*.json"
+      - "apps/web/**"
+      - "packages/core/**"
+      - "packages/geometry/**"
+      - "packages/species/**"
+      - "packages/three/**"
+      - "packages/react/**"
+      - "packages/cli/**"
+      - "packages/registry/**"
+      - "packages/taxonomy/**"
+      - "tests/cli/**"
+      - "tests/geometry/**"
+      - "tests/registry/**"
+      - "tests/species/rose-three-study-host.test.mts"
+      - "examples/workspace-consumer/**"
+      - "scripts/v2-boundaries/**"
+      - "scripts/v2-catalog.mjs"
+      - "scripts/v2-doctor.mjs"
+      - "scripts/v2-workspace/**"
+      - "scripts/export-flower-catalog.ts"
+      - "scripts/taxonomy/catalog-source.ts"
+      - "lib/flowers/catalog.ts"
+      - "lib/flowers/types.ts"
+      # Neutral geometry parity reads these live V1 sources.
+      - "lib/three/organicTube.ts"
+      - "lib/three/parametricShell.ts"
+      - "lib/three/geometry.ts"
+      - "lib/three/noise.ts"
+      # The extractor validates the dispatcher and its tracked locator modules.
+      - "components/flowers/**"
+
+permissions:
+  contents: read
+
+jobs:
+  workspace-cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Fetch the pinned source evidence commits
+        run: >-
+          git fetch --no-tags --depth=1 origin
+          6c3604f3b660f96d1cb708fa9261b44c0e8a78d5
+          8e143fbc5531ed5df3953d2fdfc14bc9f54ef710
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24.22.3"
+      - run: corepack enable
+      - run: pnpm --version | grep -Fx "10.28.2"
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck and emit neutral geometry
+        run: node node_modules/@typescript/native/bin/tsc -p tsconfig.geometry.json
+      - name: Test neutral geometry and Three handoff (CPU only)
+        run: >-
+          node --import tsx --test
+          tests/geometry/organic-tube/reference.test.mts
+          tests/geometry/organic-tube/validation.test.mts
+          tests/geometry/parametric-shell/parity.test.mts
+          tests/geometry/parametric-shell/topology.test.mts
+          tests/geometry/parametric-shell/validation.test.mts
+          tests/geometry/sealed-petal/kernel.test.mts
+          tests/geometry/sealed-petal/parity.test.mts
+          tests/geometry/sealed-petal/validation.test.mts
+          tests/geometry/three-neutral/neutral-buffer-geometry.test.mts
+      - name: Check the generated authored catalog
+        run: node --import tsx scripts/export-flower-catalog.ts --check-authored-module
+      - run: pnpm run v2:typecheck
+      - run: pnpm run v2:test
+      - run: pnpm run v2:rose:typecheck
+      - run: pnpm run v2:rose:test
+      - run: pnpm run v2:sdk:build
+      - run: pnpm --filter @lc/web typecheck
+      - run: pnpm --filter @lc/web build
+      - run: node --test apps/web/tests/authored-collection.test.mts
+      - run: node --import tsx --test tests/registry/*.test.ts tests/cli/*.test.mjs
+      - run: pnpm run v2:boundaries
+      - run: node --test scripts/v2-boundaries/tests/*.test.mts

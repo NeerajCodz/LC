@@ -1,0 +1,29 @@
+{
+  "ticket": "GPU-003",
+  "kind": "separate observer-instrumented replay",
+  "command": "pnpm test:gpu",
+  "sourceRevision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "environment": {"node": "24.16.0", "pnpm": "10.28.2", "vgpu": "0.4.1", "platform": "win32", "architecture": "x64"},
+  "observer": {
+    "source": "https://github.com/NeerajCodz/LC/pull/644",
+    "file": "tests/evidence/tickets/GPU-002/observe-adapter.mjs",
+    "sha256": "2377bc10089bc367ce6f96d727f0d12fb667a9e2a9a69e0f23dfb7c30cc58afc",
+    "hashMethod": "SHA-256 of source text with CRLF normalized to Git-canonical LF",
+    "method": "Scoped Node inspector preload; verified adapter-node source landmarks observe the selected adapter and the adapter associated with the newly created device without issuing a separate GPU request.",
+    "adapterSourceSha256": "fa5bcad7ce2cf41bdb6638a0c0e34294c045f10d0a9a04d678da77f60f05bea2"
+  },
+  "exitCode": 0,
+  "stderr": "empty",
+  "counts": {"tests": 2, "pass": 2, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0},
+  "rawSha256": {
+    "test-gpu.stdout": "63c42b0148553e94d6994134f44132b0df95101682720b99f45b827cea12a3d0",
+    "test-gpu.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "studio.test.mts-25764.jsonl": "64b971c4a3ea9478931e6ec4bffec2ed3ef411d85d9d88a9a2b5a1d84b5a5b5d",
+    "tissue.test.mts-19764.jsonl": "201adce5fdce06d67ab0f3f9b9647c935152e2f02802fa2a33245fed6c53d764"
+  },
+  "processes": [
+    {"pid": 25764, "entry": "tests/gpu/studio.test.mts", "status": "pass", "events": ["armed", "adapter-selected", "device-created"], "selectedAdapter": {"vendor": "nvidia", "architecture": "ampere", "device": "nvidia-geforce-rtx-3050-6gb-laptop-gpu", "description": "D3D12 driver version 32.0.16.2124", "isFallbackAdapter": false}, "createdDeviceAdapter": {"vendor": "nvidia", "architecture": "ampere", "device": "nvidia-geforce-rtx-3050-6gb-laptop-gpu", "description": "D3D12 driver version 32.0.16.2124", "isFallbackAdapter": false}},
+    {"pid": 19764, "entry": "tests/gpu/tissue.test.mts", "status": "pass", "events": ["armed", "adapter-selected", "device-created"], "selectedAdapter": {"vendor": "nvidia", "architecture": "ampere", "device": "nvidia-geforce-rtx-3050-6gb-laptop-gpu", "description": "D3D12 driver version 32.0.16.2124", "isFallbackAdapter": false}, "createdDeviceAdapter": {"vendor": "nvidia", "architecture": "ampere", "device": "nvidia-geforce-rtx-3050-6gb-laptop-gpu", "description": "D3D12 driver version 32.0.16.2124", "isFallbackAdapter": false}}
+  ],
+  "limitations": "The observer attributes this replay only, not the earlier uninstrumented run. Device-created records describe adapter.info in the device-creation call frame, not independent device properties. The runner prints no readback values, measured error maxima or actual peak. Passing establishes only the existing fixture assertions, not appearance, anatomy, general parity, performance or production readiness. Raw files remain private; hashes cover their original bytes."
+}

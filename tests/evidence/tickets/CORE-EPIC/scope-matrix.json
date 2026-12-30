@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "epic": "CORE-EPIC",
+  "issueUrl": "https://github.com/NeerajCodz/LC/issues/55",
+  "scope": "Internal M1.1 and M1.2 requirement-to-evidence roll-up only. Not a build prerequisite, implementation deliverable, sign-off, or release approval.",
+  "basis": {
+    "revision": "f99537d5050481daee5f215f1449d4afba1c755c",
+    "tree": "d15f93bca45540c0c77319d1d3331b5d2f62adb2",
+    "planAnchorsFromIssue": [
+      "§3",
+      "§3.2",
+      "§4",
+      "§6.1",
+      "§6.2",
+      "§6.3",
+      "§21.1",
+      "§23.6",
+      "§24.2"
+    ],
+    "note": "The cited section and work-package labels are taken from #55 and the linked merged decisions. The untracked plan itself was not independently reviewed; §6.3 is illustrative, not an implemented public API."
+  },
+  "artifactIndex": "child-evidence-index.json",
+  "reviewChecklist": "workspace-boundary-review.txt",
+  "tracking": {
+    "hardDependencies": [],
+    "blocks": [],
+    "assignedChildOutputs": [
+      "CORE-001",
+      "CORE-002",
+      "CORE-003",
+      "CORE-004"
+    ],
+    "applicableGateEvidence": "QA-M1",
+    "relationship": "These are linked deliverables and existing gate evidence, not dependency edges or gates created by this epic."
+  },
+  "ownershipBoundary": {
+    "direction": "Applications may consume adapters, adapters may consume engine/core, and engine consumes core. Plain-data consumers can import the declared core entrypoints directly. Compiler and Blender consume interfaces or serialized inputs; their implementation is not a Core dependency.",
+    "artifacts": [
+      "decision-architecture",
+      "decision-identity",
+      "core001-graph",
+      "core003-map"
+    ],
+    "forbiddenInCore": [
+      "React and React Three Fiber",
+      "Next.js and application imports",
+      "browser DOM/canvas and host clock or event state",
+      "Three.js classes",
+      "WebGPU device APIs",
+      "Blender/bpy or other DCC runtime",
+      "hosting services"
+    ],
+    "responsibilities": [
+      [
+        "core",
+        "Neutral graph, IDs, units, frames, versioned schema and deterministic evaluation contracts; not the scheduler or full evaluator."
+      ],
+      [
+        "math",
+        "Pure numerical helpers and seeded-randomness utilities, not renderer facilities."
+      ],
+      [
+        "taxonomy",
+        "Taxon concepts, authority, names and identity evidence; a slug or pose cannot determine a taxon."
+      ],
+      [
+        "species",
+        "Authored definitions, variants and traits with attribution; not route or renderer objects."
+      ],
+      [
+        "geometry",
+        "Neutral surfaces, topology and mesh generation."
+      ],
+      [
+        "materials",
+        "Neutral optical data and texture/map provenance, not renderer-specific material classes."
+      ],
+      [
+        "animation",
+        "Growth, phenology and authored motion over explicit time."
+      ],
+      [
+        "physics",
+        "Wind, contacts, constraints and solver data; no uncalibrated force promoted to SI."
+      ],
+      [
+        "engine",
+        "Host-independent assembly/evaluation and per-instance state; not browser hooks."
+      ],
+      [
+        "gpu",
+        "Optional acceleration behind the neutral contracts."
+      ],
+      [
+        "three",
+        "Three.js adapter, GPU resources and rendering lifecycle."
+      ],
+      [
+        "react",
+        "React-facing host, interaction and adapter components; not canonical traits."
+      ],
+      [
+        "exporters",
+        "Validated format conversions and evidence, not biological semantics."
+      ],
+      [
+        "registry",
+        "Discovery, versions, integrity and authorized retrieval, not a publication grant."
+      ],
+      [
+        "cli",
+        "Local command-line access, verification and orchestration."
+      ],
+      [
+        "compiler",
+        "Artifact generation through engine/exporter interfaces, not JSX."
+      ],
+      [
+        "blender-cycles",
+        "Editable masters and offline reference rendering, with preserved IDs and authorized inputs."
+      ],
+      [
+        "web",
+        "Presentation, navigation, fallback and legacy compatibility; not canonical definitions."
+      ]
+    ]
+  },
+  "irCategories": [
+    {
+      "category": "Specimen definition and provenance",
+      "children": [
+        "CORE-001",
+        "CORE-002"
+      ],
+      "evidenceState": "bounded-fixture-and-contract",
+      "scope": "Opaque definition/organ IDs, version and optional source provenance are explicit; the authored fan has source:null and makes no taxon or measured-identity claim.",
+      "artifacts": [
+        "core001-graph",
+        "core002-schema",
+        "decision-identity"
+      ]
+    },
+    {
+      "category": "Trusted evaluator and host boundary",
+      "children": [
+        "CORE-001",
+        "CORE-002"
+      ],
+      "evidenceState": "bounded-fixture-and-contract",
+      "scope": "A versioned trusted host supplies time, stage, inputs, poses, seed and constraints. Serialized recipe/dependency IDs and parameters are data, not callbacks or executable automation.",
+      "artifacts": [
+        "core001-eval",
+        "core002-schema"
+      ]
+    },
+    {
+      "category": "Stable hierarchical organ identity",
+      "children": [
+        "CORE-001",
+        "CORE-002"
+      ],
+      "evidenceState": "bounded-fixture-and-contract",
+      "scope": "Organ IDs remain independent of role, slug, label, position in an array, and tessellation. Typed containment and separate carrier/attachment edges include insertion, local pose, lineage and symmetry.",
+      "artifacts": [
+        "core001-graph",
+        "core001-seed",
+        "core002-schema"
+      ]
+    },
+    {
+      "category": "Frames, anchors and semantic axes",
+      "children": [
+        "CORE-001",
+        "CORE-002"
+      ],
+      "evidenceState": "bounded-fixture-and-contract",
+      "scope": "Rooted versus head-local origins, rest anchors, source transform and replacement pose frames are explicit. Unknown legacy reference, transform, scale and uncertainty are not filled in.",
+      "artifacts": [
+        "core001-units",
+        "core001-eval",
+        "core002-fixture"
+      ]
+    },
+    {
+      "category": "Parametric surfaces and structural primitives",
+      "children": [
+        "CORE-001"
+      ],
+      "evidenceState": "field-dispositions-and-synthetic-sample",
+      "scope": "Layer/profile counts and shape coefficients, normalized UV periodicity, thickness, outerSide and quality minima are mapped. Pressure/rest, cage/carrier UV, compliance and cohesion are separate. Synthetic bilinear readback is real; mapped legacy callbacks and reference bindings are not implemented as portable samplers.",
+      "artifacts": [
+        "core001-surface",
+        "core001-fields",
+        "core001-native"
+      ]
+    },
+    {
+      "category": "Mesh topology, attributes and bounds",
+      "children": [
+        "CORE-001",
+        "CORE-002"
+      ],
+      "evidenceState": "bounded-fixture-and-contract",
+      "scope": "Typed indexed positions, normals, tangents, UV/color and rest bounds are organ-local and explicit. Folded/shape-key data is accounted for; topology-stable position deltas must not create an undeclared degenerate endpoint.",
+      "artifacts": [
+        "core001-fields",
+        "core002-fixture",
+        "core002-invalid"
+      ]
+    },
+    {
+      "category": "Neutral materials and material bindings",
+      "children": [
+        "CORE-001",
+        "CORE-002"
+      ],
+      "evidenceState": "bounded-fixture-and-contract",
+      "scope": "Tissue/palette dispositions and stable neutral material IDs are separate from organ IDs, including linear color semantics and typed opaque texture references. No file resolution or optical parity is demonstrated.",
+      "artifacts": [
+        "core001-fields",
+        "core002-schema",
+        "core002-results"
+      ]
+    },
+    {
+      "category": "Motion and pose data",
+      "children": [
+        "CORE-001",
+        "CORE-002"
+      ],
+      "evidenceState": "bounded-fixture-and-contract",
+      "scope": "Explicit elapsed/step seconds, instance stages/poses and caller-selected morph weights are distinct from legacy coefficients and bloom controls. Fixtures do not execute a continuous life cycle or a general physics solver.",
+      "artifacts": [
+        "core001-eval",
+        "core001-fields",
+        "core002-schema",
+        "core002-results"
+      ]
+    },
+    {
+      "category": "Instances and mutable evaluation state",
+      "children": [
+        "CORE-001",
+        "CORE-002"
+      ],
+      "evidenceState": "bounded-fixture-and-contract",
+      "scope": "Stable instance plus organ keys, independent state/RNG/reset and ordered declared input data; only immutable definition data is shared. No global host time or serialized mutable application state.",
+      "artifacts": [
+        "core001-eval",
+        "core002-schema",
+        "core002-results"
+      ]
+    },
+    {
+      "category": "Validated binary manifest and version migration",
+      "children": [
+        "CORE-002"
+      ],
+      "evidenceState": "bounded-runtime-proof",
+      "scope": "Authored scene versions 1 and 2, only the explicit 1→2 migration, typed binary views/layout, checksums and versioned recipe dependencies. Invalid or lossy conversions return diagnostics without a usable result.",
+      "artifacts": [
+        "core002-schema",
+        "core002-fixture",
+        "core002-results",
+        "core002-invalid"
+      ]
+    },
+    {
+      "category": "Renderer-independent evaluated snapshot",
+      "children": [
+        "CORE-001",
+        "CORE-002"
+      ],
+      "evidenceState": "bounded-runtime-proof",
+      "scope": "Separate authoring graph/recipe/poses/materials from the mesh snapshot, and distinguish both from a distribution derivative. The readers agree on the original synthetic example; no historic authoring graph is reconstructed from evaluated mesh bytes.",
+      "artifacts": [
+        "core001-native",
+        "core002-schema",
+        "core002-results"
+      ]
+    }
+  ],
+  "requirements": {
+    "R1": {
+      "acceptance": "AC1",
+      "children": [
+        "CORE-001",
+        "CORE-002",
+        "CORE-003"
+      ],
+      "section": "ownershipBoundary",
+      "artifacts": [
+        "decision-architecture",
+        "decision-identity",
+        "core001-graph",
+        "core002-schema",
+        "core003-map"
+      ]
+    },
+    "R2": {
+      "acceptance": "AC2",
+      "children": [
+        "CORE-001",
+        "CORE-002"
+      ],
+      "section": "irCategories",
+      "artifacts": [
+        "core001-graph",
+        "core001-fields",
+        "core002-schema",
+        "core002-results"
+      ]
+    },
+    "R3": {
+      "acceptance": "AC3",
+      "children": [
+        "CORE-001",
+        "CORE-002",
+        "CORE-004"
+      ],
+      "section": "workspace-boundary-review.txt: Numerical and coordinate checks",
+      "artifacts": [
+        "core001-units",
+        "core001-seed",
+        "core002-fixture",
+        "core002-invalid",
+        "core004-transforms",
+        "core004-order",
+        "core004-invalid"
+      ]
+    },
+    "R4": {
+      "acceptance": "AC4",
+      "children": [
+        "CORE-003"
+      ],
+      "section": "workspace-boundary-review.txt: Workspace and compatibility checks",
+      "artifacts": [
+        "core003-map",
+        "core003-policy",
+        "core003-commands",
+        "qa-workspace"
+      ]
+    },
+    "R5": {
+      "acceptance": "AC5",
+      "children": [
+        "CORE-001",
+        "CORE-002",
+        "CORE-003",
+        "CORE-004"
+      ],
+      "section": "child-evidence-index.json: workPackages and recordedExceptions",
+      "artifacts": [
+        "qa-node",
+        "qa-ir",
+        "qa-workspace",
+        "qa-signoff"
+      ]
+    }
+  },
+  "workPackages": {
+    "M1.1": {
+      "requirements": [
+        "R1",
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "children": [
+        "CORE-001",
+        "CORE-002",
+        "CORE-004"
+      ],
+      "gateReports": [
+        "qa-node",
+        "qa-ir"
+      ]
+    },
+    "M1.2": {
+      "requirements": [
+        "R1",
+        "R4",
+        "R5"
+      ],
+      "children": [
+        "CORE-003"
+      ],
+      "gateReports": [
+        "qa-workspace"
+      ]
+    }
+  }
+}

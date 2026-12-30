@@ -1,0 +1,9 @@
+Verdict: healthy
+Adapter: D3D12 driver version 32.0.16.2124 (unknown)
+
+Findings:
+  [OK] binary-resolution: Normal chain will try vgpu cache under lc-gpu-001-empty-cache, then stock webgpu at E:\_orca\workspaces\lc\lc-baseline-6c3604f\node_modules\.pnpm\webgpu@0.4.0\node_modules\webgpu\index.js, then the downloadable prebuild.
+  [OK] binary-compatibility: Normal Dawn resolution selects a binary for process win32/x64.
+  [SKIP] software-renderer-cache: Portable software renderer is not cached (it is installed only with explicit consent).
+  [OK] windows-version: Windows Microsoft Windows [Version 10.0.26300.10251]; D3D12 availability is verified by the render probe.
+  [OK] render: Rendered and read back a 16x16 offscreen target with D3D12 driver version 32.0.16.2124 (unknown).

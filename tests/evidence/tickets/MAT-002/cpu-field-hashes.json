@@ -1,0 +1,45 @@
+{
+  "runtime": "v24.24.0",
+  "recipe": "recipe.json",
+  "comparison": "Three independent Node invocations. UTF-8 indented two-space manifest plus LF. Raw output bytes concatenated in manifest level and file order. No map files distributed.",
+  "runs": [
+    {
+      "seed": 1234,
+      "manifestSha256": "e6b177c77c4e6f9ae56eab027693d062997e2fb684801b9967c716df09552e72",
+      "allMapsSha256": "f99c9249b9a4acec4208a5ac223faa3730803b77c006a22c2cd86cb98962bb70",
+      "basePigmentSha256": "843de4c5116463a8a115602f0ccc611add914bb95037de616ca6bc50486ea512",
+      "planeCount": 114,
+      "byteCount": 208162
+    },
+    {
+      "seed": 1234,
+      "manifestSha256": "e6b177c77c4e6f9ae56eab027693d062997e2fb684801b9967c716df09552e72",
+      "allMapsSha256": "f99c9249b9a4acec4208a5ac223faa3730803b77c006a22c2cd86cb98962bb70",
+      "basePigmentSha256": "843de4c5116463a8a115602f0ccc611add914bb95037de616ca6bc50486ea512",
+      "planeCount": 114,
+      "byteCount": 208162
+    },
+    {
+      "seed": 1235,
+      "manifestSha256": "86baeed7c5121e36e3077c9646864e18d2b69c233058303c67fd49937c83839f",
+      "allMapsSha256": "6e18e3995e551f41f2062a8579d86f6a6c3dc4733206d8d06b569f00f7f00264",
+      "basePigmentSha256": "ccd2770449eef18ce922924c272537ff58cc1647510392f4a20c25dc80cfcb58",
+      "planeCount": 114,
+      "byteCount": 208162
+    }
+  ],
+  "changedBySeed": [
+    "pigment.0.bin",
+    "pigmentSrgb.0.bin",
+    "pigment.1.bin",
+    "pigmentSrgb.1.bin",
+    "pigment.2.bin",
+    "pigmentSrgb.2.bin",
+    "pigment.3.bin",
+    "pigmentSrgb.3.bin",
+    "pigment.4.bin",
+    "pigmentSrgb.4.bin",
+    "pigment.5.bin"
+  ],
+  "gpu": "not-run"
+}

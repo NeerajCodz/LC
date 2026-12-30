@@ -1,0 +1,466 @@
+{
+  "schema": "lc-qa-m1-workspace-boundaries/1",
+  "gateId": "QA-M1",
+  "issue": 148,
+  "criterion": "AC2",
+  "sourceCommit": "544f31bc97dabff39a127798f67f2729b9d36775",
+  "scope": "Bounded internal evidence only; candidate pending independent gate signoff.",
+  "commands": [
+    {
+      "id": "install",
+      "command": "corepack pnpm@10.28.2 install --frozen-lockfile",
+      "exit": 0,
+      "combinedStdoutStderr": {
+        "bytes": 2001,
+        "sha256": "a6cdc8d256fa7d62b485fb15ac7947b1c5d0b5bc0e8d00774e3610680d248fa3"
+      },
+      "finishedUtc": "2026-12-12T12:53:27Z",
+      "result": {
+        "cleanCheckout": true,
+        "noExistingNodeModulesAtRootCoreOrConsumer": true,
+        "threeInstallProjectsIncludingLegacyRoot": true,
+        "lockfileSha256Before": "2a1c3957a1b202a310744761559a4e81f2d4b7303e12fe965b7b091e8dee740a",
+        "lockfileSha256After": "2a1c3957a1b202a310744761559a4e81f2d4b7303e12fe965b7b091e8dee740a",
+        "dependenciesReused": 423,
+        "dependenciesDownloaded": 0,
+        "dependenciesAdded": 423,
+        "rootPostinstall": "completed",
+        "pnpmPolicyIgnoredBuildScripts": [
+          "@vgpu/adapter-node@0.4.1",
+          "esbuild@0.28.2",
+          "unrs-resolver@1.12.2",
+          "webgpu@0.4.0"
+        ]
+      }
+    },
+    {
+      "id": "workspace-members",
+      "command": "bash -o pipefail -c 'corepack pnpm@10.28.2 -r list --depth -1 --json | node scripts/v2-workspace/check.mjs'",
+      "startedUtc": "2026-12-12T12:54:05Z",
+      "finishedUtc": "2026-12-12T12:54:05Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 123,
+        "sha256": "53ad730c7e6de9849aab5a548db7f4ca316fc0af38b94d0c0b8bc99a04fdde83",
+        "text": "{\"edges\":[[\"@lc/workspace-consumer-fixture\",\"@lc/core\"]],\"exports\":[\"@lc/core/preview\",\"@lc/core/preview/authored-scene\"]}\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "result": {
+        "edges": [["@lc/workspace-consumer-fixture", "@lc/core"]],
+        "exports": ["@lc/core/preview", "@lc/core/preview/authored-scene"]
+      }
+    },
+    {
+      "id": "v2-typecheck",
+      "command": "corepack pnpm@10.28.2 run v2:typecheck",
+      "startedUtc": "2026-12-12T12:54:05Z",
+      "finishedUtc": "2026-12-12T12:54:07Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 610,
+        "sha256": "95f0f4720f7fbf71450a0c15e05f40787abba96406b573fce89903d5e5cd0177"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": "Emitted Core declarations, then Core and the private consumer typechecked."
+    },
+    {
+      "id": "v2-test",
+      "command": "corepack pnpm@10.28.2 run v2:test",
+      "startedUtc": "2026-12-12T12:54:07Z",
+      "finishedUtc": "2026-12-12T12:54:10Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 12825,
+        "sha256": "734807135e85209e12dcb6c16901c283fb022b776fccbde238372152af4fcee7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "core": {
+          "passed": 119,
+          "failed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "workspaceConsumer": {
+          "passed": 5,
+          "failed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "id": "v2-consumer",
+      "command": "corepack pnpm@10.28.2 run v2:consumer",
+      "startedUtc": "2026-12-12T12:54:10Z",
+      "finishedUtc": "2026-12-12T12:54:12Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 1468,
+        "sha256": "c4ac1ba606537ec24f364479c623b4d96d14824c894df7569eb1e214a8e09b8f"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "passed": 5,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "id": "v2-boundaries",
+      "command": "corepack pnpm@10.28.2 run v2:boundaries",
+      "startedUtc": "2026-12-12T12:54:12Z",
+      "finishedUtc": "2026-12-12T12:54:16Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 806968,
+        "sha256": "b64c698db1db4bcdfd6836dc576e1eca7037a35988da7f6a8a5316a8b5cc6d9b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "workspaceManifestTests": {
+          "passed": 13,
+          "failed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "staticModes": ["resolved/complete", "allow/complete"]
+      }
+    },
+    {
+      "id": "policy-test",
+      "command": "node --test scripts/v2-boundaries/tests/*.test.mts",
+      "startedUtc": "2026-12-12T12:54:16Z",
+      "finishedUtc": "2026-12-12T12:54:34Z",
+      "exit": 0,
+      "stdout": {
+        "bytes": 7294,
+        "sha256": "cc378b15348627b1122b0b5deae317c7553a40a665ae5e96dabe993d31ea5a7c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "passed": 96,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "workspace": {
+    "registeredPrivateV2Members": [
+      "packages/core",
+      "examples/workspace-consumer"
+    ],
+    "legacyApp": "Private root install project; not a registered V2 member or dependency of Core.",
+    "taxonomy": "Separate private source/compiled metadata module audited in AC3, not registered as a pnpm workspace member.",
+    "dependencyDirection": [["@lc/workspace-consumer-fixture", "@lc/core"]],
+    "coreRuntimeDependencies": [],
+    "coreRuntimePeers": [],
+    "coreCompilerDevDependency": {
+      "@typescript/native": "npm:typescript@7.0.2"
+    },
+    "consumerRuntimeDependencies": {
+      "@lc/core": "workspace:*"
+    },
+    "declaredPrivateExports": {
+      "./preview": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./preview/authored-scene": {
+        "types": "./dist/authored-scene/index.d.ts",
+        "import": "./dist/authored-scene/index.js"
+      }
+    },
+    "publicPackageRootExport": false,
+    "compilerPolicy": {
+      "module": "NodeNext",
+      "moduleResolution": "NodeNext",
+      "target": "ES2022",
+      "lib": ["es2022"],
+      "types": []
+    }
+  },
+  "staticImportResolutionAndPolicy": [
+    {
+      "status": "resolved",
+      "resolution": "complete",
+      "compilerApiVersion": "6.0.3",
+      "importEdges": [
+        {
+          "from": "packages/core/src/bundled-synthetic.ts",
+          "to": "packages/core/src/index.ts",
+          "specifier": "./index.js",
+          "typeOnly": false
+        },
+        {
+          "from": "packages/core/src/authored-scene/index.ts",
+          "to": "packages/core/src/index.ts",
+          "specifier": "../index.js",
+          "typeOnly": false
+        },
+        {
+          "from": "examples/workspace-consumer/src/index.ts",
+          "to": "packages/core/dist/index.d.ts",
+          "specifier": "@lc/core/preview",
+          "typeOnly": false
+        },
+        {
+          "from": "examples/workspace-consumer/src/index.ts",
+          "to": "packages/core/dist/index.d.ts",
+          "specifier": "@lc/core/preview",
+          "typeOnly": true
+        },
+        {
+          "from": "examples/workspace-consumer/src/authored-proof.ts",
+          "to": "packages/core/dist/index.d.ts",
+          "specifier": "@lc/core/preview",
+          "typeOnly": false
+        },
+        {
+          "from": "examples/workspace-consumer/src/authored-proof.ts",
+          "to": "packages/core/dist/index.d.ts",
+          "specifier": "@lc/core/preview",
+          "typeOnly": true
+        },
+        {
+          "from": "examples/workspace-consumer/src/authored-proof.ts",
+          "to": "packages/core/dist/authored-scene/index.d.ts",
+          "specifier": "@lc/core/preview/authored-scene",
+          "typeOnly": false
+        },
+        {
+          "from": "examples/workspace-consumer/src/authored-proof.ts",
+          "to": "packages/core/dist/authored-scene/index.d.ts",
+          "specifier": "@lc/core/preview/authored-scene",
+          "typeOnly": true
+        },
+        {
+          "from": "packages/core/dist/authored-scene/index.d.ts",
+          "to": "packages/core/dist/index.d.ts",
+          "specifier": "../index.js",
+          "typeOnly": true
+        }
+      ],
+      "resolvedDeclarationReferences": 1605,
+      "violations": [],
+      "problems": []
+    },
+    {
+      "status": "allow",
+      "resolution": "complete",
+      "compilerApiVersion": "6.0.3",
+      "importEdges": [
+        {
+          "from": "packages/core/src/bundled-synthetic.ts",
+          "to": "packages/core/src/index.ts",
+          "specifier": "./index.js",
+          "typeOnly": false
+        },
+        {
+          "from": "packages/core/src/authored-scene/index.ts",
+          "to": "packages/core/src/index.ts",
+          "specifier": "../index.js",
+          "typeOnly": false
+        },
+        {
+          "from": "examples/workspace-consumer/src/index.ts",
+          "to": "packages/core/dist/index.d.ts",
+          "specifier": "@lc/core/preview",
+          "typeOnly": false
+        },
+        {
+          "from": "examples/workspace-consumer/src/index.ts",
+          "to": "packages/core/dist/index.d.ts",
+          "specifier": "@lc/core/preview",
+          "typeOnly": true
+        },
+        {
+          "from": "examples/workspace-consumer/src/authored-proof.ts",
+          "to": "packages/core/dist/index.d.ts",
+          "specifier": "@lc/core/preview",
+          "typeOnly": false
+        },
+        {
+          "from": "examples/workspace-consumer/src/authored-proof.ts",
+          "to": "packages/core/dist/index.d.ts",
+          "specifier": "@lc/core/preview",
+          "typeOnly": true
+        },
+        {
+          "from": "examples/workspace-consumer/src/authored-proof.ts",
+          "to": "packages/core/dist/authored-scene/index.d.ts",
+          "specifier": "@lc/core/preview/authored-scene",
+          "typeOnly": false
+        },
+        {
+          "from": "examples/workspace-consumer/src/authored-proof.ts",
+          "to": "packages/core/dist/authored-scene/index.d.ts",
+          "specifier": "@lc/core/preview/authored-scene",
+          "typeOnly": true
+        },
+        {
+          "from": "packages/core/dist/authored-scene/index.d.ts",
+          "to": "packages/core/dist/index.d.ts",
+          "specifier": "../index.js",
+          "typeOnly": true
+        }
+      ],
+      "resolvedDeclarationReferences": 1605,
+      "violations": [],
+      "problems": []
+    }
+  ],
+  "negativeChecks": [
+    "Renderer peer, undeclared/additional runtime dependencies and unsupported exports fail the workspace checker.",
+    "Resolved direct, transitive and type-only React, Next, Three, DOM and WebGPU cases fail policy. Computed dynamic imports without proven resolution are incomplete, not allowed.",
+    "The detached import independently checks absent Blender bpy and renderer facilities and denies an actual Three import. The separate Blender missing-bytes control is inconclusive, not a successful real Blender pipeline."
+  ],
+  "references": [
+    {
+      "path": "package.json",
+      "gitBlob": "85d04084716c4ed037d101098754a61e77cc5e0e",
+      "sha256": "e426647074943e0edbe31428aa5244800051c2d8ca31f69897d8e292008f0089"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "gitBlob": "543e689cf2c3f6b70a9de49af68d190758acf291",
+      "sha256": "2a1c3957a1b202a310744761559a4e81f2d4b7303e12fe965b7b091e8dee740a"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "gitBlob": "6af901c82d36196139de2a9afe1531b0d8fb1d2e",
+      "sha256": "1784b265aafdd9fff5f5f1740daa4155f63a2237b873dd4796c1a76eb691efdd"
+    },
+    {
+      "path": "tsconfig.base.json",
+      "gitBlob": "83d5d17a7525de268a9c830cff4c8a0ea0076abf",
+      "sha256": "1742f534b18b4f739648c8454498f281727c729135bdf16b30b00049ff22d0ef"
+    },
+    {
+      "path": "packages/core/package.json",
+      "gitBlob": "437f9b9331d015521ce35065c5eb6a14f1f6ab6f",
+      "sha256": "ce055ddd4203d4886878a4353de90d501f86c26eea19e506481db0338b7be117"
+    },
+    {
+      "path": "packages/core/tsconfig.json",
+      "gitBlob": "670f550d37ad732c2f8d3e519895ddb4dcae8224",
+      "sha256": "a9679161912bb815fb4d896dde2d241b2c81882d7a9ce4d0074dca064716e9b3"
+    },
+    {
+      "path": "packages/core/tsconfig.test.json",
+      "gitBlob": "ab828c1492fd7f674271f2172a7157339e611e08",
+      "sha256": "19c27692bd357ec5bea1acf6c2d08699c7f3f7c13505054aef27562a2d8f1213"
+    },
+    {
+      "path": "examples/workspace-consumer/package.json",
+      "gitBlob": "80608ea57d12b7357ea7e99328419d735705a365",
+      "sha256": "41b80956bce557e5b8c4ebe58b32f379a5606561534b74a47368af720911ff52"
+    },
+    {
+      "path": "examples/workspace-consumer/tsconfig.json",
+      "gitBlob": "2bb458237ced6b5a023d52a9f01be09dd2db66ab",
+      "sha256": "e0dcaf38aa33c1affc81425294b08ffd4b4ddc2f032a0fb1cdd6ff6e926735a2"
+    },
+    {
+      "path": ".github/workflows/lc-v2-workspace.yml",
+      "gitBlob": "c809368a553bfab6a37dced514c6df3008fb3728",
+      "sha256": "c79372ce39907f033d2c504eed3630144f5b8d648c5afb83dbdaaa60342446be"
+    },
+    {
+      "path": "scripts/v2-workspace/boundary-manifest.json",
+      "gitBlob": "5023841194c52bd2cffb0ebb4516f3d5d6178648",
+      "sha256": "80dd450e4dd92f426022e311ab92e336356d3f1fc4f3fda15d08265e4eb01b8f"
+    },
+    {
+      "path": "scripts/v2-workspace/check.mjs",
+      "gitBlob": "3929c6b4772eb0a4d30bbce2a753a0c3de012f19",
+      "sha256": "85fb4f347515de728370f98c327af83cb3c305701e8ce9f8277429d05e05c725"
+    },
+    {
+      "path": "scripts/v2-workspace/check.test.mjs",
+      "gitBlob": "e45c3971a4087d05fce20ea74a602bcde969b02f",
+      "sha256": "1c8415f8a4843c7828a1660432aa007a7cb600421c66a73f4dab5737a9e8ed27"
+    },
+    {
+      "path": "scripts/v2-boundaries/cli.mts",
+      "gitBlob": "30d4c1484d2a234050cfce11d4351282e8ed95c4",
+      "sha256": "61180f1678397e6ae107aaa4ba9854521bd64deb887a0746e4563e799f888e20"
+    },
+    {
+      "path": "scripts/v2-boundaries/check.mts",
+      "gitBlob": "1b0b5c0989163dbe0591d693080db764924cd88e",
+      "sha256": "8b33597958d68252ac332bdce2ecb4bba57e43e43e50513408b00a3261c64873"
+    },
+    {
+      "path": "scripts/v2-boundaries/tests/boundaries.test.mts",
+      "gitBlob": "598e37226356dbc29224f8d831ae5d16ea54eb39",
+      "sha256": "7cf36c2fed71be9b917ceb381b8884dfac41748769652cdb4e7dccbdd928204e"
+    },
+    {
+      "path": "scripts/v2-boundaries/tests/cli.test.mts",
+      "gitBlob": "bc39de7948abfddd00c9defbdf7a77742b7fda63",
+      "sha256": "534fdc6761714e6a43a4c03fe505505fc600fca3ff1aa6465dc256fb240e0586"
+    },
+    {
+      "path": "scripts/v2-boundaries/tests/review-603.test.mts",
+      "gitBlob": "068261ecaac78f353e16d9dfb1d3c858549c074f",
+      "sha256": "4c38880f21d6fc867eec7c51497370bc6ebff257167fa449f0c38ab38144dc9c"
+    },
+    {
+      "path": "scripts/v2-boundaries/tests/taxonomy-metadata.test.mts",
+      "gitBlob": "829a13261ec59e045a4123891c8165246781c843",
+      "sha256": "3bf968c946a81e609b3147c1ed814c816eac3715c952b2767e46d3e41264b532"
+    },
+    {
+      "path": "tests/evidence/tickets/CORE-003/clean-consumer-import.json",
+      "gitBlob": "3f6e2606772ded388186cebdf89939d532dc8ba4",
+      "sha256": "a938e888542e6c56a43050c73ec39bd7c3dcdd0c884803cd765ca2b92d7099b4"
+    },
+    {
+      "path": "tests/evidence/tickets/CORE-003/package-boundary-results.json",
+      "gitBlob": "97ff94aefba2002a51c99d65b95ae623917b197c",
+      "sha256": "07d7e69db07ccaf5d2499a0c622d5bbc448b1335e8deec3d58d8869901f795cc"
+    },
+    {
+      "path": "tests/evidence/tickets/CORE-003/source-to-package-map.json",
+      "gitBlob": "9061de155d08b116277b3ded724aa219337a91d3",
+      "sha256": "61c783df2e7c1750f67d70d57ea2c925d5680bafef4505a5ffd669ddbd95be06"
+    },
+    {
+      "path": "tests/evidence/tickets/CORE-003/workspace-command-results.json",
+      "gitBlob": "b110b40f349c54b0e28dff0c9837e316575a1167",
+      "sha256": "61e6b84b0f18631a2bbaba19757541338168a9c95d25ab22b2f0753801c2b98b"
+    }
+  ],
+  "limitations": [
+    "This is private neutral Core and its consumer; the approved dependency direction in DEC-001 does not mean all fifteen planned packages exist.",
+    "Historical child/workflow receipts are retained, not a hosted run for this gate-only diff; the V2 workspace workflow path filter does not name the gate directory.",
+    "Optional build scripts were not approved in this run; no GPU or browser capability was exercised."
+  ]
+}

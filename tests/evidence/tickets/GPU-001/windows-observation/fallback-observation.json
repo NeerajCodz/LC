@@ -1,0 +1,29 @@
+{
+  "sourceRevision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "scope": "Fallback selection in frozen production Chromium on Windows; not a rendered-pixel pass",
+  "project": "desktop",
+  "browser": "Chromium headless build 1248, version 156.0.8078.4",
+  "baseURL": "http://localhost:1607",
+  "input": "Frozen tests/browser/bat-flower.spec.ts sets navigator.gpu to undefined before loading the unchanged app.",
+  "observedCanvasAttributes": {
+    "data-surface-detail": "webgl",
+    "data-lighting-backend": "webgl"
+  },
+  "cases": [
+    {
+      "id": "01bc2ee86a6a8fd84bbd-a6d95c94d2d8da0eda5c",
+      "exitCode": 1,
+      "traceSha256": "fd5ed326ed5bcaa0836caad712b4b63002c0363e0828f1600a3d3b37691fc9ba",
+      "pairedAttributeSnapshots": 37,
+      "failure": "The published solver step counter did not exceed 30 within the assertion deadline."
+    },
+    {
+      "id": "01bc2ee86a6a8fd84bbd-047f75db914dcb9fa65b",
+      "exitCode": 1,
+      "traceSha256": "a5164fb2dbd42acd64766301a5c4238b20fe63a5fb7bc3f1033e56d12980b683",
+      "pairedAttributeSnapshots": 25,
+      "failure": "The rendered-flower pixel coverage assertion timed out."
+    }
+  ],
+  "limits": "The original traces remain private. DOM attributes establish the selected CPU/WebGL backends; they do not prove that the fallback rendered usable pixels, completed the browser case, or performed adequately."
+}

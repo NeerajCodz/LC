@@ -1,0 +1,196 @@
+{
+  "sourceCommit": "229b2838274a21f8edafd870786b785571f86969",
+  "scope": "The distinct floral forms specimen and development-only seven-view cases, the native WebGL garden shader-reuse test in both profiles, and desktop native overview coverage for the affected catalog. Results are scoped to the revision under which they were observed.",
+  "specimens": {
+    "file": "tests/browser/distinct-floral-forms.spec.ts",
+    "caseDefinitions": {
+      "interaction": "Preserve bloom, macro, pulse, pause and reduced motion.",
+      "navigation": "Keep the collection, canonical redirect and selected garden usable."
+    },
+    "desktop": {
+      "project": "desktop",
+      "browser": "Chromium",
+      "status": "passed",
+      "selected": 10,
+      "observedPassed": 10,
+      "cases": {
+        "trillium": { "interaction": "passed", "navigation": "passed" },
+        "datura": { "interaction": "passed", "navigation": "passed" },
+        "allium": { "interaction": "passed", "navigation": "passed" },
+        "grevillea": { "interaction": "passed", "navigation": "passed" },
+        "calceolaria": { "interaction": "passed", "navigation": "passed" }
+      }
+    },
+    "mobile": {
+      "project": "mobile",
+      "browser": "WebKit",
+      "profile": "iPhone 13 emulation",
+      "status": "passed-after-recorded-retry",
+      "selected": 10,
+      "observedPassed": 10,
+      "runs": [
+        {
+          "selection": "initial six cases",
+          "selected": 6,
+          "passed": 5,
+          "failed": 1
+        },
+        {
+          "selection": "isolated Calceolaria navigation retry",
+          "selected": 1,
+          "passed": 1,
+          "failed": 0
+        },
+        {
+          "selection": "four complementary cases",
+          "selected": 4,
+          "passed": 4,
+          "failed": 0
+        }
+      ],
+      "cases": {
+        "trillium": { "interaction": "passed", "navigation": "passed" },
+        "datura": { "interaction": "passed", "navigation": "passed" },
+        "allium": { "interaction": "passed", "navigation": "passed" },
+        "grevillea": { "interaction": "passed", "navigation": "passed" },
+        "calceolaria": {
+          "interaction": "passed",
+          "navigation": "passed-on-isolated-retry"
+        }
+      },
+      "retriedAttempts": [
+        {
+          "specimen": "calceolaria",
+          "case": "navigation",
+          "initialStatus": "failed",
+          "retryStatus": "passed",
+          "retryScope": "Isolated case at the receipt revision."
+        }
+      ]
+    }
+  },
+  "sevenViewInspection": {
+    "file": "tests/browser/distinct-floral-forms-inspection.spec.ts",
+    "scope": "Development-only /dev/inspection/ fixture for trillium, datura, allium, grevillea and calceolaria. Each species has one focused specimen case and one overview case per profile.",
+    "results": [
+      {
+        "project": "desktop",
+        "browser": "Chromium",
+        "status": "passed",
+        "observedPassed": 10,
+        "focusedSpecimenPassed": 5,
+        "overviewPassed": 5
+      },
+      {
+        "project": "mobile",
+        "browser": "WebKit",
+        "profile": "iPhone 13 emulation",
+        "status": "passed",
+        "observedPassed": 10,
+        "focusedSpecimenPassed": 5,
+        "overviewPassed": 5
+      }
+    ],
+    "independentVisualReview": {
+      "capturesReviewed": 20,
+      "finding": "No gross shape regressions were observed. Focused and overview specimens differed in faceting as expected, and macro views intentionally cropped foliage.",
+      "limitation": "Small anatomical structures could not be counted independently from the captures."
+    }
+  },
+  "affectedCatalogOverview": {
+    "project": "desktop",
+    "browser": "Chromium",
+    "renderer": "Native WebGL",
+    "catalogSpecies": 92,
+    "affectedSpecies": 66,
+    "overviewCasesPassed": 66,
+    "existingAffectedSpecies": {
+      "file": "tests/browser/garden-overview-inspection.spec.ts",
+      "observedPassed": 61,
+      "independentVisualReview": {
+        "reviewCohorts": 7,
+        "panelsReviewed": 427,
+        "scope": "Gross anatomy across the seven overview views, not fine-detail or pixel parity.",
+        "matchedNativeComparison": {
+          "baselineSourceCommit": "5f9f602a57e99a9fe321c067a54c9b8bf12c361c",
+          "profile": "Pinned desktop Chromium with native WebGL; route, viewport and overview detail matched between revisions.",
+          "matchedCases": 2,
+          "capturesIndependentlyReviewed": 4,
+          "findings": {
+            "alstroemeria": "The small green feature on the right blossom was already visible before the cap change, at approximately (1449, 316) in the macro panel and (253, 231) in the front panel.",
+            "salvia": "Visually similar bud and lower flower mouths, as well as the stage appearance, were already visible before the cap change."
+          },
+          "limitation": "This visual comparison addresses the noted features in two cases; it does not establish pixel, whole-view or cross-device parity."
+        }
+      }
+    },
+    "newAffectedSpecies": {
+      "file": "tests/browser/distinct-floral-forms-inspection.spec.ts",
+      "overviewCasesPassed": 5
+    },
+    "drawInputComparison": {
+      "baselineSourceCommit": "5f9f602a57e99a9fe321c067a54c9b8bf12c361c",
+      "otherSpeciesWithUnchangedSignatures": 26,
+      "profile": "Native WebGL in Chromium on Windows with a mobile-sized viewport and reduced motion.",
+      "limitation": "The comparison used per-draw input signatures from a sampled prepared garden frame at each revision. Unchanged signatures do not establish identical rendered pixels, and this does not extend the desktop overview review to other profiles."
+    }
+  },
+  "nativeGarden": {
+    "file": "tests/browser/shader-reuse.spec.ts",
+    "case": "shadowless garden shader sources stay shared through canvas reconfiguration",
+    "phasesPassed": ["initial overview", "viewport resize", "Rose close-up"],
+    "metricsScope": "Connected garden WebGL context at startup; draw input counts are not counts of unique mesh vertices.",
+    "results": [
+      {
+        "project": "desktop",
+        "browser": "Chromium",
+        "status": "passed",
+        "maximumSubmittedIndicesPerFrame": 7902336,
+        "maximumDrawCallsPerFrame": 1781,
+        "shaderProgramLinks": 50,
+        "duplicateShaderSources": 0,
+        "contextLosses": 0,
+        "maximumPendingFrames": 1
+      },
+      {
+        "project": "mobile",
+        "browser": "WebKit",
+        "profile": "iPhone 13 emulation",
+        "status": "passed",
+        "maximumSubmittedIndicesPerFrame": 7902336,
+        "maximumDrawCallsPerFrame": 1781,
+        "shaderProgramLinks": 50,
+        "duplicateShaderSources": 0,
+        "contextLosses": 0,
+        "maximumPendingFrames": 1
+      }
+    ]
+  },
+  "priorRevision": {
+    "sourceCommit": "5f9f602a57e99a9fe321c067a54c9b8bf12c361c",
+    "mobileSpecimenPasses": [
+      { "specimen": "trillium", "case": "interaction" },
+      { "specimen": "trillium", "case": "navigation" },
+      { "specimen": "datura", "case": "navigation" },
+      { "specimen": "allium", "case": "interaction" }
+    ],
+    "supersededMobileAttempt": {
+      "specimen": "datura",
+      "case": "interaction",
+      "status": "trace-infrastructure-error",
+      "reason": "Trace teardown reported ENOENT while concurrent runs shared an output directory.",
+      "replacement": "The isolated mobile selection at the receipt revision recorded a pass for this case."
+    },
+    "nativeGardenFailure": {
+      "project": "desktop",
+      "browser": "Chromium",
+      "status": "failed-overview-index-budget",
+      "maximumSubmittedIndicesPerFrame": 8196624,
+      "exclusiveIndexLimitPerFrame": 8000000
+    }
+  },
+  "limitations": [
+    "This is not a full browser or inspection suite result at the receipt revision.",
+    "The mobile results are from an emulated profile, not a physical phone. The native garden counters do not establish frame rate or catalog-wide visual parity."
+  ]
+}

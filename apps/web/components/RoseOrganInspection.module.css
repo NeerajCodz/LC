@@ -1,0 +1,141 @@
+.inspection {
+  inline-size: min(92%, 76rem);
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 4vw, 3rem);
+}
+
+.inspection header > p {
+  max-inline-size: 70ch;
+  margin-block: 0;
+}
+
+.eyebrow {
+  color: var(--lc-accent);
+  font-weight: 600;
+}
+
+.inspection h1 {
+  margin: 0.2em 0 0.3em;
+  font: 400 clamp(2.25rem, 6vw, 4rem) / 1.1 Georgia, serif;
+}
+
+.stages {
+  min-inline-size: 0;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.stages legend {
+  margin-block-end: 0.35rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.stages > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.button {
+  min-block-size: 44px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--lc-muted);
+  border-radius: 0.25rem;
+  background: var(--lc-panel);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.button[aria-pressed="true"] {
+  border-color: var(--lc-ink);
+  background: var(--lc-ink);
+  color: var(--lc-bg);
+}
+
+.status {
+  margin-block: 0.75rem;
+  color: var(--lc-muted);
+}
+
+.board {
+  display: grid;
+  grid-template-areas: "contextHeading" "context" "leafHeading" "leaf";
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem 1rem;
+  margin-block: 1rem;
+}
+
+.board h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.contextHeading { grid-area: contextHeading; }
+.contextPane { grid-area: context; }
+.leafHeading { grid-area: leafHeading; }
+.leafPane { grid-area: leaf; }
+
+.board .leafHeading {
+  margin-block-start: 0.65rem;
+}
+
+.pane {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  background: #eee9e4;
+}
+
+/* One grid item spans the board and participates in its native scroll flow.
+   The pane slots, not the canvas's intrinsic size, size the shared surface. */
+.canvas {
+  grid-area: 1 / 1 / -1 / -1;
+  contain: size;
+  min-inline-size: 0;
+  min-block-size: 0;
+  pointer-events: none;
+}
+
+.details {
+  overflow-wrap: anywhere;
+}
+
+.details summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.details dd {
+  margin-inline-start: 1rem;
+}
+
+.details ul {
+  margin-block: 0;
+  padding-inline-start: 1rem;
+}
+
+.notes {
+  margin-block-start: 1rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--lc-line);
+  color: var(--lc-muted);
+}
+
+.notes p {
+  margin-block: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .board {
+    grid-template-areas: "contextHeading leafHeading" "context leaf";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .board .leafHeading {
+    margin-block-start: 0;
+  }
+}

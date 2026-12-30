@@ -1,0 +1,24 @@
+{
+  "scope": "Synthetic-only. No captured subject, measurement, real geometry, consent assertion, publication grant or asset release.",
+  "definition": {
+    "path": "tests/evidence/tickets/CORE-001/seed-order-fixtures.json",
+    "commit": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+    "gitBlob": "dae89ee6d21bdf290feaa58b5223d9e82af7f15f",
+    "use": "Only the synthetic graph array is used, wrapped in the rooted synthetic metre frame from the core graph tests. The example catalog slug is not an identity mapping. The existing core parser resolves the o-22 local frame and checks the graph."
+  },
+  "sources": "Base and authored overlay are independent immutable test inputs. Base is an analytic rectangle with an insertion at the origin. Overlay is an authored bounded displacement, never a measured trait. The demonstration reconstructs original points from verified source bytes without needing the corrected output or overlay bytes.",
+  "permission": "No rights are asserted. The synthetic fixture records explicit conditions and not-applicable consent. An external locator or claimed public grant is outside the accepted scope.",
+  "sha256": {
+    "packages/core/src/index.ts": "8bd99a4e3f5ee384ffedfd84df3ce026dbc5efea86cda0c884a23dac51f9619c",
+    "tests/evidence/tickets/CORE-001/seed-order-fixtures.json": "3d9ae76884628ec98273d31d1888bc57d24a5b6f3cc8db1e71b4a7c42ac4933d",
+    "packages/taxonomy/tests/fixtures/specimen-roles.json": "84695dc4ce972ec6eb0f2caf527eb6cf667a63683a3e79f1aea88dbd8bfc1bf3",
+    "packages/taxonomy/tests/fixtures/trait-evidence.json": "d690eab185f5333fd967b3031856ec672dbe1a480381e2e3dfdb80f7a52b83e8",
+    "packages/taxonomy/tests/fixtures/organ-corrections.json": "7d4a140e4e67e94803fbf9c230a7a9099a022ff981b51568ec2a578c41b5713c",
+    "packages/taxonomy/tests/organ-corrections.test.mjs": "54ba19ca1d7eb504c3a1108e907ffc69ca35a96c253ada56cda2c3fefc0c5383",
+    "packages/taxonomy/tests/organ-witness.test.mjs": "56cf64ee041ef9331dac21c9f63fb43b869ee682ca88fadba14c8611b81fbd6c",
+    "packages/taxonomy/src/index.ts": "e8b3615c074961a5a39b293ab38c7276ccb2e5c63b8c66f39ce0058aa214f1d1",
+    "tests/evidence/tickets/TAX-001/organ-corrections/base-v1.json": "68f92cd1e43c937309ca66a089103d2f2221e6903da0f4a64fb9160ebcf60eb8",
+    "tests/evidence/tickets/TAX-001/organ-corrections/overlay-v1.json": "3b4fca59bd83c755c7e08958a707fd469258ab2e42b108ea91ef9530083befcf",
+    "tests/evidence/tickets/TAX-001/organ-corrections/witness.mjs": "e360ee9db1c52782e37066dd0e80725b69f8bb482b182cc63c93590020681c0f"
+  }
+}

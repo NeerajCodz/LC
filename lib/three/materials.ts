@@ -7,7 +7,8 @@ import {
 } from "three";
 import type { PetalPalette } from "../flowers/palettes";
 import type { FlowerType } from "../flowers/types";
-import { tissueUniforms, prepareTissueFallback } from "../gpu/tissue-atlas";
+import { prepareTissueFallback } from "../gpu/tissue-atlas";
+import { getTissueUniforms } from "./tissue-textures";
 import {
   SPECIMEN_SURFACE_RELIEF,
   SPECIMEN_SURFACE_RELIEF_SHADER,
@@ -58,8 +59,8 @@ export function createPetalMaterial(
   // failure retains the complete procedural field.
   if (prepareTissueFallback())
     material.defines = { ...material.defines, LC_TISSUE_ATLAS: 1 };
-  material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, tissueUniforms);
+  material.onBeforeCompile = (shader, renderer) => {
+    Object.assign(shader.uniforms, getTissueUniforms(renderer));
     shader.uniforms.uSpots = { value: spots };
     shader.uniforms.uPigmentRoot = { value: root };
     shader.uniforms.uPigmentBody = { value: body };

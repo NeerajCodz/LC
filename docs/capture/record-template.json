@@ -1,0 +1,865 @@
+{
+  "schemaVersion": "CAP-001/v1",
+  "illustrative": true,
+  "captureStatus": "not-performed",
+  "specimen": {
+    "taxonId": null,
+    "individualId": null,
+    "age": "unknown",
+    "stage": "unknown",
+    "orientation": "unknown",
+    "environment": "unknown",
+    "handling": "unknown"
+  },
+  "permissions": {
+    "access": {
+      "state": "unknown",
+      "receiptId": null,
+      "limitations": [],
+      "sourceId": null
+    },
+    "photography": {
+      "state": "unknown",
+      "receiptId": null,
+      "limitations": [],
+      "sourceId": null
+    },
+    "measurement": {
+      "state": "unknown",
+      "receiptId": null,
+      "limitations": [],
+      "sourceId": null
+    },
+    "collection": {
+      "state": "unknown",
+      "receiptId": null,
+      "limitations": [],
+      "sourceId": null
+    },
+    "retention": {
+      "state": "unknown",
+      "receiptId": null,
+      "limitations": [],
+      "sourceId": null
+    },
+    "attribution": {
+      "state": "unknown",
+      "receiptId": null,
+      "limitations": [],
+      "sourceId": null
+    },
+    "distribution": {
+      "state": "unknown",
+      "receiptId": null,
+      "limitations": [],
+      "sourceId": null
+    }
+  },
+  "acquisition": {
+    "scale": {
+      "status": "unknown",
+      "targetId": null,
+      "sameDepthPlane": "unknown",
+      "unit": null,
+      "calibrationId": null
+    },
+    "camera": {
+      "deviceId": null,
+      "lensId": null,
+      "sensorId": null,
+      "apertureFNumber": null,
+      "focalLengthMm": null,
+      "focusDistanceMm": null,
+      "pose": null,
+      "projection": null,
+      "exposureSeconds": null,
+      "iso": null,
+      "whiteBalance": null
+    },
+    "lighting": {
+      "lightId": null,
+      "position": null,
+      "intensity": null,
+      "intensityUnit": null
+    },
+    "polarization": "unknown",
+    "colorChart": {
+      "chartId": null,
+      "calibrationId": null
+    },
+    "rawImageIds": [],
+    "processingLineage": [],
+    "macro": {
+      "rail": "unknown",
+      "focusStack": "unknown"
+    },
+    "stereo": {
+      "status": "not-applicable",
+      "calibrationId": null
+    },
+    "structuredLight": {
+      "status": "not-applicable",
+      "calibrationId": null
+    },
+    "microscopy": {
+      "status": "not-applicable",
+      "permissionReceiptId": null,
+      "instrumentId": null
+    }
+  },
+  "scenes": [
+    {
+      "id": "neutral-diffuse",
+      "availability": "unavailable",
+      "reason": "No capture performed",
+      "camera": {
+        "deviceId": null,
+        "lensId": null,
+        "sensorId": null,
+        "apertureFNumber": null,
+        "focalLengthMm": null,
+        "focusDistanceMm": null,
+        "pose": null,
+        "projection": null
+      },
+      "lighting": {
+        "lightId": null,
+        "position": null,
+        "intensity": null,
+        "intensityUnit": null,
+        "polarization": null
+      },
+      "environment": {
+        "identity": null,
+        "hdrHash": null,
+        "calibratedEmitterSettings": null
+      },
+      "exposureSeconds": null,
+      "iso": null,
+      "whiteBalance": null,
+      "colorPipeline": null,
+      "toneMap": null,
+      "output": {
+        "rawLinearHash": null,
+        "displayHash": null,
+        "processingLineageId": null
+      },
+      "scaleTargetId": null,
+      "timebase": null,
+      "pairedSceneId": null
+    },
+    {
+      "id": "front-directional",
+      "availability": "unavailable",
+      "reason": "No capture performed",
+      "camera": {
+        "deviceId": null,
+        "lensId": null,
+        "sensorId": null,
+        "apertureFNumber": null,
+        "focalLengthMm": null,
+        "focusDistanceMm": null,
+        "pose": null,
+        "projection": null
+      },
+      "lighting": {
+        "lightId": null,
+        "position": null,
+        "intensity": null,
+        "intensityUnit": null,
+        "polarization": null
+      },
+      "environment": {
+        "identity": null,
+        "hdrHash": null,
+        "calibratedEmitterSettings": null
+      },
+      "exposureSeconds": null,
+      "iso": null,
+      "whiteBalance": null,
+      "colorPipeline": null,
+      "toneMap": null,
+      "output": {
+        "rawLinearHash": null,
+        "displayHash": null,
+        "processingLineageId": null
+      },
+      "scaleTargetId": null,
+      "timebase": null,
+      "pairedSceneId": null
+    },
+    {
+      "id": "side-directional",
+      "availability": "unavailable",
+      "reason": "No capture performed",
+      "camera": {
+        "deviceId": null,
+        "lensId": null,
+        "sensorId": null,
+        "apertureFNumber": null,
+        "focalLengthMm": null,
+        "focusDistanceMm": null,
+        "pose": null,
+        "projection": null
+      },
+      "lighting": {
+        "lightId": null,
+        "position": null,
+        "intensity": null,
+        "intensityUnit": null,
+        "polarization": null
+      },
+      "environment": {
+        "identity": null,
+        "hdrHash": null,
+        "calibratedEmitterSettings": null
+      },
+      "exposureSeconds": null,
+      "iso": null,
+      "whiteBalance": null,
+      "colorPipeline": null,
+      "toneMap": null,
+      "output": {
+        "rawLinearHash": null,
+        "displayHash": null,
+        "processingLineageId": null
+      },
+      "scaleTargetId": null,
+      "timebase": null,
+      "pairedSceneId": null
+    },
+    {
+      "id": "grazing-raking",
+      "availability": "unavailable",
+      "reason": "No capture performed",
+      "camera": {
+        "deviceId": null,
+        "lensId": null,
+        "sensorId": null,
+        "apertureFNumber": null,
+        "focalLengthMm": null,
+        "focusDistanceMm": null,
+        "pose": null,
+        "projection": null
+      },
+      "lighting": {
+        "lightId": null,
+        "position": null,
+        "intensity": null,
+        "intensityUnit": null,
+        "polarization": null
+      },
+      "environment": {
+        "identity": null,
+        "hdrHash": null,
+        "calibratedEmitterSettings": null
+      },
+      "exposureSeconds": null,
+      "iso": null,
+      "whiteBalance": null,
+      "colorPipeline": null,
+      "toneMap": null,
+      "output": {
+        "rawLinearHash": null,
+        "displayHash": null,
+        "processingLineageId": null
+      },
+      "scaleTargetId": null,
+      "timebase": null,
+      "pairedSceneId": null
+    },
+    {
+      "id": "backlight",
+      "availability": "unavailable",
+      "reason": "No capture performed",
+      "camera": {
+        "deviceId": null,
+        "lensId": null,
+        "sensorId": null,
+        "apertureFNumber": null,
+        "focalLengthMm": null,
+        "focusDistanceMm": null,
+        "pose": null,
+        "projection": null
+      },
+      "lighting": {
+        "lightId": null,
+        "position": null,
+        "intensity": null,
+        "intensityUnit": null,
+        "polarization": null
+      },
+      "environment": {
+        "identity": null,
+        "hdrHash": null,
+        "calibratedEmitterSettings": null
+      },
+      "exposureSeconds": null,
+      "iso": null,
+      "whiteBalance": null,
+      "colorPipeline": null,
+      "toneMap": null,
+      "output": {
+        "rawLinearHash": null,
+        "displayHash": null,
+        "processingLineageId": null
+      },
+      "scaleTargetId": null,
+      "timebase": null,
+      "pairedSceneId": null
+    },
+    {
+      "id": "outdoor-sun-sky",
+      "availability": "unavailable",
+      "reason": "No capture performed",
+      "camera": {
+        "deviceId": null,
+        "lensId": null,
+        "sensorId": null,
+        "apertureFNumber": null,
+        "focalLengthMm": null,
+        "focusDistanceMm": null,
+        "pose": null,
+        "projection": null
+      },
+      "lighting": {
+        "lightId": null,
+        "position": null,
+        "intensity": null,
+        "intensityUnit": null,
+        "polarization": null
+      },
+      "environment": {
+        "identity": null,
+        "hdrHash": null,
+        "calibratedEmitterSettings": null
+      },
+      "exposureSeconds": null,
+      "iso": null,
+      "whiteBalance": null,
+      "colorPipeline": null,
+      "toneMap": null,
+      "output": {
+        "rawLinearHash": null,
+        "displayHash": null,
+        "processingLineageId": null
+      },
+      "scaleTargetId": null,
+      "timebase": null,
+      "pairedSceneId": null
+    },
+    {
+      "id": "overcast",
+      "availability": "unavailable",
+      "reason": "No capture performed",
+      "camera": {
+        "deviceId": null,
+        "lensId": null,
+        "sensorId": null,
+        "apertureFNumber": null,
+        "focalLengthMm": null,
+        "focusDistanceMm": null,
+        "pose": null,
+        "projection": null
+      },
+      "lighting": {
+        "lightId": null,
+        "position": null,
+        "intensity": null,
+        "intensityUnit": null,
+        "polarization": null
+      },
+      "environment": {
+        "identity": null,
+        "hdrHash": null,
+        "calibratedEmitterSettings": null
+      },
+      "exposureSeconds": null,
+      "iso": null,
+      "whiteBalance": null,
+      "colorPipeline": null,
+      "toneMap": null,
+      "output": {
+        "rawLinearHash": null,
+        "displayHash": null,
+        "processingLineageId": null
+      },
+      "scaleTargetId": null,
+      "timebase": null,
+      "pairedSceneId": null
+    },
+    {
+      "id": "low-key",
+      "availability": "unavailable",
+      "reason": "No capture performed",
+      "camera": {
+        "deviceId": null,
+        "lensId": null,
+        "sensorId": null,
+        "apertureFNumber": null,
+        "focalLengthMm": null,
+        "focusDistanceMm": null,
+        "pose": null,
+        "projection": null
+      },
+      "lighting": {
+        "lightId": null,
+        "position": null,
+        "intensity": null,
+        "intensityUnit": null,
+        "polarization": null
+      },
+      "environment": {
+        "identity": null,
+        "hdrHash": null,
+        "calibratedEmitterSettings": null
+      },
+      "exposureSeconds": null,
+      "iso": null,
+      "whiteBalance": null,
+      "colorPipeline": null,
+      "toneMap": null,
+      "output": {
+        "rawLinearHash": null,
+        "displayHash": null,
+        "processingLineageId": null
+      },
+      "scaleTargetId": null,
+      "timebase": null,
+      "pairedSceneId": null
+    },
+    {
+      "id": "dry",
+      "availability": "unavailable",
+      "reason": "No capture performed",
+      "camera": {
+        "deviceId": null,
+        "lensId": null,
+        "sensorId": null,
+        "apertureFNumber": null,
+        "focalLengthMm": null,
+        "focusDistanceMm": null,
+        "pose": null,
+        "projection": null
+      },
+      "lighting": {
+        "lightId": null,
+        "position": null,
+        "intensity": null,
+        "intensityUnit": null,
+        "polarization": null
+      },
+      "environment": {
+        "identity": null,
+        "hdrHash": null,
+        "calibratedEmitterSettings": null
+      },
+      "exposureSeconds": null,
+      "iso": null,
+      "whiteBalance": null,
+      "colorPipeline": null,
+      "toneMap": null,
+      "output": {
+        "rawLinearHash": null,
+        "displayHash": null,
+        "processingLineageId": null
+      },
+      "scaleTargetId": null,
+      "timebase": null,
+      "pairedSceneId": null
+    },
+    {
+      "id": "wet",
+      "availability": "unavailable",
+      "reason": "No capture performed",
+      "camera": {
+        "deviceId": null,
+        "lensId": null,
+        "sensorId": null,
+        "apertureFNumber": null,
+        "focalLengthMm": null,
+        "focusDistanceMm": null,
+        "pose": null,
+        "projection": null
+      },
+      "lighting": {
+        "lightId": null,
+        "position": null,
+        "intensity": null,
+        "intensityUnit": null,
+        "polarization": null
+      },
+      "environment": {
+        "identity": null,
+        "hdrHash": null,
+        "calibratedEmitterSettings": null
+      },
+      "exposureSeconds": null,
+      "iso": null,
+      "whiteBalance": null,
+      "colorPipeline": null,
+      "toneMap": null,
+      "output": {
+        "rawLinearHash": null,
+        "displayHash": null,
+        "processingLineageId": null
+      },
+      "scaleTargetId": null,
+      "timebase": null,
+      "pairedSceneId": null
+    },
+    {
+      "id": "animation-fixed",
+      "availability": "unavailable",
+      "reason": "No capture performed",
+      "camera": {
+        "deviceId": null,
+        "lensId": null,
+        "sensorId": null,
+        "apertureFNumber": null,
+        "focalLengthMm": null,
+        "focusDistanceMm": null,
+        "pose": null,
+        "projection": null
+      },
+      "lighting": {
+        "lightId": null,
+        "position": null,
+        "intensity": null,
+        "intensityUnit": null,
+        "polarization": null
+      },
+      "environment": {
+        "identity": null,
+        "hdrHash": null,
+        "calibratedEmitterSettings": null
+      },
+      "exposureSeconds": null,
+      "iso": null,
+      "whiteBalance": null,
+      "colorPipeline": null,
+      "toneMap": null,
+      "output": {
+        "rawLinearHash": null,
+        "displayHash": null,
+        "processingLineageId": null
+      },
+      "scaleTargetId": null,
+      "timebase": null,
+      "pairedSceneId": null
+    }
+  ],
+  "board": {
+    "comparison": {
+      "sameCamera": "unknown",
+      "sameLighting": "unknown",
+      "sameToneMap": "unknown",
+      "sameScale": "unknown",
+      "wetDryMatched": false,
+      "rawLinearContactSheetHash": null,
+      "displayContactSheetHash": null,
+      "metadataId": null
+    },
+    "views": [
+      {
+        "id": "whole-front",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "whole-side",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "whole-45",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "whole-back",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "whole-overhead",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "flower-macro",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "flower-underside",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "reproductive-organs-macro",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "leaf-upper",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "leaf-lower",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "stem-attachments",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "bud",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "bloom-25",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "bloom-50",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "bloom-75",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "bloom-full",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "wind-state",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      },
+      {
+        "id": "interaction-state",
+        "availability": "unavailable",
+        "reason": "No capture performed",
+        "sceneId": null,
+        "scaleTargetId": null,
+        "rawLinearHash": null,
+        "displayHash": null,
+        "metadataId": null,
+        "comparisonGroupId": null
+      }
+    ]
+  },
+  "claims": [],
+  "rubric": {
+    "axes": [
+      {
+        "id": "botanical-identity",
+        "capabilityLevel": null,
+        "evidenceGrade": "unassigned",
+        "criticalFailure": false,
+        "reviewerId": null,
+        "scope": null
+      },
+      {
+        "id": "morphology-landmarks",
+        "capabilityLevel": null,
+        "evidenceGrade": "unassigned",
+        "criticalFailure": false,
+        "reviewerId": null,
+        "scope": null
+      },
+      {
+        "id": "geometry-tissue-integrity",
+        "capabilityLevel": null,
+        "evidenceGrade": "unassigned",
+        "criticalFailure": false,
+        "reviewerId": null,
+        "scope": null
+      },
+      {
+        "id": "optics-color",
+        "capabilityLevel": null,
+        "evidenceGrade": "unassigned",
+        "criticalFailure": false,
+        "reviewerId": null,
+        "scope": null
+      },
+      {
+        "id": "texture-detail",
+        "capabilityLevel": null,
+        "evidenceGrade": "unassigned",
+        "criticalFailure": false,
+        "reviewerId": null,
+        "scope": null
+      },
+      {
+        "id": "spatial-structure",
+        "capabilityLevel": null,
+        "evidenceGrade": "unassigned",
+        "criticalFailure": false,
+        "reviewerId": null,
+        "scope": null
+      },
+      {
+        "id": "temporal-stage",
+        "capabilityLevel": null,
+        "evidenceGrade": "unassigned",
+        "criticalFailure": false,
+        "reviewerId": null,
+        "scope": null
+      },
+      {
+        "id": "mechanics",
+        "capabilityLevel": null,
+        "evidenceGrade": "unassigned",
+        "criticalFailure": false,
+        "reviewerId": null,
+        "scope": null
+      },
+      {
+        "id": "environment",
+        "capabilityLevel": null,
+        "evidenceGrade": "unassigned",
+        "criticalFailure": false,
+        "reviewerId": null,
+        "scope": null
+      },
+      {
+        "id": "perceptual-review",
+        "capabilityLevel": null,
+        "evidenceGrade": "unassigned",
+        "criticalFailure": false,
+        "reviewerId": null,
+        "scope": null
+      },
+      {
+        "id": "interoperability",
+        "capabilityLevel": null,
+        "evidenceGrade": "unassigned",
+        "criticalFailure": false,
+        "reviewerId": null,
+        "scope": null
+      }
+    ],
+    "proposedPass": false,
+    "notes": "Not reviewed; scores are ordinal capability labels, not measurements"
+  },
+  "release": {
+    "requested": false,
+    "approved": false,
+    "reviewerId": null,
+    "approvalReceiptId": null
+  }
+}

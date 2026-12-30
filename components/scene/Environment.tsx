@@ -1,23 +1,42 @@
 import { useEffect } from "react";
 import { useThree } from "@react-three/fiber";
-import { acquireStudioEnvironment } from "@/lib/three/studio-environment";
+import {
+  acquireStudioEnvironment,
+  type FilteredStudio,
+} from "@/lib/three/studio-environment";
 
 export function Environment() {
-  const get = useThree((state) => state.get);
+  const gl = useThree((state) => state.gl);
+  const scene = useThree((state) => state.scene);
+  const invalidate = useThree((state) => state.invalidate);
   useEffect(() => {
-    const state = get(),
-      scene = state.scene;
     const previous = scene.environment,
       previousIntensity = scene.environmentIntensity;
-    const lease = acquireStudioEnvironment(state.gl);
+    const lease = acquireStudioEnvironment(gl);
     let mounted = true;
+    let installed: typeof previous = null;
+    let upgradeFrame: number | undefined;
+
+    function apply({ target, backend }: FilteredStudio) {
+      installed = target.texture;
+      scene.environment = installed;
+      scene.environmentIntensity = 0.46;
+      gl.domElement.dataset.lightingBackend = backend;
+      invalidate();
+    }
+
     void lease.ready.then(
-      ({ target, backend }) => {
-        if (!mounted) return;
-        scene.environment = target.texture;
-        scene.environmentIntensity = 0.46;
-        state.gl.domElement.dataset.lightingBackend = backend;
-        state.invalidate();
+      (studio) => {
+        if (!mounted || !studio || gl.getContext().isContextLost()) return;
+        apply(studio);
+        // Give the renderer a chance to draw the CPU environment before a cached upgrade.
+        upgradeFrame = requestAnimationFrame(() => {
+          upgradeFrame = undefined;
+          if (scene.environment !== installed) return;
+          lease.onUpgrade((upgrade) => {
+            if (scene.environment === installed) apply(upgrade);
+          });
+        });
       },
       (error) => {
         if (mounted)
@@ -26,10 +45,14 @@ export function Environment() {
     );
     return () => {
       mounted = false;
-      scene.environment = previous;
-      scene.environmentIntensity = previousIntensity;
+      if (upgradeFrame !== undefined) cancelAnimationFrame(upgradeFrame);
+      if (installed && scene.environment === installed) {
+        scene.environment = previous;
+        scene.environmentIntensity = previousIntensity;
+        invalidate();
+      }
       lease.release();
     };
-  }, [get]);
+  }, [gl, scene, invalidate]);
   return null;
 }

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "packages/geometry/src",
+    "outDir": "dist/geometry-neutral"
+  },
+  "include": [
+    "packages/geometry/src/organic-tube/*.mts",
+    "packages/geometry/src/parametric-shell/*.mts",
+    "packages/geometry/src/sealed-petal/*.mts"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "sources": {
+    "lib/three/specimenModel.ts": {
+      "gitBlob": "8d7c1b2576d5b8246753cdf196d00f9ddcde4323",
+      "sha256": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+      "execute": true
+    },
+    "lib/three/parametricShell.ts": {
+      "gitBlob": "3f6a6291f5e79fc3b045d11e759ea867ff408a86",
+      "sha256": "199c805e5e09747715791598ae3a49e223eee118549112101d063f4f2e0f7b2b",
+      "execute": true
+    },
+    "lib/three/organicTube.ts": {
+      "gitBlob": "cdad3aa8504c6b13a5a12cfc787fb769e57c326b",
+      "sha256": "cf79787a538a3fa220316417dc60c7ee6cb8afa1ad6ea0b4bcf0d535a080ffa8",
+      "execute": true
+    },
+    "lib/three/petalDynamics.ts": {
+      "gitBlob": "83731e3984320ab4648e4f950898fc870e7a6c54",
+      "sha256": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+      "execute": true
+    },
+    "lib/flowers/wind.ts": {
+      "gitBlob": "1ca55e6b7316c0028dae6136aae11b1f7d46a335",
+      "sha256": "9bdb7211c382ca629a1c035777ee4058c1b4f68403b5b182254c93e7a285fcb1",
+      "execute": true
+    },
+    "lib/three/petalContacts.ts": {
+      "gitBlob": "d8be8cd9b615d614f754ce4105c9b9cd760d4272",
+      "sha256": "a62901eb381e256eed156bd177489b28c9b79dc742f912400ec4c1bd0c61eb56",
+      "execute": true
+    },
+    "lib/flowers/types.ts": {
+      "gitBlob": "8e29a5e61c8464cd5ce1cb569683a075f59cc3d0",
+      "sha256": "88130e94d311e6dc77c1491966ec635df6c975014b1c81bbd78d2a6754689c81",
+      "execute": false
+    },
+    "lib/three/noise.ts": {
+      "gitBlob": "d32d74871b10f615d3bc66e566e78fb58989af19",
+      "sha256": "d5ace314791867e7f82b1cf489d1fad7708a0f7cf8bae09594cdc7d831e92b14",
+      "execute": true
+    }
+  },
+  "toolchain": {
+    "node": "v24.24.0",
+    "typescript": "6.0.3",
+    "three": "185",
+    "dependencies": {
+      "threeEntry": "46b8578a4596f539fcf349a8a7b98b68be8197833d2f18da6f8ecff788f6537e",
+      "typescriptFacade": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "typescriptImplementation": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+    }
+  },
+  "coreConsumer": {
+    "revision": "cbc9626a7bf5e8e860df492ca0b47d94443342d7",
+    "entrypoint": "@lc/core/preview",
+    "source": {
+      "packages/core/src/index.ts": {
+        "sha256": "8bd99a4e3f5ee384ffedfd84df3ce026dbc5efea86cda0c884a23dac51f9619c",
+        "gitBlob": "3821c067ab37b222409f5489092654abd8bd4f0f"
+      },
+      "packages/core/package.json": {
+        "sha256": "f355e1b718ee8fdf4991e0949ba5266a315cb7137ccbd07fae135d0b9278b44f",
+        "gitBlob": "f08fc1e5e482e35500dd4fb76e670d5838d78fd3"
+      },
+      "packages/core/tsconfig.json": {
+        "sha256": "a9679161912bb815fb4d896dde2d241b2c81882d7a9ce4d0074dca064716e9b3",
+        "gitBlob": "670f550d37ad732c2f8d3e519895ddb4dcae8224"
+      },
+      "tsconfig.base.json": {
+        "sha256": "1742f534b18b4f739648c8454498f281727c729135bdf16b30b00049ff22d0ef",
+        "gitBlob": "83d5d17a7525de268a9c830cff4c8a0ea0076abf"
+      },
+      "pnpm-lock.yaml": {
+        "sha256": "2a1c3957a1b202a310744761559a4e81f2d4b7303e12fe965b7b091e8dee740a",
+        "gitBlob": "543e689cf2c3f6b70a9de49af68d190758acf291"
+      }
+    },
+    "emitted": {
+      "dist/index.js": "57ec2dc3657256ad1b49bcca444e701db977761a8dc3f6c7d66d8197bd17f36b",
+      "dist/index.d.ts": "9211d98402f12aa963e538ac21c42c8668d7ddc5312a1cd904f595b80e9f7a97"
+    }
+  },
+  "typecheck": {
+    "version": "7.0.2",
+    "package": "@typescript/native (npm:typescript@7.0.2)",
+    "platform": "linux-x64",
+    "files": {
+      "bin/tsc": "2219f428a7e55aaf1f7ad85b9b0f0cf5078aeb76ccc9a7c6036c92d48f492ffd",
+      "lib/tsc.js": "cbdfbf11c26ed00dfc073155e316a42d6d6d8a387be61006b82fa9aa93ac572e",
+      "lib/getExePath.js": "96c10fd3a18e165d7323de8e314ac8d755ad96811f9fbc304a5b3ba4e05285cc",
+      "@typescript/typescript-linux-x64/lib/tsc": "4f2de678286401759b3fb4475bafe35b8f32b4b3a07d92642bbf37eadc9b34a4"
+    }
+  }
+}

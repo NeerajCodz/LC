@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Private vanilla rose study</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          1rem/1.5 system-ui,
+          sans-serif;
+        color: #28201d;
+        background: #fff;
+      }
+      main {
+        max-inline-size: 800px;
+        margin-inline: auto;
+        padding: 1.25rem;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-block-end: 0.5rem;
+      }
+      button {
+        font: inherit;
+      }
+      button[aria-pressed="true"] {
+        color: #fff;
+        background: #672b46;
+      }
+      .labels {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        text-align: center;
+      }
+      canvas {
+        display: block;
+        box-sizing: border-box;
+        inline-size: 100%;
+        block-size: auto;
+        border: 1px solid #796e68;
+      }
+      output {
+        display: block;
+        margin-block-start: 0.5rem;
+        font-family: monospace;
+        overflow-wrap: anywhere;
+      }
+    </style>
+    <script type="module" src="./private-rose-vanilla-browser.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Private vanilla rose study</h1>
+      <p>Seed 1234 · three authored poses</p>
+      <div class="controls" role="group" aria-label="Left rose bloom">
+        <button
+          id="rose-bud"
+          type="button"
+          aria-pressed="true"
+          aria-controls="rose-canvas"
+        >
+          Left: Bud (0)
+        </button>
+        <button
+          id="rose-half"
+          type="button"
+          aria-pressed="false"
+          aria-controls="rose-canvas"
+        >
+          Left: Half-open (0.5)
+        </button>
+        <button
+          id="rose-open"
+          type="button"
+          aria-pressed="false"
+          aria-controls="rose-canvas"
+        >
+          Left: Open (1)
+        </button>
+      </div>
+      <div class="controls" role="group" aria-label="Left rose attachment">
+        <button id="rose-detach" type="button" aria-controls="rose-canvas">
+          Detach left rose
+        </button>
+        <button
+          id="rose-remount"
+          type="button"
+          aria-controls="rose-canvas"
+          disabled
+        >
+          Remount left rose
+        </button>
+      </div>
+      <div class="labels">
+        <span>Left: adjustable bloom</span>
+        <span>Right: half-open (0.5)</span>
+      </div>
+      <canvas
+        id="rose-canvas"
+        width="800"
+        height="480"
+        role="img"
+        aria-label="Two rose studies, seed 1234; the left is adjustable and the right stays half-open."
+      >
+        WebGL is required to render the rose studies.
+      </canvas>
+      <output id="rose-frame" aria-label="Rose frame diagnostics">
+        Waiting for a canvas frame.
+      </output>
+    </main>
+  </body>
+</html>

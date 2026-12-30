@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "ticket": "SDK-002",
+  "status": "passed",
+  "scope": "Public source-only aggregate of three bounded private consumer observations; not a release or approval.",
+  "sourceCommit": "0cb8348930079d15d3c338a48fa985852dfcbe05",
+  "receiptSha256": {
+    "offlineInstall": "0188205e92d7d9ccc152052ba3a9108e524755f209704f74cfec87d3356877a1",
+    "nodeProofs": "ea1f15db541c1c20ac81678a95732f7066d0be2a95112c6867a4b843924d9681",
+    "browserProofs": "f5c920a2719584b4b6737179ebb69e3e40cde5868c1f0b9af354ed9d1374d017"
+  },
+  "archives": {
+    "@lc/core": {
+      "version": "0.0.0-preview.1",
+      "sha256": "43c60fed4eee53eef83231d1afa0695d15a5ca20ed41c7c0a3ce21b9414acd34"
+    },
+    "@lc/species": {
+      "version": "0.0.0-preview.1",
+      "sha256": "cb9ab45ef3f9af045f66d482cc17d8a48f2029a0cdcb98fc3c7a7cdd2cb58430"
+    },
+    "@lc/three": {
+      "version": "0.0.0-preview.1",
+      "sha256": "1e21aea5888cb5b48507b0e8cf7ad4a740939f2d82aa3db68527484339f8992e"
+    },
+    "@lc/react": {
+      "version": "0.0.0-preview.1",
+      "sha256": "728bb004e799a43fbbf11841e19efd0236e4fef1a418d44263dbbeae4f1f67aa"
+    },
+    "@lc/cli": {
+      "version": "0.0.0-preview.1",
+      "sha256": "1f434bcac0d220738085baf95b848d8fee976003b9feda258a9901eda36c13ee"
+    },
+    "@lc/registry": {
+      "version": "0.0.0-preview.1",
+      "sha256": "3bee29f324f352bfaeaec74d0e8f16d2728aa3ff1ca787303e722dc2bc1f0277"
+    }
+  },
+  "install": {
+    "status": "passed",
+    "node": "24.16.0",
+    "pnpm": "10.28.2",
+    "preparation": "Prepared the public-dependency cache and profile locks before the consumer installs.",
+    "execution": "Each clean profile installed the exact private local archives with a frozen lockfile and pnpm offline mode. This was a true offline install from the prepared cache, not an empty-cache install."
+  },
+  "roseCoverage": {
+    "seeds": [1234],
+    "bloomSamples": [0, 0.5, 1],
+    "scope": "Genuine first Rose seed only, for the Node pose probe and both browser replays. No additional seed or species is covered."
+  },
+  "browserEnvironment": {
+    "esbuild": "0.28.2",
+    "chromium": "156.0.8078.4",
+    "hardwareWitness": {
+      "profiles": ["vanilla", "react"],
+      "hardwareD3D11": true,
+      "rendererSha256": "ed7ee540dfa99e242a8e10e1b6385dc4c3aa264337198fdfdd39fca50a488776",
+      "scope": "Same observed hardware-backed D3D11 renderer identity in both Chromium replays; not a renderer support claim."
+    }
+  },
+  "profiles": {
+    "node": {
+      "status": "passed",
+      "platform": "win32",
+      "lockSha256": "322e8d538264a05c1193c0d7c5d5d6f9632d1b101aa8c963696ce6848b14e3bd",
+      "installed": {
+        "@lc/core": "0.0.0-preview.1",
+        "@lc/species": "0.0.0-preview.1",
+        "@lc/registry": "0.0.0-preview.1",
+        "@lc/cli": "0.0.0-preview.1"
+      },
+      "absentPackages": [
+        "@lc/three",
+        "@lc/react",
+        "three",
+        "@react-three/fiber",
+        "react",
+        "react-dom",
+        "next"
+      ],
+      "absentDomGlobals": [
+        "window",
+        "document",
+        "HTMLElement",
+        "WebGLRenderingContext"
+      ],
+      "packageBoundaries": "All four installed manifests were private; selected root and internal imports were denied.",
+      "typing": {
+        "typescript": "6.0.3",
+        "mode": "strict NodeNext, no emit",
+        "leaves": [
+          "@lc/core/preview",
+          "@lc/core/preview/authored-scene",
+          "@lc/species/rose",
+          "@lc/registry/preview",
+          "@lc/registry/preview/local-objects"
+        ]
+      },
+      "core": "Synthetic authored-scene v1-to-v2 migration matched the golden descriptor; checksum and ambiguous-time inputs were rejected.",
+      "species": "Each sampled pose for seed 1234 had 67 organs and 67 meshes.",
+      "registry": "Target-only lookup stayed unavailable; the exact pinned metadata request resolved, the local metadata object verified, and the private runtime witness passed.",
+      "cli": "Installed package bin and native Windows shim passed. Catalog used caller-pinned local authored metadata, rejected wrong digests and raw tampering, and rejected unsupported options. Doctor observed a metadata-only candidate without changing witness files."
+    },
+    "vanilla": {
+      "status": "passed",
+      "lockSha256": "8a7575a26f6b71368a0b2f9a4986c399527bc07bd8b386b585f6054c1d57e558",
+      "installed": {
+        "@lc/species": "0.0.0-preview.1",
+        "@lc/three": "0.0.0-preview.1",
+        "three": "0.185.0"
+      },
+      "bundle": {
+        "sha256": "076e0e068df25873e8b760cefbb199189837c4c5888dc9097caebcf768ee8b8b",
+        "bytes": 1143092,
+        "inputs": 10,
+        "packages": ["@lc/species", "@lc/three", "three"]
+      },
+      "playback": {
+        "fulfilledHtml": 1,
+        "fulfilledBundle": 1,
+        "blockedRequests": 0,
+        "reportedErrors": 0,
+        "sameNativeCanvas": true,
+        "leftRootDetachedAndRecreated": true,
+        "rightNativeResourcesUnchanged": true,
+        "disposedGeometriesOnDetach": 67,
+        "leftClearMismatches": 0,
+        "leftRemountedDifferencePixels": 0,
+        "rightChangedPixelsAcrossTransitions": 0,
+        "observation": "The left study showed distinct bud, half-open and open poses, cleared on detach, and returned pixel-identically to bud on remount; the right study remained visible and unchanged."
+      }
+    },
+    "react": {
+      "status": "passed",
+      "lockSha256": "3fff78d857294eeaafd4984ddaad7810742c3e86a3d36b79c2e071c0a42ab647",
+      "installed": {
+        "@lc/species": "0.0.0-preview.1",
+        "@lc/three": "0.0.0-preview.1",
+        "@lc/react": "0.0.0-preview.1",
+        "three": "0.185.0",
+        "react": "19.2.8",
+        "react-dom": "19.2.8",
+        "@react-three/fiber": "9.7.0",
+        "@types/react": "19.2.18",
+        "@types/react-dom": "19.2.7"
+      },
+      "typing": {
+        "typescript": "6.0.3",
+        "strict": true,
+        "scope": "Detached consumer, Rose declaration contract, and installed React adapter and peer declarations."
+      },
+      "bundle": {
+        "sha256": "a90ddcafc6b3c0f8e473ae8a9c99666132b0f98f24e0b09403a822a4250316d5",
+        "bytes": 3269896,
+        "inputs": 32,
+        "packages": [
+          "@lc/react",
+          "@lc/species",
+          "@lc/three",
+          "@react-three/fiber",
+          "its-fine",
+          "react",
+          "react-dom",
+          "react-use-measure",
+          "scheduler",
+          "suspend-react",
+          "three",
+          "use-sync-external-store",
+          "zustand"
+        ]
+      },
+      "playback": {
+        "fulfilledHtml": 1,
+        "fulfilledBundle": 1,
+        "blockedRequests": 0,
+        "reportedErrors": 0,
+        "drawCallsWhileMounted": 67,
+        "drawCallsWhileUnmounted": 0,
+        "backgroundMismatches": 0,
+        "remountedDifferencePixels": 0,
+        "observation": "Closed, half-open and open produced distinct pixels; unmount left only the background, and remount reproduced the open pixels."
+      }
+    }
+  },
+  "boundaries": {
+    "publishedArtifacts": false,
+    "release": false,
+    "licenseStatus": "unresolved",
+    "notEstablished": [
+      "Publication, distribution rights, license clearance or release approval.",
+      "Behavior for other Rose seeds, other species or unsampled poses.",
+      "Support for other runtimes, browsers, renderers, hardware or deployments; renderer parity, visual quality, performance or calibration.",
+      "Real-target registry availability or machine capability from the inert metadata and CLI doctor observations."
+    ],
+    "privateEvidence": "Archives, native captures, fixture contents and raw receipts stay outside the source repository."
+  }
+}

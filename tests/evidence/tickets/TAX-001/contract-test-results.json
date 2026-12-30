@@ -1,0 +1,112 @@
+{
+  "ticket": "TAX-001 #189",
+  "scope": "Private schema and test-evidence candidate, not an approval, biological finding, publication decision or new package registration.",
+  "inputs": {
+    "repository": "NeerajCodz/LC",
+    "main": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+    "historyDraft599": "04e828d5dda86fe8b74f95a3d122cfe415c427d2",
+    "priorEvidence586": "8e143fbc5531ed5df3953d2fdfc14bc9f54ef710"
+  },
+  "priorReport": {
+    "retainedAs": "prior-proof/586/checks.json",
+    "gitBlob": "5597b7fc5ff2a3da5f2bf7a192bd5dfd1e0a9647",
+    "sha256": "cbd085870d39d94cb32e7e94f05536b3014a03d448e36c5823ce88577343ea6e"
+  },
+  "runtime": {
+    "node": "24.24.0",
+    "compilerCli": "7.0.2",
+    "compilerApi": "6.0.3",
+    "pnpm": "10.28.2",
+    "setup": "Existing locked dependencies, Python 3, exact LF file bytes, private core fixture link and the pinned historical Git objects. This is not an install or publication test."
+  },
+  "interpretation": "Commands run locally at repository root. Counts overlap. The 689 source checks comprise 66 legacy, 65 envelope, 94 role, 177 trait, 149 correction and 138 register cases. The 623 direct emitted cases exclude the 66 tests that statically import source. Historical Python 7 + 4 and inventory 6 are separate, not additive product coverage.",
+  "checks": [
+    {
+      "command": "npm --prefix packages/taxonomy run build",
+      "exit": 0
+    },
+    {
+      "command": "npm run v2:build",
+      "exit": 0
+    },
+    {
+      "command": "node --test packages/taxonomy/tests/*.test.mjs packages/taxonomy/tests/plan/*.test.mjs",
+      "exit": 0,
+      "passed": 689
+    },
+    {
+      "command": "LC_TAXONOMY_EMITTED=1 node --test packages/taxonomy/tests/identity-records.test.mjs packages/taxonomy/tests/specimen-roles.test.mjs packages/taxonomy/tests/trait-evidence.test.mjs packages/taxonomy/tests/organ-corrections.test.mjs packages/taxonomy/tests/organ-witness.test.mjs packages/taxonomy/tests/identity-register.test.mjs",
+      "exit": 0,
+      "passed": 623
+    },
+    {
+      "command": "npm run test:taxonomy",
+      "exit": 0,
+      "passed": 6
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests/evidence/tickets/TAX-001 -p \"test_*.py\" -v",
+      "exit": 0,
+      "passed": 7
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests/evidence/tickets/TAX-001/conflict-history -p \"test_*.py\" -v",
+      "exit": 0,
+      "passed": 4
+    },
+    {
+      "command": "node node_modules/typescript/lib/tsc.js -p packages/taxonomy/tsconfig.json --noEmit",
+      "exit": 0
+    },
+    {
+      "command": "node_modules/.bin/tsc --noEmit --incremental false",
+      "exit": 0
+    },
+    {
+      "command": "node node_modules/typescript/lib/tsc.js --noEmit --incremental false",
+      "exit": 0
+    },
+    {
+      "command": "node scripts/v2-boundaries/cli.mts . tests/evidence/tickets/TAX-001/private-boundary.json --resolve-only",
+      "exit": 0
+    },
+    {
+      "command": "node scripts/v2-boundaries/cli.mts . tests/evidence/tickets/TAX-001/private-boundary.json",
+      "exit": 0
+    },
+    {
+      "command": "node --test tests/evidence/tickets/TAX-001/acceptance.test.mjs",
+      "exit": 0,
+      "passed": 5
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js tests/evidence/tickets/TAX-001/acceptance.test.mjs --max-warnings 0",
+      "exit": 0
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js packages/taxonomy/src packages/taxonomy/tests tests/evidence/tickets/TAX-001/organ-corrections/witness.mjs --max-warnings 0",
+      "exit": 0
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js packages/taxonomy/dist --max-warnings 0",
+      "exit": 0
+    }
+  ],
+  "verification": "The private boundary manifest names only the actual taxonomy source and built declarations. Both resolve and policy modes report complete resolution, no edges and no findings. The detached consumer compiles against copied declarations and runs copied ESM with no V1 installation or source imports. It checks exact migration, reload and old Rose/Lily routes. This is file consumption, not a workspace edge, registry import, hosted CI or public SDK claim.",
+  "additional": "The same four migrated records and a separate enriched signed-zero attachment produced identical bytes in two fresh source and two emitted processes. The neutral correction still rejects negative zero in gains and deltas use canonical positive zero on the boundary. Negative controls reject a known incompatible rank before or after the variety evidence, not alternate source treatments.",
+  "rootLint": {
+    "command": "npm run lint",
+    "exit": 1,
+    "errors": 85,
+    "warnings": 5,
+    "comparison": "After normalizing the checkout prefix, diagnostics matched those of unmodified main at the stated pin, in existing BAS-003 and CORE-001 evidence. Scoped source, emitted and new evidence checks passed."
+  },
+  "limits": "No production database migration, application cutover, full app regression, browser, GPU, device, publication, legal or biological verification. Existing workspace runs cover only registered units. Independent review of the assembled change is required.",
+  "components": {
+    "identity-envelope/contract-test-results.json": "ad05b0cdeaa6c403a89d03fbb769b9936d1910d0acb51ec8f338ab5ef63de4b3",
+    "identity-register/contract-test-results.json": "def62865e9b26e8e60c2d4f8f70dba2ca3454b4d66f2834e4395ded66ec16429",
+    "organ-corrections/contract-test-results.json": "c645f1f6d9c1f918bc45554a9d3e5978ac01f47751a62350d50e9b1e55dc85af",
+    "specimen-roles/contract-test-results.json": "2e0512142e9a0f8878af286f767b8777da7a42e034f836986423044937fd6304",
+    "trait-evidence/contract-test-results.json": "2608d5f56925c90173da6c62fd2f4fea6c2952a404b6111773ec6d2aa6532816"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "sourceRevision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "nativeNode": {
+    "status": "adapter-present",
+    "adapterKind": "not-established",
+    "physicalDeviceClass": null,
+    "browser": null,
+    "report": "adapter-report.json"
+  },
+  "targets": [
+    {
+      "target": "high-end-discrete-desktop-gpu",
+      "kind": "device",
+      "disposition": "not-run",
+      "physicalDevice": null,
+      "browser": null,
+      "emulation": null,
+      "reason": "No physical target in this class or device emulation was verified by the Node collector."
+    },
+    {
+      "target": "mainstream-discrete-or-integrated-laptop",
+      "kind": "device",
+      "disposition": "not-run",
+      "physicalDevice": null,
+      "browser": null,
+      "emulation": null,
+      "reason": "No physical target in this class or device emulation was verified by the Node collector."
+    },
+    {
+      "target": "modern-android",
+      "kind": "device",
+      "disposition": "not-run",
+      "physicalDevice": null,
+      "browser": null,
+      "emulation": null,
+      "reason": "No physical target in this class or device emulation was verified by the Node collector."
+    },
+    {
+      "target": "iphone-ipad",
+      "kind": "device",
+      "disposition": "not-run",
+      "physicalDevice": null,
+      "browser": null,
+      "emulation": null,
+      "reason": "No physical target in this class or device emulation was verified by the Node collector."
+    },
+    {
+      "target": "lower-capability-phones",
+      "kind": "device",
+      "disposition": "not-run",
+      "physicalDevice": null,
+      "browser": null,
+      "emulation": null,
+      "reason": "No physical target in this class or device emulation was verified by the Node collector."
+    },
+    {
+      "target": "safari-webkit",
+      "kind": "browser",
+      "disposition": "not-run",
+      "physicalDevice": null,
+      "browser": null,
+      "emulation": null,
+      "reason": "No browser or browser emulation was run by the Node collector."
+    },
+    {
+      "target": "chromium",
+      "kind": "browser",
+      "disposition": "not-run",
+      "physicalDevice": null,
+      "browser": null,
+      "emulation": null,
+      "reason": "No browser or browser emulation was run by the Node collector."
+    },
+    {
+      "target": "firefox",
+      "kind": "browser",
+      "disposition": "not-run",
+      "physicalDevice": null,
+      "browser": null,
+      "emulation": null,
+      "reason": "No browser or browser emulation was run by the Node collector."
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "schema": "lc.optional-bake-observation/1",
+  "issue": 87,
+  "platform": "Windows x64 10.0.26300",
+  "node": "24.16.0",
+  "next": "16.3.4",
+  "three": "0.185.0",
+  "vgpu": "0.4.1",
+  "browser": {
+    "version": "Chromium 156.0.8078.4, full pinned executable in headless mode",
+    "webglRenderer": "ANGLE Direct3D11, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025EC)",
+    "webgpuAdapter": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "isFallbackAdapter": false,
+      "device": "",
+      "description": ""
+    },
+    "route": "/flower/rose/",
+    "server": "Next.js production, port 1607",
+    "firstPixelsBeforeAdapterGateReleased": true,
+    "viewportCssPixels": [1280, 800],
+    "canvasPixels": [2560, 1600],
+    "events": [
+      "tissue:request",
+      "tissue:readback:4194304-bytes",
+      "tissue:destroy",
+      "studio:request",
+      "studio:readback:4194304-bytes",
+      "studio:destroy"
+    ],
+    "pmremDisposalsAfterLossAndRetry": [
+      { "renderer": 1, "targetDisposals": [1, 1] },
+      { "renderer": 2, "targetDisposals": [0, 0] }
+    ],
+    "studioSourceTextures": [
+      { "contexts": [1], "disposed": 1 },
+      { "contexts": [1], "disposed": 1 },
+      { "contexts": [2], "disposed": 1 },
+      { "contexts": [2], "disposed": 1 }
+    ],
+    "extraWebGPURequestsOrReadbacksAfterRetry": 0,
+    "cachedRetry": "The replacement built its own PMREM targets from cached radiance without another bake. This does not guarantee a CPU fallback frame is displayed before the cached result.",
+    "pageErrors": [],
+    "runSha256": "df3b2f4175e877cde192b7d4e509d9f89e9d2b14d84e5bc4df5a648515d6a7ff",
+    "firstPixelsSha256": "2ee755e25551897cc2f706c75cd016fdcade28578d9ff34a23b656d3e828ab12",
+    "upgradedPixelsSha256": "3c9eb2550f9026f6626fe6522a4931cc3bc0f679c21f49a12599369aa05fcc29",
+    "recoveredPixelsSha256": "56c132c4391b73f0539dd9fd37a07e22f8a9b6d0f6b13c97bab6b14857c06761",
+    "separateHeadlessShellControl": "In a separate, earlier run, both adapters were reported as NVIDIA Ampere, but requestDevice rejected with DynamicLib.Open: dxcompiler.dll Windows Error: 87. Actual WebGL remained usable; no GPU readback occurred."
+  },
+  "native": {
+    "adapterDescription": "D3D12 driver version 32.0.16.2124",
+    "adapterClass": "gpu",
+    "tissuePixels": [256, 256],
+    "studioPixels": [256, 128],
+    "positive": "One serialized bake and readback per id; duplicate calls returned the same promise; each temporary device was disposed.",
+    "negative": [
+      "queued cancellation skipped work",
+      "active cancellation during real readback drained and disposed without publication",
+      "unsupported skipped work",
+      "rejected job recorded failed"
+    ],
+    "replaySha256": "c5f99a77e526fa3794e06ac857ba27275de94c442fb9996aa53bd5332069dfd5"
+  },
+  "adapterOutcomes": {
+    "nullAdapter": "unsupported",
+    "rejectedAdapterOrDeviceRequest": "failed"
+  },
+  "fallbackAtlasWitness": {
+    "spec": "tests/browser/optional-bake-fallback.spec.ts",
+    "testTitlePattern": "first specimen pixels do not depend on {mode} WebGPU",
+    "route": "/flower/rose/",
+    "reportSha256": "2d3ed5a6250e365bc92f8330a99ca9024bbf119280e0dc887088f1274e1d0700",
+    "specSha256": "c72c61ddcd9e9c773bb3566027f999300d0b4c5e6d4e83982881ba5c57cab7d1",
+    "reference": {
+      "path": "tests/evidence/tickets/MAT-002/legacy-field-diff.json",
+      "identity": "lc.v1.tissue-fallback/1",
+      "fileSha256": "e332fd11932ee2f8ffc4d6ac288711efb16beb2d11dec3322803795f0ce0b189"
+    },
+    "checks": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "readbackObservations": 14,
+      "tsc": "pass",
+      "scopedLint": "pass"
+    },
+    "witness": "Actual specimen pixels on first render and after explicit retry following WEBGL_lose_context, with WebGL surface detail and lighting, no loading overlay and no page errors. The probe reads the unique native texture actually bound to uTissueAtlas for draw calls through a temporary READ framebuffer and hashes the level-0 RGBA/UNSIGNED_BYTE readPixels result, not the CPU upload buffer. Every observed texture had RGBA8 storage and one full level-0 upload at zero texture and source offsets.",
+    "observationsByMode": {
+      "disabled": {
+        "first": { "context": 1, "adapterAttempts": [] },
+        "recovered": { "context": 2, "adapterAttempts": [] }
+      },
+      "no adapter": {
+        "first": { "context": 1, "adapterAttempts": ["null", "null"] },
+        "recovered": { "context": 2, "adapterAttempts": ["null", "null"] }
+      },
+      "rejected": {
+        "first": { "context": 1, "adapterAttempts": ["pending"] },
+        "after-rejection": {
+          "context": 1,
+          "adapterAttempts": ["rejected", "rejected"]
+        },
+        "recovered": {
+          "context": 2,
+          "adapterAttempts": ["rejected", "rejected"]
+        }
+      }
+    },
+    "projects": {
+      "desktop": {
+        "browser": "Pinned Chromium 156.0.8078.4, ANGLE D3D11, NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "atlasPixels": [1024, 1024],
+        "storageLevels": 11,
+        "readbackBytes": 4194304,
+        "readbackSha256AllPhases": "09771994bf339a598a969df69c2d255370db7b5c7ef0ee1d3b0c544ec8eda96d",
+        "cases": [
+          {
+            "mode": "disabled",
+            "status": "passed",
+            "firstFramePngSha256": "e39f6d6442cd601a1f1e5d410e7147b4a3f70431deee9655b7f69cf7dcf5e551"
+          },
+          {
+            "mode": "no adapter",
+            "status": "passed",
+            "firstFramePngSha256": "5535b344360a4d13a6f20d12b247793b96199cfa2b3c59b0efa56c576d066fdf"
+          },
+          {
+            "mode": "rejected",
+            "status": "passed",
+            "firstFramePngSha256": "65d782df8c3ad5955f4b3cf5b7263a90e010fb3a0ed632b0df4814e382583879"
+          }
+        ]
+      },
+      "mobile": {
+        "browser": "Playwright WebKit, emulated iPhone; not a physical mobile device",
+        "atlasPixels": [512, 512],
+        "storageLevels": 10,
+        "readbackBytes": 1048576,
+        "readbackSha256AllPhases": "e3a6d302ef57d31fe398e449063d565a483b99757272974d9833f50dd8e4c1d9",
+        "cases": [
+          {
+            "mode": "disabled",
+            "status": "passed",
+            "firstFramePngSha256": "c0eba22ea4eb11cc11022648335535471e599010cde131a7d8207b4e6469323a"
+          },
+          {
+            "mode": "no adapter",
+            "status": "passed",
+            "firstFramePngSha256": "c29acae99367a00fd6a87a2526e9ddee3230176b56adffcc27b1403e7694b4a7"
+          },
+          {
+            "mode": "rejected",
+            "status": "passed",
+            "firstFramePngSha256": "99d9bec1ce803df8c68a999ffec67f5b6d6834cce756979eaeb1c03381b5dd07"
+          }
+        ]
+      }
+    },
+    "scope": "Each readback exactly matches the authoritative MAT-002 digest for its size. Sequential WebGL fallback and context retry only; no simultaneous live-context tissue disposal, visual parity, or GPU upgrade claim from this run."
+  },
+  "checks": {
+    "targetedCpuTests": 29,
+    "nativeShaderTests": 2,
+    "chromiumFallbackTests": 8,
+    "productionBuild": "pass",
+    "rootTypecheck": "pass",
+    "scopedLspDiagnostics": "pass",
+    "scopedLint": "pass"
+  },
+  "sourceSha256Basis": "Raw checkout file bytes as used for the run, with mixed line endings; not Git blob digests.",
+  "sourceSha256": {
+    "package.json": "bed47b6ccb17c29d750f53325408b2e56ee121d92ebf4eb94f1a9363adaf6eef",
+    "pnpm-lock.yaml": "5adbff13afb34877f3c9445010c22af6e5e265848ede496fb5c883835239515e",
+    "lib/gpu/bake-device.ts": "6ff87166f5f37331b108cc17b3f44cfa86bc8c09362b5e96d6f85cb4644eb26d",
+    "lib/gpu/bake-queue.ts": "ba6365a08d88a97febd2c03b73e10766197f59a8b9b43ee6704c3b3d729cd34f",
+    "lib/gpu/render-studio.ts": "2eb4aca264b1381ab20fcf1d012dc4c5f2ad35041a184faf6215fe190a6b4e93",
+    "lib/gpu/render-tissue.ts": "9b9af3cf257927713f6032868c4b70a87502fb374056a4310ca571adead788ba",
+    "lib/gpu/tissue-atlas.ts": "2c4a381dcae7f8d9cf8b0e36012f62256f58776c291e7ccd9af040b1690e01bb",
+    "lib/gpu/shaders/petal-tissue.wgsl": "ce21cf51fa3ab53e99c0a13b1b224287e6eecbecb773b01ba1085b913417fcac",
+    "lib/gpu/shaders/studio-lighting.wgsl": "f5ee3e5f858d3a66330c3e0ce051efd90faa809ca9def5bb983efc3b81734101",
+    "lib/three/studio-environment.ts": "436136a11248f6c0706b0f64e46b35a062a4eff5d7e7ba04064407b8eec660ed",
+    "components/scene/Environment.tsx": "ed69a703e73a259b040049eb73aa05222055890bfdfcf97d3390860b889ccc8a",
+    "components/scene/SurfaceDetail.tsx": "3490a3ddfefaf560e99d29bf5c201db921167d310dc3a9bad22a898a60467f09",
+    "tests/evidence/tickets/GPU-004/replay-browser.mjs": "c09c05fd717ab5f17a6c87593f84274ef7a9a98f23918ec8a423d33e2d4223ed",
+    "tests/evidence/tickets/GPU-004/replay-native.mjs": "899e074b1907e0c9156246ffb5666f4dbc7cffd61d7cf66f097bc08ce6bf20e3"
+  },
+  "scope": "Optional GPU scheduling, WebGL fallback and sequential context recovery only. No cross-device coverage, simultaneous multi-context or independent concurrent-renderer PMREM certification, visual parity, FPS or startup timing signoff, broader renderer replacement coverage, public assets, Playwright signoff or GPU-G1 signoff."
+}

@@ -1,0 +1,134 @@
+{
+  "ticket": "BLD-001",
+  "status": "verified-local-candidate",
+  "scope": "Editable Blender master from the existing synthetic CORE-002 study/fan fixture only; no real asset or production pin.",
+  "sources": {
+    "worker": [
+      "pipelines/blender/scripts/run_master.py",
+      "pipelines/blender/scripts/build_master.py",
+      "pipelines/blender/scripts/master_scene.py"
+    ],
+    "coreReader": "packages/core/python/lc_authored_scene.py",
+    "coreReaderPreviousPath": "packages/core/tests/authored_scene/reader.py"
+  },
+  "workerReceiptSchema": "lc.blender.master-job.v1",
+  "fixture": {
+    "ticket": "CORE-002",
+    "sourceCommit": "eb671a4fba833b32021a85b571fdb525e5559f34",
+    "schemaVersion": 2,
+    "definitionId": "study/fan",
+    "descriptor": {
+      "path": "tests/evidence/tickets/CORE-002/fixtures/fan-v2.json",
+      "bytes": 7253,
+      "sha256": "6939afb238e0e7fd26626e0bad899b469e2b9ec8b736932b2b51f150890145a1"
+    },
+    "payload": {
+      "path": "tests/evidence/tickets/CORE-002/fixtures/fan-v2.bin",
+      "bytes": 696,
+      "sha256": "95bc7291b7e63438ab1f2908603256f75f64346a2854e9a39d2448037e8b3b22"
+    },
+    "decodedPayloadSha256": "95bc7291b7e63438ab1f2908603256f75f64346a2854e9a39d2448037e8b3b22",
+    "vertexCount": 9,
+    "indexCount": 15
+  },
+  "nativeRun": {
+    "status": "succeeded",
+    "stage": "complete",
+    "blender": { "version": "4.5.18 LTS", "buildHash": "4b433dc91dcc" },
+    "creationAndReopen": {
+      "sceneProcesses": 2,
+      "startup": "Headless factory startup with automatic script execution disabled in both processes.",
+      "create": "The first process starts from an empty scene and saves a staged master from the pinned inputs.",
+      "verify": "A fresh process checks the staged file digest, reopens it without loading its UI or scripts, and verifies native Blender data against the pinned inputs.",
+      "acceptance": "The reopened scene report matched the creation report and the staged file digest stayed unchanged before no-replace promotion."
+    },
+    "output": {
+      "bytes": 467772,
+      "sha256": "e3de1417fbc64b287295f36c082d78c0381cd4ee3d1feb2023cfb19ba8c0ceda",
+      "published": false
+    }
+  },
+  "reopenedScene": {
+    "instanceIds": ["left", "right"],
+    "counts": {
+      "instances": 2,
+      "organObjects": 4,
+      "organRoles": { "axis": 2, "petal": 2 },
+      "meshObjects": 4,
+      "meshDatablocks": 3,
+      "shapeKeyDatablocks": 2,
+      "materials": 2
+    },
+    "roleHierarchy": "Each instance owns a stem (axis) with a fan (petal) child. The stalk mesh is attached to the stem and the blade mesh to the fan; authored pose replacements are retained.",
+    "staticStalk": "The two stalk objects share one exact static mesh datablock, with no shape key.",
+    "editableBlade": "Each instance owns a separate blade mesh and an editable flare key relative to Basis. The native test changes the left value and observes the right value unchanged.",
+    "attributes": "Verification checked ordered topology, positions, normals, point and corner UVs, linear vertex color, tangent vectors and tangent signs against the authored data in Blender's frame.",
+    "lengthUnit": "m",
+    "sourceCoordinateFrame": "RH_Y_UP_Z_FRONT",
+    "coordinateFrame": "RH_Z_UP_NEG_Y_FRONT",
+    "worldBounds": { "min": [-0.3125, 0, 0], "max": [0.3125, 0, 0.375] },
+    "instanceWorldBounds": {
+      "left": { "min": [-0.3125, 0, 0], "max": [-0.1875, 0, 0.375] },
+      "right": { "min": [0.1875, 0, 0], "max": [0.3125, 0, 0.375] }
+    }
+  },
+  "refusals": {
+    "schemaV1": {
+      "descriptor": {
+        "path": "tests/evidence/tickets/CORE-002/fixtures/fan-v1.json",
+        "sha256": "9f023e43d4b878ce5f28c71a150a318167f30dec249b466deda83d02e06d44c3"
+      },
+      "payload": {
+        "path": "tests/evidence/tickets/CORE-002/fixtures/fan-v1.bin",
+        "sha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9"
+      },
+      "status": "failed",
+      "stage": "decode",
+      "code": "candidate-version",
+      "path": "$.schemaVersion",
+      "note": "Core handles schema v1; this Blender candidate accepts only v2."
+    },
+    "existingOutput": {
+      "status": "failed",
+      "stage": "output",
+      "code": "output-exists",
+      "path": "output",
+      "bytesPreserved": true,
+      "verification": "The existing file matched its pre-attempt SHA-256 after the refusal."
+    }
+  },
+  "verification": {
+    "workerPython": {
+      "source": "tests/blender/test_master_job.py",
+      "passed": 20
+    },
+    "nativeBlender": {
+      "source": "tests/blender/test_master_scene.py",
+      "passed": 7
+    },
+    "corePython": {
+      "source": "packages/core/tests/authored_scene/test_reader.py",
+      "passed": 45
+    },
+    "core002Replay": {
+      "source": "tests/evidence/tickets/CORE-002/verify.mjs",
+      "mode": "live-emitted-node-python",
+      "fixtures": 2,
+      "negativeCases": 30,
+      "migrationMatchedIndependentGolden": true
+    },
+    "core004Replay": {
+      "source": "tests/evidence/tickets/CORE-004/verify.mjs",
+      "status": "passed",
+      "mode": "Detached Node consumer replay in a clean temporary root outside ambient node_modules.",
+      "detachedRepeat": { "processCount": 2, "exact": true },
+      "blockedImportControl": "The planted three import remained blocked."
+    }
+  },
+  "limitations": {
+    "standaloneRuntime": "not exercised",
+    "crossJobCache": "unavailable; exact static sharing is within this master only",
+    "opticalEquivalence": "not evaluated",
+    "textureResolution": "unavailable; logical references were not bound"
+  }
+}

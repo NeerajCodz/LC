@@ -1,0 +1,158 @@
+{
+  "source": {
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "clean": true,
+    "files": {
+      "playwright.config.ts": {
+        "gitBlob": "13b12eee32354e0e21b8696d01704898f137d59e",
+        "sha256": "f0c7f143aa2597a38d4a5a8bdbd6cc86ed4b45dfccf8588a463e2bd2abb5393c",
+        "checkoutSha256": "3e85cfc942afe3479f8624642e7bfe5f7dd1b70abcf1de60713ccbb53da991b2"
+      },
+      "package.json": {
+        "gitBlob": "d1db251d7dca9f7e736918a2867255f6553d2d0a",
+        "sha256": "c0fef69393db63a9e8beb0ceb306ea91ad7d010e666f455c5fb67a6406ca0be0",
+        "checkoutSha256": "9f30fb5b40433db03b380cb1134182b83daf8633089828272642a51a1b6480d9"
+      },
+      "pnpm-lock.yaml": {
+        "gitBlob": "fc2490fd519d38fee7f31f2c5701d72ac0a6d61b",
+        "sha256": "27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b",
+        "checkoutSha256": "fbda95cd23ef06288880893a9334d5a4c2c844d43d4b3c8dafa91aaf24091783"
+      }
+    }
+  },
+  "playwright": {
+    "manifest": "1.65.0-alpha-2026-10-08",
+    "lock": "1.65.0-alpha-2026-10-08",
+    "packages": {
+      "test": "1.65.0-alpha-2026-10-08",
+      "playwright": "1.65.0-alpha-2026-10-08",
+      "core": "1.65.0-alpha-2026-10-08"
+    },
+    "cli": {
+      "command": "node <installed-@playwright/test>/cli.js --version",
+      "status": "observed",
+      "version": "Version 1.65.0-alpha-2026-10-08"
+    },
+    "versionsMatch": true
+  },
+  "browserRegistry": {
+    "source": "<installed-playwright-core>/browsers.json",
+    "sha256": "b574f5332923eef6525fbdd932f27ff8b0e206381ea12c0baac976bb389cdc29",
+    "entries": [
+      {
+        "name": "chromium",
+        "revision": "1248",
+        "browserVersion": "156.0.8078.4",
+        "revisionOverrides": {}
+      },
+      {
+        "name": "chromium-headless-shell",
+        "revision": "1248",
+        "browserVersion": "156.0.8078.4",
+        "revisionOverrides": {}
+      },
+      {
+        "name": "firefox",
+        "revision": "1556",
+        "browserVersion": "157.0",
+        "revisionOverrides": {}
+      },
+      {
+        "name": "webkit",
+        "revision": "2373",
+        "browserVersion": "27.2",
+        "revisionOverrides": {
+          "mac14": "2251",
+          "mac14-arm64": "2251"
+        }
+      },
+      {
+        "name": "ffmpeg",
+        "revision": "1013",
+        "browserVersion": null,
+        "revisionOverrides": {}
+      },
+      {
+        "name": "winldd",
+        "revision": "1007",
+        "browserVersion": null,
+        "revisionOverrides": {}
+      },
+      {
+        "name": "android",
+        "revision": "1001",
+        "browserVersion": null,
+        "revisionOverrides": {}
+      }
+    ]
+  },
+  "installedList": {
+    "command": "node <installed-@playwright/test>/cli.js install --list",
+    "status": "observed",
+    "entries": [
+      {
+        "name": "chromium",
+        "listedBuild": "1248",
+        "listedVersion": null
+      },
+      {
+        "name": "chromium-headless-shell",
+        "listedBuild": "1248",
+        "listedVersion": null
+      },
+      {
+        "name": "ffmpeg",
+        "listedBuild": "1013",
+        "listedVersion": null
+      },
+      {
+        "name": "webkit",
+        "listedBuild": "2373",
+        "listedVersion": null
+      },
+      {
+        "name": "winldd",
+        "listedBuild": "1007",
+        "listedVersion": null
+      }
+    ],
+    "browsersPathOverride": false
+  },
+  "desktop": {
+    "registry": {
+      "name": "chromium-headless-shell",
+      "revision": "1248",
+      "browserVersion": "156.0.8078.4",
+      "revisionOverrides": {}
+    },
+    "binaryVersion": {
+      "status": "observed",
+      "version": "156.0.8078.4"
+    },
+    "tests": "not-run",
+    "status": "observed"
+  },
+  "mobile": {
+    "registry": {
+      "name": "webkit",
+      "revision": "2373",
+      "browserVersion": "27.2",
+      "revisionOverrides": {
+        "mac14": "2251",
+        "mac14-arm64": "2251"
+      }
+    },
+    "binaryVersion": {
+      "status": "observed",
+      "version": "27.2"
+    },
+    "tests": "not-run",
+    "status": "observed"
+  },
+  "boundaries": {
+    "application": "Next.js",
+    "adapter": "optional React adapter",
+    "rendering": "Three.js/WebGL browser path",
+    "gpu": "vgpu is optional with CPU fallback; no GPU or browser test was run"
+  }
+}

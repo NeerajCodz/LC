@@ -1,0 +1,97 @@
+{
+  "configSource": {
+    "path": "playwright.config.ts",
+    "gitBlob": "13b12eee32354e0e21b8696d01704898f137d59e",
+    "method": "Exact frozen source verified by Git blob hash; device descriptors from installed Playwright"
+  },
+  "baseURL": "http://localhost:1607",
+  "webServer": {
+    "command": "npm run dev",
+    "url": "http://localhost:1607",
+    "reuseExistingServer": {
+      "policy": "!process.env.CI",
+      "observed": false
+    }
+  },
+  "projects": [
+    {
+      "name": "desktop",
+      "device": "Desktop Chrome",
+      "deviceProfile": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "screen": {
+          "width": 1920,
+          "height": 1080
+        },
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "defaultBrowserType": "chromium"
+      },
+      "browser": "chromium",
+      "channel": null,
+      "inventory": {
+        "registry": {
+          "name": "chromium-headless-shell",
+          "revision": "1248",
+          "browserVersion": "156.0.8078.4",
+          "revisionOverrides": {}
+        },
+        "binaryVersion": {
+          "status": "observed",
+          "version": "156.0.8078.4"
+        },
+        "tests": "not-run",
+        "status": "observed"
+      },
+      "tests": "not-run"
+    },
+    {
+      "name": "mobile",
+      "device": "iPhone 13",
+      "deviceProfile": {
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+        "viewport": {
+          "width": 390,
+          "height": 664
+        },
+        "screen": {
+          "width": 390,
+          "height": 844
+        },
+        "deviceScaleFactor": 3,
+        "isMobile": true,
+        "hasTouch": true,
+        "defaultBrowserType": "webkit"
+      },
+      "browser": "webkit",
+      "deviceMode": "emulation profile only; not a physical iPhone",
+      "inventory": {
+        "registry": {
+          "name": "webkit",
+          "revision": "2373",
+          "browserVersion": "27.2",
+          "revisionOverrides": {
+            "mac14": "2251",
+            "mac14-arm64": "2251"
+          }
+        },
+        "binaryVersion": {
+          "status": "observed",
+          "version": "27.2"
+        },
+        "tests": "not-run",
+        "status": "observed"
+      },
+      "tests": "not-run"
+    }
+  ],
+  "baselineCompatibility": {
+    "status": "not-run",
+    "reason": "Bare browser probes do not start the application, open a page, or run the browser suite"
+  }
+}

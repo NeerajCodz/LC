@@ -64,6 +64,7 @@ export function createOrganBatch(model: SpecimenModel, group: OrganBatchGroup) {
           cluster,
           "overview",
           group.included,
+          true,
         ),
         carrier = specimenOrganCarrier(model, cluster),
         start = Math.min(

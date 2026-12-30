@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "epic": "CORE-EPIC",
+  "issueUrl": "https://github.com/NeerajCodz/LC/issues/55",
+  "purpose": "Traceability for the assigned M1.1/M1.2 child evidence. No aggregate pass or sign-off is issued, and missing, failed, blocked, inconclusive and not-run results stay visible.",
+  "source": {
+    "revision": "f99537d5050481daee5f215f1449d4afba1c755c",
+    "tree": "d15f93bca45540c0c77319d1d3331b5d2f62adb2",
+    "relationshipToReceipt": "The four QA-M1 reports were run at their recorded tested source, not this later commit. This roll-up verifies that their pinned sources and the merged report bytes remain exact."
+  },
+  "artifactPinLocator": "Paths are repository-relative. Resolve each at its recorded public Git revision; gitBlob is the Git object ID, sha256 is the raw-file digest, and bytes is the unmodified length. The blob URL is https://github.com/NeerajCodz/LC/blob/{revision}/{path}.",
+  "workPackages": {
+    "M1.1": {
+      "exitCondition": "Versioned schema and replayable fixture validity/rejection, plus a clean pure-Node import of the neutral private entrypoints.",
+      "children": [
+        "CORE-001",
+        "CORE-002",
+        "CORE-004"
+      ],
+      "gateCriterion": "QA-M1 AC1",
+      "gateReports": [
+        "qa-node",
+        "qa-ir"
+      ],
+      "recordedProof": [
+        {
+          "evidence": [
+            "core001-graph",
+            "core001-eval"
+          ],
+          "observation": "Stable IDs/typed edges, units and independent deterministic host-driven scope."
+        },
+        {
+          "evidence": [
+            "core002-fixture",
+            "core002-results",
+            "core002-invalid"
+          ],
+          "observation": "Node/Python versioned authored scene, original golden bytes and 30 shared malformed controls."
+        },
+        {
+          "evidence": [
+            "core004-import",
+            "core004-transforms",
+            "core004-order",
+            "core004-invalid"
+          ],
+          "observation": "Two exact detached ESM runs, three emitted modules, actual planted forbidden import, reference transforms/RNG and ten malformed read/migrate pairs. Counts remain separate."
+        }
+      ]
+    },
+    "M1.2": {
+      "exitCondition": "Clean workspace build and type/import/dependency checks without circular application dependencies.",
+      "children": [
+        "CORE-003"
+      ],
+      "gateCriterion": "QA-M1 AC2",
+      "gateReports": [
+        "qa-workspace"
+      ],
+      "recordedProof": [
+        {
+          "evidence": [
+            "core003-commands",
+            "core003-detached"
+          ],
+          "observation": "Frozen pinned install/build/typecheck; detached runtime and generated declaration consumer without the V1 app/renderer."
+        },
+        {
+          "evidence": [
+            "core003-map",
+            "core003-policy",
+            "qa-workspace"
+          ],
+          "observation": "Reviewed intended migration seams, observed Core dependency graph and explicit resolve-only versus policy results."
+        }
+      ]
+    }
+  },
+  "children": {
+    "CORE-001": {
+      "issue": 51,
+      "pr": 581,
+      "mergeCommit": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+      "reviewedHead": "ba4ce6672bc8a329a313107c70a564b1894543dd",
+      "review": "https://github.com/NeerajCodz/LC/pull/581#pullrequestreview-6299590203",
+      "completion": "https://github.com/NeerajCodz/LC/issues/51#issuecomment-7622310233",
+      "acceptance": {
+        "AC1": [
+          "core001-graph",
+          "core001-seed"
+        ],
+        "AC2": [
+          "core001-graph",
+          "core001-units",
+          "core001-eval"
+        ],
+        "AC3": [
+          "core001-seed",
+          "core001-eval"
+        ],
+        "AC4": [
+          "core001-fields",
+          "core001-surface",
+          "core001-native"
+        ],
+        "AC5": [
+          "core001-graph",
+          "decision-architecture",
+          "decision-identity"
+        ]
+      },
+      "issueUrl": "https://github.com/NeerajCodz/LC/issues/51",
+      "pullRequestUrl": "https://github.com/NeerajCodz/LC/pull/581",
+      "trackerStateAtRollup": "closed/completed",
+      "mergedTree": "e16d304daf55023a8ead6297b06427ad3bfa3825"
+    },
+    "CORE-002": {
+      "issue": 52,
+      "pr": 627,
+      "mergeCommit": "b989cc7757e0e108570841719d5faa00b9ac2a8d",
+      "reviewedHead": "46aef85f2ca3c437b88f8caa5c060b401dda985f",
+      "review": "https://github.com/NeerajCodz/LC/pull/627#issuecomment-7650740195",
+      "completion": "https://github.com/NeerajCodz/LC/issues/52#issuecomment-7650769746",
+      "acceptance": {
+        "AC1": [
+          "core002-schema",
+          "core002-results"
+        ],
+        "AC2": [
+          "core002-schema",
+          "core002-fixture"
+        ],
+        "AC3": [
+          "core002-cases",
+          "core002-invalid"
+        ],
+        "AC4": [
+          "core002-schema",
+          "core002-results",
+          "core002-invalid"
+        ]
+      },
+      "issueUrl": "https://github.com/NeerajCodz/LC/issues/52",
+      "pullRequestUrl": "https://github.com/NeerajCodz/LC/pull/627",
+      "trackerStateAtRollup": "closed/completed",
+      "mergedTree": "fcf60a705bd68a5f025d5a1dd4b855a6cf1b1a9f"
+    },
+    "CORE-003": {
+      "issue": 53,
+      "pr": 577,
+      "mergeCommit": "cbc9626a7bf5e8e860df492ca0b47d94443342d7",
+      "reviewedHead": "6f969dd0ffeead793dc8a1ec4172b4c8ae2ba0f1",
+      "review": "https://github.com/NeerajCodz/LC/pull/577#pullrequestreview-6298637296",
+      "completion": "https://github.com/NeerajCodz/LC/pull/577",
+      "acceptance": {
+        "AC1": [
+          "core003-map",
+          "decision-architecture",
+          "core003-policy"
+        ],
+        "AC2": [
+          "core003-policy",
+          "core003-detached",
+          "core003-commands"
+        ],
+        "AC3": [
+          "core003-commands",
+          "core003-detached"
+        ],
+        "AC4": [
+          "core003-map",
+          "core003-commands"
+        ],
+        "AC5": [
+          "core003-map",
+          "decision-names",
+          "decision-rights"
+        ]
+      },
+      "issueUrl": "https://github.com/NeerajCodz/LC/issues/53",
+      "pullRequestUrl": "https://github.com/NeerajCodz/LC/pull/577",
+      "trackerStateAtRollup": "closed/completed",
+      "mergedTree": "174f74678fbd2d3a56e7183d3d6df81c5412c3dc"
+    },
+    "CORE-004": {
+      "issue": 54,
+      "pr": 629,
+      "mergeCommit": "544f31bc97dabff39a127798f67f2729b9d36775",
+      "reviewedHead": "a7df587e29ed6f6c48f7f36cce8127151efd559a",
+      "review": "https://github.com/NeerajCodz/LC/pull/629#issuecomment-7651448604",
+      "completion": "https://github.com/NeerajCodz/LC/issues/54#issuecomment-7651466477",
+      "acceptance": {
+        "AC1": [
+          "core004-import",
+          "core004-meta"
+        ],
+        "AC2": [
+          "core004-transforms",
+          "core004-meta"
+        ],
+        "AC3": [
+          "core004-order",
+          "core004-meta"
+        ],
+        "AC4": [
+          "core004-invalid",
+          "core002-invalid"
+        ],
+        "AC5": [
+          "core004-meta"
+        ]
+      },
+      "issueUrl": "https://github.com/NeerajCodz/LC/issues/54",
+      "pullRequestUrl": "https://github.com/NeerajCodz/LC/pull/629",
+      "trackerStateAtRollup": "closed/completed",
+      "mergedTree": "a833b2244735d6f5fbfcd578bbea529921d705ab"
+    }
+  },
+  "applicableGate": {
+    "issue": 148,
+    "pr": 630,
+    "mergeCommit": "b7577531c9dc0f55f91bed28803308c50b015464",
+    "reviewedHead": "63d69a4b70562dbd02de4ec059569ba4d5c19aa1",
+    "review": "https://github.com/NeerajCodz/LC/pull/630#issuecomment-7652521723",
+    "completion": "https://github.com/NeerajCodz/LC/issues/148#issuecomment-7652534918",
+    "issueUrl": "https://github.com/NeerajCodz/LC/issues/148",
+    "pullRequestUrl": "https://github.com/NeerajCodz/LC/pull/630",
+    "trackerStateAtRollup": "closed/completed",
+    "mergedTree": "f7fde22420f911b19547f5cd211342162fdfec6e",
+    "record": "qa-signoff",
+    "replayGuide": "qa-replay",
+    "testedSource": "544f31bc97dabff39a127798f67f2729b9d36775",
+    "testedSourceTree": "a833b2244735d6f5fbfcd578bbea529921d705ab",
+    "sourcePinComparison": {
+      "against": "f99537d5050481daee5f215f1449d4afba1c755c",
+      "verifiedReferences": 89,
+      "distinctPaths": 83,
+      "reportsMatchedToReceipt": 4,
+      "replayGuideMatchedToReceipt": true,
+      "method": "Compare Git blob IDs and raw SHA-256 on the tested source, then verify those same blobs at the roll-up source. Match report bytes and digests to the merged receipt."
+    },
+    "scope": "Existing independently reviewed internal gate only. The core roll-up consumes its two relevant criteria without reissuing the decision. The separately indexed taxonomy/identity evidence is not an M1.1 or M1.2 core deliverable.",
+    "reviewKind": "Delegated independent verification under the owner's account, not personal human approval or a claim about a Git commit signature.",
+    "criterionRefs": {
+      "AC1": [
+        "qa-node",
+        "qa-ir"
+      ],
+      "AC2": [
+        "qa-workspace"
+      ],
+      "AC3": [
+        "qa-taxonomy"
+      ],
+      "AC4": [
+        "decision-architecture",
+        "decision-identity"
+      ],
+      "AC5": [
+        "decision-names",
+        "decision-rights"
+      ]
+    }
+  },
+  "recordedExceptions": [
+    {
+      "id": "core001-draft-and-native-run",
+      "record": "CORE-001",
+      "result": "historical-pending-and-blocked",
+      "detail": "The predecessor draft lacked implementation/import/adapter verification; its own document labels the independent final review pending. The final reviewer separately records a failed native setup caused by exhausted temporary storage.",
+      "laterObservation": "Unchanged isolated native readback passed 7/7; the exact combined head was later independently accepted at the bounded contract scope. The review does not rewrite the prototype's prior status.",
+      "artifacts": [
+        "core001-review",
+        "core001-native"
+      ]
+    },
+    {
+      "id": "core002-unsupported-source",
+      "record": "CORE-002",
+      "result": "missing-source",
+      "detail": "No historical evaluated-only asset with enough preserved graph, attachment and recipe evidence was available. V1 app/specimen conversion was not run; the proof covers original source:null authored-scene v1 → v2 fixtures, not restoration of V1 applications or flowers.",
+      "artifacts": [
+        "core002-schema",
+        "core002-results"
+      ]
+    },
+    {
+      "id": "core003-metadata-cache",
+      "record": "CORE-003",
+      "result": "blocked",
+      "command": "pnpm install --offline --lockfile-only --ignore-scripts (empty metadata cache, unseeded new importers)",
+      "exit": 1,
+      "detail": "ERR_PNPM_NO_OFFLINE_META: typescript 7.0.2",
+      "laterObservation": "Rechecked successfully only after using the existing exact dependency pins and workspace link to seed the cache-compatible lockfile.",
+      "artifacts": [
+        "core003-commands"
+      ]
+    },
+    {
+      "id": "core003-content-store",
+      "record": "CORE-003",
+      "result": "blocked",
+      "command": "pnpm install --frozen-lockfile --offline (default content store)",
+      "exit": 1,
+      "detail": "ERR_PNPM_NO_OFFLINE_TARBALL: Manrope 5.3.0",
+      "laterObservation": "Clean frozen offline install passed with the verified pinned content store and package import copy. This is not a pass of the default-store attempt.",
+      "artifacts": [
+        "core003-commands"
+      ]
+    },
+    {
+      "id": "core003-exact-root-launcher",
+      "record": "CORE-003",
+      "result": "blocked",
+      "command": "pnpm test",
+      "exit": 1,
+      "detail": "tsx listen EPERM before test execution",
+      "laterObservation": "The alternate node --import tsx --test tests/*.test.ts run passed 906 in the author receipt, not independently replayed for #53 and not evidence that the blocked exact launcher worked.",
+      "artifacts": [
+        "core003-commands"
+      ]
+    },
+    {
+      "id": "core004-alternate-root-launcher",
+      "record": "CORE-004",
+      "result": "historical-blocked-with-alternate-pass",
+      "detail": "The independent #54 reviewer could not open the standalone tsx CLI IPC socket. The separate node --import tsx --test tests/*.test.ts run passed 906 with no failures/skips; the failed launcher remains failed.",
+      "artifacts": [
+        "core004-meta"
+      ]
+    },
+    {
+      "id": "qa-m1-policy-repeat",
+      "record": "QA-M1",
+      "result": "historical-failure-then-passing-repeats",
+      "attempts": [
+        {
+          "command": "node --test scripts/v2-boundaries/tests/*.test.mts",
+          "exit": 1,
+          "result": "76 passed, 1 file-level failure (review-603.test.mts); no assertion-level diagnostic.",
+          "stdout": {
+            "bytes": 6018,
+            "sha256": "8b71fc82c86dfc694003aa4929c593b7bef8380bd57a31ae4c8877cc3c4e563b"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "command": "node --test scripts/v2-boundaries/tests/*.test.mts",
+          "exit": 0,
+          "result": "Unchanged full suite: 96 passed.",
+          "stdout": {
+            "bytes": 7292,
+            "sha256": "bbe96994ed21c6653b31358ad284df06c58bfeca2fb1ae1bc3c4edfd6f86a13b"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "command": "node --test scripts/v2-boundaries/tests/review-603.test.mts",
+          "exit": 0,
+          "result": "Previously failing file only: 20 passed.",
+          "stdout": {
+            "bytes": 1625,
+            "sha256": "fe3ca4643e48e9ef76b678321a4d4f3463ebfad494b4f897e05ef104bdfbf6c6"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "command": "node --test scripts/v2-boundaries/tests/*.test.mts",
+          "exit": 0,
+          "result": "Second unchanged full-suite replay: 96 passed.",
+          "stdout": {
+            "bytes": 7294,
+            "sha256": "4bbc4d4bf9cdf9a7f4ad41f6ed1323864bcd385cd3bb9d6c667ff27d8c00d8bc"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ],
+      "detail": "The first run was a file-level failure with no assertion or identified cause. The unchanged full suite, isolated file, and second unchanged full suite passed, in that order. The bounded gate decision retains the failure; the roll-up does not reinterpret it as a successful first run.",
+      "artifacts": [
+        "qa-signoff",
+        "qa-workspace"
+      ]
+    },
+    {
+      "id": "qa-m1-blender-input-control",
+      "record": "QA-M1",
+      "result": "inconclusive",
+      "detail": "The Blender missing-bytes input control is not a live Blender pipeline result and no DCC acceptance is inferred.",
+      "artifacts": [
+        "qa-workspace"
+      ]
+    },
+    {
+      "id": "qa-m1-other-lanes",
+      "record": "QA-M1 / CORE-003",
+      "result": "not-run",
+      "detail": "The gate did not run GPU, Playwright or DCC lanes; the CORE-003 historical preview did not run production Next build, device/rendering parity or public package or release checks. Those are not M1.1/M1.2 required proof and are not promoted to passes. CORE-001's separate synthetic local-mesh readback is not a substitute.",
+      "artifacts": [
+        "qa-signoff",
+        "core003-commands",
+        "core001-native"
+      ]
+    },
+    {
+      "id": "this-rollup-hosted-workflow",
+      "record": "CORE-EPIC",
+      "result": "not-run",
+      "detail": "No hosted result for this source-only evidence candidate. The recorded V2 workflow path filter selects workspace/build/boundary inputs, not the three CORE-EPIC paths. This does not declare or waive any required check or predict a current GitHub rule.",
+      "artifacts": [
+        "qa-workspace"
+      ]
+    }
+  ],
+  "unresolvedOutsideThisScope": [
+    "Unknown legacy physical scale and unbound identity remain unknown; no measurement or taxonomic/specimen acceptance.",
+    "No V1 flower reconstruction, continuous motion/solver parity, optics, application cutover, QA-M5, performance tier or runtime acceptance.",
+    "Local/private @lc names only. No namespace/access/trademark clearance, exact-asset rights, npm package release or downstream publication."
+  ],
+  "artifacts": {
+    "decision-architecture": {
+      "path": "tests/evidence/tickets/DEC-001/architecture-boundary-decision.md",
+      "revision": "f99537d5050481daee5f215f1449d4afba1c755c",
+      "gitBlob": "811588f5c3cf4105df79fd1c04d3ceceae6a2ad5",
+      "sha256": "1900d84c6b4a36446230dab7ae204d13a2e3185a0cb96c186ad7a1fcadb16890",
+      "bytes": 10253
+    },
+    "decision-identity": {
+      "path": "tests/evidence/tickets/DEC-002/identity-and-evidence-decision.md",
+      "revision": "f99537d5050481daee5f215f1449d4afba1c755c",
+      "gitBlob": "9cd1200dfb1a30d5b00bd1ae1eb90129a9bc24cf",
+      "sha256": "420419f264304f85fd269411080100f9d0e2edfd3afff395ae3bee6068e1ed01",
+      "bytes": 7139
+    },
+    "decision-names": {
+      "path": "tests/evidence/tickets/DEC-003/package-scope-access-review.md",
+      "revision": "f99537d5050481daee5f215f1449d4afba1c755c",
+      "gitBlob": "99faca60d072857102dae40185b0020d424396db",
+      "sha256": "1b210656a3fe10cf8445ded652c01d97aa9415dea3be51750d31d02723c8157d",
+      "bytes": 10009
+    },
+    "decision-rights": {
+      "path": "tests/evidence/tickets/DEC-004/rights-policy-decision.md",
+      "revision": "f99537d5050481daee5f215f1449d4afba1c755c",
+      "gitBlob": "3eb4207e7a5bd0a2860815fca688350fb3eaa3f9",
+      "sha256": "eccbb40654380d95f4bf1bdaa5a6589e4b38c6ce89e2cc87f55ecc463a0c4d40",
+      "bytes": 8042
+    },
+    "core001-graph": {
+      "path": "tests/evidence/tickets/CORE-001/organ-graph-contract.md",
+      "revision": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+      "gitBlob": "8596b787b3cd64bcd1f3dda8d0ff7af119064a98",
+      "sha256": "8cf3ee819267708bdc728b88fa20342a7f38fae810a6d1fc429561182b2eda3f",
+      "bytes": 8448
+    },
+    "core001-units": {
+      "path": "tests/evidence/tickets/CORE-001/legacy-unit-map.json",
+      "revision": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+      "gitBlob": "92ce3632225f1a5347d4780608c605679dc12422",
+      "sha256": "57a3f20e666a27efeb56c9efbf35875b341515cb3a7d2c0286b5036cc809fd62",
+      "bytes": 853
+    },
+    "core001-seed": {
+      "path": "tests/evidence/tickets/CORE-001/seed-order-fixtures.json",
+      "revision": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+      "gitBlob": "dae89ee6d21bdf290feaa58b5223d9e82af7f15f",
+      "sha256": "3d9ae76884628ec98273d31d1888bc57d24a5b6f3cc8db1e71b4a7c42ac4933d",
+      "bytes": 3066
+    },
+    "core001-eval": {
+      "path": "tests/evidence/tickets/CORE-001/evaluation-contract/receipt.json",
+      "revision": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+      "gitBlob": "443a3fe762476ff165948ab62fd42795dd210b9e",
+      "sha256": "a8acead384fefa899474ab608d25c17bdcea4cb9e7cf1dbbc0aee5b7e787a537",
+      "bytes": 12722
+    },
+    "core001-fields": {
+      "path": "tests/evidence/tickets/CORE-001/remaining-field-accounting/README.md",
+      "revision": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+      "gitBlob": "3dcb8fdea6a5ef746d6692f8a762086aca2c1dec",
+      "sha256": "e54e26d1359e024933a6c6da03cb46238eb391377bccef261913c81469740376",
+      "bytes": 8784
+    },
+    "core001-surface": {
+      "path": "tests/evidence/tickets/CORE-001/surface-field-evidence.md",
+      "revision": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+      "gitBlob": "ddcb27da4a6ad42e3cfa33411c750ae36ec1991c",
+      "sha256": "31eeea31ca6396178355e5fda0b1365b189f5cc3bfe219048214f3c9570fd8fa",
+      "bytes": 10119
+    },
+    "core001-native": {
+      "path": "tests/evidence/tickets/CORE-001/adapter-local-mesh/README.md",
+      "revision": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+      "gitBlob": "5e2d726b272892f3386df0b294ef97818817c3d7",
+      "sha256": "7a7dfb6996cddda7ddedf6ec08f20bb369b77f55bcfaf9864a8005d99d2e7946",
+      "bytes": 4529
+    },
+    "core001-review": {
+      "path": "tests/evidence/tickets/CORE-001/review-results.json",
+      "revision": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+      "gitBlob": "d7777748ba9801896c433cfdb4f1a17910ced19a",
+      "sha256": "79a64ab9dbc3241f37875074d44225cbda475384cbed8cd7acda2b87c6528d83",
+      "bytes": 5907
+    },
+    "core002-schema": {
+      "path": "tests/evidence/tickets/CORE-002/schema-and-migrations.json",
+      "revision": "b989cc7757e0e108570841719d5faa00b9ac2a8d",
+      "gitBlob": "4f55392dc770a797f0f565159f42461c0e85f3db",
+      "sha256": "6bd79531350c7f5a46a774eaf1f1cfe09ee521ebc95a5e0291577ae8abfbb924",
+      "bytes": 4763
+    },
+    "core002-fixture": {
+      "path": "tests/evidence/tickets/CORE-002/binary-layout-fixture.json",
+      "revision": "b989cc7757e0e108570841719d5faa00b9ac2a8d",
+      "gitBlob": "0b33eba9f7deda14d78a7c8d1c5de1bcd29d56de",
+      "sha256": "a8363d6b33291d07d33937536424bf60942e264cab04c06a651234ba0e713694",
+      "bytes": 6012
+    },
+    "core002-results": {
+      "path": "tests/evidence/tickets/CORE-002/node-python-fixture-results.json",
+      "revision": "b989cc7757e0e108570841719d5faa00b9ac2a8d",
+      "gitBlob": "f39a0dac180ed2059bbc556f054d03ac9770ab56",
+      "sha256": "2a42b4394ca3b6571f3117b19400992623b14e5dc45922a637e4817014837a06",
+      "bytes": 6570
+    },
+    "core002-cases": {
+      "path": "tests/evidence/tickets/CORE-002/invalid-cases.json",
+      "revision": "b989cc7757e0e108570841719d5faa00b9ac2a8d",
+      "gitBlob": "f9cb5aadb127090645c74769b2a9dac266b34416",
+      "sha256": "daae7ad03f26b454f68651cd75a1747b772286e399daca00b0f37b872016b2db",
+      "bytes": 5577
+    },
+    "core002-invalid": {
+      "path": "tests/evidence/tickets/CORE-002/invalid-buffer-results.json",
+      "revision": "b989cc7757e0e108570841719d5faa00b9ac2a8d",
+      "gitBlob": "5865adc7acfec400aa5c675e16ec39c1e841dfda",
+      "sha256": "5eae9384dd57c11869b4837f672e497c3e8214e881d2c130ecba67cb100a1aef",
+      "bytes": 13054
+    },
+    "core003-map": {
+      "path": "tests/evidence/tickets/CORE-003/source-to-package-map.json",
+      "revision": "cbc9626a7bf5e8e860df492ca0b47d94443342d7",
+      "gitBlob": "9061de155d08b116277b3ded724aa219337a91d3",
+      "sha256": "61c783df2e7c1750f67d70d57ea2c925d5680bafef4505a5ffd669ddbd95be06",
+      "bytes": 27975
+    },
+    "core003-detached": {
+      "path": "tests/evidence/tickets/CORE-003/clean-consumer-import.json",
+      "revision": "cbc9626a7bf5e8e860df492ca0b47d94443342d7",
+      "gitBlob": "3f6e2606772ded388186cebdf89939d532dc8ba4",
+      "sha256": "a938e888542e6c56a43050c73ec39bd7c3dcdd0c884803cd765ca2b92d7099b4",
+      "bytes": 3668
+    },
+    "core003-commands": {
+      "path": "tests/evidence/tickets/CORE-003/workspace-command-results.json",
+      "revision": "cbc9626a7bf5e8e860df492ca0b47d94443342d7",
+      "gitBlob": "b110b40f349c54b0e28dff0c9837e316575a1167",
+      "sha256": "61e6b84b0f18631a2bbaba19757541338168a9c95d25ab22b2f0753801c2b98b",
+      "bytes": 4971
+    },
+    "core003-policy": {
+      "path": "tests/evidence/tickets/CORE-003/package-boundary-results.json",
+      "revision": "cbc9626a7bf5e8e860df492ca0b47d94443342d7",
+      "gitBlob": "97ff94aefba2002a51c99d65b95ae623917b197c",
+      "sha256": "07d7e69db07ccaf5d2499a0c622d5bbc448b1335e8deec3d58d8869901f795cc",
+      "bytes": 2173
+    },
+    "core004-import": {
+      "path": "tests/evidence/tickets/CORE-004/node-import-trace.json",
+      "revision": "544f31bc97dabff39a127798f67f2729b9d36775",
+      "gitBlob": "859ed1a44737cb93f69aec586899ae32ed24547c",
+      "sha256": "d93a94ba514b13c5773672406adc305b1af5af8fefd5bda37df4df34c5f4a3b0",
+      "bytes": 2788
+    },
+    "core004-transforms": {
+      "path": "tests/evidence/tickets/CORE-004/coordinate-transform-fixtures.json",
+      "revision": "544f31bc97dabff39a127798f67f2729b9d36775",
+      "gitBlob": "c13a0b7a372f6fb86f5994c65ba9bd340c121cc4",
+      "sha256": "d55866e1c710d7f93608c32be9fd1ca0b964992ab5e9725fafcf77ab22d3807e",
+      "bytes": 4017
+    },
+    "core004-order": {
+      "path": "tests/evidence/tickets/CORE-004/seed-order-results.json",
+      "revision": "544f31bc97dabff39a127798f67f2729b9d36775",
+      "gitBlob": "c1e6824f44755c6069291004425e78f0797f790f",
+      "sha256": "c55c42e4159262bc6d97375be7a74b8dc4dc83c83936e4f69b39b9fcc34fb1de",
+      "bytes": 3099
+    },
+    "core004-invalid": {
+      "path": "tests/evidence/tickets/CORE-004/malformed-buffer-results.json",
+      "revision": "544f31bc97dabff39a127798f67f2729b9d36775",
+      "gitBlob": "b797d898a36cb102249fc0487ca829e71964bd1d",
+      "sha256": "e95be529886c09281bec54a959a146a16d6d947e34a3cc6b7c625085c7f685fa",
+      "bytes": 17246
+    },
+    "core004-meta": {
+      "path": "tests/evidence/tickets/CORE-004/verification-metadata.json",
+      "revision": "544f31bc97dabff39a127798f67f2729b9d36775",
+      "gitBlob": "810cae699b913b65401f882361547077e50a7a8a",
+      "sha256": "de9f66ee112425460b8ae74bc5233e8dc2888701061036807e44bd0527117572",
+      "bytes": 4924
+    },
+    "qa-node": {
+      "path": "tests/evidence/gates/QA-M1/node-import.json",
+      "revision": "b7577531c9dc0f55f91bed28803308c50b015464",
+      "gitBlob": "38afab3190452c7ebbdf3148d5dee86caaf746fb",
+      "sha256": "688b5dc1e41123553f2a640b835839a4c1153f2a0ff42f96c4406bb4df327df2",
+      "bytes": 7278
+    },
+    "qa-ir": {
+      "path": "tests/evidence/gates/QA-M1/ir-validation.json",
+      "revision": "b7577531c9dc0f55f91bed28803308c50b015464",
+      "gitBlob": "2ca2fd2fae8ebc112318ec786837fd3a35d5a5dd",
+      "sha256": "495645c907f52674e37fb44d2519f13d3a8521932154a3b118ad3f19f9329a31",
+      "bytes": 35492
+    },
+    "qa-workspace": {
+      "path": "tests/evidence/gates/QA-M1/workspace-boundaries.json",
+      "revision": "b7577531c9dc0f55f91bed28803308c50b015464",
+      "gitBlob": "49cb0eb39dfe6820f0d821277b36628e3cc4317e",
+      "sha256": "1c2d39570d586b48aa8efd98cb30188a5be9b3c868788ba2e39e6230ff191719",
+      "bytes": 16854
+    },
+    "qa-taxonomy": {
+      "path": "tests/evidence/gates/QA-M1/taxonomy-traceability.json",
+      "revision": "b7577531c9dc0f55f91bed28803308c50b015464",
+      "gitBlob": "9ac9b400733d37a2edc9518281ef514ccc20d625",
+      "sha256": "e17000347b0839aa7b57575e07dbe6f8688f794879ceb89fb5dc270085bdb3ed",
+      "bytes": 22782
+    },
+    "qa-signoff": {
+      "path": "tests/evidence/gates/QA-M1/signoff.json",
+      "revision": "b7577531c9dc0f55f91bed28803308c50b015464",
+      "gitBlob": "5aa17ca9bbcb4738f40f612f921bf04e67398415",
+      "sha256": "8f5401b278eb4a84e3d5086916cb07115c6ecad3f8016730cc40338c0008edb9",
+      "bytes": 19775
+    },
+    "qa-replay": {
+      "path": "tests/evidence/gates/QA-M1/README.md",
+      "revision": "b7577531c9dc0f55f91bed28803308c50b015464",
+      "gitBlob": "dafc8c87b33980f90350750a2f02e37038e46947",
+      "sha256": "977c3e9fe99580ff2933ec66e001580e0ffda3020ab948655c218b3dd8388a18",
+      "bytes": 2515
+    }
+  }
+}

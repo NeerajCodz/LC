@@ -8,9 +8,13 @@ type Mesh = {
   faceOwners: readonly string[];
 };
 
+export type BristleCarrier = Carrier & {
+  style: Carrier["style"] & { radiusScale?: number };
+};
+
 type Group = {
   seed: string;
-  style: Carrier["style"];
+  style: BristleCarrier["style"];
   first: number;
   last: number;
   area: number;
@@ -19,7 +23,7 @@ type Group = {
 
 type Band = { extrema: number[]; width: number };
 type Source = {
-  carrier: Carrier;
+  carrier: BristleCarrier;
   prefix: string;
   groups: Map<string, Group>;
   bands: Map<string, number>;
@@ -90,6 +94,14 @@ const weightUnits = 0x400000;
  * each path by the consumer. All distances are in uncalibrated mesh units.
  */
 export function buildBorageReferenceBristles(mesh: Mesh) {
+  return sampleBorageBristles(mesh, referenceBristleCarrier);
+}
+
+// Select only owned exterior charts, keeping source triangle ordinals.
+export function sampleBorageBristles(
+  mesh: Mesh,
+  carrierFor: (owner: string) => BristleCarrier | undefined,
+) {
   const { position, referencePosition, index, faceOwners, faceIds } = mesh;
   const faceCount = faceIds.length;
   if (
@@ -114,7 +126,7 @@ export function buildBorageReferenceBristles(mesh: Mesh) {
     const owner = faceOwners[face];
     let source = sources.get(owner);
     if (source === undefined) {
-      const carrier = referenceBristleCarrier(owner);
+      const carrier = carrierFor(owner);
       source = carrier
         ? {
             carrier,
@@ -202,6 +214,7 @@ export function buildBorageReferenceBristles(mesh: Mesh) {
   for (const { seed, style, first, area, count: samples } of groups) {
     const random = randomFor(seed);
     const lengthRange = style.maxLength - style.minLength;
+    const radiusScale = style.radiusScale ?? 1;
     let face = first;
     let previousFace = -1;
     let a = 0, b = 0, c = 0;
@@ -267,7 +280,7 @@ export function buildBorageReferenceBristles(mesh: Mesh) {
       const j = 3 * hair;
       faceIndices[hair] = face;
       regions[hair] = style.region;
-      radii[hair] = length * (0.032 + 0.012 * random());
+      radii[hair] = length * (0.032 + 0.012 * random()) * radiusScale;
       barycentric[j] = wa;
       barycentric[j + 1] = wb;
       barycentric[j + 2] = wc;

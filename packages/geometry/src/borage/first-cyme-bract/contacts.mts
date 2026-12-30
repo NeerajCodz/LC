@@ -68,7 +68,7 @@ export function pointAt(p: Points, v: number): Vec {
 export function verifyBractContacts(
   reference: Float64Array,
   emitted: Float32Array,
-  index: Uint16Array,
+  index: Uint16Array | Uint32Array,
   faceIds: readonly string[],
   added: readonly number[],
 ) {

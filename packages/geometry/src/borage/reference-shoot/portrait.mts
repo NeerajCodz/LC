@@ -1,5 +1,6 @@
 import { buildBorageOriginalCymeBracts } from "../first-cyme-bract/index.mjs";
 import { extractBorageReferenceMatureHead } from "../reference-head/mature.mjs";
+import { prepareBorageReferencePointedContour } from "../reference-head/pointed.mjs";
 import { buildBorageReferenceYoungHead } from "../reference-head/young.mjs";
 import { add, cross, mul, sub, type Vec } from "../rooted-fork/path.mjs";
 import { graftBorageReferenceFoliage, verifyBorageReferenceFoliageContacts } from "./foliage.mjs";
@@ -22,6 +23,7 @@ type FaceRole = CarrierRole | MatureRole | Young["faceRoles"][number];
 type Head = Pick<Pedicel, "id" | "cymeId" | "site" | "mount"> & {
   owner: string;
   stage: "mature" | "bud";
+  contour?: "pointed";
   scale: number;
   vertexStart: number;
   vertexCount: number;
@@ -72,6 +74,7 @@ function buildTemplates() {
   checkDonorRim(young.index, young.mountRim);
   return {
     mature: { ...mature, radius: 0.0085, faceRoles: mature.faceOwners.map(matureRole) },
+    pointedContour: prepareBorageReferencePointedContour(mature),
     bud: {
       referencePosition: young.referencePosition, index: young.index,
       vertexIds: young.vertexIds, vertexOwners: young.vertexOwners,
@@ -368,7 +371,7 @@ function measureClearance(reference: Float64Array, render: Float32Array, index: 
  */
 export function buildBorageReferencePortrait({ precision = "float32" }: { precision?: Precision } = {}) {
   const base = graftBorageReferenceFoliage(buildBorageReferencePedicels(buildBorageReferenceShoot(), referencePedicels));
-  const { mature, bud, matureDonor, youngDonor } = templates ??= buildTemplates();
+  const { mature, pointedContour, bud, matureDonor, youngDonor } = templates ??= buildTemplates();
   const { coordinateSpace, units, viewDirection, viewUp, trunk, cymes, attachments, ports, pedicels, foliage } = base;
   const carrier = {
     coordinateSpace, units, viewDirection, viewUp, trunk, cymes, attachments, ports, pedicels, foliage,
@@ -378,11 +381,12 @@ export function buildBorageReferencePortrait({ precision = "float32" }: { precis
   const heads = pedicels.map(({ id, cymeId, site, mount, owner }): Head => {
     const stage = site.stage;
     const donor = stage === "mature" ? mature : bud;
-    const head = {
+    const head: Head = {
       id, cymeId, site, mount, owner: `${owner}/head`, stage, scale: mount.radius / donor.radius,
       vertexStart: vertexCount, vertexCount: donor.vertexIds.length - sides,
       faceStart: faceCount, faceCount: donor.faceIds.length,
     };
+    if (stage === "mature") head.contour = "pointed";
     vertexCount += head.vertexCount;
     faceCount += head.faceCount;
     return head;
@@ -405,14 +409,17 @@ export function buildBorageReferencePortrait({ precision = "float32" }: { precis
   }
   const necks = prepareCarrier(base, faceRoles);
   for (const head of heads) {
-    const { id, owner, stage, scale, vertexStart, faceStart, mount } = head;
+    const { id, owner, stage, contour, scale, vertexStart, faceStart, mount } = head;
     const { center, axis, u, v, rim } = mount;
     const donor = stage === "mature" ? mature : bud;
+    const offsets = contour === "pointed" ? pointedContour(id) : undefined;
+    const source = donor.referencePosition;
     const map = (j: number) => j < sides ? rim[j] : vertexStart + j - sides;
     for (let j = 0; j < donor.vertexIds.length; j++) {
       const p = 3 * j, i = map(j);
-      const x = scale * donor.referencePosition[p], y = scale * donor.referencePosition[p + 1];
-      const z = scale * donor.referencePosition[p + 2];
+      const offset = offsets?.get(j);
+      const x = scale * (offset ? source[p] + offset[0] : source[p]), y = scale * source[p + 1];
+      const z = scale * (offset ? source[p + 2] + offset[1] : source[p + 2]);
       for (let k = 0; k < 3; k++) {
         const projected = center[k] + x * u[k] + y * axis[k] - z * v[k];
         const offset = 3 * i + k;

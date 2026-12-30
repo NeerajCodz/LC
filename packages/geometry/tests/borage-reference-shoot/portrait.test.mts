@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { verifyBractContacts } from "../../src/borage/first-cyme-bract/contacts.mjs";
 import { buildBorageOriginalCymeBracts } from "../../src/borage/first-cyme-bract/index.mjs";
-import { buildBorageReferenceYoungHead } from "../../src/borage/reference-head/young.mjs";
 import { extractBorageReferenceMatureHead } from "../../src/borage/reference-head/mature.mjs";
+import { buildBorageReferenceYoungHead } from "../../src/borage/reference-head/young.mjs";
 import { buildBorageReferencePortrait } from "../../src/borage/reference-shoot/portrait.mjs";
-import { cross, sub, type Vec } from "../../src/borage/rooted-fork/path.mjs";
+import { cross, mul, sub, type Vec } from "../../src/borage/rooted-fork/path.mjs";
 
 const portrait = buildBorageReferencePortrait({ precision: "float64" });
 const { referencePosition, position, index, faceIds, faceOwners, faceRoles, vertexIds, vertexOwners, heads, carrier } = portrait;
@@ -24,9 +25,35 @@ function near(actual: number, expected: number, epsilon: number, label: string) 
   if (!(Math.abs(actual - expected) <= epsilon)) assert.fail(`${label}: ${actual} != ${expected}`);
 }
 
-test("each posed head uses all and only its exact source triangles and a single scale", () => {
-  const archive = buildBorageOriginalCymeBracts();
-  const mature = extractBorageReferenceMatureHead(archive);
+const archive = buildBorageOriginalCymeBracts();
+const mature = extractBorageReferenceMatureHead(archive);
+const matureVertexById = new Map(mature.vertexIds.map((id, v) => [id, v]));
+const firstDistalRow = 10;
+const lastDistalRow = 18;
+const centerColumn = 2;
+const petals = Array.from({ length: 5 }, (_, petal) => {
+  const rows = Array.from({ length: lastDistalRow - firstDistalRow + 1 }, (_, row) =>
+    Array.from({ length: 5 }, (_, column) => (["inner", "outer"] as const).map((skin) => {
+      const id = `borage-original/cluster/1/corolla/petal/${petal}/v/${skin}/${row + firstDistalRow}/${column}`;
+      const v = matureVertexById.get(id);
+      assert.ok(v !== undefined, `source chart has no ${id}`);
+      return v;
+    })));
+  const tip = rows[rows.length - 1][centerColumn][0];
+  const [x, , z] = at(mature.referencePosition, tip);
+  const radius = Math.hypot(x, z);
+  const radial: Vec = [x / radius, 0, z / radius];
+  const tangent: Vec = [-radial[2], 0, radial[0]];
+  return { rows, radial, tangent, tip };
+});
+const allowedPetal = new Uint8Array(mature.vertexIds.length);
+for (const [petal, { rows }] of petals.entries()) {
+  for (const row of rows) for (const [column, pair] of row.entries()) {
+    if (column !== centerColumn) for (const v of pair) allowedPetal[v] = petal + 1;
+  }
+}
+
+test("each posed head preserves its exact source triangles and unedited tissue at one scale", () => {
   const bud = buildBorageReferenceYoungHead();
   const archiveFaceById = new Map(archive.faceIds.map((id, f) => [id, f]));
   const headCount = new Map<string, { mature: number; bud: number }>();
@@ -46,6 +73,7 @@ test("each posed head uses all and only its exact source triangles and a single 
       if (j >= sides && (vertexIds[v] !== `${owner}/${source}` || vertexOwners[v] !== `${owner}/${donor.vertexOwners[j]}`))
         assert.fail(`Lost source identity at ${id}/${source}`);
       if (j < sides && vertexIds[v] === `${owner}/${source}`) assert.fail(`Copied a shared inlet pin: ${id}/${source}`);
+      if (stage === "mature" && allowedPetal[j]) continue;
       const a = local(referencePosition, v, mount), b = local(position, v, mount);
       for (let k = 0; k < 3; k++) {
         const expected = scale * donor.referencePosition[3 * j + k];
@@ -89,6 +117,9 @@ test("each posed head uses all and only its exact source triangles and a single 
   ]);
   assert.equal(new Set(vertexIds).size, vertexIds.length, "IDs do not alias between poses");
   assert.equal(new Set(faceIds).size, faceIds.length, "each posed triangle has one rooted ID");
+  assert.deepEqual(portrait.matureDonor.vertexIds, mature.vertexIds);
+  assert.deepEqual(portrait.matureDonor.faceIds, mature.faceIds);
+  assert.deepEqual(portrait.matureDonor.rim, mature.rim);
   assert.deepEqual(portrait.matureDonor.rim.map((v) => portrait.matureDonor.vertexIds[v]),
     archive.calyx.rim.map((v) => archive.vertexIds[v]), "original pin IDs remain available as provenance");
 });
@@ -137,13 +168,100 @@ test("phase-aligned carrier and head faces own opposite edges on every true shar
   }
 });
 
-test("mounted silhouettes remain broad stars and narrow, genuinely returned buds", () => {
-  const petalTips = portrait.matureDonor.vertexIds.flatMap((id, v) =>
-    /\/corolla\/petal\/[0-4]\/v\/inner\/18\/2$/.test(id) ? [v] : []);
-  assert.equal(petalTips.length, 5);
+test("mounted distal blades taper transversely without pinching their paired skins", () => {
+  const range = (values: number[]) => Math.max(...values) - Math.min(...values);
+  for (const p of [referencePosition, position]) {
+    const epsilon = p === referencePosition ? 2e-13 : 8e-8;
+    const widthRatios: number[][] = [];
+    for (const head of heads) {
+      if (head.stage !== "mature") continue;
+      const tipRatios: number[] = [];
+      const scale = head.mount.radius / 0.0085;
+      for (const [petal, { rows, radial, tangent }] of petals.entries()) {
+        for (const [row, columns] of rows.entries()) {
+          const label = `${head.id} petal ${petal}, row ${row + firstDistalRow} (${p.constructor.name})`;
+          const before = columns.map((pair) => pair.map((v) => mul(at(mature.referencePosition, v), scale)));
+          const after = columns.map((pair) => pair.map((v) => local(p, mounted(head, v), head.mount)));
+          for (const [column, pair] of after.entries()) {
+            const original = before[column];
+            const inner = sub(pair[0], original[0]), outer = sub(pair[1], original[1]);
+            for (const offset of [inner, outer]) {
+              near(offset[1], 0, epsilon, `${label}: axial position`);
+              near(dot(offset, radial), 0, epsilon, `${label}: radial reach`);
+            }
+            near(dot(sub(inner, outer), tangent), 0, 2 * epsilon, `${label}: both skins move together`);
+            assert.ok(pair[0][1] > pair[1][1], `${label}: open thickness at column ${column}`);
+          }
+          for (const skin of [0, 1]) {
+            const old = before.map((pair) => dot(pair[skin], tangent));
+            const next = after.map((pair) => dot(pair[skin], tangent));
+            const sign = Math.sign(old[4] - old[0]);
+            for (let column = 1; column < next.length; column++)
+              assert.ok(sign * (next[column] - next[column - 1]) > 0, `${label}: skin ${skin} folds or collapses`);
+            const ratio = (next[4] - next[0]) / (old[4] - old[0]);
+            if (row + firstDistalRow === lastDistalRow) {
+              assert.ok(ratio > 0.06 && ratio < 0.30, `${label}: tip-width ratio ${ratio}`);
+              if (skin === 0) tipRatios.push(ratio);
+            } else if (row + firstDistalRow >= 15) {
+              assert.ok(ratio < 0.95, `${label}: narrowing must extend behind the terminal edge`);
+            }
+          }
+        }
+      }
+      widthRatios.push(tipRatios);
+    }
+    assert.ok(widthRatios.some((ratios) => range(ratios) > 0.01), "the five petals are not one repeated profile");
+    assert.ok(petals.some((_, petal) => range(widthRatios.map((ratios) => ratios[petal])) > 0.01),
+      "the mature stars are not repeated copies of one contour");
+  }
+});
+
+test("altered faces clear the actual mounted head tissues off their shared seams in both precisions", () => {
+  for (const head of heads) {
+    if (head.stage !== "mature") continue;
+    const { faceStart, faceCount, mount } = head;
+    const scale = mount.radius / 0.0085;
+    const moved = new Uint8Array(head.vertexCount);
+    for (const [v, petal] of allowedPetal.entries()) {
+      if (!petal) continue;
+      const before = mul(at(mature.referencePosition, v), scale);
+      const after = local(referencePosition, mounted(head, v), mount);
+      if (Math.hypot(...sub(after, before)) > 2e-13) moved[v - sides] = petal;
+    }
+    const headIndex = index.subarray(3 * faceStart, 3 * (faceStart + faceCount));
+    const headFaceIds = faceIds.slice(faceStart, faceStart + faceCount);
+    const byPetal = Array.from({ length: petals.length }, (): number[] => []);
+    for (let f = 0; f < faceCount; f++) {
+      const a = headIndex[3 * f], b = headIndex[3 * f + 1], c = headIndex[3 * f + 2];
+      const petal = moved[a - head.vertexStart] || moved[b - head.vertexStart] || moved[c - head.vertexStart];
+      if (petal) byPetal[petal - 1].push(f);
+      for (const p of [referencePosition, position]) {
+        const normal = cross(sub(at(p, b), at(p, a)), sub(at(p, c), at(p, a)));
+        const areaSquared = dot(normal, normal);
+        if (!(areaSquared > 0 && Number.isFinite(areaSquared))) assert.fail(`Invalid area at ${headFaceIds[f]}`);
+      }
+    }
+    for (const altered of byPetal) {
+      assert.ok(altered.length > 0, `${head.id} has an unaltered petal`);
+      // The exact oracle compares the changed triangles with every tissue in
+      // this head, permitting contact only on a common indexed edge or vertex.
+      verifyBractContacts(referencePosition, position, headIndex, headFaceIds, altered);
+    }
+  }
+});
+
+test("mounted silhouettes retain their spread and buds are narrow, genuinely returned sheaths", () => {
+  for (const p of [referencePosition, position]) {
+    let minX = Infinity, maxX = -Infinity;
+    for (let i = 0; i < p.length; i += 3) {
+      minX = Math.min(minX, p[i]);
+      maxX = Math.max(maxX, p[i]);
+    }
+    near(maxX - minX, 0.69928, 0.003, "front width of the complete mounted portrait (H)");
+  }
   for (const p of [referencePosition, position]) for (const head of heads) {
     if (head.stage === "mature") {
-      const points = petalTips.map((v) => local(p, mounted(head, v), head.mount));
+      const points = petals.map(({ tip }) => local(p, mounted(head, tip), head.mount));
       const span = Math.max(...points.flatMap((a) => points.map((b) => Math.hypot(a[0] - b[0], a[2] - b[2]))));
       assert.ok(span >= 0.074 && span <= 0.094, `${head.id} star span ${span} H`);
       continue;

@@ -35,12 +35,13 @@ assert.equal(
 // not a second transcription of the new buffer sampler.
 const { BORAGE_MODEL } =
   await import("../../../../components/flowers/borage/borageGeometry.js");
-const { createSurfaceBatch } =
+const { createSurfaceBatch, surfaceBatchGroups } =
   await import("../../../../lib/three/surfaceBatch.js");
-const { surfaceBatchVertex, surfaceBatchNormal } =
+const { createSurfaceBatchPoses, surfaceBatchVertex, surfaceBatchNormal } =
   await import("../../../../lib/three/surfaceBatchPose.js");
-const { BufferGeometry, Float32BufferAttribute, Vector3, Matrix3, Matrix4 } =
-  await import("three");
+const {
+  BufferGeometry, Float32BufferAttribute, Vector3, Matrix3, Matrix4, Object3D,
+} = await import("three");
 
 export const sourceOrdinals = [0, 1, 4, 7, 10, 13] as const;
 export type Quality = "overview" | "low" | "medium" | "high" | "ultra";
@@ -251,6 +252,71 @@ export function oracleCalyxBristles(cluster: number) {
       carrierSample: BORAGE_MODEL.surfaces[carrierSurfaceOrdinal].sample,
     };
   });
+}
+
+export function oracleSceneSurfaceSamples(quality: Quality, bloom: number) {
+  // The rigid ambient scene uses cross-cluster batches with Float32 pose data.
+  // The substrate/world parent is outside those head-local poses.
+  const substrate = new Object3D();
+  substrate.position.set(2, -1, 3);
+  substrate.rotation.set(0.23, -0.51, 0.36);
+  substrate.scale.setScalar(1.35);
+  const head = new Object3D();
+  substrate.add(head);
+
+  const poses = createSurfaceBatchPoses(BORAGE_MODEL.clusters);
+  const uniforms = {
+    uBatchBloom: { value: bloom },
+    uBatchPressure: { value: 0 },
+    uBatchPoses: { value: poses.texture },
+    uBatchHinge: { value: 0 },
+  };
+  const point = new Vector3();
+  const matrix = new Matrix4();
+  const normalMatrix = new Matrix3();
+  try {
+    return surfaceBatchGroups(BORAGE_MODEL, true).flatMap((group) => {
+      const batch = createSurfaceBatch(
+        group.entries,
+        BORAGE_MODEL.clusters,
+        quality,
+      );
+      try {
+        const side = batch.getAttribute("tissueSide").array as Float32Array;
+        let first = 0;
+        const samples = group.entries.flatMap(({ index: sourceSurfaceOrdinal }) => {
+          const inner = side.indexOf(-1, first);
+          const count = 2 * (inner - first);
+          assert.ok(count > 0, `frozen scene partition: ${sourceSurfaceOrdinal}`);
+          const samples = [0, count / 2 - 1, count - 1].map((vertexIndex) => {
+            const k = first + vertexIndex;
+            const headPosition = surfaceBatchVertex(
+              batch, k, uniforms, point, matrix,
+            ).toArray();
+            const mountedPosition = head.localToWorld(point).toArray();
+            const headNormal = surfaceBatchNormal(
+              batch, k, uniforms, point, normalMatrix,
+            ).toArray();
+            return {
+              sourceSurfaceOrdinal,
+              vertexIndex,
+              headPosition,
+              headNormal,
+              mountedPosition,
+            };
+          });
+          first += count;
+          return samples;
+        });
+        assert.equal(first, side.length, "frozen scene vertex partition");
+        return samples;
+      } finally {
+        batch.dispose();
+      }
+    });
+  } finally {
+    poses.texture.dispose();
+  }
 }
 
 // A deliberately different path for the negative control. Analytic stage sampling

@@ -1,5 +1,7 @@
 import { evaluateRose as evaluateOriginalRose } from "./index.mjs";
 
+export { middleCompoundLeafRachisId } from "./vegetation.mjs";
+
 export type RoseBloom = 0 | 0.5 | 1;
 export type RoseOptions = { seed?: 1234; bloom?: RoseBloom };
 export type RoseRole =

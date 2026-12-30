@@ -30,20 +30,149 @@ PHOTO = {
 PHOTO_H = PHOTO["approximate_crop_y_px"][1] - PHOTO["approximate_crop_y_px"][0]
 PORTRAIT_SIZE = (904, 1358)
 MACRO_SIZE = (1200, 960)
-PALETTE = {
-    "trunk": (0.142, 0.108, 0.052), "cyme": (0.148, 0.089, 0.050),
-    "collar": (0.175, 0.072, 0.046), "pedicel": (0.175, 0.072, 0.046),
-    "crop": (0.170, 0.136, 0.069), "axis-tip": (0.148, 0.089, 0.050),
-    "corolla": (0.124, 0.191, 0.57), "calyx": (0.135, 0.22, 0.064),
-    "androecium": (0.038, 0.017, 0.047), "gynoecium": (0.19, 0.23, 0.103),
-    "faucal-scale": (0.61, 0.57, 0.42), "receptacle-outer": (0.126, 0.206, 0.060),
-    "calyx-sinus": (0.104, 0.155, 0.042), "calyx-seat": (0.089, 0.129, 0.036),
-    "sepal-outer": (0.135, 0.22, 0.064), "sepal-rib": (0.102, 0.037, 0.029),
-    "sepal-margin": (0.148, 0.202, 0.073), "sepal-inner": (0.163, 0.242, 0.081),
-    "corolla-pale": (0.30, 0.37, 0.16), "corolla-blue": (0.161, 0.223, 0.47),
-    "corolla-lip": (0.213, 0.285, 0.52), "corolla-return": (0.139, 0.180, 0.33),
-    "chamber-floor": (0.079, 0.091, 0.126),
-}
+
+# Authored scene-linear RGB, not samples from the photograph.
+STEM_GREEN, STEM_LIME = (0.155, 0.31, 0.078), (0.30, 0.51, 0.14)
+CYME_GREEN, PEDICEL_GREEN = (0.167, 0.29, 0.082), (0.184, 0.30, 0.092)
+CALYX_GREEN, CALYX_INTERIOR = (0.156, 0.29, 0.077), (0.104, 0.187, 0.048)
+RIM_WINE = (0.34, 0.062, 0.245)
+BLUE_VIOLET, PERIWINKLE = (0.123, 0.105, 0.46), (0.306, 0.395, 0.88)
+PETAL_TIP, THROAT = (0.393, 0.476, 0.96), (0.79, 0.78, 0.82)
+IVORY, BRISTLE_IVORY = (0.89, 0.85, 0.74), (0.92, 0.895, 0.805, 1.0)
+MATURE_DONOR = "borage-original/cluster/1/"
+YOUNG_DONOR = "borage-reference-head/young/"
+CARRIER = "borage-reference-shoot/"
+
+
+def ramp(start, end, value):
+    t = min(1.0, max(0.0, (value - start) / (end - start)))
+    return t * t * (3 - 2 * t)
+
+
+def sepal_color(mix, side, lobe, t, q):
+    green = mix(CALYX_INTERIOR if side == "inner" else CALYX_GREEN, STEM_LIME, 0.36 * t)
+    # Favor the free edges, but interrupt and stagger the wash along each side.
+    wash = 0.5 + 0.5 * math.cos(1.87 * lobe + 4.4 * t + 1.1 * q)
+    fade = ramp(0, 0.36, t) * (1 - 0.85 * ramp(0.58, 1, t))
+    return mix(green, RIM_WINE, 0.54 * abs(q) ** 3 * fade * (0.20 + 0.80 * wash))
+
+
+def mature_color(mix, owner, chart):
+    if owner.startswith("corolla/petal/"):
+        side, row, slot = chart
+        row, slot = int(row), int(slot)  # Original petal rows 0–18, five samples across.
+        middle = 1 - ((slot - 2) / 2) ** 2
+        blade = mix(PERIWINKLE, PETAL_TIP, 0.75 * ramp(9, 18, row) + 0.16 * middle)
+        if side == "outer":
+            blade = mix(blade, BLUE_VIOLET, 0.14)
+        color = mix(BLUE_VIOLET, blade, ramp(0, 7, row))
+        if side == "inner":
+            color = mix(color, THROAT, (0.62 + 0.22 * middle) * (1 - ramp(0, 4, row)))
+        return color
+    if owner in {"corolla/tube", "corolla/receptacle"}:
+        side, row, slot = chart
+        if side == "inner":
+            # The five limb roots are at slot 6 mod 12 on the actual tube rim.
+            root = 0.5 - 0.5 * math.cos(math.tau * int(slot) / 12)
+            return mix(BLUE_VIOLET, THROAT, (0.68 + 0.20 * root) * ramp(3, 7, int(row)))
+        return mix(CALYX_INTERIOR, BLUE_VIOLET, ramp(0, 4, int(row)))
+    if owner.startswith("corolla/faucal-scale/"):
+        side, row, _ = chart
+        return mix((0.53, 0.516, 0.49), IVORY, (0.84 if side == "top" else 0.64) * ramp(0, 6, int(row)))
+    if owner.startswith("sepal/"):
+        side, row, slot = chart
+        row = int(row)
+        # The mature chart narrows from six intervals to four, then two.
+        intervals = 6 if row < 6 else 4 if row < 9 else 2
+        return sepal_color(mix, side, int(owner.split("/")[-1]), (row + 1) / 13, 2 * int(slot) / intervals - 1)
+    if owner == "calyx":
+        return CALYX_GREEN if chart[0] in {"neck", "shoulder", "outlet-outer"} else CALYX_INTERIOR
+    if owner.startswith("androecium/"):
+        return (0.038, 0.017, 0.047)
+    if owner.startswith("gynoecium/"):
+        return (0.19, 0.23, 0.103)
+    raise ValueError(f"No mature portrait pigment for {owner}")
+
+
+def young_color(mix, owner, chart):
+    if owner == "corolla":
+        band, row, slot = chart
+        row = int(row)
+        bud_blue = (0.24, 0.29, 0.66)
+        bud_throat = (0.59, 0.58, 0.72)
+        if band == "envelope":
+            # Fade across shared rows rather than painting a hard role boundary.
+            pale = mix(CALYX_GREEN, (0.27, 0.35, 0.18), 0.64)
+            base = mix(pale, BLUE_VIOLET, ramp(1, 5, row))
+            fold = 0.5 - 0.5 * math.cos(math.tau * int(slot) / 4)
+            return mix(base, bud_blue, (0.87 + 0.13 * fold) * ramp(4, 7, row))
+        if band == "lip":
+            return mix(bud_blue, bud_throat, 0.16 + 0.17 * row)
+        if band == "return":
+            return mix(BLUE_VIOLET, bud_throat, 0.46 * (1 - ramp(0, 5, row)))
+    if owner.startswith("calyx/sepal/"):
+        if chart[0] == "tip":
+            return mix(CALYX_GREEN, STEM_LIME, 0.32)
+        side, row, slot = chart  # Eight blade rows with six intervals across.
+        return sepal_color(mix, side, int(owner.split("/")[-1]), (int(row) + 1) / 9, int(slot) / 3 - 1)
+    if owner == "calyx":
+        return CALYX_GREEN if chart[:2] == ["shoulder", "outer"] else CALYX_INTERIOR
+    if owner == "receptacle":
+        return (0.079, 0.091, 0.126) if chart[0] == "chamber-floor" else CALYX_GREEN
+    raise ValueError(f"No young portrait pigment for {owner}/v/{'/'.join(chart)}")
+
+
+def carrier_color(mix, owner, chart, trunk_last, pedicels):
+    kind, _, site = owner.partition("/")
+    if kind == "trunk":
+        if chart[0] == "cap":
+            return STEM_LIME
+        row, slot = map(int, chart)
+        t, phase = row / trunk_last, math.tau * slot / 24
+        glow = 0.5 + 0.5 * math.cos(phase - 0.65 + 0.55 * t)
+        rib = 0.5 + 0.5 * math.cos(5 * phase - t)
+        # Broad sap-green wash suggests translucent tissue without changing optics.
+        return mix(STEM_GREEN, STEM_LIME, 0.14 + 0.22 * t + 0.36 * glow + 0.10 * rib)
+    if kind == "cyme":
+        return CYME_GREEN
+    if kind == "collar":
+        return mix(STEM_GREEN, CYME_GREEN, ramp(0, 5, int(chart[0])))
+    if kind == "pedicel-collar":
+        return mix(CYME_GREEN, PEDICEL_GREEN, ramp(0, 5, int(chart[0])))
+    if kind == "pedicel":
+        row, slot = map(int, chart)
+        last, phase = pedicels[site]
+        t, angle = row / last, math.tau * slot / 24 - phase
+        green = mix(PEDICEL_GREEN, CALYX_GREEN, ramp(0.56, 1, t))
+        first = (0.5 + 0.5 * math.cos(angle - 0.62 * t)) ** 4
+        second = (0.5 + 0.5 * math.cos(angle - 2.4 + 0.38 * t)) ** 4
+        wash = 0.5 + 0.5 * math.cos(math.tau * t + phase)
+        fade = ramp(0.04, 0.26, t) * (1 - ramp(0.76, 1, t))
+        return mix(green, RIM_WINE, 0.58 * max(first, 0.58 * second) * fade * (0.29 + 0.71 * wash))
+    raise ValueError(f"No carrier portrait pigment for {owner}")
+
+
+def corner_colors(mix, data, triangles):
+    carrier = data["carrier"]
+    trunk_last = len(carrier["trunkSections"]) - 1
+    # Stable site names vary the phase, never face traversal, pose, or visibility.
+    pedicels = {p["id"]: (len(p["sections"]) - 1, math.tau * int(sha256(p["id"].encode()).hexdigest()[:4], 16) / 65536)
+                for p in carrier["pedicels"]}
+    ids = data["mesh"]["vertexIds"]
+    rgba = np.ones((len(ids), 4), dtype=np.float32)
+    # One pigment per indexed vertex keeps role boundaries and welded rims continuous.
+    for v, vertex in enumerate(ids):
+        owner, _, key = vertex.rpartition("/v/")
+        chart = key.split("/")
+        donor = owner.partition("/head/")[2]
+        if donor.startswith(MATURE_DONOR):
+            rgb = mature_color(mix, donor.removeprefix(MATURE_DONOR), chart)
+        elif donor.startswith(YOUNG_DONOR):
+            rgb = young_color(mix, donor.removeprefix(YOUNG_DONOR), chart)
+        else:
+            rgb = carrier_color(mix, owner.removeprefix(CARRIER), chart, trunk_last, pedicels)
+        rgba[v, :3] = rgb
+    return rgba[triangles.ravel()]
 
 
 def shared_recipe(data):
@@ -67,18 +196,10 @@ def make_subject(native, data, positions, triangles, normals, collection):
     native.put_attribute(mesh, "lc_source_normal", "FLOAT_VECTOR", "POINT", "vector", normals.ravel())
     native.put_attribute(mesh, "lc_face_ordinal", "INT", "FACE", "value", np.arange(len(triangles), dtype=np.int32))
     for name in ("faceIds", "faceOwners", "faceRoles"):
-        mesh[f"lc_{name}"] = json.dumps(data[name], separators=(",", ":"))
-    colors = np.repeat(np.asarray([(*PALETTE[role], 1) for role in data["faceRoles"]], dtype=np.float32), 3, axis=0)
-    # Preserve the proven donor's longitudinal sepal accents using the original IDs.
-    for f, role in enumerate(data["faceRoles"]):
-        if role != "calyx":
-            continue
-        owner = data["faceOwners"][f].partition("borage-original/")[2]
-        for k, v in enumerate(triangles[f]):
-            vertex = data["vertexIds"][v].partition("borage-original/")[2]
-            colors[3 * f + k, :3] = native.pigment("borage-original/" + owner, "borage-original/" + vertex)
+        mesh[f"lc_{name}"] = json.dumps(data["mesh"][name], separators=(",", ":"))
+    colors = corner_colors(native.mix, data, triangles)
     mesh.color_attributes.new(name="Study pigment", type="FLOAT_COLOR", domain="CORNER").data.foreach_set("color", colors.ravel())
-    mesh.materials.append(native.material("Authored tissue pigment", PALETTE["calyx"], 0.61, "Study pigment"))
+    mesh.materials.append(native.material("Authored tissue pigment", CALYX_GREEN, 0.61, "Study pigment"))
     subject = bpy.data.objects.new(SUBJECT, mesh)
     collection.objects.link(subject)
     return subject, native.digest(colors.tobytes())
@@ -289,8 +410,12 @@ def main():
     for col in list(front.collection.children):
         bpy.data.collections.remove(col)
     model, hair, rig = [bpy.data.collections.new(name) for name in ("Neutral indexed mesh", native.BRISTLES, "Cameras and daylight")]
-    subject, pigment_sha = make_subject(native, tags, positions, triangles, normals, model)
+    subject, pigment_sha = make_subject(native, data, positions, triangles, normals, model)
     native.make_hairs(samples, subject, hair)
+    # The pinned builder assigns a single material across all anchored curves.
+    bristle_pigment = hair.objects[0].data.materials[0]
+    bristle_pigment.diffuse_color = BRISTLE_IVORY
+    bristle_pigment.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = BRISTLE_IVORY
     world = native.world_and_lights(rig)
     mature, mature_focus = macro(native, data, positions, triangles, rig, "mature")
     young, young_focus = macro(native, data, positions, triangles, rig, "bud")
@@ -348,6 +473,7 @@ def main():
         "limits": [
             "The photo guide is approximate projected proportion only; H is an authored crop unit, not physical scale.",
             "The fixed front and +45° proof share the final geometry; macro cameras crop the view, not the mesh.",
+            "Pigment is authored from indexed tissue charts, not sampled or photometrically matched; the green wash does not model tissue transmission.",
             "Each control changes only hair visibility. No source photograph, calibration, automatic resemblance score, or public artifact is included.",
         ],
     }

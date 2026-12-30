@@ -230,7 +230,8 @@ def make_subject(native, data, positions, triangles, normals, collection):
     native.put_attribute(mesh, "lc_face_ordinal", "INT", "FACE", "value", np.arange(len(triangles), dtype=np.int32))
     for name in ("faceIds", "faceOwners", "faceRoles"):
         mesh[f"lc_{name}"] = json.dumps(data["mesh"][name], separators=(",", ":"))
-    mesh["lc_foliage"] = json.dumps(data["carrier"]["foliage"], separators=(",", ":"))
+    for name in ("foliage", "attachments"):
+        mesh[f"lc_{name}"] = json.dumps(data["carrier"][name], separators=(",", ":"))
     colors = corner_colors(native.mix, data, triangles)
     mesh.color_attributes.new(name="Study pigment", type="FLOAT_COLOR", domain="CORNER").data.foreach_set("color", colors.ravel())
     mesh.materials.append(native.material("Authored tissue pigment", CALYX_GREEN, 0.61, "Study pigment"))
@@ -259,9 +260,11 @@ def geometry_readback(native, data, positions, triangles, normals, pigment_sha):
         if json.loads(readback) != tags[name]:
             raise ValueError(f"Reopened mesh lost its ordered {name}")
         report[f"{name}_sha256"] = native.digest(readback.encode("utf-8"))
-    if json.loads(mesh["lc_foliage"]) != data["carrier"]["foliage"]:
-        raise ValueError("Reopened mesh lost its indexed foliage grafts")
-    report["foliage_sha256"] = native.digest(mesh["lc_foliage"].encode("utf-8"))
+    for name in ("foliage", "attachments"):
+        readback = mesh[f"lc_{name}"]
+        if json.loads(readback) != data["carrier"][name]:
+            raise ValueError(f"Reopened mesh lost its indexed {name}")
+        report[f"{name}_sha256"] = native.digest(readback.encode("utf-8"))
     report["authored_normal_f32le_sha256"] = native.digest(source_normals.astype("<f4", copy=False).tobytes())
     report["reference_position_f64le_sha256"] = tags["referencePositionSha256"]
     report["face_pigment_sha256"] = pigment_sha
@@ -341,6 +344,123 @@ def pedicel_core_widths(positions, sections):
     return span_range(np.concatenate(widths[:narrowest + 1]))
 
 
+def merge_sections(sections):
+    # Keep the actual triangle ordinal that realizes each union endpoint.
+    merged = []
+    for lo, hi, face in sorted(sections):
+        if not merged or lo > merged[-1][1]:
+            merged.append([lo, hi, face, face])
+        elif hi > merged[-1][1]:
+            merged[-1][1], merged[-1][3] = hi, face
+    return merged
+
+
+def companion_gap_metrics(data, positions, triangles, views):
+    carrier, tags = data["carrier"], data["mesh"]
+    site = "upper-right"
+    weld = next(a for a in carrier["attachments"] if a["id"] == site)
+    cyme = next(c for c in carrier["cymes"] if c["id"] == site)
+    pedicels = [p for p in carrier["pedicels"] if p["cymeId"] == site]
+    heads = [h for h in data["heads"] if h["cymeId"] == site]
+    support = {weld["childOwner"], weld["collarOwner"], *(p["owner"] for p in pedicels),
+               *(p["collarOwner"] for p in pedicels)}
+    kind = np.isin(tags["faceOwners"], list(support)).astype(np.uint8)
+    for head in heads:
+        kind[head_faces(head)] = 2 if head["stage"] == "mature" else 3
+    band = (0.72, 0.88)
+    xs = [i / 1000 for i in range(30, 231, 4)]
+    ids = tags["faceIds"]
+
+    def pin_center(ring):
+        return positions[ring].mean(axis=0, dtype=np.float64)
+
+    def pin_witness(ring):
+        return {"center_H": pin_center(ring).tolist(), "indexed_vertex_ids": [tags["vertexIds"][v] for v in ring]}
+
+    mounts = {h["id"]: pin_center(h["mount"]["rim"]) for h in heads}
+
+    projected = {}
+    for view, basis in views.items():
+        # Intersect the projected *triangles*, not their boxes, with fixed
+        # vertical lines in the existing camera plane. No pixels or hair in
+        # the comparison; "retained" removes only the companion's own faces.
+        xy = (positions @ basis.T)[triangles]
+        left, right = xy[:, :, 0].min(axis=1), xy[:, :, 0].max(axis=1)
+        best = {}
+        count = 0
+        for x in xs:
+            f = np.flatnonzero((left <= x) & (x <= right))
+            a = xy[f]
+            b = np.roll(a, -1, axis=1)
+            ax, ay = a[:, :, 0], a[:, :, 1]
+            bx, by = b[:, :, 0], b[:, :, 1]
+            # Evaluate shared edges in the same order regardless of face winding.
+            forward = ax <= bx
+            u, v = np.minimum(ax, bx), np.maximum(ax, bx)
+            ya, yb = np.where(forward, ay, by), np.where(forward, by, ay)
+            crosses = (u <= x) & (x <= v)
+            vertical = u == v
+            t = np.divide(x - u, v - u, out=np.zeros_like(u), where=crosses & ~vertical)
+            y = np.where(x == v, yb, ya + t * (yb - ya))
+            low = np.where(crosses, np.where(vertical, np.minimum(ay, by), y), np.inf).min(axis=1)
+            high = np.where(crosses, np.where(vertical, np.maximum(ay, by), y), -np.inf).max(axis=1)
+            sections = [[], [], [], []]
+            for lo, hi, face in zip(low, high, f, strict=True):
+                if lo < hi:
+                    sections[kind[face]].append((float(lo), float(hi), int(face)))
+            retained = merge_sections(sections[0])
+            additions = {
+                "complete": merge_sections(itertools.chain.from_iterable(sections[1:])),
+                "support": merge_sections(sections[1]),
+                "mature": merge_sections(sections[2]),
+                "bud": merge_sections(sections[3]),
+            }
+            filled = False
+            for lower, upper in zip(retained, retained[1:]):
+                lo, hi = max(lower[1], band[0]), min(upper[0], band[1])
+                if hi <= lo:
+                    continue
+                for key, extra in additions.items():
+                    hits = [(max(lo, a), min(hi, b), a, b, c, d) for a, b, c, d in extra if a < hi and lo < b]
+                    if not hits:
+                        continue
+                    occupied = sum(b - a for a, b, *_ in hits)
+                    filled |= key == "complete"
+                    if key in best and occupied <= best[key]["newly_occupied_H"]:
+                        continue
+                    gaps = [min_y - max_y for max_y, min_y in zip(
+                        [lo, *(b for _, b, *_ in hits)], [*(a for a, *_ in hits), hi], strict=True)]
+                    best[key] = {
+                        "x_H": x,
+                        "retained_gap_H": [lower[1], upper[0]],
+                        "retained_gap_endpoint_faces": [ids[lower[3]], ids[upper[2]]],
+                        "measured_band_segment_H": [lo, hi],
+                        "newly_occupied_H": occupied,
+                        "largest_remaining_empty_span_H": max(gaps),
+                        "occupied_intervals": [
+                            {"y_H": [a, b], "projected_union_y_H": [u, v], "union_end_faces": [ids[c], ids[d]]}
+                            for a, b, u, v, c, d in hits
+                        ],
+                    }
+            count += filled
+        if count < 2 or best["complete"]["newly_occupied_H"] < 0.018:
+            raise ValueError(f"{view} does not show a substantial new triangle footprint inside a retained crown gap")
+        projected[view] = {
+            "columns_with_bracketed_fill": count,
+            "strongest_bracketed_fill": best,
+            "mount_x_H": {id_: float(center @ basis[0]) for id_, center in mounts.items()},
+        }
+
+    return {
+        "comparison": "Final indexed surface vs the same surface with only companion faces omitted from measurement.",
+        "y_band_H": band, "sampled_columns_x_H": xs,
+        "trunk_parent": weld["parentOwner"], "collar": weld["collarOwner"], "axis_owner": weld["childOwner"],
+        "trunk_mouth": pin_witness(weld["mouth"]), "cyme_throat": pin_witness(weld["throat"]),
+        "crest_H": positions[cyme["landmark"]].mean(axis=0, dtype=np.float64).tolist(),
+        "views": projected,
+    }
+
+
 def shape_metrics(data, positions, triangles):
     carrier, tags = data["carrier"], data["mesh"]
     face_ids = tags["faceIds"]
@@ -356,6 +476,7 @@ def shape_metrics(data, positions, triangles):
         "photo_guide_approximate": PHOTO,
         "crop_center_H": crop.tolist(),
         "complete_mesh_projection_H": {key: bounds(positions @ basis.T) for key, basis in views.items()},
+        "upper_right_crown_gap": companion_gap_metrics(data, positions, triangles, views),
         "axis_tier_y_above_crop_H": {cyme["id"]: float(positions[cyme["landmark"], 1].mean() - crop[1])
                                          for cyme in carrier["cymes"]},
         "trunk_crop_core_H": span_range(ring_widths(positions, trunk[0])),
@@ -560,6 +681,7 @@ def main():
         raise RuntimeError("Could not reopen the editable neutral portrait")
     bpy.context.view_layer.update()
     readback = geometry_readback(native, data, positions, triangles, normals, pigment_sha)
+    metrics = shape_metrics(data, positions, triangles)
     hair = bpy.data.collections[native.BRISTLES]
     pairs = {}
     for key, scene_name in zip(labels, scene_names, strict=True):
@@ -578,12 +700,13 @@ def main():
         "blender": bpy.app.version_string, "blender_build": native.BUILD,
         "input": {"file": input_path.name, "sha256": expected_sha, "sources": data["sources"], "donors": data["donors"]},
         "editable_study": {"file": blend.name, "sha256": native.digest(blend.read_bytes()), "readback_after_reopen": readback},
-        "shape_metrics": shape_metrics(data, positions, triangles),
+        "shape_metrics": metrics,
         "macro_focus": focus,
         "pairs": pairs,
         "limits": [
             "The photo guide is approximate projected proportion only; H is an authored crop unit, not physical scale.",
             "The fixed front and +45° proof share the final geometry; macro cameras crop the view, not the mesh.",
+            "Crown-gap witnesses compare indexed triangle projections on the fixed study cameras, not a photographic match or acceptance.",
             "Pigment is authored from indexed tissue charts, not sampled or photometrically matched; the green wash does not model tissue transmission.",
             "Each control changes only hair visibility. No source photograph, calibration, automatic resemblance score, or public artifact is included.",
         ],

@@ -43,13 +43,14 @@ test("the capped carrier has one outward genus-zero indexed surface", () => {
   for (const p of [referencePosition, position]) assertOutward(index, p);
 });
 
-test("one terminal continuation and three distinct lateral welds survive opening the five proof ports", () => {
+test("one terminal continuation and four distinct lateral welds survive opening the six proof ports", () => {
   const { index, referencePosition, faceOwners, faceIds, trunk, cymes, attachments, ports } = shoot;
   const vertices = referencePosition.length / 3;
   const topology = indexedCarrier(index, vertices);
-  assert.equal(cymes.length, 4);
-  assert.equal(attachments.length, 4);
-  assert.equal(ports.length, 5, "one crop and four bare axis cuts, not flower attachments");
+  const tiers = ["terminal", "upper-left", "middle-right", "lower-left", "upper-right"];
+  assert.deepEqual(cymes.map(({ id }) => id), tiers);
+  assert.deepEqual(attachments.map(({ id }) => id), tiers);
+  assert.deepEqual(ports.map(({ id }) => id), ["crop", ...tiers], "the caps are bare axis cuts, not flower attachments");
   assert.equal(faceOwners.length, index.length / 3);
   assert.equal(faceIds.length, faceOwners.length);
 
@@ -96,7 +97,7 @@ test("one terminal continuation and three distinct lateral welds survive opening
   }
 
   const wallOwners = new Set([trunk.owner, ...cymes.map(({ owner }) => owner)]);
-  assert.equal(wallOwners.size, 5);
+  assert.equal(wallOwners.size, 6);
   for (const [i, cyme] of cymes.entries()) {
     const { parentOwner, childOwner, mouth, throat, collarOwner } = attachments[i];
     assert.equal(parentOwner, trunk.owner);
@@ -115,7 +116,7 @@ test("one terminal continuation and three distinct lateral welds survive opening
       seam(throat, collarOwner, childOwner);
     }
   }
-  // Only the trunk, four axes and three collars own wall geometry here.
+  // Only the trunk, five axes and four collars own wall geometry here.
   // Neither the caps nor the axis landmarks are flower or stage evidence.
   assert.deepEqual(new Set(faceOwners), wallOwners);
 
@@ -162,7 +163,7 @@ test("one terminal continuation and three distinct lateral welds survive opening
   topology.assertConnected(capFaces);
 });
 
-test("carrier sections are slender and occupy four staggered heights in authored crop H", () => {
+test("slender carrier sections retain the four tiers and root the upper-right arch in authored crop H", () => {
   const { trunk, cymes, attachments, ports } = shoot;
   for (const p of [shoot.referencePosition, shoot.position]) {
     // H is the authored crop height (one coordinate unit), not the extent
@@ -178,9 +179,9 @@ test("carrier sections are slender and occupy four staggered heights in authored
     }
 
     const y = (q: Vec) => q[1] - crop[1];
-    const referenceTier = [0.93, 0.63, 0.45, 0.24];
-    const authoredSeat = [0.61, 0.40, 0.19];
-    const referenceSide = [-1, 1, -1];
+    const referenceTier = [0.93, 0.63, 0.45, 0.24, 0.844];
+    const authoredSeat = [0.61, 0.40, 0.19, 0.716];
+    const referenceSide = [-1, 1, -1, 1];
     const seats = attachments.map(({ mouth }) => center(p, mouth));
     for (const [i, cyme] of cymes.entries()) {
       const root = cyme.sections[0], tip = cyme.sections.at(-1)!;
@@ -195,6 +196,13 @@ test("carrier sections are slender and occupy four staggered heights in authored
         const seat = authoredSeat[i - 1];
         within(y(seats[i]), seat - 0.035, seat + 0.035, `lateral seat ${i}`);
         assert.ok((landmark[0] - seats[i][0]) * referenceSide[i - 1] > 0.06, `axis ${i} extends to its own side of the shoot`);
+        if (cyme.id === "upper-right") {
+          const end = center(p, tip);
+          within(y(seats[i]), 0.708, 0.725, "companion trunk insertion");
+          within(y(landmark), 0.826, 0.860, "companion arch");
+          assert.ok(landmark[2] < crop[2] - 0.05, "companion recedes behind the front projection");
+          assert.ok(end[0] > landmark[0] && y(end) < y(landmark) - 0.02, "companion axis returns below its crest");
+        }
       }
     }
   }

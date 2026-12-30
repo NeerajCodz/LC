@@ -75,7 +75,7 @@ function trunkWall(
   return add(frame.center, mul(normal, radius));
 }
 
-/** Private neutral study of a normalized trunk and four attached cyme axes.
+/** Private neutral study of a normalized trunk and its attached cyme axes.
  * The cropped base and bare axis tips have removable proof caps; no flower,
  * pedicel, stage correspondence, or physically calibrated length is implied.
  * `trunk.sections` are chart rows: interior slots of the cut windows are -1.
@@ -134,8 +134,8 @@ export function buildBorageReferenceShoot() {
     for (let i = 1; i < count; i++) stations.push(from + (to - from) * (i / count));
     stations.push(to);
   }
-  for (let i = windows.length - 1; i >= 0; i--) {
-    const window = windows[i];
+  // Sample the trunk in height order while keeping the authored cyme order.
+  for (const window of [...windows].sort((a, b) => a.shape.seatY - b.shape.seatY)) {
     const { seatY, halfHeight } = window.shape;
     trunkSpan(seatY - halfHeight);
     window.row = stations.length - 1 + halfCut;

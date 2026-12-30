@@ -1,3 +1,4 @@
+import { upperRightCymeId } from "./branches.mjs";
 import type { BorageReferencePedicelSite } from "./pedicels.mjs";
 
 const budInletRadius = 0.0036; // The unscaled 0.052H young head.
@@ -177,5 +178,44 @@ export const referencePedicels: readonly BorageReferencePedicelSite[] = [
     outward: [-0.59, 0.45, -0.69],
     controls: [[-0.321, 0.224, -0.004], [-0.328, 0.194, -0.024]],
     axis: [-0.10, -0.97, -0.22], radius: budInletRadius,
+  },
+
+  // This shorter rear arch fills the gap below the terminal hook. The two
+  // faces turn forward while the pendant buds alternate in depth.
+  {
+    id: `${upperRightCymeId}-inner-star`, cymeId: upperRightCymeId, stage: "mature", station: 0.17,
+    outward: [0.00, -0.13, 1.00],
+    controls: [[0.070, 0.758, -0.007]],
+    axis: [0.25, -0.30, 0.92], radius: matureInletRadius(0.083),
+  },
+  {
+    id: `${upperRightCymeId}-rear-drop`, cymeId: upperRightCymeId, stage: "bud", station: 0.30,
+    outward: [-0.38, 0.05, -1.00],
+    controls: [[0.062, 0.792, -0.075], [0.067, 0.771, -0.085]],
+    axis: [0.17, -0.95, -0.26], radius: budInletRadius,
+  },
+  {
+    id: `${upperRightCymeId}-front-drop`, cymeId: upperRightCymeId, stage: "bud", station: 0.43,
+    outward: [0.27, -0.34, 1.00],
+    controls: [[0.106, 0.817, -0.038], [0.114, 0.790, -0.029]],
+    axis: [0.10, -0.97, 0.23], radius: budInletRadius,
+  },
+  {
+    id: `${upperRightCymeId}-under-arc`, cymeId: upperRightCymeId, stage: "bud", station: 0.56,
+    outward: [0.16, -0.34, -1.00],
+    controls: [[0.123, 0.835, -0.102], [0.138, 0.806, -0.127]],
+    axis: [0.18, -0.94, -0.28], radius: budInletRadius,
+  },
+  {
+    id: `${upperRightCymeId}-outer-star`, cymeId: upperRightCymeId, stage: "mature", station: 0.79,
+    outward: [0.37, 0.34, 1.00],
+    controls: [[0.173, 0.852, -0.072], [0.186, 0.844, -0.039]],
+    axis: [0.24, -0.19, 0.95], radius: matureInletRadius(0.087),
+  },
+  {
+    id: `${upperRightCymeId}-return-tip`, cymeId: upperRightCymeId, stage: "bud", station: 0.91,
+    outward: [0.68, -0.08, -0.68],
+    controls: [[0.197, 0.821, -0.106], [0.208, 0.800, -0.088]],
+    axis: [0.26, -0.96, 0.13], radius: budInletRadius,
   },
 ];

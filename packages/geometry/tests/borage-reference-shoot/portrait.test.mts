@@ -10,6 +10,7 @@ import { cross, mul, sub, type Vec } from "../../src/borage/rooted-fork/path.mjs
 const portrait = buildBorageReferencePortrait({ precision: "float64" });
 const { referencePosition, position, index, faceIds, faceOwners, faceRoles, vertexIds, vertexOwners, heads, carrier } = portrait;
 const sides = 24;
+const companion = "upper-right";
 type PointStream = Float64Array | Float32Array;
 type Head = typeof heads[number];
 const at = (p: PointStream, v: number): Vec => [p[3 * v], p[3 * v + 1], p[3 * v + 2]];
@@ -114,6 +115,11 @@ test("each posed head preserves its exact source triangles and unedited tissue a
     ["upper-left", { mature: 3, bud: 4 }],
     ["middle-right", { mature: 3, bud: 4 }],
     ["lower-left", { mature: 2, bud: 4 }],
+    [companion, { mature: 2, bud: 4 }],
+  ]);
+  assert.deepEqual(heads.slice(-6).map(({ id }) => id), [
+    "upper-right-inner-star", "upper-right-rear-drop", "upper-right-front-drop",
+    "upper-right-under-arc", "upper-right-outer-star", "upper-right-return-tip",
   ]);
   assert.equal(new Set(vertexIds).size, vertexIds.length, "IDs do not alias between poses");
   assert.equal(new Set(faceIds).size, faceIds.length, "each posed triangle has one rooted ID");
@@ -287,13 +293,14 @@ test("mounted silhouettes retain their spread and buds are narrow, genuinely ret
   }
 });
 
-test("nearest-pair witnesses point to real disjoint triangles in both precision streams", () => {
+test("all mounted heads clear other heads and shafts offseam in both precision streams", () => {
   const byId = new Map(heads.map((head) => [head.id, head]));
   const shaftById = new Map(carrier.pedicels.map(({ id, owner }) => [id, owner]));
   for (const [clearance, p] of [[portrait.clearance.float64, referencePosition], [portrait.clearance.float32, position]] as const) {
     const check = (pair: typeof clearance.crossHead, kind: "head" | "own" | "foreign") => {
       assert.ok(pair, `missing ${kind} nearest pair`);
       const { head, other, headFace, otherFace, distance } = pair;
+      assert.ok(distance > 0, `${kind} contact: ${faceIds[headFace]} / ${faceIds[otherFace]}`);
       const a = byId.get(head)!;
       assert.ok(headFace >= a.faceStart && headFace < a.faceStart + a.faceCount);
       assert.equal(head === other, kind === "own");
@@ -324,4 +331,84 @@ test("nearest-pair witnesses point to real disjoint triangles in both precision 
     [float64.foreignNeck, float32.foreignNeck], [float64.crossHead, float32.crossHead],
     ...float64.ownNecks.map((pair, i) => [pair, float32.ownNecks[i]]),
   ]) near(a!.distance, b!.distance, 1.5e-7, "quantization did not introduce a different clearance scale");
+});
+
+test("the added arch and mounted tissues clear the final surfaces not covered by the builder's gates", () => {
+  const root = carrier.attachments.find(({ id }) => id === companion)!;
+  const branchOwners = new Set([root.childOwner, root.collarOwner!]);
+  const woodOwners = new Set([
+    carrier.trunk.owner, ...carrier.cymes.map(({ owner }) => owner),
+    ...carrier.attachments.flatMap(({ collarOwner }) => collarOwner ? [collarOwner] : []),
+  ]);
+  const shafts = new Map(carrier.pedicels.map((shaft) => [shaft.id, shaft]));
+  const newShafts = carrier.pedicels.filter(({ cymeId }) => cymeId === companion);
+  const collars = new Set(carrier.pedicels.map(({ root }) => root.collarOwner));
+  const newCollars = new Set(newShafts.map(({ root }) => root.collarOwner));
+  const relevant = new Set([...woodOwners, ...collars, ...newShafts.map(({ owner }) => owner)]);
+  const byOwner = new Map<string, number[]>();
+  for (let f = 0; f < carrier.faceCount; f++) {
+    const owner = faceOwners[f];
+    if (!relevant.has(owner)) continue;
+    const faces = byOwner.get(owner);
+    if (faces) faces.push(f);
+    else byOwner.set(owner, [f]);
+  }
+
+  // Cull only disjoint boxes enclosing both streams; all remaining decisions
+  // use the existing exact triangle predicate, with the original shared indices.
+  const boxes = new Float64Array(2 * index.length);
+  function chart(faces: number[]) {
+    const lo: Vec = [Infinity, Infinity, Infinity], hi: Vec = [-Infinity, -Infinity, -Infinity];
+    for (const f of faces) {
+      const a = 3 * index[3 * f], b = 3 * index[3 * f + 1], c = 3 * index[3 * f + 2];
+      for (let k = 0; k < 3; k++) {
+        const u = a + k, v = b + k, w = c + k;
+        const min = Math.min(referencePosition[u], referencePosition[v], referencePosition[w], position[u], position[v], position[w]);
+        const max = Math.max(referencePosition[u], referencePosition[v], referencePosition[w], position[u], position[v], position[w]);
+        boxes[6 * f + k] = min;
+        boxes[6 * f + k + 3] = max;
+        lo[k] = Math.min(lo[k], min);
+        hi[k] = Math.max(hi[k], max);
+      }
+    }
+    return { faces, lo, hi };
+  }
+  function exactBetween(a: ReturnType<typeof chart>, b: ReturnType<typeof chart>) {
+    if (a.lo.some((lo, k) => lo > b.hi[k] || b.lo[k] > a.hi[k])) return;
+    const near = (from: typeof a, to: typeof b) => from.faces.filter((f) =>
+      to.lo.every((lo, k) => lo <= boxes[6 * f + k + 3] && boxes[6 * f + k] <= to.hi[k]));
+    // Keep donor tissue on the candidate side: inherited pairs within it
+    // are not part of this cross-tissue contact check.
+    const patch = near(a, b);
+    if (!patch.length) return;
+    const candidates = near(b, a);
+    if (!candidates.length) return;
+    const faces = [...patch, ...candidates];
+    const packed = index instanceof Uint16Array ? new Uint16Array(3 * faces.length) : new Uint32Array(3 * faces.length);
+    for (const [i, f] of faces.entries()) {
+      for (let k = 0; k < 3; k++) packed[3 * i + k] = index[3 * f + k];
+    }
+    verifyBractContacts(referencePosition, position, packed, faces.map((f) => faceIds[f]), patch.map((_, i) => i));
+  }
+
+  const wood = [...woodOwners].map((owner) => ({ owner, chart: chart(byOwner.get(owner)!) }));
+  for (const [i, a] of wood.entries()) for (let j = i + 1; j < wood.length; j++) {
+    const b = wood[j];
+    if (branchOwners.has(a.owner)) exactBetween(a.chart, b.chart);
+    else if (branchOwners.has(b.owner)) exactBetween(b.chart, a.chart);
+  }
+  const collarCharts = [...collars].map((owner) => ({ owner, chart: chart(byOwner.get(owner)!) }));
+  for (const head of heads) {
+    const added = head.cymeId === companion;
+    const tissue = chart(Array.from({ length: head.faceCount }, (_, i) => head.faceStart + i));
+    for (const a of wood) if (added || branchOwners.has(a.owner)) exactBetween(a.chart, tissue);
+    for (const a of collarCharts) if (added || newCollars.has(a.owner)) exactBetween(a.chart, tissue);
+    if (added) {
+      // The production nearest-neck report excludes incident faces entirely.
+      // Their indexed weld is allowed, but an overlap outside it is not.
+      const rim = new Set(head.mount.rim);
+      const incident = (f: number) => rim.has(index[3 * f]) || rim.has(index[3 * f + 1]) || rim.has(index[3 * f + 2]);
+      exactBetween(chart(byOwner.get(shafts.get(head.id)!.owner)!.filter(incident)), chart(tissue.faces.filter(incident)));
+    }
+  }
 });

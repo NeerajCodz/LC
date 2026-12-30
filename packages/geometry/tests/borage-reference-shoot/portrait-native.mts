@@ -47,6 +47,10 @@ const sources = {
   recipe: hash(readFileSync(script)),
   sharedRecipe: hash(readFileSync(shared)),
   portraitBuilder: hash(readFileSync(file("../../src/borage/reference-shoot/portrait.mts"))),
+  carrierBuilder: hash(readFileSync(file("../../src/borage/reference-shoot/index.mts"))),
+  branches: hash(readFileSync(file("../../src/borage/reference-shoot/branches.mts"))),
+  pedicelBuilder: hash(readFileSync(file("../../src/borage/reference-shoot/pedicels.mts"))),
+  pedicelSites: hash(readFileSync(file("../../src/borage/reference-shoot/inflorescences.mts"))),
   foliageBuilder: hash(readFileSync(file("../../src/borage/reference-shoot/foliage.mts"))),
   bristleBuilder: hash(readFileSync(file("../../src/borage/reference-shoot/portrait-bristles.mts"))),
 };
@@ -67,7 +71,10 @@ const metadata = {
   carrier: {
     trunkSections: portrait.carrier.trunk.sections,
     cymes: portrait.carrier.cymes.map(({ id, landmark }) => ({ id, landmark })),
-    pedicels: portrait.carrier.pedicels.map(({ id, owner, sections }) => ({ id, owner, sections })),
+    attachments: portrait.carrier.attachments,
+    pedicels: portrait.carrier.pedicels.map(({ id, cymeId, owner, root, sections }) => ({
+      id, cymeId, owner, collarOwner: root.collarOwner, sections,
+    })),
     foliage: portrait.carrier.foliage,
   },
 };

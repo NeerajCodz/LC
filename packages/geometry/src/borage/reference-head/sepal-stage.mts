@@ -4,14 +4,25 @@ import type { buildBorageReferencePortrait } from "../reference-shoot/portrait.m
 import { add, cross, mul, sub, unit, type Vec } from "../rooted-fork/path.mjs";
 
 type Portrait = ReturnType<typeof buildBorageReferencePortrait>;
+type Head = Portrait["heads"][number];
 type Pair = Readonly<{ inner: number; outer: number }>;
 type Stage = "folded" | "intermediate" | "open";
 type Pose = { vertices: Uint32Array; referencePosition: Float64Array };
+type SepalChart = ReturnType<typeof prepareSepal>["chart"];
+type SepalWhorl = {
+  head: Head;
+  sepals: readonly SepalChart[];
+  faces: readonly number[];
+  pose: (stage: Stage) => Pose;
+};
 
 const site = "apex-front-shoulder";
 const mature = "borage-original/cluster/1";
-// Sepal zero straddles phase zero on the shared 60-sector calyx outlet.
-const outletSectors = [57, 58, 59, 0, 1, 2, 3];
+// The mounted mature-calyx charts retain the donor outlet's winding and phase.
+const lobeCount = 5;
+const outletPitch = 12;
+const outletHalfWidth = 3;
+const outletSectorCount = lobeCount * outletPitch;
 const hingeRow = 2;
 const tipDegrees = { folded: 78, intermediate: 39 };
 const open: Pose = { vertices: new Uint32Array(0), referencePosition: new Float64Array(0) };
@@ -22,20 +33,16 @@ function rotation(axis: Vec, radians: number) {
   return (v: Vec) => add(add(mul(v, c), mul(cross(axis, v), s)), mul(axis, dot(axis, v) * (1 - c)));
 }
 
-/** Detached local curl on the mounted mature sepal. The original inlet, the
- * indexed calyx shoulder, and the two short basal strips are not controls.
- * The other sepals, corolla and reproductive organs are not posed here. */
-export function prepareBorageReferenceSepalStage(portrait: Portrait) {
-  const head = portrait.heads.find((h) => h.id === site && h.stage === "mature");
-  if (!head) throw new Error(`Missing mature Borage head at ${site}`);
-  const owner = `${head.owner}/${mature}/sepal/0`;
+function prepareSepal(
+  { index, vertexIds, referencePosition }: Portrait,
+  head: Head,
+  lobe: number,
+  owner: string,
+  faces: readonly number[],
+) {
   const calyx = `${head.owner}/${mature}/calyx`;
-  const { index, faceOwners, vertexIds, referencePosition } = portrait;
-  const faces: number[] = [];
   const pins = new Map<string, number>();
-  for (let f = head.faceStart; f < head.faceStart + head.faceCount; f++) {
-    if (faceOwners[f] !== owner) continue;
-    faces.push(f);
+  for (const f of faces) {
     for (let j = 3 * f; j < 3 * f + 3; j++) pins.set(vertexIds[index[j]], index[j]);
   }
   function pair(inner: string, outer: string): Pair {
@@ -43,8 +50,10 @@ export function prepareBorageReferenceSepalStage(portrait: Portrait) {
     if (a === undefined || b === undefined) throw new Error(`Missing mounted Borage sepal pair: ${inner} / ${outer}`);
     return { inner: a, outer: b };
   }
-  const rows: Pair[][] = [outletSectors.map((sector) =>
-    pair(`${calyx}/v/outlet-inner/${sector}`, `${calyx}/v/outlet-outer/${sector}`))];
+  const rows: Pair[][] = [Array.from({ length: 2 * outletHalfWidth + 1 }, (_, i) => {
+    const sector = (outletSectorCount + lobe * outletPitch + i - outletHalfWidth) % outletSectorCount;
+    return pair(`${calyx}/v/outlet-inner/${sector}`, `${calyx}/v/outlet-outer/${sector}`);
+  })];
   for (let r = 0; pins.has(`${owner}/v/outer/${r}/0`); r++) {
     const row: Pair[] = [];
     for (let c = 0; pins.has(`${owner}/v/outer/${r}/${c}`); c++)
@@ -78,15 +87,13 @@ export function prepareBorageReferenceSepalStage(portrait: Portrait) {
     }
   }
 
-  function pose(stage: Stage): Pose {
-    if (stage === "open") return open;
+  function writePose(stage: Exclude<Stage, "open">, positions: Float64Array, start = 0) {
     // The bend angle starts with zero slope and grows toward the tip. Rotate
     // each original centerline chord inward (no shortening),
     // then rotate the whole row about that transported center. Both skins
     // receive the same rigid row transform, including their thickness vector.
     const tipAngle = tipDegrees[stage] * Math.PI / 180;
     const bend = (distance: number) => tipAngle * (distance / length) ** 2;
-    const positions = new Float64Array(3 * vertices.length);
     let center = centers[hingeRow], distance = 0, offset = 0;
     for (const [i, { delta: chord, step }] of chords.entries()) {
       const r = hingeRow + 1 + i;
@@ -95,13 +102,56 @@ export function prepareBorageReferenceSepalStage(portrait: Portrait) {
       const turn = rotation(transverse, bend(distance));
       for (let end = offset + 2 * rows[r].length; offset < end; offset++) {
         const delta = sub(pointAt(referencePosition, vertices[offset]), centers[r]);
-        positions.set(add(center, turn(delta)), 3 * offset);
+        positions.set(add(center, turn(delta)), 3 * (start + offset));
       }
     }
+  }
+
+  function pose(stage: Stage): Pose {
+    if (stage === "open") return open;
+    const positions = new Float64Array(3 * vertices.length);
+    writePose(stage, positions);
     return { vertices, referencePosition: positions };
   }
 
-  return { head, owner, rows: rows as readonly (readonly Pair[])[], faces: faces as readonly number[], pose };
+  return { chart: { head, owner, rows: rows as readonly (readonly Pair[])[], faces, pose }, vertices, writePose };
+}
+
+/** Detached local curl at one mature reference head. The default poses only
+ * sepal zero; "all" poses the entire sepal whorl together. The original inlet,
+ * calyx shoulder, basal strips, corolla and reproductive organs remain fixed.
+ * "Folded" names the strongest sepal curl, not a fully folded flower. */
+export function prepareBorageReferenceSepalStage(portrait: Portrait): SepalChart;
+export function prepareBorageReferenceSepalStage(portrait: Portrait, scope: "all"): SepalWhorl;
+export function prepareBorageReferenceSepalStage(portrait: Portrait, scope?: "all"): SepalChart | SepalWhorl {
+  const head = portrait.heads.find((h) => h.id === site && h.stage === "mature");
+  if (!head) throw new Error(`Missing mature Borage head at ${site}`);
+
+  const owners = Array.from({ length: scope === "all" ? lobeCount : 1 }, (_, lobe) => `${head.owner}/${mature}/sepal/${lobe}`);
+  const facesByOwner = new Map(owners.map((owner) => [owner, [] as number[]]));
+  const { faceOwners } = portrait;
+  for (let f = head.faceStart, end = f + head.faceCount; f < end; f++)
+    facesByOwner.get(faceOwners[f])?.push(f);
+  const controls = owners.map((owner, lobe) => prepareSepal(portrait, head, lobe, owner, facesByOwner.get(owner)!));
+  if (scope !== "all") return controls[0].chart;
+
+  const vertices = new Uint32Array(controls.reduce((n, control) => n + control.vertices.length, 0));
+  let offset = 0;
+  const offsets = controls.map((control) => {
+    const start = offset;
+    vertices.set(control.vertices, start);
+    offset += control.vertices.length;
+    return start;
+  });
+
+  function pose(stage: Stage): Pose {
+    if (stage === "open") return open;
+    const positions = new Float64Array(3 * vertices.length);
+    for (const [i, control] of controls.entries()) control.writePose(stage, positions, offsets[i]);
+    return { vertices, referencePosition: positions };
+  }
+
+  return { head, sepals: controls.map(({ chart }) => chart), faces: controls.flatMap(({ chart }) => chart.faces), pose };
 }
 
 /** Materialize only on request. All index, ID, and owner streams still come

@@ -116,14 +116,13 @@ function assertSkin(
 const pathOf = (hairs: ReturnType<typeof buildBorageReferencePortraitBristles>, strand: number) =>
   new Float32Array([...pointAt(hairs.roots, strand), ...pointAt(hairs.bends, strand), ...pointAt(hairs.tips, strand)]);
 
-test("the mounted mature sepal retains its real paired chart, anchors, and hair bindings in three poses", async (t) => {
+test("the five mounted mature sepals retain their paired charts, anchors and hair bindings in three combined poses", async (t) => {
   const portrait = buildBorageReferencePortrait();
   const pilot = prepareBorageReferenceSepalStage(portrait);
+  const whorl = prepareBorageReferenceSepalStage(portrait, "all");
   const head = portrait.heads.find(({ id }) => id === "apex-front-shoulder");
   assert.ok(head?.stage === "mature");
   const calyx = buildBorageMatureCalyx();
-  const donor = calyx.calyx.sepals[0];
-  const owner = `${head.owner}/${donor.owner}`;
   const mounted = new Map(portrait.vertexIds.map((id, v) => [id, v]));
   function mountedVertex(v: number) {
     const id = `${head!.owner}/${calyx.vertexIds[v]}`;
@@ -131,30 +130,39 @@ test("the mounted mature sepal retains its real paired chart, anchors, and hair 
     assert.notEqual(found, undefined, id);
     return found!;
   }
-  const rows = donor.outer.map((row, r) => row.map((o, j) => ({
-    inner: mountedVertex(donor.inner[r][j]), outer: mountedVertex(o),
-  })));
-  const pairs = rows.flat();
   const verticesOf = (rows: readonly (readonly Pair[])[]) =>
     rows.flatMap((row) => row.flatMap(({ inner, outer }) => [inner, outer]));
   const shoulder = [`${head.owner}/borage-original/cluster/1/calyx/v/shoulder/`,
     `${head.owner}/borage-original/cluster/1/calyx/v/inner-shoulder/`];
   const shoulderPins = portrait.vertexIds.flatMap((id, v) => shoulder.some((s) => id.startsWith(s)) ? [v] : []);
-  const anchors = [...head.mount.rim, ...shoulderPins, ...verticesOf(rows.slice(0, 3))];
-  const moving = new Set(verticesOf(rows.slice(3)));
-  const chart: { f: number; vs: Vec; skin: boolean }[] = [];
   const end = head.faceStart + head.faceCount;
-  for (let f = head.faceStart; f < end; f++) {
-    if (portrait.faceOwners[f] !== owner) continue;
-    const id = portrait.faceIds[f];
-    const skin = id.startsWith(`${owner}/f/outer/`) || id.startsWith(`${owner}/f/inner/`);
-    chart.push({ f, vs: corners(portrait.index, f), skin });
-  }
-  const chartFaces = chart.map(({ f }) => f);
-  assert.equal(pilot.head.id, head.id);
-  assert.equal(pilot.owner, owner);
-  assert.deepEqual(pilot.rows, rows);
-  assert.deepEqual(pilot.faces, chartFaces);
+  const sepals = calyx.calyx.sepals.map((donor) => {
+    const owner = `${head.owner}/${donor.owner}`;
+    const rows = donor.outer.map((row, r) => row.map((o, j) => ({
+      inner: mountedVertex(donor.inner[r][j]), outer: mountedVertex(o),
+    })));
+    const faces: { f: number; vs: Vec; skin: boolean }[] = [];
+    for (let f = head.faceStart; f < end; f++) {
+      if (portrait.faceOwners[f] !== owner) continue;
+      const id = portrait.faceIds[f];
+      const skin = id.startsWith(`${owner}/f/outer/`) || id.startsWith(`${owner}/f/inner/`);
+      faces.push({ f, vs: corners(portrait.index, f), skin });
+    }
+    return { owner, rows, faces };
+  });
+  const pairs = sepals.flatMap(({ rows }) => rows.flat());
+  const chart = sepals.flatMap(({ faces }) => faces);
+  const anchors = [...head.mount.rim, ...shoulderPins, ...sepals.flatMap(({ rows }) => verticesOf(rows.slice(0, 3)))];
+  const moving = new Set(sepals.flatMap(({ rows }) => verticesOf(rows.slice(3))));
+  const pilotMoving = new Set(verticesOf(sepals[0].rows.slice(3)));
+  assert.equal(whorl.head, head);
+  assert.equal(pilot.head, head);
+  const describe = ({ owner, rows, faces }: typeof pilot) => ({ owner, rows, faces });
+  const expected = sepals.map(({ owner, rows, faces }) => ({ owner, rows, faces: faces.map(({ f }) => f) }));
+  assert.equal(expected.length, 5);
+  assert.deepEqual(describe(pilot), expected[0]);
+  assert.deepEqual(whorl.sepals.map(describe), expected);
+  assert.deepEqual(whorl.faces, chart.map(({ f }) => f));
   assert.equal(new Set(head.mount.rim).size, 24, "original welded inlet pins");
   assert.ok(shoulderPins.length > 0 && anchors.every((v) => !moving.has(v)),
     "the original calyx shoulder and basal strips are outside the controls");
@@ -167,41 +175,58 @@ test("the mounted mature sepal retains its real paired chart, anchors, and hair 
   };
   const hairs = buildBorageReferencePortraitBristles(portrait);
   const originalFaces = hairs.faceIndices.slice(), originalWeights = hairs.barycentric.slice();
-  const exterior = new Set(chart.filter(({ f }) => faceIds[f].startsWith(`${owner}/f/outer/`)).map(({ f }) => f));
-  const strands = Array.from(originalFaces.keys()).filter((i) => exterior.has(originalFaces[i]));
-  const fixedStrand = originalFaces.findIndex((f) => f >= head.faceStart && f < end && portrait.faceOwners[f] !== owner);
-  assert.ok(strands.length >= 4 && fixedStrand !== -1, "real baked strands on the moving sepal and fixed head");
+  const posedOwners = new Set(sepals.map(({ owner }) => owner));
+  const strands = Array.from(originalFaces.keys()).filter((i) => posedOwners.has(portrait.faceOwners[originalFaces[i]]));
+  for (const strand of strands) {
+    const f = originalFaces[strand];
+    assert.ok(faceIds[f].startsWith(`${portrait.faceOwners[f]}/f/outer/`), `strand ${strand} is not on the exterior`);
+  }
+  const fixedStrand = originalFaces.findIndex((f) => f >= head.faceStart && f < end && !posedOwners.has(portrait.faceOwners[f]));
+  assert.notEqual(fixedStrand, -1, "a real baked strand on the fixed head");
   const originalPaths = strands.map((i) => pathOf(hairs, i));
   const fixedPath = pathOf(hairs, fixedStrand);
   const midpoint = (p: Position, { outer, inner }: Pair) => mul(add(pointAt(p, outer), pointAt(p, inner)), 0.5);
   const middle = (row: readonly Pair[]) => row[row.length >> 1];
-  const tip = middle(rows.at(-1)!), belowTip = middle(rows.at(-2)!);
   const { center, axis, u, v, radius } = head.mount;
-  const rootFromCenter = sub(midpoint(open.referencePosition, middle(rows[0])), center);
-  const radial = unit(sub(rootFromCenter, mul(axis, dot(rootFromCenter, axis))));
-  const spread = (p: Position) => dot(sub(midpoint(p, tip), center), radial);
-  const heading = (p: Position) => dot(unit(sub(midpoint(p, tip), midpoint(p, belowTip))), radial);
+  const profiles = sepals.map(({ owner, rows }) => {
+    const tip = middle(rows.at(-1)!), belowTip = middle(rows.at(-2)!);
+    const rootFromCenter = sub(midpoint(open.referencePosition, middle(rows[0])), center);
+    const radial = unit(sub(rootFromCenter, mul(axis, dot(rootFromCenter, axis))));
+    return {
+      owner,
+      spread: (p: Position) => dot(sub(midpoint(p, tip), center), radial),
+      heading: (p: Position) => dot(unit(sub(midpoint(p, tip), midpoint(p, belowTip))), radial),
+    };
+  });
   const throat = add(center, add(mul(u, 0.013 * radius), mul(v, 0.021 * radius)));
   const above = add(throat, mul(axis, 12 * radius));
   const previous = [open.referencePosition, open.position];
   for (const name of ["open", "intermediate", "folded"] as const) {
     await t.test(name, () => {
-      const sparse = pilot.pose(name);
+      const sparse = whorl.pose(name);
+      const single = pilot.pose(name);
       assert.equal(sparse.referencePosition.length, 3 * sparse.vertices.length);
       const { referencePosition, position } = assembleBorageReferenceSepalStage(portrait, sparse);
       if (name === "open") {
         assert.equal(sparse.vertices.length, 0);
         assert.equal(referencePosition, portrait.referencePosition);
         assert.equal(position, portrait.position);
+        assert.deepEqual(single, sparse);
       } else {
         assert.equal(sparse.vertices.length, moving.size);
-        assert.deepEqual(new Set(sparse.vertices), moving, "one distal paired chart, with no repeated controls");
+        assert.deepEqual(new Set(sparse.vertices), moving, "five distal paired charts, with no repeated controls");
+        assert.equal(single.vertices.length, pilotMoving.size);
+        assert.deepEqual(new Set(single.vertices), pilotMoving, "the default still controls only sepal zero");
+        assert.deepEqual(single.vertices, sparse.vertices.subarray(0, single.vertices.length));
+        assert.deepEqual(single.referencePosition, sparse.referencePosition.subarray(0, single.referencePosition.length));
       }
       for (const [j, p] of [referencePosition, position].entries()) {
         const original = j === 0 ? open.referencePosition : open.position;
         if (name !== "open") {
-          assert.ok(spread(p) < spread(previous[j]) && heading(p) < heading(previous[j]),
-            `distal sepal draws inward and turns farther toward the axis in ${p.constructor.name}`);
+          for (const { owner, spread, heading } of profiles) {
+            assert.ok(spread(p) < spread(previous[j]) && heading(p) < heading(previous[j]),
+              `${owner} does not draw inward and turn farther toward the axis in ${p.constructor.name}`);
+          }
         }
         previous[j] = p;
         assertFixed(p, original, anchors, vertexIds);
@@ -218,11 +243,15 @@ test("the mounted mature sepal retains its real paired chart, anchors, and hair 
         assert.ok(portrait.faceOwners[hit]?.endsWith("/gynoecium/stigma"),
           `mature aperture ray hits ${faceIds[hit]} before the stigma in ${p.constructor.name}`);
       }
-      verifyBractContacts(referencePosition, position, index, faceIds, chartFaces);
+      // One combined patch must clear both its other sepals and every
+      // inherited face in the portrait, in the exact and emitted streams.
+      verifyBractContacts(referencePosition, position, index, faceIds, whorl.faces);
 
       // Stable face ordinals and barycentrics must reconstruct each transported
       // strand's root; the rest of its centreline must remain outside the skin.
       const fringeBounds = range(Infinity, -Infinity);
+      const boundOwners = new Set<string>();
+      const movingFringe = new Set<string>();
       const paths = strands.map((strand, i) => {
         const f = originalFaces[strand];
         const path = transportBorageReferenceSepalBristle(portrait, position, hairs, strand);
@@ -233,6 +262,9 @@ test("the mounted mature sepal retains its real paired chart, anchors, and hair 
         assert.ok(wa > 0 && wb > 0 && wc > 0 && wa + wb + wc === 1);
         const points = [pointAt(path, 0), pointAt(path, 1), pointAt(path, 2)] as const;
         const [root, bend, tip] = points;
+        const owner = portrait.faceOwners[f];
+        boundOwners.add(owner);
+        if (root.some((x, k) => x !== originalPaths[i][k])) movingFringe.add(owner);
         for (let k = 0; k < 3; k++)
           assert.equal(root[k], Math.fround(wa * a[k] + wb * b[k] + wc * c[k]), `${faceIds[f]} lost root ${strand}`);
         const n = cross(sub(b, a), sub(c, a));
@@ -241,8 +273,8 @@ test("the mounted mature sepal retains its real paired chart, anchors, and hair 
         for (const p of points) include(fringeBounds, p);
         return { f, strand, points };
       });
-      if (name !== "open") assert.ok(paths.some(({ points }, i) =>
-        sub(points[0], pointAt(originalPaths[i], 0)).some((d) => d !== 0)), "fringe follows the changed skin");
+      assert.deepEqual(boundOwners, posedOwners, "real baked strands on every mounted sepal");
+      if (name !== "open") assert.deepEqual(movingFringe, posedOwners, "fringe follows every changed sepal");
       assert.deepEqual(transportBorageReferenceSepalBristle(portrait, position, hairs, fixedStrand), fixedPath);
       const closeFaces = [...trianglesNear(position, index, 0, faceIds.length, fringeBounds)];
       for (const { f, strand, points } of paths) {
@@ -265,11 +297,22 @@ test("the mounted mature sepal retains its real paired chart, anchors, and hair 
 
   await t.test("a collapsed paired skin or one displaced weld pin fails its local gate", () => {
     const collapsed = open.referencePosition.slice();
-    const { inner, outer } = rows[8][2];
+    const { inner, outer } = sepals[0].rows[8][2];
     collapsed.set(pointAt(collapsed, outer), 3 * inner);
     assert.throws(() => assertSkin(collapsed, open.referencePosition, pairs, chart, faceIds), /nonpositive paired skin/);
     const movedPin = open.referencePosition.slice();
     movedPin[3 * anchors[0]] += 0.000001;
     assert.throws(() => assertFixed(movedPin, open.referencePosition, anchors, vertexIds), /fixed vertex .* moved/);
+  });
+
+  await t.test("coincident faces on different sepals are not treated as a welded seam", () => {
+    const { referencePosition, position } = assembleBorageReferenceSepalStage(portrait, whorl.pose("folded"));
+    const source = sepals[0].faces.find(({ vs, skin }) => skin && vs.every((v) => moving.has(v)))!;
+    const target = sepals[1].faces.find(({ skin }) => skin)!;
+    for (const p of [referencePosition, position]) {
+      for (const [i, v] of source.vs.entries()) p.set(pointAt(p, target.vs[i]), 3 * v);
+    }
+    assert.throws(() => verifyBractContacts(referencePosition, position, index, faceIds, [source.f, target.f]),
+      /Forbidden Borage bract contact \(Float64Array\): .*\/sepal\/0\/.* \/ .*\/sepal\/1\//);
   });
 });

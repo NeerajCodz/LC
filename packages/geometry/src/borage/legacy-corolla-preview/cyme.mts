@@ -84,6 +84,40 @@ function cluster(
   };
 }
 
+function normalizedDirection([x, y, z]: Vec): Vec {
+  const inv = 1 / Math.sqrt(x * x + y * y + z * z);
+  return [x * inv, y * inv, z * inv];
+}
+
+function flowerFrame(
+  sourceClusterOrdinal: number,
+  [, pos, , scale, delay, young, nod]: Node,
+  direction: Vec,
+) {
+  return cluster(
+    sourceClusterOrdinal,
+    young ? "young" : "mature",
+    [...pos],
+    rotationOf(direction),
+    scale,
+    delay,
+    nod,
+  );
+}
+
+// Select a single authored flower frame without evaluating the cyme stalks.
+export function borageFlowerFrame(sourceClusterOrdinal: number) {
+  if (
+    !Number.isInteger(sourceClusterOrdinal) ||
+    sourceClusterOrdinal < 1 ||
+    sourceClusterOrdinal > nodes.length
+  ) {
+    throw new RangeError("Unsupported Borage preview cluster ordinal");
+  }
+  const node = nodes[sourceClusterOrdinal - 1];
+  return flowerFrame(sourceClusterOrdinal, node, normalizedDirection(node[2]));
+}
+
 export function borageFrames() {
   const origin = cluster(0, "cyme", [0, 0, 0], [0, 0, 0], 1, null, 0);
   const clusters = [origin];
@@ -97,18 +131,10 @@ export function borageFrames() {
     endRadius: 0.008,
   };
   const pedicels = nodes.map(
-    ([axisT, pos, [x, y, z], scale, delay, young, nod], i) => {
-      const inv = 1 / Math.sqrt(x * x + y * y + z * z);
-      const direction: Vec = [x * inv, y * inv, z * inv];
-      const tip = cluster(
-        i + 1,
-        young ? "young" : "mature",
-        [...pos],
-        rotationOf(direction),
-        scale,
-        delay,
-        nod,
-      );
+    (node, i) => {
+      const [axisT, pos, arrival] = node;
+      const direction = normalizedDirection(arrival);
+      const tip = flowerFrame(i + 1, node, direction);
       clusters.push(tip);
       const root = axisAt(axisT);
       const points: Vec[] = [

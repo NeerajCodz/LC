@@ -220,6 +220,12 @@ function createOracleWeightedBatch(
   };
 }
 
+export function oracleClusterOrgans(cluster: number) {
+  return BORAGE_MODEL.organs.flatMap((organ, sourceOrganOrdinal) =>
+    organ.cluster === cluster ? [{ sourceOrganOrdinal, organ }] : [],
+  );
+}
+
 export function oracleCalyxBristles(cluster: number) {
   const carriers = calyxSurfaceOrdinals(cluster).filter(
     (ordinal) => BORAGE_MODEL.surfaces[ordinal].role === "calyx",

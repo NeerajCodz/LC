@@ -19,6 +19,7 @@ export default defineConfig({
     "**/rose-viewport-retention.spec.ts",
     "**/rose-viewport-faults.spec.ts",
     "**/rose-organ-inspection.spec.ts",
+    "**/rose-shared-preview.spec.ts",
     "**/authored-collection.spec.ts",
     "**/theme-shell.spec.ts",
   ],

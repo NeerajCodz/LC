@@ -42,6 +42,7 @@ const roseScriptMarkers = {
   host: "Rose study host is disposed",
   evaluator: "Garden rose study, no cultivar or scientific assertion",
 };
+const scriptMarkers = { ...roseScriptMarkers, sharedPreview: "rose-shared-pane-" };
 
 function observePrivateRequests(page: Page, origin: string) {
   const requests: Request[] = [];
@@ -63,7 +64,7 @@ function observePrivateRequests(page: Page, origin: string) {
       request,
       response.text().then(
         (body) => ({
-          markers: Object.entries(roseScriptMarkers)
+          markers: Object.entries(scriptMarkers)
             .filter(([, literal]) => body.includes(literal))
             .map(([name]) => name),
         }),
@@ -109,7 +110,15 @@ function observePrivateRequests(page: Page, origin: string) {
     ).toEqual([]);
     expect(
       beforeSelection.filter(({ markers }) => markers?.length),
-      "no collection JavaScript response contains the witnessed Rose client, host, or evaluator",
+      "no collection JavaScript response contains the witnessed Rose runtime or shared preview",
+    ).toEqual([]);
+    expect(
+      traffic.filter(({ markers }) => markers?.includes("sharedPreview")),
+      "the canonical Rose study does not load the private shared preview either",
+    ).toEqual([]);
+    expect(
+      traffic.filter(({ url }) => /\/dev\/inspection(?:[/_.-]|$)/.test(new URL(url).pathname)),
+      "neither ordinary collection nor the canonical Rose study requests inspection",
     ).toEqual([]);
 
     const preselectionPaths = new Set(

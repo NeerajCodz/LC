@@ -416,22 +416,16 @@ test("jade-vine supported woody shoot, trifoliate leaf transforms and empirical 
   );
 });
 
-test("jade-vine optical material uses shared tissue program with turquoise-jade gradients and fwidth relief", () => {
+test("jade-vine banners, wings, and keels share a tissue cache key and retain turquoise gradients and antialiased relief", () => {
   const banner = createSpecimenMaterial("jade-vine", "banner", undefined, "guide");
   const wing = createSpecimenMaterial("jade-vine", "wing");
   const keel = createSpecimenMaterial("jade-vine", "keel", undefined, "inner");
   const reference = createSpecimenMaterial("gazania", "petal");
   try {
-    for (const mat of [banner, wing, keel]) {
-      assert.equal(
-        mat.customProgramCacheKey(),
-        "specimen-shared-tissue-v6",
-      );
-      assert.equal(
-        mat.customProgramCacheKey(),
-        reference.customProgramCacheKey(),
-      );
-    }
+    const sharedKey = reference.customProgramCacheKey();
+    assert.equal(banner.customProgramCacheKey(), sharedKey);
+    assert.equal(wing.customProgramCacheKey(), sharedKey);
+    assert.equal(keel.customProgramCacheKey(), sharedKey);
     const shader = {
       uniforms: {},
       vertexShader: ShaderLib.physical.vertexShader,

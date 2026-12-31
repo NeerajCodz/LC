@@ -172,7 +172,9 @@ function captureSprigs(stem: Group) {
   });
 }
 
-export function runFrozenStem() {
+export function runFrozenStem(
+  quality: "overview" | "low" | "medium" | "high" | "ultra",
+) {
   const frames: Array<() => void> = [];
   const effects: Array<() => () => void> = [];
   const shims = {
@@ -213,7 +215,7 @@ export function runFrozenStem() {
     Stem({
       type: "rose",
       structure: roseStructure,
-      quality: "high",
+      quality,
       growth: { current: 1 },
       time: { current: 0 },
       wind: 0,

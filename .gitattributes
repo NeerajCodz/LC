@@ -6,6 +6,9 @@ packages/taxonomy/src/generated/authored-catalog.ts text eol=lf
 # Preserve byte-identical source-only CLI archives across checkouts.
 packages/cli/**/*.mjs text eol=lf
 
+# Preserve exact frozen Rose oracle source bytes across checkouts.
+packages/geometry/tests/rose-shell-preview/oracle/*.ts.txt text eol=lf
+
 # Keep the pinned text inputs of the deterministic logo bundles byte-identical.
 assets/logo/README.md text eol=lf
 assets/logo/lc-logo-ivory.svg text eol=lf

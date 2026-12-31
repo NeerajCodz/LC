@@ -4,16 +4,20 @@ Run from the repository root after installing the locked dependencies:
 
 ```sh
 node --import tsx --test packages/geometry/tests/rose-shell-preview/shell.test.ts
-node --import tsx packages/geometry/tests/rose-shell-preview/verify-emitted.mjs
+node --experimental-vm-modules --import tsx packages/geometry/tests/rose-shell-preview/verify-emitted.mjs
 ```
 
-The first command runs 95 tests: 90 genuine-oracle comparisons plus a first-shell
-regression, six-vs-42 scope check, deterministic fresh-buffer/seed test, invalid
-input checks and default-quality check. The second compiles only the preview with
-TypeScript 7, `lib: ["ES2022"]`, `types: []`, then executes it in a VM with no
-`require`, DOM or Three available. It reruns all 90 comparisons against the real
-legacy oracle and compiles a consumer of the emitted declarations, including
-negative type cases. Temporary emitted files are removed on success or failure.
+The first command runs 120 genuine-oracle comparisons plus a first-shell
+regression, a six-vs-42 scope check, and checks for determinism, fresh buffers,
+invalid inputs, negative zero and default quality. The second compiles the preview
+and its internal geometry dependencies with TypeScript 7, `lib: ["ES2022"]` and
+`types: []`. It executes the emitted ES modules in a VM with no Node or DOM
+globals supplied. The VM linker only resolves relative imports within the emitted
+tree, without Node package resolution or dynamic imports, so Three is available
+to the independent oracle but not to the preview. The verifier repeats all 120
+oracle comparisons, plus two negative-zero cases, and compiles a consumer of
+the emitted declarations, including negative type cases. Temporary emitted files
+are removed on success or failure.
 
 ## Oracle provenance
 
@@ -34,7 +38,7 @@ Tests pass actual source profile objects to the legacy function; the neutral
 implementation's private authored profiles are independently compared by their
 outputs. Returned legacy geometries are disposed after each case.
 
-## Observed local verification (2026-12-10)
+## Historical verification before consolidation (2026-12-10)
 
 Base: `5334a3d40f11d7391186a3b6de82b4c2f92ddcbe`.
 Node `24.22.3`; pnpm `10.28.2`; Three `0.185.0`; TypeScript native compiler `7.0.2`;

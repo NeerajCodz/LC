@@ -3,13 +3,13 @@
     "target": "ES2022",
     "lib": ["ES2022"],
     "types": [],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
     "strict": true,
     "declaration": true,
     "noEmitOnError": true,
     "skipLibCheck": false,
-    "rootDir": "../../src/rose/legacy-shell-preview"
+    "rootDir": "../../src"
   },
   "include": ["../../src/rose/legacy-shell-preview/index.ts"]
 }

@@ -4,8 +4,10 @@
 
 `createLegacyRoseShellPreview(sourceLayerIndex, seed, quality?)` generates reusable,
 renderer-neutral typed buffers for **one local shell profile** from frozen LC
-`6c3604f3b660f96d1cb708fa9261b44c0e8a78d5`. Runtime has no imports, Three objects,
-React, DOM, material objects or ambient Node dependency.
+`6c3604f3b660f96d1cb708fa9261b44c0e8a78d5`. The preview uses the internal sealed
+petal kernel and has no external runtime imports, Three objects, React, DOM,
+material objects or ambient Node dependency. It does not add a public package
+or export.
 
 ```ts
 import { createLegacyRoseShellPreview } from "./index";
@@ -25,8 +27,10 @@ shell has 10,146 vertices, safely below the Uint16 index ceiling.
 
 - `sourceLayerIndex`: integer 0 through 5, the exact source-array order in frozen
   `components/flowers/rose/roseStructure.ts`. It is a source locator, **not an organ ID**.
-- `seed`: explicit uint32 integer, 0 through 4,294,967,295. Other numbers are
-  rejected rather than adopting the legacy function's implicit bitwise coercion.
+  A layer of `-0` selects the first profile and is returned unchanged.
+- `seed`: explicit uint32 integer, 0 through 4,294,967,295; `-0` behaves like `0`.
+  Other numbers are rejected rather than adopting the legacy function's implicit
+  bitwise coercion.
 - `quality`: `overview`, `low`, `medium`, `high` (default), or `ultra`.
 - Out-of-contract values throw `RangeError` before generating buffers. Arbitrary
   petal profiles and other species are deliberately not exposed.
@@ -55,11 +59,12 @@ Tests execute the actual hash-pinned frozen `createPetalGeometry` with **Three
 
 The tested comparison tolerance is **zero**: ordered float32 and uint16 bytes must
 match for positions, normals, UVs, colors, indices, closed positions and closed
-normals. Tests cover all six profiles × all five qualities × three seeds (`0`,
-`1607`, `4294967295`) = **90 cases**. This is CPU buffer agreement in the tested JS
-runtime, not an exhaustive all-seed proof or a cross-engine transcendental-math
-bit-stability guarantee. No screenshot, silhouette, animation, plant or biological
-quality conclusion follows from it.
+normals. Tests cover all six profiles × all five qualities × four seeds (`0`,
+`1607`, `0x80000000`, `0xffffffff`) = **120 cases**, plus checks for negative zero
+as a seed or layer. This is CPU buffer agreement in the tested JS runtime, not an
+exhaustive all-seed proof or a cross-engine transcendental-math bit-stability
+guarantee. No screenshot, silhouette, animation, plant or biological quality
+conclusion follows from it.
 
 See [isolated verification](../../../tests/rose-shell-preview/README.md).
 

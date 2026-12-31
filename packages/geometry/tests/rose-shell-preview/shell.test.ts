@@ -15,7 +15,7 @@ test("generates the genuine outer Rose shell, not an empty or synthetic stand-in
 });
 
 const qualities = ["overview", "low", "medium", "high", "ultra"] as const;
-const seeds = [0, 1607, 0xffffffff];
+const seeds = [0, 1607, 0x80000000, 0xffffffff];
 // Changing sample order, float32 rounding, triangle winding, seed draws, thickness,
 // UV/color fields or folded correspondence must fail this direct legacy comparison.
 for (let layer = 0; layer < 6; layer++) {
@@ -112,6 +112,15 @@ test("rejects unsupported source layers, qualities and seeds before generating b
       RangeError,
     );
   }
+});
+
+test("negative zero seed matches zero; negative zero layer retains its sign", () => {
+  const zero = createLegacyRoseShellPreview(0, 0, "overview");
+  assert.deepEqual(createLegacyRoseShellPreview(0, -0, "overview"), zero);
+  assert.deepEqual(createLegacyRoseShellPreview(-0, 0, "overview"), {
+    ...zero,
+    sourceLayerIndex: -0,
+  });
 });
 
 test("default quality is legacy high", () => {

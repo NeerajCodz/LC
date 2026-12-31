@@ -1,0 +1,44 @@
+{
+  "status": "verified-provisional-partial-increment",
+  "issue": 189,
+  "existingPullRequest": 599,
+  "base": "04e828d5dda86fe8b74f95a3d122cfe415c427d2",
+  "checkedAt": "2026-12-11T13:41:11.479219+00:00",
+  "format": "lc-taxonomy-identity-envelope/1",
+  "scope": "Versioned envelope around the unchanged identity-history API; not schema acceptance or migration.",
+  "discriminants": {
+    "authored-specimen": "Stable opaque local ID/slug and existing immutable history with attributed structured treatments. Not core InstanceId.",
+    "taxonomy-target": "Explicitly unimplemented/non-downloadable; no specimen/history/artifact/validation/download fields or promotion operation."
+  },
+  "sourceTreatment": {
+    "key": ["authority", "version", "identifier"],
+    "versionMeanings": [
+      "dataset-release",
+      "repository-documented-review-date",
+      "synthetic-release"
+    ],
+    "names": "Accepted-name and synonym strings are qualified by the enclosing treatment source, not global accepted specimen identification or independently assigned synonym taxon IDs.",
+    "unknownSynonymsDistinctFromKnownEmpty": true,
+    "assertionLink": "Exact existing assertion source/provenance required; one structured treatment per assertion.",
+    "noAutomaticTaxonOrIdInference": true
+  },
+  "history": {
+    "oldApiPreserved": true,
+    "priorStructuredTreatments": "append-only by ID; no removed/rewritten names, synonym knowledge, source meaning or provenance",
+    "conflicts": "All existing unresolved conflicts remain explicit; no winner or resolution operation. Semantic disagreements are not automatically detected.",
+    "stableIdsAndSlugs": true,
+    "priorArtifactOrigins": true,
+    "globalRegistryUniqueness": false
+  },
+  "acceptanceBounds": {
+    "AC1": "Bounded source-qualified accepted-name/synonym and unresolved/conflicted fixture coverage. Not acceptance of biological identity.",
+    "AC2": "Authored specimen versus target-only distinction only. Cultivar/variety, bounded variant, observed individual and full compiled-asset links remain missing.",
+    "AC3": "Not implemented by this increment.",
+    "AC4": "Not implemented by this increment.",
+    "AC5": "Append-only identity preservation and collision checks only. Alias policy and real schema migration remain missing."
+  },
+  "fullIssueComplete": false,
+  "coreIntegration": false,
+  "engineIntegration": false,
+  "publicationApproved": false
+}

@@ -468,17 +468,14 @@ test("borage stays within the dedicated overview indexed-input and contact-cage 
   t.diagnostic(`borage overview dedicated-head indexed inputs: ${overviewInputs}`);
 });
 
-test("borage optical material shares specimen-shared-tissue-v6 with cobalt lobes, white faucal scales, and anti-aliased GLSL", () => {
+test("borage lobes and faucal scales share a tissue cache key while retaining cobalt and ivory pigments and antialiasing", () => {
   const petal = createSpecimenMaterial("borage", "petal");
   const scale = createSpecimenMaterial("borage", "petal", undefined, "inner");
   const reference = createSpecimenMaterial("gloriosa", "petal");
   try {
-    assert.equal(petal.customProgramCacheKey(), "specimen-shared-tissue-v6");
-    assert.equal(scale.customProgramCacheKey(), "specimen-shared-tissue-v6");
-    assert.equal(
-      petal.customProgramCacheKey(),
-      reference.customProgramCacheKey(),
-    );
+    const sharedKey = reference.customProgramCacheKey();
+    assert.equal(petal.customProgramCacheKey(), sharedKey);
+    assert.equal(scale.customProgramCacheKey(), sharedKey);
 
     const compile = (material: ReturnType<typeof createSpecimenMaterial>) => {
       const shader = {

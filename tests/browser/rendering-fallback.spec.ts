@@ -3,11 +3,12 @@ import { expectRenderedFlower } from "./pixel-content";
 
 for (const failure of ["null", "throw"] as const) {
   test(`botanical browsing survives a ${failure} WebGL probe`, async ({
+    context,
     page,
   }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.addInitScript((mode) => {
+    await context.addInitScript((mode) => {
       const original = HTMLCanvasElement.prototype.getContext;
       Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
         configurable: true,
@@ -44,7 +45,11 @@ for (const failure of ["null", "throw"] as const) {
       .getByRole("button", { name: "Next flower", exact: true })
       .click();
     await expect(page).not.toHaveURL(/lotus/);
-    await page.goto("/garden/");
+    await expect(
+      page.getByRole("heading", { name: "Marigold.", exact: true }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: "The garden", exact: true }).click();
+    await expect(page).toHaveURL(/\/garden\/$/);
     await page
       .getByRole("combobox", { name: "Explore a garden flower" })
       .selectOption("lotus");
@@ -54,15 +59,14 @@ for (const failure of ["null", "throw"] as const) {
     await expect(
       page.getByRole("button", { name: "A passing breeze" }),
     ).toBeDisabled();
-    await page.goto("/gallery/");
-    await expect(
-      page.getByRole("button", { name: "Try 3D again" }),
-    ).toBeVisible();
-    await page.getByRole("button", { name: "Try 3D again" }).click();
-    await expect(
-      page.getByRole("button", { name: "Try 3D again" }),
-    ).toBeVisible();
-    await expect(page.locator("canvas")).toHaveCount(0);
+    const gallery = await context.newPage();
+    gallery.on("pageerror", (error) => errors.push(error.message));
+    await gallery.goto("/gallery/");
+    const retry = gallery.getByRole("button", { name: "Try 3D again" });
+    await expect(retry).toBeVisible();
+    await retry.click();
+    await expect(retry).toBeVisible();
+    await expect(gallery.locator("canvas")).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 }

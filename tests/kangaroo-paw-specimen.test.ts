@@ -305,7 +305,7 @@ test("kangaroo-paw basal equitant leaf fan aligns in two opposing ranks and fits
   );
 });
 
-test("kangaroo-paw tissue shader shares specimen-shared-tissue-v6 with velvety crimson-to-emerald gradient and overview budgets", (t) => {
+test("kangaroo-paw tubes share a tissue cache key, retain their crimson-to-emerald gradient, and stay within the overview budget", (t) => {
   const material = createSpecimenMaterial("kangaroo-paw", "tube");
   const budMaterial = createSpecimenMaterial(
     "kangaroo-paw",
@@ -315,18 +315,9 @@ test("kangaroo-paw tissue shader shares specimen-shared-tissue-v6 with velvety c
   );
   const reference = createSpecimenMaterial("gloriosa", "petal");
   try {
-    assert.equal(
-      material.customProgramCacheKey(),
-      "specimen-shared-tissue-v6",
-    );
-    assert.equal(
-      budMaterial.customProgramCacheKey(),
-      "specimen-shared-tissue-v6",
-    );
-    assert.equal(
-      material.customProgramCacheKey(),
-      reference.customProgramCacheKey(),
-    );
+    const sharedKey = reference.customProgramCacheKey();
+    assert.equal(material.customProgramCacheKey(), sharedKey);
+    assert.equal(budMaterial.customProgramCacheKey(), sharedKey);
     const shader = {
       uniforms: {},
       vertexShader: ShaderLib.physical.vertexShader,

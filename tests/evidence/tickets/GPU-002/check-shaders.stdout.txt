@@ -1,0 +1,66 @@
+
+> living-colors@1.0.0 check:shaders <BAS-001 checkout>
+> vgpu check lib/gpu/shaders/petal-tissue.wgsl --require-validation && vgpu check lib/gpu/shaders/studio-lighting.wgsl --require-validation
+
+{
+  "schemaVersion": 1,
+  "entry": "lib/gpu/shaders/petal-tissue.wgsl",
+  "deps": [
+    "lib/gpu/shaders/petal-tissue.wgsl"
+  ],
+  "diagnostics": [],
+  "validation": {
+    "mode": "require",
+    "attempted": true,
+    "ok": true
+  },
+  "reflection": {
+    "bindings": [],
+    "entryPoints": [
+      {
+        "name": "fs_main",
+        "mangledName": "fs_main",
+        "stage": "fragment",
+        "bindings": [],
+        "samplingPairs": []
+      }
+    ],
+    "overrides": [],
+    "featuresRequired": [],
+    "aliases": [],
+    "structs": [],
+    "hostShareableLayouts": []
+  },
+  "wgsl": "[redacted: generated WGSL omitted]"
+}
+{
+  "schemaVersion": 1,
+  "entry": "lib/gpu/shaders/studio-lighting.wgsl",
+  "deps": [
+    "lib/gpu/shaders/studio-lighting.wgsl"
+  ],
+  "diagnostics": [],
+  "validation": {
+    "mode": "require",
+    "attempted": true,
+    "ok": true
+  },
+  "reflection": {
+    "bindings": [],
+    "entryPoints": [
+      {
+        "name": "fs_main",
+        "mangledName": "fs_main",
+        "stage": "fragment",
+        "bindings": [],
+        "samplingPairs": []
+      }
+    ],
+    "overrides": [],
+    "featuresRequired": [],
+    "aliases": [],
+    "structs": [],
+    "hostShareableLayouts": []
+  },
+  "wgsl": "[redacted: generated WGSL omitted]"
+}

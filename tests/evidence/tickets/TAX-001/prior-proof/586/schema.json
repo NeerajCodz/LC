@@ -1,0 +1,21 @@
+{
+  "status": "draft-only",
+  "blockedBy": [
+    "#51",
+    "#57",
+    "#147"
+  ],
+  "pinnedDraftInputs": {
+    "CORE-001": "e65e89348d022281d7c821a9030f7ca08f14e9ef",
+    "DEC-002": "735e106c0383d36c0fe98ae2ae90a6f6f2b0a922"
+  },
+  "scope": "executable fixture prototype, not public API or production schema",
+  "stableIdentity": "revision changes classification without changing opaque specimen ID or catalog slug",
+  "limits": [
+    "single-specimen fixture bundle",
+    "conflict reasons supported, multi-source conflict graph deferred",
+    "E4 sampling/instrument protocol deferred",
+    "AC4 correction and variation safety not implemented",
+    "no migration into packages/taxonomy"
+  ]
+}

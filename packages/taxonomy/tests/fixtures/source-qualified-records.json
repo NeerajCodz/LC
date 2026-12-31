@@ -1,0 +1,179 @@
+{
+  "status": "partial-provisional-identity-fixture-not-taxonomic-verification",
+  "identityIds": "All specimen, assertion, treatment and conflict IDs in this file are synthetic test identifiers, not assigned production LC IDs. They are supplied explicitly, never generated from slugs.",
+  "sourceCommit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "sourceBlobs": {
+    "lib/flowers/catalog.ts": "a8a2a8de3b6a3641eb74bdc9782f176b0c450608",
+    "data/taxonomy/source.json": "405120e1d1394bed80a02c44cf5227e13cea3d84",
+    "data/taxonomy/inventory.json": "63f22290513e5460330f4f7474e0d5056abb8a79",
+    "docs/botanical-references.md": "d81cbd149c96f801758806bdd8e0b0090b1b5625",
+    "docs/research/tuberose.md": "49e2379fce6dbc15419ea1d577e25c5df001d09d"
+  },
+  "targetPlan": {
+    "commit": "8e143fbc5531ed5df3953d2fdfc14bc9f54ef710",
+    "path": "tests/evidence/tickets/TAX-001/fixtures.py",
+    "blob": "b2b3bfa95d88f87e7703c0c2083a613e0c0dee85",
+    "meaning": "Reuse only the explicitly synthetic target/concept values and false implementation/download expectations; this is not schema migration."
+  },
+  "examples": [
+    {
+      "label": "Rose",
+      "catalogDisplay": "Rosa × hybrida",
+      "envelope": {
+        "schema": "lc-taxonomy-identity-envelope/1",
+        "kind": "authored-specimen",
+        "history": {
+          "revision": 1,
+          "specimen": {
+            "id": "specimen:fixture-rose",
+            "slug": "rose"
+          },
+          "assertions": [],
+          "conflicts": [],
+          "assets": []
+        },
+        "treatments": [],
+        "identity": {
+          "status": "unresolved",
+          "reason": "Frozen botanical reference notes require taxonomic clarification; catalog display text is not identification."
+        }
+      }
+    },
+    {
+      "label": "Lily",
+      "catalogDisplay": "Lilium orientalis",
+      "envelope": {
+        "schema": "lc-taxonomy-identity-envelope/1",
+        "kind": "authored-specimen",
+        "history": {
+          "revision": 1,
+          "specimen": {
+            "id": "specimen:example-002",
+            "slug": "lily"
+          },
+          "assertions": [],
+          "conflicts": [],
+          "assets": []
+        },
+        "treatments": [],
+        "identity": {
+          "status": "unresolved",
+          "reason": "Frozen botanical reference notes require taxonomic clarification; catalog display text is not identification."
+        }
+      }
+    },
+    {
+      "label": "Tuberose",
+      "catalogDisplay": "Agave amica",
+      "envelope": {
+        "schema": "lc-taxonomy-identity-envelope/1",
+        "kind": "authored-specimen",
+        "history": {
+          "revision": 1,
+          "specimen": {
+            "id": "specimen:example-003",
+            "slug": "tuberose"
+          },
+          "assertions": [
+            {
+              "id": "assertion:fixture-wfo",
+              "source": {
+                "authority": "WFO",
+                "version": "2026-06",
+                "identifier": "wfo-0001425429"
+              },
+              "statement": "The frozen repository dossier records Agave amica as the pinned WFO inventory candidate; specimen identity is not confirmed.",
+              "provenance": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/research/tuberose.md"
+            },
+            {
+              "id": "assertion:fixture-powo",
+              "source": {
+                "authority": "POWO",
+                "version": "2026-10-13",
+                "identifier": "urn:lsid:ipni.org:names:318009-2"
+              },
+              "statement": "The repository dossier reviewed October 13, 2026 records POWO accepting Polianthes tuberosa and including Agave amica among its synonyms; no current external lookup was performed.",
+              "provenance": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/research/tuberose.md"
+            }
+          ],
+          "conflicts": [
+            {
+              "id": "conflict:fixture-tuberose",
+              "assertions": ["assertion:fixture-wfo", "assertion:fixture-powo"],
+              "status": "unresolved",
+              "reason": "The frozen dossier documents differing source treatments. Neither is a universal synonym direction or chosen specimen identity."
+            }
+          ],
+          "assets": []
+        },
+        "treatments": [
+          {
+            "id": "treatment:fixture-wfo",
+            "assertion": "assertion:fixture-wfo",
+            "source": {
+              "authority": "WFO",
+              "version": "2026-06",
+              "identifier": "wfo-0001425429"
+            },
+            "versionMeaning": "dataset-release",
+            "acceptedName": "Agave amica",
+            "synonyms": {
+              "status": "unknown",
+              "reason": "The inspected frozen WFO source metadata and dossier do not supply its synonym list."
+            },
+            "provenance": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/research/tuberose.md"
+          },
+          {
+            "id": "treatment:fixture-powo",
+            "assertion": "assertion:fixture-powo",
+            "source": {
+              "authority": "POWO",
+              "version": "2026-10-13",
+              "identifier": "urn:lsid:ipni.org:names:318009-2"
+            },
+            "versionMeaning": "repository-documented-review-date",
+            "acceptedName": "Polianthes tuberosa",
+            "synonyms": {
+              "status": "known",
+              "names": ["Agave amica"]
+            },
+            "provenance": "https://github.com/NeerajCodz/LC/blob/6c3604f3b660f96d1cb708fa9261b44c0e8a78d5/docs/research/tuberose.md"
+          }
+        ],
+        "identity": {
+          "status": "conflicted",
+          "conflicts": ["conflict:fixture-tuberose"]
+        }
+      }
+    },
+    {
+      "label": "Synthetic target",
+      "envelope": {
+        "schema": "lc-taxonomy-identity-envelope/1",
+        "kind": "taxonomy-target",
+        "id": "target:synthetic",
+        "treatment": {
+          "source": {
+            "authority": "fixture-only",
+            "version": "1",
+            "identifier": "synthetic:1"
+          },
+          "versionMeaning": "synthetic-release",
+          "acceptedName": "Synthetic test concept",
+          "synonyms": {
+            "status": "known",
+            "names": ["Synthetic test alias"]
+          },
+          "provenance": "fixture://explicitly-invented-target"
+        },
+        "implemented": false,
+        "downloadable": false
+      }
+    }
+  ],
+  "limits": [
+    "No current biological authority lookup, synonym inference, cultivar identification or source-rights certification.",
+    "Source-backed documentation statements only; WFO is a candidate and POWO is a dated repository report, not a fresh or global accepted identity.",
+    "No core InstanceId branding, schema migration, engine integration, trait/correction schema, full TAX-001 acceptance or package publication."
+  ]
+}

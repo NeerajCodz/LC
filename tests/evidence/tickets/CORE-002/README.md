@@ -1,0 +1,22 @@
+# CORE-002 · Original authored scene conversion
+
+The fixture is a newly constructed, small **fan flower study** for the wire format: a rooted green axis with a coral petal blade. It is not extracted from V1, not a photorealistic flower, and not a calibrated or taxonomically identified observation. No images, external assets, texture payloads, or existing flowers are needed. Both scene descriptors use `source: null`; the SI-like size convention is an explicit choice for synthetic coordinates.
+
+- [Version and migration rules](schema-and-migrations.json) separate the semantic graph, a versioned recipe, authoring anchors, neutral materials, and instance poses from the evaluated master containing buffers. An app, plugin, authoring program, or distribution file is not reconstructed. Texture references are typed opaque IDs and do not authorize or attempt file resolution.
+- [Pinned binary layout](binary-layout-fixture.json) records both descriptor/payload hashes and the per-view offsets, strides, and counts. [The generator](fixtures/build_fan.py) writes four golden files from fixed inputs independently of either runtime. Floats are little-endian Float32; only index width and layout change. The reflected, nonuniform column-major transform is explicit. Rest bounds exclude morphs and poses. Source winding, inverse-transpose normals, and tangent handedness are independently sampled by the evidence replay. The sample uses replacement local pose frames and explicit morph weights, not an implicit bloom-to-morph rule or a comprehensive 3D evaluator.
+- [Verified cross-language results](node-python-fixture-results.json) and [invalid-buffer results](invalid-buffer-results.json) record exact replay and reader hashes. The Node and Python test suites ran against the same pinned fixture inputs.
+- [Malformed cases](invalid-cases.json) generate specific invalid descriptor or payload copies at replay time. Several bytes are tampered **and** their digests recomputed so validation must check actual values/layout/topology rather than only the checksum. Controls cover exact source and decoded local shape-key endpoint collapse, amplified tangent error, 256-record collection limits, and the 16 MiB structural binary layout cap, plus the shared graph, anchor, seed, identifier and texture-reference rules. At the binary limit we deliberately supply a short payload to distinguish a valid layout span from an invalid over-cap span; this is not proof of large-payload throughput.
+- The only supported edge is **authored scene v1 → v2**. Material ordinals are resolved to stable IDs, stage time changes from ms to s, and mesh indices are widened from uint16 to uint32. Instance, graph, pose, material, and motion meaning and all attribute bytes remain intact. An ambiguous legacy time coefficient or a millisecond value that cannot round-trip through binary64 seconds is reported at its exact path, with **no** migrated descriptor or payload. The migration also refuses to emit a v2 descriptor beyond the readable 65,536 UTF-16 code unit budget. The exact boundary is replayed with supplementary-plane text.
+
+From the repository root (configured Node and package manager, Python 3.10 or later on the path), replay:
+
+```sh
+python3 -IB tests/evidence/tickets/CORE-002/fixtures/build_fan.py
+pnpm --filter @lc/core build
+node tests/evidence/tickets/CORE-002/verify.mjs
+python3 -IB -m unittest discover -s packages/core/tests/authored_scene -p 'test_*.py'
+```
+
+Pass a single explicit Python executable path to `verify.mjs` if needed. It invokes Python directly, never through a shell and never with a fallback that could hide a failed reader. It writes new throwaway case files in its own system temporary directory, so a writable `TMPDIR` may be needed. Python is optional for the ordinary Node workspace test command, but required for this cross-language evidence. Rebuilding the binary files is explicitly opt-in via the generator's `--write` flag.
+
+The cross-language replay compares both readers to the pinned expected IDs, units, axes, counts, and raw SHA-256. It compares actual migrations by structural descriptor equality and byte-for-byte payload equality, re-reads the actual emitted Node payload in Python, and requires errors (not a usable result) for each malformed case. No historic evaluated-only mesh has been supplied with enough graph, attachment or recipe evidence for restoration; none is simulated as historic. No V1 app change, browser/GPU result, QA-M1 sign-off, public SDK or release is implied.

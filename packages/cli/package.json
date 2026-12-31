@@ -1,0 +1,25 @@
+{
+  "name": "@lc/cli",
+  "version": "0.0.0-preview.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "bin": {
+    "lc": "./bin/lc.mjs"
+  },
+  "exports": {},
+  "files": [
+    "bin/lc.mjs",
+    "src/catalog/local-metadata.mjs",
+    "src/commands/catalog.mjs",
+    "src/commands/doctor.mjs",
+    "src/commands/download.mjs",
+    "src/commands/download-output.mjs",
+    "src/commands/run.mjs"
+  ],
+  "dependencies": {
+    "@lc/registry": "workspace:0.0.0-preview.1"
+  }
+}

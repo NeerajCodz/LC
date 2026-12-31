@@ -1,0 +1,333 @@
+{
+  "status": "verified-on-the-pinned-synthetic-fixture",
+  "mode": "live-emitted-node-python",
+  "combinedReplaySha256": "a75e365d5dfcd27d4cd8b0389fd6d4aa6129c9aaf94e2a1c44ebc7ca309649fd",
+  "replayInputFiles": [
+    {
+      "path": "tests/evidence/tickets/CORE-002/fixtures/build_fan.py",
+      "sha256": "355b146c6a54685ad40bf2a7afaa9465af181f7b4e077e1976bc98b92c17f44c"
+    },
+    {
+      "path": "tests/evidence/tickets/CORE-002/invalid-cases.json",
+      "sha256": "daae7ad03f26b454f68651cd75a1747b772286e399daca00b0f37b872016b2db"
+    },
+    {
+      "path": "tests/evidence/tickets/CORE-002/verify.mjs",
+      "sha256": "c8a0c44382afe23cc3b6088538596772086105474e2a4ec057b7ac28933ec935"
+    }
+  ],
+  "replay": "Both readers reject all named invalid copies with identical depicted code and path. No usable snapshot is returned.",
+  "caseCount": 30,
+  "cases": [
+    {
+      "name": "unsupported version",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "187b66580581b340503ac5ac38cfc878b1a290123939dd3a60a63d73508d0583",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "version",
+      "path": "$.schemaVersion"
+    },
+    {
+      "name": "truncated byte buffer",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "6274469f7091d3d8cf5fc11bc12fce70ffbb71d0a7e00bcf231776f28825a588",
+      "payloadSha256": "0f80c58319659466c6b03ca300d721e5bc682238ac23ab0c950f9092331dd976",
+      "code": "length",
+      "path": "$.snapshot.buffer.byteLength"
+    },
+    {
+      "name": "stale payload hash",
+      "baseFixtureVersion": 2,
+      "descriptorSha256": "3011bbc388670ce59fc710094502bd69584cc2a7275e95615dd6970c28283a71",
+      "payloadSha256": "b85c3b24e077d613eba1d1f8501fbad4019afd126d5d1bcfb1ed5fa39a166f45",
+      "code": "checksum",
+      "path": "$.snapshot.buffer.sha256"
+    },
+    {
+      "name": "position stride mismatch",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "04fccbe4bb73a02ff890801489d3c0d483f1995b59aa22124c0d8dbfcace9ded",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "layout",
+      "path": "$.snapshot.meshes[0].views.position.stride"
+    },
+    {
+      "name": "normal count mismatch",
+      "baseFixtureVersion": 2,
+      "descriptorSha256": "3291e054b9824c77dfc6c1e82d3c59f7a410205de92bf069ee33ce8298e54572",
+      "payloadSha256": "95bc7291b7e63438ab1f2908603256f75f64346a2854e9a39d2448037e8b3b22",
+      "code": "layout",
+      "path": "$.snapshot.meshes[0].views.normal.count"
+    },
+    {
+      "name": "rehashed NaN position",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "f9e9c224a0416893a3f8076bec2d60c08f3c7a0f8ec5b2c46a90b7e094ceec68",
+      "payloadSha256": "371ca1ea82596a1daa9c63b8346a395c25e54dd7a25e2d62733109e90824a16f",
+      "code": "nonfinite",
+      "path": "$.snapshot.meshes[0].views.position"
+    },
+    {
+      "name": "rehashed out-of-range index",
+      "baseFixtureVersion": 2,
+      "descriptorSha256": "6ef4977c6e66b5a385af222034f402268ff80330935fc5a5b12ca9431d60e6a3",
+      "payloadSha256": "d69d396e9120e55b62ff98f3cac2957f3788aec55e27bd1f5be65ff94263f359",
+      "code": "index-range",
+      "path": "$.snapshot.meshes[0].views.indices"
+    },
+    {
+      "name": "rehashed repeated triangle index",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "379b0d86b8de596a77eb9e37c4d5fe7cd9e64411581d09f833bf3856151ba1ca",
+      "payloadSha256": "787534123e224c299857e7aebc11a117cbe0954dcc865656be4c0de84e3d3c2b",
+      "code": "degenerate",
+      "path": "$.snapshot.meshes[0].views.indices"
+    },
+    {
+      "name": "rehashed collinear triangle with distinct indices",
+      "baseFixtureVersion": 2,
+      "descriptorSha256": "eb8908ada1008de979fac8c355bc22cf568a5c770f8410b005f57e2328e4b9a9",
+      "payloadSha256": "40d5de3789ec46a506b117f96bd00e5befb24862314ce03a50c2223cf5778403",
+      "code": "degenerate",
+      "path": "$.snapshot.meshes[0].views.indices"
+    },
+    {
+      "name": "unknown interpretation of graph axes",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "12600004398ed2581a3046e4186776f472e2ec181d851d419d0fcc58a146141d",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "coordinates",
+      "path": "$.graph.coordinateFrame"
+    },
+    {
+      "name": "singular source transform",
+      "baseFixtureVersion": 2,
+      "descriptorSha256": "8d6eeae63a617e89ed5eaaaf6c2e6b8dfdb7f15c54771099d9b5b894391b8262",
+      "payloadSha256": "95bc7291b7e63438ab1f2908603256f75f64346a2854e9a39d2448037e8b3b22",
+      "code": "transform",
+      "path": "$.snapshot.sourceToLocal"
+    },
+    {
+      "name": "unknown-scale source cannot be labelled meters",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "034ce65fde68e81e72135c98acd9c4176ca2a237f0fb98ff6158728cf183687e",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "units",
+      "path": "$.graph.units.length"
+    },
+    {
+      "name": "changing topology cannot be labelled a shape key",
+      "baseFixtureVersion": 2,
+      "descriptorSha256": "bf791e5bba3110ae3e00f9d1fb65707411d8e411f7dd621f1b73c2c042b11d65",
+      "payloadSha256": "95bc7291b7e63438ab1f2908603256f75f64346a2854e9a39d2448037e8b3b22",
+      "code": "topology",
+      "path": "$.snapshot.meshes[1].motion.topology"
+    },
+    {
+      "name": "roughness map cannot be sRGB",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "93b4ace1362d2acd33450cae181367a0dfd75a0c584e5646bd0d9f052f766a4b",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "encoding",
+      "path": "$.materials[1].textures[1].encoding"
+    },
+    {
+      "name": "duplicate JSON key",
+      "baseFixtureVersion": 2,
+      "descriptorSha256": "16d7454c4155cafef2f236d9eec2dbfaced63f475a2320334fc18c45b2eca6e2",
+      "payloadSha256": "95bc7291b7e63438ab1f2908603256f75f64346a2854e9a39d2448037e8b3b22",
+      "code": "json",
+      "path": "$"
+    },
+    {
+      "name": "exact source shape-key endpoint collapse hidden by affine rounding",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "c3f64de0bd2197de011a7e7c9ed680fac5a5b4883a268e0f573e98587b2de253",
+      "payloadSha256": "e712d89aa1efa44cd95dceab13a57d5cd538dfba2f347397ebe44e8858e6b08a",
+      "code": "degenerate",
+      "path": "$.snapshot.meshes[1].views.deltaPosition"
+    },
+    {
+      "name": "source-valid shape-key endpoint collapses in evaluated local space",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "8aa22d6126b2c9ad4f23c7a22b7e09e2d28b4dae98608852b0037b552eaf274d",
+      "payloadSha256": "eb234e52bb7f16b00aca129d22efe4ef721e8f9948cee947994c7de8581c8b59",
+      "code": "degenerate",
+      "path": "$.snapshot.meshes[1].views.deltaPosition"
+    },
+    {
+      "name": "absent nonroot attachment",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "632c751f29679ed12fcbaef494e84194f0fe4de616f8fece810213d18122f8d4",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "attachment",
+      "path": "$.graph.nodes[1].attachment"
+    },
+    {
+      "name": "root used for the head anchor",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "f48a246c2f063d2eef41972fc3fcab8f00a5d2ee4d9be9625a006c11fc5ac706",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "reference",
+      "path": "$.anchors.head.organId"
+    },
+    {
+      "name": "seed outside the unsigned 32-bit domain",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "dbe7ca8b9b277c0e35e2fb6de1d98c715a983dc4b9e6e2d7d6831444d7be8515",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "range",
+      "path": "$.recipe.seed"
+    },
+    {
+      "name": "scheme-like texture reference",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "88dea70d8900167a1b66fac557877e34e35ff8234ed181736d0df96aee86c2df",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "reference",
+      "path": "$.materials[1].textures[0].ref"
+    },
+    {
+      "name": "supplementary-plane ID over 128 UTF-16 code units",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "db6561d11f3a3dbc237f5e6931269cd6c1d7a019a155a60aab830227dcd4af17",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "identity",
+      "path": "$.instances[0].id"
+    },
+    {
+      "name": "large-coordinate mismatch outside absolute anchor tolerance",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "4b8007eb795dc05abf3cb191caf3286e08acdc8073f43e1010e76c0732fff8e5",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "anchor",
+      "path": "$.anchors.head.point"
+    },
+    {
+      "name": "returned local position plus delta collapses despite alternate rounding",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "d7f874a3e53440d61a29cdbf4fad424c49ba8dd29a610ddf0e4973a5db09b62a",
+      "payloadSha256": "058f50598640413de991db7ce78ad531441b5abb3efbb1798c37cbfb257e613b",
+      "code": "degenerate",
+      "path": "$.snapshot.meshes[1].views.deltaPosition"
+    },
+    {
+      "name": "nonuniform transform amplifies previously permitted tangent error",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "1ea313d1e76fc2a83594cfc16c2fb36e7f1c7975bd6a26640e06563f6a22493b",
+      "payloadSha256": "2e61caf66c73870dd0be152870315576680724e0ac7f92917041e298270330ad",
+      "code": "transform",
+      "path": "$.snapshot.meshes[0].views.tangent"
+    },
+    {
+      "name": "instance list with 257 records",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "5660b93f7dee435583d1ee9d2f65dd98849a8d309593f677376747bf2c635186",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "shape",
+      "path": "$.instances"
+    },
+    {
+      "name": "material list with 257 records",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "80e4fea5428809f308bb543d2a0ff8daaf2343c7ad34f59f310ad6665eeefece",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "shape",
+      "path": "$.materials"
+    },
+    {
+      "name": "authored organ graph with 257 records",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "910594fa93bfa27274b6e650ce60c02deddfda2561544a7b7ddd30603286e3fa",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "shape",
+      "path": "$.graph.nodes"
+    },
+    {
+      "name": "legal declared 16 MiB layout with a deliberately short payload",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "c861ccebf19475ffdb99159d72da770f8225e8e31fdf285d98b9bbecfc8edf65",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "length",
+      "path": "$.snapshot.buffer.byteLength"
+    },
+    {
+      "name": "final view extends six bytes past the declared layout ceiling",
+      "baseFixtureVersion": 1,
+      "descriptorSha256": "a8221acd057b998a31f912e21bb80d379c2016d715dd5979fe6d698b59bfe9a6",
+      "payloadSha256": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+      "code": "layout",
+      "path": "$.snapshot.meshes[3].views.indices"
+    }
+  ],
+  "migrationDisposition": [
+    {
+      "path": "$.legacyFields.phaseCoefficient",
+      "code": "ambiguous-time"
+    },
+    {
+      "path": "$.instances[0].timeMs",
+      "code": "lossy-time"
+    }
+  ],
+  "outputBudget": {
+    "units": "UTF-16 code units",
+    "declaredLimit": 65536,
+    "validSourceAboveTargetBudget": {
+      "sourceUnits": 64583,
+      "targetUnits": 66199
+    },
+    "exactLimit": {
+      "sourceUnits": 63976,
+      "targetUnits": 65536,
+      "targetUtf8Bytes": 67080,
+      "bothReadBack": true
+    },
+    "oneUnitOver": {
+      "sourceUnits": 63977,
+      "targetUnits": 65537
+    },
+    "refusedWithoutOutput": [
+      {
+        "path": "$",
+        "code": "output-budget"
+      }
+    ]
+  },
+  "localEndpointControl": {
+    "acceptedScale": -0.2,
+    "rejectedScale": -0.1,
+    "directCross": 0,
+    "decodedCross": 8.673617379884035e-19,
+    "decodedV1AndV2Endpoints": [
+      [0.1, 0, 1],
+      [0.08750000000000001, 0.0625, 1],
+      [0.075, 0.125, 1]
+    ],
+    "actualMigratedOutputReadInPython": true
+  },
+  "recordBounds": [
+    {
+      "collection": "instanceIds",
+      "maxAccepted": 256
+    },
+    {
+      "collection": "materialIds",
+      "maxAccepted": 256
+    },
+    {
+      "collection": "organIds",
+      "maxAccepted": 256
+    }
+  ],
+  "tangentControl": {
+    "toleratedSourceDot": 9.999999974752427e-7,
+    "rejectedLocalDot": 9.999999924752427e-5,
+    "tolerance": 1e-5
+  },
+  "binarySpanControl": {
+    "cap": 16777216,
+    "shortActualPayload": 666,
+    "excessDeclaredBytes": 6
+  }
+}

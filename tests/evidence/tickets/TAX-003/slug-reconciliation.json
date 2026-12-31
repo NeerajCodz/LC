@@ -1,0 +1,120 @@
+{
+  "schema": "lc-tax003-v1-slug-reconciliation/1",
+  "ticket": "TAX-003",
+  "baseRevision": "a75dce85b648ed6576a290155598812444d401d7",
+  "scope": "Static metadata-only reconciliation and exact legacy authored locators; no package index or artifact registry.",
+  "baseInputGitBlobs": {
+    "lib/flowers/types.ts": "8e29a5e61c8464cd5ce1cb569683a075f59cc3d0",
+    "lib/flowers/catalog.ts": "a8a2a8de3b6a3641eb74bdc9782f176b0c450608",
+    "components/flowers/Flower.tsx": "069649cb404e1d244b24e016635715f8d318f812",
+    "data/taxonomy/inventory.json": "63f22290513e5460330f4f7474e0d5056abb8a79",
+    "tests/evidence/tickets/TAX-002/mapping-conflicts.json": "84382a8042b5d2ff2270a5c4691ec8d7ccab2f36"
+  },
+  "snapshot": {
+    "declaredSlugs": 87,
+    "initializerRecords": 55,
+    "literalPushRecords": 32,
+    "pushStatements": 32,
+    "exactTrackedNamedV1Locators": 87,
+    "missingSlugs": [],
+    "duplicateSlugs": [],
+    "unknownSlugs": [],
+    "countPolicy": "Derived snapshot, not an invariant or total number of taxonomy targets."
+  },
+  "ignoredOutputsSha256": {
+    "dist/taxonomy/catalog.json": "cd114a063420608ebbd891a912b61982b6e23f464cde97f64fb22ea0ba539cbb",
+    "dist/taxonomy/authored-entrypoints.json": "699c9e7b84536b5cf975cb2009f5aa2913ddcc837ff101b523564477ce28805e",
+    "dist/taxonomy/wfo-mapping-candidates.json": "470e8ab2713a3f6964d7ef7085b8a589f7d553aa2f5f2062e31508bdd6e50457"
+  },
+  "tax002CrossCheck": {
+    "reconciledSameAuthoredStudySlugSet": true,
+    "statusCounts": {
+      "accepted-name-candidate": 71,
+      "conflicting-candidates": 11,
+      "mixed-name-candidate": 3,
+      "unresolved": 2
+    },
+    "identityAssertionsPresent": 0,
+    "boundary": "WFO candidates are reviewed independently of this locator view; source sets and authority results do not create specimen identity or artifact approval."
+  },
+  "checks": [
+    {
+      "command": "node --test scripts/taxonomy/tests/catalog-source.test.mjs",
+      "testGroups": 12,
+      "exit": 0
+    },
+    {
+      "command": "tsc --ignoreConfig --target es2020 --module node16 --types node --esModuleInterop --skipLibCheck --strict --noEmitOnError --outDir dist/tax003-emitted scripts/export-flower-catalog.ts scripts/taxonomy/catalog-source.ts",
+      "exit": 0
+    },
+    {
+      "command": "LC_TAX003_EMITTED_EXPORTER=$PWD/dist/tax003-emitted/export-flower-catalog.js node --test scripts/taxonomy/tests/catalog-source.test.mjs",
+      "testGroups": 12,
+      "exit": 0
+    },
+    {
+      "command": "tsc --noEmit --incremental false",
+      "exit": 0
+    },
+    {
+      "command": "eslint scripts/export-flower-catalog.ts scripts/taxonomy/catalog-source.ts scripts/taxonomy/tests/catalog-source.test.mjs",
+      "exit": 0
+    },
+    {
+      "command": "python -m unittest discover -s tests/taxonomy -p test_*.py",
+      "tests": 31,
+      "exit": 0
+    },
+    {
+      "command": "node scripts/check-documentation.mjs",
+      "localLinks": 1173,
+      "exit": 0
+    },
+    {
+      "command": "node --import tsx scripts/export-flower-catalog.ts",
+      "exit": 0
+    },
+    {
+      "command": "node --import tsx scripts/export-flower-catalog.ts --authored-entrypoints",
+      "identicalSuccessiveRuns": 2,
+      "exit": 0,
+      "identicalFreshCheckoutReplay": true
+    },
+    {
+      "command": "python -B scripts/flower_inventory.py --check",
+      "exit": 0
+    },
+    {
+      "command": "python -B scripts/flower_inventory.py --mapping-report",
+      "exit": 0
+    }
+  ],
+  "reviewGuards": {
+    "canonicalBinding": "One exact FLOWER_TYPES value import paired with the declared FlowerType type import. A PETAL_PALETTES import is required exactly when supported palette color expressions reference it.",
+    "namedExport": "One direct concrete named value export per locator. A function overload without a body does not add an implementation. This is not a TypeScript type or component-capability proof.",
+    "trackedEvidence": "Regular stage-zero source index entry with nonempty blob and a regular local working source file at the exact path. An intent-to-add placeholder is not evidence. This does not require the working source to equal its staged bytes.",
+    "v1DispatcherResolution": "A sibling Flower.ts shadows the extensionless Flower.tsx imports under the current TypeScript bundler resolver, and invalidates the inspected locator registry."
+  },
+  "remainingAtLocatorSlice": "No generated taxonomy package entrypoints, pinned full target view, published manifests, actual stable LC identity/alias migration or full package import-graph acceptance are established here. No release status, rights, biology verification, capability, renderer integration or production route change is claimed.",
+  "checksScope": "Historical V1 locator and guard stage. Retained here for traceability, not counted as the final combined checks.",
+  "followOnEvidence": {
+    "authoredModule": "packages/taxonomy/src/generated/authored-catalog.ts",
+    "authoredModuleSha256": "97636a9ae36bdc317578fa5ac3f7a6f7d42dc638ab767612cd4e3b8db755a9f1",
+    "catalogViewsReceipt": "tests/evidence/tickets/TAX-003/catalog-status-matrix.json",
+    "boundaryReceipt": "tests/evidence/tickets/TAX-003/import-boundary-report.json",
+    "unchangedLocatorArtifact": "The two existing export modes preserve identical bytes; generated authored metadata is a third, separately checked input.",
+    "currentCombinedChecks": {
+      "exporterTestGroups": 15,
+      "pythonTaxonomyTests": 34,
+      "scope": "Source and emitted exporter fixture groups and Python taxonomy tests on the combined candidate; earlier locator checks above remain historical.",
+      "exporterModes": [
+        "source",
+        "emitted"
+      ]
+    },
+    "verificationSetupNotes": [
+      "The initial package replay lacked two pinned historical Git inputs. It was rerun after those exact public inputs were available.",
+      "The initial emitted package replay lacked the existing compiled core dependency needed by an older witness. It was rerun after building that dependency."
+    ]
+  }
+}

@@ -371,7 +371,7 @@ test("bat-flower stays within the 13,500 overview dedicated-head indexed-input b
   );
 });
 
-test("bat-flower optical material shares specimen-shared-tissue-v6 with fwidth antialiasing and non-negative pow bases", () => {
+test("bat-flower bracts and tubes share a tissue cache key with antialiasing and non-negative pow bases", () => {
   const bractMat = createSpecimenMaterial("bat-flower", "bract");
   const tubeMat = createSpecimenMaterial(
     "bat-flower",
@@ -381,12 +381,9 @@ test("bat-flower optical material shares specimen-shared-tissue-v6 with fwidth a
   );
   const reference = createSpecimenMaterial("gloriosa", "petal");
   try {
-    assert.equal(bractMat.customProgramCacheKey(), "specimen-shared-tissue-v6");
-    assert.equal(tubeMat.customProgramCacheKey(), "specimen-shared-tissue-v6");
-    assert.equal(
-      bractMat.customProgramCacheKey(),
-      reference.customProgramCacheKey(),
-    );
+    const sharedKey = reference.customProgramCacheKey();
+    assert.equal(bractMat.customProgramCacheKey(), sharedKey);
+    assert.equal(tubeMat.customProgramCacheKey(), sharedKey);
 
     const compile = (m: ReturnType<typeof createSpecimenMaterial>) => {
       const shader = {

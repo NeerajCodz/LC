@@ -24,5 +24,26 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "dist"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "apps/web",
+    "scripts/v2-boundaries",
+    "examples/workspace-consumer",
+    "packages/core/dist",
+    "packages/react/dist",
+    "packages/react/src/rose",
+    "packages/registry/dist",
+    "packages/species/dist",
+    "packages/species/src/rose",
+    "packages/taxonomy/dist",
+    "packages/three/dist",
+    "packages/three/src/rose",
+    "tests/evidence/tickets/CORE-001/evaluation-contract",
+    "tests/evidence/tickets/SDK-002/private-registry-types.mts",
+    "tests/evidence/tickets/SDK-002/private-registry-release-types.mts",
+    "tests/evidence/tickets/SDK-002/private-rose-react.tsx",
+    "tests/evidence/tickets/SDK-002/private-species-metadata-types.mts",
+    "tests/species/rose-three-study-host.test.mts"
+  ]
 }

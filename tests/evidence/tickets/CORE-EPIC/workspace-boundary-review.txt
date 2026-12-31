@@ -1,0 +1,131 @@
+CORE-EPIC #55 | M1.1 and M1.2 evidence review
+
+Scope: internal roll-up; not another sign-off, build prerequisite, move, or
+release. Source f99537d5050481daee5f215f1449d4afba1c755c. The untracked plan
+was not independently reviewed. Section labels come from #55 and the linked
+owner decision. Bracketed IDs resolve to immutable public Git paths, revisions
+and raw digests in child-evidence-index.json. That index retains earlier
+failed, blocked, unavailable, inconclusive and not-run results.
+
+Numerical and coordinate checks (AC3; M1.1)
+--------------------------------------------
+
+1. Canonical and legacy are separate. The contracts use a right-handed
+   +Y-up, +Z-front, +X-right frame, metres/radians/seconds, local XYZW
+   rotation followed by translation, and distinct rooted and head-local
+   origins. The legacy unit map keeps dimensions/source references, metres
+   per source unit, uncertainty and the legacy-to-SI transform unavailable
+   unless explicitly established. The unknown calibration is recorded as null in all
+   four fields;
+   the raw source position is still tagged in source units. The constructed
+   fan and reference axis use synthetic metres, not measurements. Material
+   or force values may be called SI only when calibrated; authored stiffness,
+   pressure shape, phase and delay do not acquire units by migration.
+   [core001-units] [core001-eval] [core004-transforms]
+
+2. Seed/order and ownership. CORE-001 retained raw UTF-16 FNV-1a and
+   Mulberry32, not the earlier namespace proposal, and tests complete legacy
+   order or canonical ordinal organ-ID order. Elapsed and step time are host
+   inputs; each instance owns mutable evaluation/RNG state and reset is
+   isolated. CORE-004 rechecks the pinned raw seed source and observes
+   identical ordinal ID-to-point results for reversed input plus an explicit
+   changed-seed result. The authored IR's unsigned seed/opaque namespace is
+   a declaration, not executable behavior or cross-backend parity.
+   [core001-seed] [core001-eval] [core002-schema] [core004-order]
+
+3. Layout/conversion. The synthetic reader witness uses little-endian,
+   tightly packed planar binary32 (Float32) attributes, uint16 v1 and
+   uint32 v2 indices, declared offsets/strides/counts, raw SHA-256, explicit
+   column-major source-to-local transform, CCW source front face, and linear
+   sRGB RGBA values with separately declared map encodings. The only supported
+   authored migration resolves stable material IDs and converts recoverable
+   ms to seconds; the fixture preserves float bytes and index order in the
+   widened buffer. Authored poses replace local rest frames. A snapshot
+   is not a substitute for missing graph/recipe or distribution data.
+   [core002-fixture] [core002-schema] [core002-results]
+
+4. Transforms and invalid data. Independent detached checks at identity,
+   reflected nonuniform, sheared and two synthetic timed poses verify anchors,
+   inverse-transpose normals, tangent orthogonality/handedness and winding
+   reversal under a negative determinant. The evidence rejects unsupported
+   versions, invalid coordinate metadata/counts/stride/layout, truncated and
+   stale-checksum buffers, non-finite or rehashed bad geometry, out-of-range
+   indices, ambiguous/lossy times and disallowed topology. Exact source and
+   decoded-local shape-key collapse are negative controls; no undeclared
+   degeneracy is repaired silently. A profile-specific topology policy does
+   not demonstrate a general degeneracy allowance. Invalid read/migrate
+   operations return diagnostics with no accepted partial snapshot.
+   [core002-invalid] [core004-transforms] [core004-invalid]
+
+5. What ran. The merged Node/Python replay records the golden generator,
+   build/typecheck, focused emitted Node/Python checks and 30 shared
+   negative controls in a format-specific proof. The separate verifier
+   records two exact detached Node processes, native Node Web Crypto,
+   three emitted modules, one deliberately blocked Three import, and ten
+   detached malformed read/migrate pairs. Do not add the two case counts as
+   unique coverage. The exact commands, revisions, environment and fixture
+   SHA-256s are in the linked receipts. The gate's recorded invocation used
+   Linux x86_64, Node 24.24.0, Python 3.12.16, pnpm 10.28.2 and Core TS 7.0.2.
+   This was not continuous motion, a production render, or a flower migration.
+   [core002-results] [core004-meta] [core004-import] [qa-node] [qa-ir]
+
+Workspace and compatibility checks (AC4; M1.2)
+------------------------------------------------
+
+1. Membership and dependency. The current private workspace has two
+   registered members (packages/core and examples/workspace-consumer), one
+   shared root lockfile and a separate private legacy root install project.
+   Core has no runtime, optional or peer dependency and has a pinned native
+   TypeScript dev compiler. The only member runtime edge is consumer → Core
+   via workspace:*. No package-to-app edge/cycle or application-root alias
+   is allowed. The taxonomy metadata module is a separate audit, not
+   a registered member or Core dependency. React/Three peer ownership
+   belongs in later adapters, not Core. [decision-architecture]
+   [core003-map] [core003-policy] [qa-workspace]
+
+2. Private exports and compile direction. The current manifest records
+   ./preview (dist/index.d.ts, dist/index.js) and ./preview/authored-scene
+   (dist/authored-scene/index.d.ts, dist/authored-scene/index.js). There is no
+   package-root or deep-path export. CORE-003's original detached receipt
+   covered only ./preview; CORE-004 added the second private subpath after
+   CORE-002, and the gate tested both. The layer configs inherit strict
+   NodeNext/ES2022, without DOM lib or ambient type packages; emitted
+   declarations support a separate Node consumer. Build Core first,
+   then consume its types and emitted ESM. [core003-detached] [core004-import]
+   [core004-meta] [qa-node] [qa-workspace]
+
+3. Observed commands versus checks not run. CORE-003 recorded the clean
+   frozen install, V2 build/typecheck/test/boundaries and a detached consumer.
+   QA-M1 rechecked the pinned corepack pnpm@10.28.2 frozen install with
+   unchanged lockfile; build/type/test wrappers, workspace-member checks,
+   separate static resolve-only and policy results and negative controls.
+   Actual positive resolution is required before a named static denial can
+   count. Static resolve-only is not policy allow. No React, Next, Three,
+   browser DOM/canvas, WebGPU or bpy enters the accepted neutral import
+   boundary. The first independent policy replay failed; unchanged 96/20/96
+   repeats passed. The earlier offline misses, the blocked standalone tsx
+   launcher, alternate launcher observations and separate Blender
+   inconclusive result remain in the index. The workspace workflow does
+   not select this evidence-only diff, so there is no hosted workspace result
+   for this candidate. [core003-commands] [core003-policy] [qa-workspace]
+   [qa-signoff]
+
+4. Compatibility and distribution. The reviewed 32-row destination matrix
+   is proposed and provides path/import rechecks for scoped future moves.
+   Retain legacy paths and use narrowly reviewed compatibility aliases or
+   re-exports when a replacement is verified; do not assert that aliasing
+   the root into Core or relocating apps/web happened here. The private
+   legacy root still runs dev/start on port 1607 and retains its Fiber
+   postinstall. Keep the old consumer interfaces until specific parity,
+   rights and review gates clear them. Planned package names are local/private
+   only; no registry access, package-root API, asset reuse, distribution,
+   trademark or publish authorization is made by this evidence.
+   [core003-map] [core003-commands] [decision-names] [decision-rights]
+
+Review disposition
+------------------
+
+Preserve the current scoped receipts and their chronology. This roll-up
+checks references at the exact source and accounts for the assigned child and
+gate outcomes; it does not mark other checks complete, replace the independent
+QA-M1 review, move the V1 application, or expand the gate to product assets.

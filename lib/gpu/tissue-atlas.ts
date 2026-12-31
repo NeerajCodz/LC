@@ -1,81 +1,90 @@
-import { DataTexture, LinearFilter, LinearMipmapLinearFilter } from "three";
 import { isConstrainedDevice } from "../performance";
-import { queueBake } from "./bake-queue";
+import { queueOptionalBake } from "./bake-queue";
+import { withOptionalBakeDevice } from "./bake-device";
 import { createTissueFallback } from "./tissue-fallback";
 
 export type TissueBackend = "vgpu" | "webgl";
 export const TISSUE_SIZE = 1024;
 
-// One application-wide texture, shared by all species and WebGL contexts.
-// A valid neutral texel keeps samplers complete before the optional bake.
-const texture = new DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1);
-texture.name = "Botanical tissue · vgpu";
-texture.magFilter = LinearFilter;
-texture.minFilter = LinearMipmapLinearFilter;
-texture.generateMipmaps = true;
-texture.needsUpdate = true;
+/** Published pixels are immutable; consumers borrow the bytes without copying. */
+export type TissueSnapshot = Readonly<{
+  data: Uint8Array;
+  width: number;
+  height: number;
+}>;
 
-export const tissueUniforms = {
-  uTissueAtlas: { value: texture },
-  uTissueReady: { value: false },
-};
+type TissueListener = (snapshot: TissueSnapshot) => void;
+const listeners = new Set<TissueListener>();
+let snapshot: TissueSnapshot | undefined;
 
+export function getTissueSnapshot(): TissueSnapshot | undefined {
+  return snapshot;
+}
+
+export function subscribeTissueSnapshot(listener: TissueListener): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function publishTissueSnapshot(next: TissueSnapshot) {
+  snapshot = Object.freeze(next);
+  for (const listener of listeners) listener(next);
+}
+
+const CONSTRAINED_TISSUE_SIZE = 512;
 let pending: Promise<TissueBackend> | undefined;
 let fallbackAttempted = false;
+let atlasSize = CONSTRAINED_TISSUE_SIZE;
 
 /** Complete the shared field before the first material compiles or draws. */
 export function prepareTissueFallback(): boolean {
-  if (tissueUniforms.uTissueReady.value) return true;
+  if (snapshot) return true;
   if (fallbackAttempted) return false;
   fallbackAttempted = true;
+  let data: Uint8Array;
   try {
-    const size = isConstrainedDevice() ? 512 : TISSUE_SIZE;
-    texture.image = {
-      data: createTissueFallback(size),
-      width: size,
-      height: size,
-    };
-    texture.needsUpdate = true;
-    tissueUniforms.uTissueReady.value = true;
-    return true;
+    atlasSize = isConstrainedDevice() ? CONSTRAINED_TISSUE_SIZE : TISSUE_SIZE;
+    data = createTissueFallback(atlasSize);
   } catch {
     // If allocation is unavailable, materials retain their complete GLSL field.
     return false;
   }
+  publishTissueSnapshot({ data, width: atlasSize, height: atlasSize });
+  return true;
 }
 
-/** Bake once, read once, release WebGPU. No GPU readback in the animation loop. */
-async function bake(): Promise<TissueBackend> {
-  const size = isConstrainedDevice() ? 512 : TISSUE_SIZE;
-  // Every renderer can sample the same complete field, including when WebGPU
-  // is absent or rejects startup. The procedural shader remains a safety net.
-  prepareTissueFallback();
-  if (typeof navigator === "undefined" || !navigator.gpu) return "webgl";
-  const [{ init }, { default: source }, { renderTissue }] = await Promise.all([
-    import("vgpu"),
-    import("./shaders/petal-tissue.wgsl"),
-    import("./render-tissue"),
-  ]);
-  const gpu = await init({ powerPreference: "low-power" });
-  try {
-    const pixels = await renderTissue(gpu, source, size);
-    // DataTexture does not flip rows. Row zero is sampled at v=0, preserving
-    // the numeric UV field produced by vgpu's top-origin effect coordinates.
-    texture.image = { data: pixels, width: size, height: size };
-    texture.needsUpdate = true;
-    tissueUniforms.uTissueReady.value = true;
-    return "vgpu";
-  } finally {
-    gpu.dispose();
-  }
+/** Bake once, read once, release WebGPU before handing the pixels to the caller. */
+function bake(signal: AbortSignal) {
+  return withOptionalBakeDevice(signal, async (gpu) => {
+    const [{ default: source }, { renderTissue }] = await Promise.all([
+      import("./shaders/petal-tissue.wgsl"),
+      import("./render-tissue"),
+    ]);
+    const pixels = await renderTissue(gpu, source, atlasSize, signal);
+    return { data: pixels, width: atlasSize, height: atlasSize };
+  });
 }
 
 export function prepareTissueAtlas(): Promise<TissueBackend> {
-  return (pending ??= queueBake(bake).catch((error: unknown) => {
-    // WebGPU may be disabled, unavailable, or lose its device. The CPU atlas
-    // stays available; the procedural GLSL field remains its final safety net.
-    if (process.env.NODE_ENV === "development")
-      console.info("Petal detail uses the WebGL shader:", error);
-    return "webgl";
-  }));
+  if (pending) return pending;
+
+  // Every renderer can sample the same field before the optional job runs.
+  prepareTissueFallback();
+  pending = queueOptionalBake("tissue", {
+    supported: () => typeof navigator !== "undefined" && !!navigator.gpu,
+    run: bake,
+  }).then((result): TissueBackend => {
+    if (result.state !== "complete") {
+      if (result.state === "failed" && process.env.NODE_ENV === "development")
+        console.info("Petal detail stays on WebGL:", result.error);
+      return "webgl";
+    }
+
+    // Only a completed job can replace the shared CPU data.
+    publishTissueSnapshot(result.value);
+    return "vgpu";
+  });
+  return pending;
 }

@@ -1,0 +1,83 @@
+{
+  "synthetic": true,
+  "snapshots": [
+    {
+      "schema": "TAX-001/conflict-history-draft-1",
+      "revision": 1,
+      "specimen": {
+        "id": "specimen:synthetic",
+        "slug": "synthetic-study"
+      },
+      "assertions": [
+        {
+          "id": "assertion:a",
+          "source": {
+            "authority": "synthetic-backbone-A",
+            "version": "1",
+            "identifier": "fixture:A"
+          },
+          "statement": "synthetic treatment A",
+          "provenance": "fixture://invented-A"
+        }
+      ],
+      "conflicts": [],
+      "assets": [
+        {
+          "id": "asset:prior",
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 1,
+          "revision": "synthetic-build-1"
+        }
+      ]
+    },
+    {
+      "schema": "TAX-001/conflict-history-draft-1",
+      "revision": 2,
+      "specimen": {
+        "id": "specimen:synthetic",
+        "slug": "synthetic-study"
+      },
+      "assertions": [
+        {
+          "id": "assertion:a",
+          "source": {
+            "authority": "synthetic-backbone-A",
+            "version": "1",
+            "identifier": "fixture:A"
+          },
+          "statement": "synthetic treatment A",
+          "provenance": "fixture://invented-A"
+        },
+        {
+          "id": "assertion:b",
+          "source": {
+            "authority": "synthetic-backbone-B",
+            "version": "2026-test",
+            "identifier": "fixture:B"
+          },
+          "statement": "incompatible synthetic treatment B",
+          "provenance": "fixture://invented-B"
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "conflict:ab",
+          "assertions": [
+            "assertion:a",
+            "assertion:b"
+          ],
+          "status": "unresolved",
+          "reason": "Synthetic disagreement; no accepted winner."
+        }
+      ],
+      "assets": [
+        {
+          "id": "asset:prior",
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 1,
+          "revision": "synthetic-build-1"
+        }
+      ]
+    }
+  ]
+}

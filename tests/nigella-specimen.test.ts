@@ -516,16 +516,16 @@ test("nigella stays within the 13,500 overview dedicated-head indexed input ceil
   );
 });
 
-test("nigella optical materials use shared tissue shader with sky-blue sepals, nectary guides, capsule sutures and fwidth antialiasing", () => {
+test("nigella sepals, nectaries, and capsules share a tissue cache key and retain sky-blue pigment and antialiased relief", () => {
   const sepalMat = createSpecimenMaterial("nigella", "petal");
   const nectaryMat = createSpecimenMaterial("nigella", "petal", undefined, "inner");
   const capsuleMat = createSpecimenMaterial("nigella", "bract", undefined, "disc");
   const reference = createSpecimenMaterial("gloriosa", "petal");
   try {
-    for (const m of [sepalMat, nectaryMat, capsuleMat]) {
-      assert.equal(m.customProgramCacheKey(), "specimen-shared-tissue-v6");
-      assert.equal(m.customProgramCacheKey(), reference.customProgramCacheKey());
-    }
+    const sharedKey = reference.customProgramCacheKey();
+    assert.equal(sepalMat.customProgramCacheKey(), sharedKey);
+    assert.equal(nectaryMat.customProgramCacheKey(), sharedKey);
+    assert.equal(capsuleMat.customProgramCacheKey(), sharedKey);
     const compile = (m: ReturnType<typeof createSpecimenMaterial>) => {
       const shader = {
         uniforms: {},

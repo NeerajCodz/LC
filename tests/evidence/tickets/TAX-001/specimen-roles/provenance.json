@@ -1,0 +1,17 @@
+{
+  "status": "fixture-provenance-only",
+  "positiveExamples": "Invented cultivar, botanical variety, identification claims, observation, authored rotation specification, and two small UTF-8 artifact witnesses. Permission is unknown. No assertion of real identification, evidence reliability, source access, approval or reuse rights.",
+  "authoredVariant": {
+    "commit": "8e143fbc5531ed5df3953d2fdfc14bc9f54ef710",
+    "path": "tests/evidence/tickets/TAX-001/fixtures.py",
+    "blob": "b2b3bfa95d88f87e7703c0c2083a613e0c0dee85",
+    "use": "Python AST literal only, not execution. Only the synthetic bounds [-0.1, 0.1] and units rad are carried over. Default 0 is an authored fixture choice. This is not a biological range."
+  },
+  "priorExamples": "Earlier envelope fixture unchanged. Rose and Lily receive no identification. Tuberose remains conflicted. The synthetic target-only row cannot carry an authored role bundle.",
+  "sha256": {
+    "packages/taxonomy/tests/fixtures/source-qualified-records.json": "d4d605ef42c65407e4904d24755d190472f9d1c6c7a9118eb064e126796a104f",
+    "packages/taxonomy/tests/fixtures/specimen-roles.json": "84695dc4ce972ec6eb0f2caf527eb6cf667a63683a3e79f1aea88dbd8bfc1bf3",
+    "packages/taxonomy/tests/specimen-roles.test.mjs": "f0b2ef0f685105ed53865a4d913b788eac02846b5c965c545f9ee943d9637118",
+    "packages/taxonomy/src/index.ts": "96d2c21d1aaa4bd2a26ce1ec5c0e934002c371ab5f58983ef11f4e7ba7159a12"
+  }
+}

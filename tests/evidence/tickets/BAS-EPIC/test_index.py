@@ -1,5 +1,8 @@
 import copy
+import subprocess
+import sys
 import unittest
+from unittest.mock import patch
 from index import build, validate
 
 
@@ -20,7 +23,6 @@ class ReceiptTests(unittest.TestCase):
             "omit CPU coverage gap": lambda i: i["children"][2].update(withoutMergedCpuSample=["unknown-specimen"]),
             "rights digest": lambda i: i["children"][3].update(privateArchiveDigestAsReported="0"*64),
             "suppress failed CLI": lambda i: i["children"][4]["recordedRuns"].pop(0),
-            "specialist": lambda i: i["specialistLanes"].update(GPU="pass"),
         }
         for name, mutate in mutations.items():
             with self.subTest(name=name):
@@ -133,7 +135,8 @@ class DurableVisualTests(unittest.TestCase):
                     for r in result['children'][1]['recordedRuns']['matrix.json']}
         self.assertEqual(original[('pnpm', 'test')], ('fail', 1))
         self.assertEqual(original[('pnpm', 'flowers:check')], ('blocked', 1))
-        self.assertEqual(result['specialistLanes'], {'GPU': 'not-run', 'Playwright': 'not-run'})
+        self.assertEqual({name: lane['status'] for name, lane in result['specialistLanes'].items()},
+                         {'GPU': 'not-run', 'Playwright': 'not-run'})
 
     def test_pilot_snapshot_is_two_rendered_and_no_addendum(self):
         child = build(snapshot=self.pilot)['children'][2]
@@ -179,3 +182,109 @@ class DurableVisualTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Nonzero hosted CPU exit'):
             index.hosted_cpu_suite(lambda p: b'1\n' if p == exit_path else self.read(p),
                                    self.hashes, hosted)
+
+
+class HistoricalLaneTraceabilityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.index = build()
+
+    def test_exact_issue_pointers_without_signoff_or_applicability_claim(self):
+        from index import HERE
+
+        root = 'https://github.com/NeerajCodz/LC/issues/'
+
+        def ref(ticket, issue):
+            return {'id': ticket, 'issue': issue, 'url': root + str(issue)}
+
+        expected = {
+            'GPU': {'owners': [ref('GPU-001', 84), ref('GPU-002', 85), ref('GPU-003', 86)],
+                    'gate': ref('GPU-G0', 100), 'status': 'not-run',
+                    'statusScope': 'indexed evidence only'},
+            'Playwright': {'owners': [ref('PW-001', 119), ref('PW-002', 120), ref('PW-003', 121)],
+                           'gate': ref('PW-G0', 138), 'status': 'not-run',
+                           'statusScope': 'indexed evidence only'},
+        }
+        self.assertEqual(self.index.get('normalGate'), ref('QA-M0', 147))
+        self.assertEqual(self.index['specialistLanes'], expected)
+        self.assertNotIn('verdict', self.index)
+        self.assertNotIn('prerequisites', self.index)
+        readme = (HERE / 'README.md').read_text()
+        for number in (84, 85, 86, 100, 119, 120, 121, 138, 147):
+            self.assertIn(f']({root}{number})', readme)
+
+    def test_workload_and_public_audit_pointers_resolve_to_pinned_receipts(self):
+        from index import HERE
+        origin = 'https://github.com/NeerajCodz/LC/blob/'
+        audit = (origin + '4a136680de2451bcb3a043b9ccb6924dcb216b9a'
+                 '/tests/evidence/tickets/BAS-004/README.md')
+        coverage = (origin + '5cac1c0dd630837a4a16dae8b92820b515f5b29e'
+                    '/tests/evidence/tickets/BAS-005/README.md#L13-L22')
+        self.assertEqual(self.index['children'][3].get('publicAuditSummary'), audit)
+        self.assertEqual(self.index['children'][4].get('workloadCoverage'), coverage)
+        readme = (HERE / 'README.md').read_text()
+        for target in (audit, coverage):
+            self.assertIn(f']({target})', readme)
+
+    def test_stale_or_promoted_lane_metadata_and_wrong_links_rejected(self):
+        self.assertIsNotNone(self.index.get('normalGate'))
+        mutations = {
+            'wrong normal gate link': lambda i: i['normalGate'].update(url='https://github.com/NeerajCodz/LC/issues/146'),
+            'wrong or cross-lane gate': lambda i: i['specialistLanes']['GPU'].update(
+                gate=i['specialistLanes']['Playwright']['gate']),
+            'wrong owner': lambda i: i['specialistLanes']['Playwright']['owners'][0].update(issue=84),
+            'missing owner': lambda i: i['specialistLanes']['GPU']['owners'].pop(),
+            'false pass': lambda i: i['specialistLanes']['GPU'].update(status='pass'),
+            'globalized unknown': lambda i: i['specialistLanes']['Playwright'].update(statusScope='all runs'),
+            'hard dependency': lambda i: i['normalGate'].update(prerequisites=['GPU-G0']),
+            'stale evidence pin': lambda i: i.update(snapshotMainCommit=DurableVisualTests.pilot),
+            'wrong workload range': lambda i: i['children'][4].update(
+                workloadCoverage=i['children'][4]['workloadCoverage'].replace('#L13-L22', '#L1-L2')),
+            'private archive link': lambda i: i['children'][3].update(publicAuditSummary='file:///private/audit.json'),
+        }
+        for name, mutate in mutations.items():
+            with self.subTest(name=name):
+                index = copy.deepcopy(self.index)
+                mutate(index)
+                with self.assertRaises(ValueError):
+                    validate(index)
+
+    def test_specialist_artifacts_at_snapshot_require_explicit_reconciliation(self):
+        import index
+        actual_git = index.git
+        for path in ('tests/evidence/tickets/GPU-001/adapter.json',
+                     'tests/evidence/gates/PW-G0/signoff.json'):
+            with self.subTest(path=path):
+                def git_with_specialist_evidence(*args):
+                    if args[0] == 'ls-tree' and path.rsplit('/', 1)[0] + '/' in args[1:]:
+                        return (path + '\n').encode()
+                    return actual_git(*args)
+
+                with patch.object(index, 'git', side_effect=git_with_specialist_evidence):
+                    with self.assertRaisesRegex(ValueError, 'Specialist evidence requires explicit reconciliation'):
+                        build()
+
+    def test_changed_public_readme_requires_pointer_review(self):
+        import index
+        actual_git = index.git
+        for ticket in ('BAS-004', 'BAS-005'):
+            with self.subTest(ticket=ticket):
+                path = f':{index.ROOT}{ticket}/README.md'
+
+                def git_with_changed_readme(*args):
+                    raw = actual_git(*args)
+                    if args[0] == 'show' and args[1].endswith(path):
+                        return raw + b'\n'
+                    return raw
+
+                with patch.object(index, 'git', side_effect=git_with_changed_readme):
+                    with self.assertRaisesRegex(ValueError, f'Reviewed README pointer is stale: .*{ticket}/'):
+                        build()
+
+    def test_emit_matches_checked_in_bytes_and_is_repeatable(self):
+        from index import HERE
+        command = [sys.executable, '-B', str(HERE / 'index.py'), '--emit']
+        expected = (HERE / 'baseline-index.json').read_bytes()
+        for _ in range(2):
+            self.assertTrue(subprocess.check_output(command) == expected,
+                            'Regenerated index differs from checked-in bytes')

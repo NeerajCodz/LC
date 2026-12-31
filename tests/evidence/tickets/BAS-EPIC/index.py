@@ -15,6 +15,13 @@ FINAL_CAPTURE = "final-capture/manifest.json"
 VISUAL_ADDENDUM = "visual-addendum/manifest.json"
 FINAL_CAPTURE_COMMIT = "6f625d0b9738a8942c8a171ff188c22839996bbd"
 SOURCE = "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5"
+REPO_URL = "https://github.com/NeerajCodz/LC"
+SPECIALIST_TICKETS = {
+    "GPU": (("GPU-G0", 100), (("GPU-001", 84), ("GPU-002", 85), ("GPU-003", 86))),
+    "Playwright": (("PW-G0", 138), (("PW-001", 119), ("PW-002", 120), ("PW-003", 121))),
+}
+AUDIT_SUMMARY_SHA256 = "8dd51d7a7ac76ef71994e32990d92daacb2b597ad91ba6be2f2fd3da893cabe6"
+CPU_WORKLOAD_README_SHA256 = "02d3ed41dd116942f363307661990f2fcd583d63068c84212f71b23d80c0d802"
 
 
 def git(*args):
@@ -292,8 +299,33 @@ def visual_receipts(read, hashes, catalog):
     return visual, hosted
 
 
+def issue_pointer(ticket, issue):
+    return dict(id=ticket, issue=issue, url=f"{REPO_URL}/issues/{issue}")
+
+
+def specialist_lanes(snapshot):
+    lanes = {}
+    for lane, (gate, owners) in SPECIALIST_TICKETS.items():
+        roots = [f"tests/evidence/gates/{gate[0]}/", *(f"{ROOT}{ticket}/" for ticket, _ in owners)]
+        # These are owner pointers, not receipts. Do not silently ignore new lane
+        # artifacts if a later snapshot advances beyond this historical index.
+        require(not git("ls-tree", "-r", "--name-only", snapshot, "--", *roots),
+                f"Specialist evidence requires explicit reconciliation: {lane}")
+        lanes[lane] = dict(owners=[issue_pointer(*owner) for owner in owners],
+                           gate=issue_pointer(*gate), status="not-run",
+                           statusScope="indexed evidence only")
+    return lanes
+
+
+def reviewed_readme_pointer(row, expected_sha256, fragment=""):
+    require(row["artifactsSHA256"].get("README.md") == expected_sha256,
+            f"Reviewed README pointer is stale: {row['root']}")
+    return f"{REPO_URL}/blob/{row['evidenceMainCommit']}/{row['root']}README.md{fragment}"
+
+
 def build(snapshot=None):
     snapshot = snapshot or SNAPSHOT
+    lanes = specialist_lanes(snapshot)
     children = []
     for number in range(14, 19):
         root = ROOT + f"BAS-{number-13:03d}/"
@@ -381,6 +413,7 @@ def build(snapshot=None):
             rev = re.search(r"Frozen revision: `([0-9a-f]{40})`", public)[1]
             archive = re.search(r"archive SHA-256 is `([0-9a-f]{64})`", public)[1]
             row.update(privateArchiveDigestAsReported=archive,
+                       publicAuditSummary=reviewed_readme_pointer(row, AUDIT_SUMMARY_SHA256),
                        limitation="Public audit receipt only; private bytes not revalidated. No redistribution clearance.")
         elif number == 18:
             receipt = json.loads(read("run-manifest.json"))
@@ -394,6 +427,7 @@ def build(snapshot=None):
                 if run["stdout"] not in hashes or run["stderr"] not in hashes:
                     raise ValueError("BAS-005 missing output")
             row.update(evidence="partial-merged-receipt", recordedRuns=receipt["results"],
+                       workloadCoverage=reviewed_readme_pointer(row, CPU_WORKLOAD_README_SHA256, "#L13-L22"),
                        unavailable=receipt["unavailable"],
                        limitation="Alternate loader evidence does not satisfy the failed preferred CLI.")
 
@@ -405,7 +439,7 @@ def build(snapshot=None):
             raise ValueError(f"Unexpected captured revision: {root}")
         row["captureSource"] = rev
     return dict(snapshotMainCommit=snapshot, children=children,
-                specialistLanes={"GPU": "not-run", "Playwright": "not-run"})
+                normalGate=issue_pointer("QA-M0", 147), specialistLanes=lanes)
 
 
 def validate(index):

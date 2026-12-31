@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { Matrix4, Triangle, Vector3 } from "three";
+import { Matrix4, Object3D, Triangle, Vector3 } from "three";
 import {
   LANTANA_MODEL,
   LANTANA_HEADS,
@@ -18,37 +18,105 @@ import {
   LANTANA_SHOOT_LENGTH,
 } from "../components/flowers/lantana/lantanaLeaf";
 import {
-  writeStemNodeMatrix,
   writeHeadAttachmentVertex,
+  writeStemNodeMatrix,
+  writeStemVertex,
 } from "../lib/three/plantAttachments";
 
-test("lantana: axillary peduncle roots coincide with rendered leaf nodes through anchored motion", () => {
-  for (const growth of [0.45, 1]) {
-    const state = {
-        stemLength: LANTANA_SHOOT_LENGTH,
-        supportHeight: 0,
-        growth,
-        motion: { x: 0.2, z: -0.12, drop: 0.025 },
-        head: new Matrix4().makeRotationX(0.13).setPosition(0.2, -0.025, -0.12),
-      },
-      nodePositions = LANTANA_LEAF_NODES.map((node) =>
-        new Vector3().setFromMatrixPosition(
-          writeStemNodeMatrix(new Matrix4(), node, state),
-        ),
-      );
-    for (const stalk of LANTANA_STALKS.slice(0, LANTANA_HEADS.length)) {
-      const root = new Vector3(...stalk.points[0]);
-      writeHeadAttachmentVertex(
-        root,
-        new Vector3(0, 1, 0),
-        stalk.points[0],
-        stalk.points.at(-1)!,
-        state,
-      );
-      assert.ok(
-        nodePositions.some((node) => node.distanceTo(root) < 1e-8),
-        `peduncle root misses every rendered leaf axil at growth ${growth}`,
-      );
+test("lantana: axillary peduncle endpoints meet their assigned leaf sockets and heads", () => {
+  const ancestor = new Object3D(),
+    stemFrame = new Object3D(),
+    headFrame = new Object3D(),
+    nodeMatrix = new Matrix4(),
+    actualRoot = new Vector3(),
+    actualTip = new Vector3(),
+    leafSocket = new Vector3(),
+    headSocket = new Vector3(),
+    wrongTip = new Vector3(),
+    normal = new Vector3();
+  ancestor.position.set(0.5, -0.2, 0.35);
+  ancestor.rotation.set(0.17, 0.61, -0.13);
+  ancestor.scale.set(0.74, 1.18, 1.42);
+  ancestor.add(stemFrame);
+  stemFrame.add(headFrame);
+
+  // Only the first two stalks are peduncles; the short receptacle axes are not.
+  const leafNodesByHead = [6, 4];
+  for (const origin of ["rooted", "head-origin"]) {
+    stemFrame.position.y = origin === "rooted" ? LANTANA_SHOOT_LENGTH : 0;
+    for (const growth of [0.45, 1]) {
+      for (const sign of [-1, 1]) {
+        const motion = { x: sign * 0.2, z: sign * -0.12, drop: 0.025 };
+        headFrame.position.set(
+          motion.x,
+          (growth - 1) * LANTANA_SHOOT_LENGTH - motion.drop,
+          motion.z,
+        );
+        headFrame.rotation.set(sign * 0.13, 0, sign * 0.19);
+        ancestor.updateMatrixWorld(true);
+        const state = {
+          stemLength: LANTANA_SHOOT_LENGTH,
+          supportHeight: 0,
+          growth,
+          motion,
+          head: headFrame.matrix,
+        };
+
+        for (const [headIndex, nodeIndex] of leafNodesByHead.entries()) {
+          const { points } = LANTANA_STALKS[headIndex],
+            root = points[0],
+            tip = points.at(-1)!,
+            insertion = LANTANA_HEADS[headIndex],
+            label = `${origin}, growth ${growth}, motion ${sign}, head ${headIndex}, leaf node ${nodeIndex}`;
+          writeHeadAttachmentVertex(
+            actualRoot.set(...root),
+            normal.set(0, 1, 0),
+            root,
+            tip,
+            state,
+          );
+          writeHeadAttachmentVertex(
+            actualTip.set(...tip),
+            normal.set(0, 1, 0),
+            root,
+            tip,
+            state,
+          );
+
+          // Both deformed stalk endpoints are already stem-local. The named
+          // head insertion starts head-local and takes the child transform.
+          writeStemNodeMatrix(nodeMatrix, LANTANA_LEAF_NODES[nodeIndex], state);
+          stemFrame.localToWorld(leafSocket.setFromMatrixPosition(nodeMatrix));
+          headFrame.localToWorld(headSocket.set(...insertion));
+          assert.ok(
+            stemFrame.localToWorld(actualRoot).distanceTo(leafSocket) < 1e-8,
+            `${label}: peduncle root misses its leaf socket`,
+          );
+          assert.ok(
+            stemFrame.localToWorld(actualTip).distanceTo(headSocket) < 1e-8,
+            `${label}: peduncle tip misses its head insertion`,
+          );
+
+          // Make sure the composition distinguishes these wrong tip paths.
+          wrongTip.set(...insertion).add(headFrame.position);
+          assert.ok(
+            stemFrame.localToWorld(wrongTip).distanceTo(headSocket) > 1e-3,
+            `${label}: fixture must distinguish a lost local head rotation`,
+          );
+          assert.ok(
+            stemFrame.localToWorld(wrongTip.copy(headSocket)).distanceTo(
+              headSocket,
+            ) > 1e-3,
+            `${label}: fixture must distinguish using the world head pose as local`,
+          );
+          wrongTip.set(...insertion).applyMatrix4(headFrame.matrix);
+          writeStemVertex(wrongTip, normal.set(0, 1, 0), state);
+          assert.ok(
+            stemFrame.localToWorld(wrongTip).distanceTo(headSocket) > 1e-3,
+            `${label}: fixture must distinguish bending the carried tip again`,
+          );
+        }
+      }
     }
   }
 });

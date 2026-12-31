@@ -12,6 +12,8 @@ Run `npm run docs:check` after documentation changes. It checks local Markdown l
 
 `gloriosa.spec.ts` exercises Gloriosa Lily (`Gloriosa superba`) through specimen bloom, macro physics, pulse, pause, reduced motion, themes, collection search, canonical redirect and garden selection. `gloriosa-inspection.spec.ts` captures its seven-view specimen and overview anatomy boards on `/dev/inspection/` when `DEV_INSPECTION=1`.
 
+`distinct-floral-forms.spec.ts` exercises Trillium, Datura, Giant Allium, Rosemary Grevillea and Yellow Slipperwort through controls, themes, search, focused physics and both garden layouts. `distinct-floral-forms-inspection.spec.ts` captures their seven-view specimen/overview boards on Chromium and mobile WebKit. The corresponding dynamics suite uses actual transformed cages at both node ceilings. The [historical validation record](validation/distinct-floral-forms-validation.md) separates checks from authored mechanics; its measurements and results describe the original PR, not this revision. Direct overview floral shells default to four axial intervals; explicit landmarks/minima and leaves retain their samples, and selected/focused tiers remain unchanged. `overview-tessellation.test.ts` and the complete overview census enforce those limits.
+
 `five-floral-forms.spec.ts` exercises Gazania, Salvia, Nicotiana, Lantana and
 Echinacea through specimen controls, themes, search and garden selection on both
 browser projects. `five-floral-forms-inspection.spec.ts` captures seven anatomical
@@ -135,6 +137,29 @@ npm start
 
 `next start` requires a completed build. Production excludes `/dev/inspection/`. The app needs no secrets, database, external font request, or downloaded flower asset. WebGL 2 enables interactive specimens when available, including software-rendered contexts; unavailable contexts retain the non-interactive catalog and route content. WebGPU is optional at runtime.
 
+## Private V2 collection and Rose preview
+
+The opt-in `apps/web` app serves a metadata-only authored collection at `/` and `/gallery/`. Its native GET search (`q`) matches authored slugs, display names, scientific labels, and family labels. Pagination uses the `page` URL parameter and keeps the search query. Search and pagination work without JavaScript. The scientific and family labels are authored catalog metadata, not reviewed taxonomic identities.
+
+Rose is the only interactive study. The exact home alias `/?flower=rose` redirects to [the Rose study](http://localhost:1607/flower/rose/), which shows seed `1234` at three fixed bloom stages (bud, half-open, and open). The study opens in the full view; **Rose close-up** switches to a fixed view of the flower crown at any stage. Retrying 3D rendering keeps the selected stage and view. Other collection entries have no specimen routes. The preview offers no profiles or downloads and does not provide legacy viewer or garden parity.
+
+The default root app and its commands are unchanged. The candidate binds to `127.0.0.1:1607`; stop the root app before starting the candidate, and don't run both on port 1607.
+
+From the repository root, use the pinned pnpm version from [Local setup](#local-setup). Run `pnpm v2:web:dev` for development, or build and start the production-mode candidate:
+
+```bash
+pnpm v2:web:build
+pnpm v2:web:start
+```
+
+With the candidate running and Playwright browsers installed, run its separate browser suite from the repository root:
+
+```bash
+LC_WEB_TEST_BASE_URL=http://localhost:1607 pnpm exec playwright test --config apps/web/tests/playwright.config.ts --workers=1
+```
+
+This preview is not a deployment or evidence of parity with the existing app. [#159](https://github.com/NeerajCodz/LC/issues/159) remains the cutover gate.
+
 ## Commands
 
 | Command                 | Purpose                                                                                     |
@@ -245,6 +270,18 @@ Run `npx tsx scripts/benchmark-petal-physics.ts` for warmed CPU-only measurement
 ## Maintenance
 
 The global target inventory is [FLOWERS.md](FLOWERS.md); the interactive catalog is still `lib/flowers/catalog.ts`. After adding or renaming a specimen, run `npm run flowers:inventory` and `npm run flowers:check` so its mapping does not drift. These optional commands require Python 3.10+. Source metadata and checksums live in `data/taxonomy/source.json`; the generated audit manifest is `data/taxonomy/inventory.json`. Never relabel inventory entries as completed models just because a binomial matches.
+
+The generator never downloads data. Before regenerating or checking, obtain the archive from the pinned publisher link in `data/taxonomy/source.json`, verify its bytes against the recorded checksums, and stage it under ignored `dist/taxonomy/`. Source-manifest and archive integrity pins require an explicit reviewed edition update. After staging the verified archive and exporting the current catalog, run `python scripts/flower_inventory.py --mapping-report` to check the tracked inventory and write `dist/taxonomy/wfo-mapping-candidates.json` for local review. This mode requires the archive already present and never rewrites the tracked outputs. It preserves accepted-name and synonym candidates, unresolved studies, same-target groups and conflicting targets without making an LC specimen identity assertion. The report and source archive stay out of Git. The WFO dataset terms do not grant rights to assets, captures, code or external references.
+
+The existing catalog exporter reads source syntax instead of executing the V1 catalog. It accepts a literal `FLOWER_TYPES` array, the literal `FLOWERS` initializer and top-level literal `FLOWERS.push(...)` records before the established type-order sort. Reconcile declarations and records before changing a generated file. An unsupported mutation is source drift, not an omitted specimen.
+
+From a Git checkout, run `node --import tsx scripts/export-flower-catalog.ts --authored-entrypoints` to derive ignored `dist/taxonomy/authored-entrypoints.json` without changing the regular catalog export. The optional locator view statically matches each authored slug to its exact named V1 dispatcher import and checks the Git-tracked source declares that export. It does not load the renderer, and its locators are not package subpaths, V2 modules, reviewed identities or downloadable assets. Run `node --test scripts/taxonomy/tests/catalog-source.test.mjs` for the exporter fixtures.
+
+Keep these views separate. The **authored catalog** exposes the private metadata-only `packages/taxonomy/src/catalog.ts`, including exact authored slug selection and searchable authored labels. Regenerate checked-in metadata with `node --import tsx scripts/export-flower-catalog.ts --generate-authored-module` and use `--check-authored-module` to check bytes without replacing them. The module contains opaque V1 module locators, never an implementation loader. The private workspace fixture imports its emitted JavaScript and declarations via the sole internal package subpath, `@lc/taxonomy/preview/catalog`. This does not add a V1 dependency, a public SDK export, or a published package. Verify the local linkage and renderer-free boundary with `corepack pnpm@10.28.2 run v2:consumer` and `corepack pnpm@10.28.2 run v2:boundaries`.
+
+For **target inventory**, `python scripts/flower_inventory.py --target-index` produces an ignored sorted membership artifact from the same verified WFO archive and canonical inventory. The neutral reader in `packages/taxonomy/src/catalog-views.ts` takes explicit bytes and separately pinned source/count/membership evidence rather than importing that artifact. The authored view can also use explicit reviewed LC identity bindings and the existing TAX-001 alias history; it never binds a WFO name candidate to a specimen on its own.
+
+The **published artifact view** is empty in this checkout. A separate trusted approval must match the exact manifest bytes, rights and channel, the reviewed authored identity and source revision, and the artifact version/profile and bytes. The resolver checks those inputs; it does not publish a file or confer release rights. Test the neutral dependency closure with `node --test scripts/v2-boundaries/tests/taxonomy-metadata.test.mts`.
 
 The WFO archive's sole missing parent is its nomenclatural Code record above kingdom Plantae. The importer permits only that pinned, source-verified boundary and requires it to attach solely to the expected Plantae kingdom. All other missing parents, duplicate IDs, missing accepted names, malformed rows and cycles fail before the document is written. `npm run test:taxonomy` exercises those boundaries. The importer preserves all accepted descendants of species, including uncommon infraspecific ranks, rather than silently dropping unfamiliar ranks.
 

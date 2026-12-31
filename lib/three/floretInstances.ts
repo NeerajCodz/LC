@@ -75,6 +75,7 @@ export function specimenInstanceGeometry(
         : quality === "ultra"
           ? "medium"
           : "low",
+      quality === "overview",
     );
     if (!g.morphAttributes.position?.length) {
       g.morphAttributes.position = [g.getAttribute("position").clone()];

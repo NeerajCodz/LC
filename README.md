@@ -1,5 +1,7 @@
 # Project LC · Living Colors
 
+<img src="./assets/logo/lc-logo-ivory.svg" width="160" height="160" alt="">
+
 **Our mission is to bring every single flower in the world to life in 3D.** Project LC is an ever-growing collection of interactive botanical specimens, built as a standalone Next.js application. The current catalog is a beginning; the mission grows beyond it. Every flower is built from curved, sealed 3D petal geometry; the collection contains no photographs, sprites, billboards, or imported flower models.
 
 Explore the flowers currently available through the collection page. The source of truth for implemented specimens is `lib/flowers/catalog.ts`; new flowers join the collection as their geometry, materials, and behavior are developed and reviewed.
@@ -54,6 +56,8 @@ The original Lucide `Flower2` emblem sits beside **LC** in the header and appear
 `BloomLoader` draws a small SVG flower with staggered petal unfolding, a slowly rotating flower head, opening leaves, a traced stem, and restrained pollen. It uses theme colors and CSS animation, so it can appear before the 3D code loads. A single polite status message announces loading; the decorative SVG is hidden from assistive technology. Reduced-motion preferences show a still, open flower with no rotation or pollen.
 
 The shared loader covers route Suspense, collection/inspection code loading, and initial specimen/garden preparation. `SceneReady` removes the specimen and garden overlays after their first drawn frame, without an artificial minimum wait. vgpu bakes continue asynchronously with working material and lighting fallbacks. Scrolling back to an already visited preview resumes its retained scene without replaying loading. The SVG ornament is UI only; every specimen remains real 3D geometry.
+
+The collection also includes [Great White Trillium](docs/research/trillium.md), [Devil’s Trumpet](docs/research/datura.md), [Giant Allium](docs/research/allium.md), [Rosemary Grevillea](docs/research/grevillea.md) and [Yellow Slipperwort](docs/research/calceolaria.md). Each uses dedicated floral and leaf geometry with the same typed API, anchored motion and optional detailed contact. Their research dossiers distinguish authored display choices from source-backed anatomy.
 
 ## Flower API
 
@@ -218,7 +222,7 @@ Frame rate depends on the browser, GPU, display resolution, active effects and s
 
 ## Validation
 
-The optional taxonomy tooling requires Python 3.10+ in addition to the normal Node.js setup. `npm run flowers:inventory` downloads the pinned CC0 source once to ignored `dist/taxonomy/`, checks its publisher checksum and generates the complete searchable `docs/FLOWERS.md` plus provenance metadata. `npm run flowers:check` audits reproducibility against the current catalog; `npm run test:taxonomy` checks classification boundaries and failure handling. The large inventory is not imported into the site or browser bundle.
+The optional taxonomy tooling requires Python 3.10+ in addition to the normal Node.js setup. [Stage the exact pinned CC0 source](docs/development.md#maintenance) in ignored `dist/taxonomy/` first; the generator never downloads it. `npm run flowers:inventory` verifies the known source and archive checksums and generates the searchable `docs/FLOWERS.md` plus provenance metadata. `npm run flowers:check` audits reproducibility against the current catalog; `npm run test:taxonomy` checks classification boundaries and failure handling. The large inventory is not imported into the site or browser bundle.
 
 ```bash
 npm run typecheck

@@ -12,7 +12,17 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Color, PerspectiveCamera, Scene, Vector4, type WebGLRenderer } from "three";
+import {
+  Color,
+  PerspectiveCamera,
+  Scene,
+  Vector4,
+  type BufferGeometry,
+  type Material,
+  type Mesh,
+  type Object3D,
+  type WebGLRenderer,
+} from "three";
 import styles from "./RoseSharedPreview.module.css";
 
 type Bloom = RoseOrganView["bloom"];
@@ -102,24 +112,55 @@ type Target = {
   readonly camera: PerspectiveCamera;
   readonly scene: Scene;
   readonly installed: Bloom | null;
+  readonly resident: boolean;
   install: (view: RoseOrganView | null) => void;
   confirmPaint: (bloom: Bloom) => boolean;
+  evict: () => boolean;
 };
+
+// Each exact Rose organ has its own attributes and one host-owned material.
+function isRoseMesh(object: Object3D): object is Mesh<BufferGeometry, Material> {
+  return (object as Mesh).isMesh === true;
+}
 
 function createTarget(): Target {
   const camera = new PerspectiveCamera(38, 1, 0.02, 4);
   camera.position.set(0.29, 0.29, 0.41);
   camera.lookAt(0, 0.145, 0);
+  const scene = new Scene();
+  const residentMaterials = new Set<Material>();
   let installed: Bloom | null = null;
   let painted: Bloom | null = null;
+  let residentPose: Bloom | null = null;
   return {
     camera,
-    scene: new Scene(),
+    scene,
     get installed() { return installed; },
+    get resident() { return residentPose !== null; },
     install(view) { installed = view?.bloom ?? null; },
     confirmPaint(bloom) {
+      if (residentPose !== bloom) {
+        // The host reuses materials across poses. Include previously drawn
+        // materials even if they are no longer in the current pose's tree.
+        scene.traverse((object) => {
+          if (isRoseMesh(object)) residentMaterials.add(object.material);
+        });
+        residentPose = bloom;
+      }
       if (painted === bloom) return false;
       painted = bloom;
+      return true;
+    },
+    evict() {
+      if (residentPose === null) return false;
+      // Three drops the renderer's buffers and material program references.
+      // The mounted host keeps the same geometries, typed arrays and materials.
+      scene.traverse((object) => {
+        if (isRoseMesh(object)) object.geometry.dispose();
+      });
+      for (const material of residentMaterials) material.dispose();
+      residentMaterials.clear();
+      residentPose = null;
       return true;
     },
   };
@@ -252,7 +293,11 @@ function SharedScene({
     const unwatchRenderer = watchRenderer(renderer, onUnavailable);
 
     function refresh() {
-      if (!attempt.failed && (previews.a.intersecting || previews.b.intersecting)) {
+      if (
+        !attempt.failed &&
+        (previews.a.intersecting || previews.b.intersecting ||
+          targets.current.a?.resident || targets.current.b?.resident)
+      ) {
         invalidate();
       }
     }
@@ -276,21 +321,27 @@ function SharedScene({
   }, [attempt, invalidate, onUnavailable, previews, renderer]);
 
   useFrame(({ gl }) => {
-    if (attempt.failed || (!previews.a.intersecting && !previews.b.intersecting)) return;
+    if (attempt.failed) return;
     const canvas = gl.domElement;
-    if (!canvas.isConnected || !canvas.width || !canvas.height) return;
-    const surface = canvas.getBoundingClientRect();
-    if (!surface.width || !surface.height) return;
-    const xScale = canvas.width / surface.width;
-    const yScale = canvas.height / surface.height;
-    const { clientWidth, clientHeight } = canvas.ownerDocument.documentElement;
-    const visibleA = measurePane(
-      previews.a, surface, xScale, yScale, clientWidth, clientHeight, bounds.a,
-    );
-    const visibleB = measurePane(
-      previews.b, surface, xScale, yScale, clientWidth, clientHeight, bounds.b,
-    );
-    if (!visibleA && !visibleB) return;
+    let visibleA = false;
+    let visibleB = false;
+    if (
+      (previews.a.intersecting || previews.b.intersecting) &&
+      canvas.isConnected && canvas.width && canvas.height
+    ) {
+      const surface = canvas.getBoundingClientRect();
+      if (surface.width && surface.height) {
+        const xScale = canvas.width / surface.width;
+        const yScale = canvas.height / surface.height;
+        const { clientWidth, clientHeight } = canvas.ownerDocument.documentElement;
+        visibleA = measurePane(
+          previews.a, surface, xScale, yScale, clientWidth, clientHeight, bounds.a,
+        );
+        visibleB = measurePane(
+          previews.b, surface, xScale, yScale, clientWidth, clientHeight, bounds.b,
+        );
+      }
+    }
 
     try {
       const context = gl.getContext();
@@ -298,6 +349,14 @@ function SharedScene({
         onUnavailable();
         return;
       }
+      if (!visibleA && !visibleB) {
+        const evictedA = targets.current.a?.evict();
+        const evictedB = targets.current.b?.evict();
+        // Unbind a deleted program without submitting a clear or draw.
+        if (evictedA || evictedB) gl.resetState();
+        return;
+      }
+
       const a = visibleA ? previews.a.requested : poses.a;
       const b = visibleB ? previews.b.requested : poses.b;
       if (a !== poses.a || b !== poses.b) {
@@ -313,6 +372,7 @@ function SharedScene({
       const clearAlpha = gl.getClearAlpha();
       const scissorTest = gl.getScissorTest();
       const autoClear = gl.autoClear;
+      let drew = false;
       try {
         gl.autoClear = false;
         gl.setScissorTest(false);
@@ -336,6 +396,7 @@ function SharedScene({
             onUnavailable();
             return;
           }
+          drew = true;
           if (target.confirmPaint(bloom)) onPaint(id, bloom);
         }
       } finally {
@@ -345,6 +406,11 @@ function SharedScene({
         gl.setScissorTest(scissorTest);
         gl.setClearColor(restore.color, clearAlpha);
       }
+
+      // Draw visible scenes first so their materials can hold shared programs
+      // even when the visible occurrence changes in this same demand frame.
+      const hidden = !visibleA ? targets.current.a : !visibleB ? targets.current.b : null;
+      if (hidden?.evict() && !drew) gl.resetState();
     } catch (error) {
       onUnavailable();
       console.warn("The shared Rose renderer could not draw a frame.", error);
@@ -430,10 +496,8 @@ export function RoseSharedPreview() {
             entry.isIntersecting && entry.intersectionRect.width > 0 && entry.intersectionRect.height > 0,
           );
         }
-        if (previews.a.intersecting || previews.b.intersecting) {
-          setActivated(true);
-          attempt.invalidate();
-        }
+        if (previews.a.intersecting || previews.b.intersecting) setActivated(true);
+        attempt.invalidate();
       },
       { threshold: [0, Number.EPSILON] },
     );

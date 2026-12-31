@@ -16,7 +16,13 @@ type Occurrence = (typeof ids)[number];
 const names = { "0": "Bud", "0.5": "Half-open", "1": "Open" } as const;
 type Bloom = keyof typeof names;
 type Box = [x: number, y: number, width: number, height: number];
-type Draw = { viewport: Box; scissor: Box | null; indexBuffer: number | null };
+type Draw = {
+  viewport: Box;
+  scissor: Box | null;
+  indexed: { buffer: number | null; program: number | null } | null;
+};
+type Resource = { id: number; deletions: number };
+type IndexBuffer = Resource & { bound: boolean; uploads: number[] };
 type Fault = "startup" | "link" | "draw";
 type Attempt = { attached: boolean; lost: boolean };
 type Frame = {
@@ -33,7 +39,8 @@ type NativeState = {
   drawCount: number;
   draws: Draw[];
   clears: number;
-  indexedDisposals: number;
+  indexBuffers: IndexBuffer[];
+  programs: Resource[];
   readyOccurrences: string[];
   injected: Fault | null;
   link: { compiled: boolean; linked: boolean } | null;
@@ -51,10 +58,15 @@ async function observeRenderer(page: Page, fault?: Fault) {
     const attempts = new Set<HTMLCanvasElement>();
     const contexts = new Map<GL, number>();
     const draws: Draw[] = [];
-    const buffers = new WeakMap<WebGLBuffer, number>();
+    const buffers = new WeakMap<WebGLBuffer, IndexBuffer>();
+    const programs = new WeakMap<WebGLProgram, Resource>();
+    const sources = new WeakMap<ArrayBufferView, number>();
+    const elementBuffers = new Set<IndexBuffer>();
+    const createdPrograms: Resource[] = [];
     let nextBuffer = 0;
+    let nextProgram = 0;
+    let nextSource = 0;
     let clears = 0;
-    let indexedDisposals = 0;
     const readyOccurrences = new Set<string>();
     new MutationObserver((records) => {
       for (const { target, oldValue } of records) {
@@ -87,24 +99,73 @@ async function observeRenderer(page: Page, fault?: Fault) {
     });
 
     const prototype = WebGL2RenderingContext.prototype;
-    const { clear, deleteBuffer, drawArrays, drawElements, shaderSource, linkProgram } = prototype;
+    const {
+      bindBuffer, bufferData, clear, createBuffer, createProgram, deleteBuffer, deleteProgram,
+      drawArrays, drawElements, shaderSource, linkProgram,
+    } = prototype;
     prototype.clear = function (mask) {
       clear.call(this, mask);
       if (contexts.has(this)) clears++;
     };
+    prototype.createBuffer = function () {
+      const buffer = createBuffer.call(this);
+      if (buffer && contexts.has(this)) {
+        buffers.set(buffer, { id: ++nextBuffer, bound: false, uploads: [], deletions: 0 });
+      }
+      return buffer;
+    };
+    prototype.bindBuffer = function (target, buffer) {
+      bindBuffer.call(this, target, buffer);
+      const entry = target === this.ELEMENT_ARRAY_BUFFER && buffer && buffers.get(buffer);
+      if (entry) {
+        entry.bound = true;
+        elementBuffers.add(entry);
+      }
+    };
+    prototype.bufferData = function (target: number, data: unknown, ...args: unknown[]) {
+      Reflect.apply(bufferData, this, [target, data, ...args]);
+      if (target !== this.ELEMENT_ARRAY_BUFFER || !ArrayBuffer.isView(data) || !data.byteLength) return;
+      const bound: WebGLBuffer | null = this.getParameter(this.ELEMENT_ARRAY_BUFFER_BINDING);
+      const buffer = bound && buffers.get(bound);
+      if (!buffer) return;
+      // Three passes the exact index attribute array through. Keep only its
+      // identity, so a new GPU upload can be distinguished from a new CPU pose.
+      let source = sources.get(data);
+      if (source === undefined) {
+        source = ++nextSource;
+        sources.set(data, source);
+      }
+      buffer.uploads.push(source);
+    };
     prototype.deleteBuffer = function (buffer) {
       deleteBuffer.call(this, buffer);
-      if (buffer && buffers.delete(buffer)) indexedDisposals++;
+      const entry = buffer && buffers.get(buffer);
+      if (entry) entry.deletions++;
+    };
+    prototype.createProgram = function () {
+      const program = createProgram.call(this);
+      if (program && contexts.has(this)) {
+        const entry = { id: ++nextProgram, deletions: 0 };
+        programs.set(program, entry);
+        createdPrograms.push(entry);
+      }
+      return program;
+    };
+    prototype.deleteProgram = function (program) {
+      deleteProgram.call(this, program);
+      const entry = program && programs.get(program);
+      if (entry) entry.deletions++;
     };
     function record(gl: WebGL2RenderingContext, count: number, indexed: boolean) {
       if (!contexts.has(gl) || count <= 0 || gl.isContextLost()) return;
-      let indexBuffer: number | null = null;
+      let resources: Draw["indexed"] = null;
       if (indexed) {
-        const buffer: WebGLBuffer | null = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING);
-        if (buffer) {
-          indexBuffer = buffers.get(buffer) ?? ++nextBuffer;
-          buffers.set(buffer, indexBuffer);
-        }
+        const bound: WebGLBuffer | null = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING);
+        const current: WebGLProgram | null = gl.getParameter(gl.CURRENT_PROGRAM);
+        resources = {
+          buffer: bound && (buffers.get(bound)?.id ?? null),
+          program: current && (programs.get(current)?.id ?? null),
+        };
       }
       // Read actual native state at a non-empty draw, not Three's cached state
       // or a setter call that might be superseded before any submission.
@@ -113,7 +174,7 @@ async function observeRenderer(page: Page, fault?: Fault) {
         scissor: gl.isEnabled(gl.SCISSOR_TEST)
           ? Array.from(gl.getParameter(gl.SCISSOR_BOX) as Int32Array) as Box
           : null,
-        indexBuffer,
+        indexed: resources,
       });
     }
     prototype.drawArrays = function (mode, first, count) {
@@ -160,7 +221,8 @@ async function observeRenderer(page: Page, fault?: Fault) {
         });
         return {
           attempts: attempts.size, contexts: snapshots, current,
-          drawCount: draws.length, draws: draws.slice(since), clears, indexedDisposals,
+          drawCount: draws.length, draws: draws.slice(since), clears,
+          indexBuffers: [...elementBuffers], programs: createdPrograms,
           readyOccurrences: [...readyOccurrences], injected, link,
         };
       },
@@ -198,14 +260,17 @@ function bloomButton(page: Page, id: Occurrence, bloom: Bloom) {
 async function select(page: Page, id: Occurrence, bloom: Bloom, offscreen = false) {
   const button = bloomButton(page, id, bloom);
   if (offscreen) {
-    // Use the actual keyboard control without implicitly scrolling a pane
-    // into viewport (Playwright's click() does auto-scroll).
-    await button.evaluate((node) => node.focus({ preventScroll: true }));
-    await page.keyboard.press("Enter");
+    // Use the actual keyboard control without scrolling. Server-rendered
+    // buttons can appear before hydration, so retry the same idempotent choice.
+    await expect.poll(async () => {
+      await button.evaluate((node) => node.focus({ preventScroll: true }));
+      await page.keyboard.press("Enter");
+      return button.getAttribute("aria-pressed");
+    }).toBe("true");
   } else {
     await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
   }
-  await expect(button).toHaveAttribute("aria-pressed", "true");
   await expect(card(page, id)).toHaveAttribute("data-requested-bloom", bloom);
 }
 
@@ -311,9 +376,14 @@ function aligned(actual: Box, expected: Box) {
   return actual.every((edge, i) => edge === expected[i]);
 }
 
-async function expectDraws(page: Page, since: number, visible: readonly Occurrence[]) {
+function sortedIds(values: Iterable<number>) {
+  return [...values].sort((a, b) => a - b);
+}
+
+async function expectDraws(page: Page, since: number, visible: readonly Occurrence[], timeout = 15_000) {
   let sample!: NativeState & { frames: Frame[] };
   const indexed = new Map<Occurrence, number[]>();
+  const panePrograms = new Map<Occurrence, number[]>();
   await expect(async () => {
     sample = await measureDraws(page, since);
     for (const { id, viewport, scissor, controlsEnd, captionStart } of sample.frames) {
@@ -327,13 +397,34 @@ async function expectDraws(page: Page, since: number, visible: readonly Occurren
       }
       expect(scissor, `${id}: visible DOM clip`).not.toBeNull();
       expect(bank.at(-1)?.scissor, `${id}: latest native draw uses current DOM viewport and scissor edges`).toEqual(scissor);
-      const clipped = bank.filter((draw) => draw.scissor && aligned(draw.scissor, scissor!));
-      const buffers = new Set(clipped.flatMap(({ indexBuffer }) => indexBuffer === null ? [] : [indexBuffer]));
-      expect(buffers.size, `${id}: actual indexed Rose geometry in this pane`).toBeGreaterThan(0);
-      indexed.set(id, [...buffers].sort((a, b) => a - b));
+      const clipped = bank.flatMap(({ scissor: clip, indexed }) =>
+        indexed && clip && aligned(clip, scissor!) ? [indexed] : [],
+      );
+      expect(clipped.length, `${id}: actual indexed Rose geometry in this pane`).toBeGreaterThan(0);
+      expect(clipped.some(({ buffer, program }) => buffer === null || program === null),
+        `${id}: all indexed draws use natively created buffers and programs`).toBe(false);
+      indexed.set(id, sortedIds(new Set(clipped.map(({ buffer }) => buffer!))));
+      panePrograms.set(id, sortedIds(new Set(clipped.map(({ program }) => program!))));
     }
-  }).toPass({ timeout: 15_000 });
-  return { ...sample, indexed };
+  }).toPass({ timeout });
+  return { ...sample, indexed, panePrograms };
+}
+
+function expectDeletions(resources: readonly Resource[], ids: readonly number[], count: number, label: string) {
+  const handles = new Set(ids);
+  const deletions = resources.filter(({ id }) => handles.has(id)).map(({ id, deletions }) => [id, deletions]);
+  expect(deletions.sort(([a], [b]) => a - b), label).toEqual(sortedIds(ids).map((id) => [id, count]));
+}
+
+function indexSources(state: NativeState, ids: readonly number[]) {
+  const handles = new Set(ids);
+  const buffers = state.indexBuffers.filter(({ id }) => handles.has(id));
+  expect(buffers).toHaveLength(ids.length);
+  for (const buffer of buffers) {
+    expect(buffer, "native indexed buffer was bound and is live").toMatchObject({ bound: true, deletions: 0 });
+    expect(buffer.uploads, "native bufferData uploaded index data").toHaveLength(1);
+  }
+  return sortedIds(buffers.map(({ uploads }) => uploads[0]!));
 }
 
 async function captureGap(page: Page) {
@@ -412,7 +503,7 @@ if (process.env.DEV_INSPECTION === "1") {
     });
   }
 
-  test("one lazy canvas draws two independently retained Roses in current DOM bounds", async ({ page }, info) => {
+  test("one lazy canvas draws two retained Roses and releases only offscreen native resources", async ({ page }, info) => {
     const errors = observePageErrors(page);
     const rendererMessages: string[] = [];
     page.on("console", (message) => {
@@ -494,30 +585,98 @@ if (process.env.DEV_INSPECTION === "1") {
       expect(scissor![3], "partial scrolling clips the scissor only").toBeLessThan(viewport[3]);
     }
 
-    await hideBoth(page, desktop.width);
-    const idle = await nativeState(page);
-    await page.setViewportSize(cold);
-    await select(page, "a", "0", true);
-    await select(page, "a", "0.5", true);
-    for (const id of ids) {
-      await expect(pane(page, id)).not.toBeInViewport();
-      await painted(page, id, "1");
-    }
+    await showBoth(page);
+    await select(page, "a", "0.5");
+    await painted(page, "a", "0.5");
+    await painted(page, "b", "1");
+    const originalCards = await Promise.all(ids.map((id) => card(page, id).elementHandle()));
+
+    // Fit the bottom of A and the entirety of B at the stacked width, so the
+    // two B screenshots differ only in whether A is still visible.
+    await page.setViewportSize({ width: cold.width, height: desktop.height });
+    const firstPane = (await pane(page, "a").elementHandle())!;
+    const stackHeight = await pane(page, "b").evaluate((b, a) =>
+      Math.ceil(b.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom + 40), firstPane);
+    const beforeStack = (await nativeState(page)).drawCount;
+    await page.setViewportSize({ width: cold.width, height: stackHeight });
+    await firstPane.evaluate((node) => {
+      window.scrollBy({ top: node.getBoundingClientRect().bottom - 15, behavior: "instant" });
+    });
+    await expect(pane(page, "a")).toBeInViewport();
+    await expect(pane(page, "b")).toBeInViewport({ ratio: 1 });
     await settleFrames(page);
+    const stackedOpenB = await expectPaintedRose(pane(page, "b"));
+    const stacked = await expectDraws(page, beforeStack, ids, 2_000);
+    const prepared = ids.map((id) => indexSources(stacked, stacked.indexed.get(id)!));
+    const hiddenA = stacked.indexed.get("a")!;
+    const visibleB = stacked.indexed.get("b")!;
+    const bPrograms = stacked.panePrograms.get("b")!;
+    const aExclusivePrograms = stacked.panePrograms.get("a")!.filter((id) => !bPrograms.includes(id));
+
+    await pane(page, "b").evaluate((node) => {
+      // Keep the leading edge inside the viewport for the screenshot and the
+      // following height-only resize.
+      window.scrollBy({ top: node.getBoundingClientRect().top - 8, behavior: "instant" });
+    });
+    await expect(pane(page, "a")).not.toBeInViewport();
+    await expect(pane(page, "b")).toBeInViewport({ ratio: 0.99 });
+    await settleFrames(page);
+    const onlyB = await expectDraws(page, stacked.drawCount, ["b"], 2_000);
+    const hiddenHandles = new Set(hiddenA);
+    expect(onlyB.draws.some(({ indexed }) => indexed?.buffer != null && hiddenHandles.has(indexed.buffer)),
+      "scroll-hidden A submits no indexed draws").toBe(false);
+    expectDeletions(onlyB.indexBuffers, hiddenA, 1, "A releases every native index buffer exactly once");
+    expect(onlyB.indexed.get("b")).toEqual(visibleB);
+    expectDeletions(onlyB.indexBuffers, visibleB, 0, "visible B keeps its native index buffers");
+    expect(onlyB.panePrograms.get("b")).toEqual(bPrograms);
+    expectDeletions(onlyB.programs, bPrograms, 0, "B keeps its native programs, including shared ones");
+    expectDeletions(onlyB.programs, aExclusivePrograms, 1, "only A-exclusive programs can be deleted");
+    await expectPaintedRose(pane(page, "b"), { open: { ...stackedOpenB, samePose: true } });
+
+    // Establish a native B draw in the short viewport before scrolling to the
+    // empty viewport, where the scheduled frame must not clear or draw.
+    await page.setViewportSize(cold);
+    await pane(page, "b").evaluate((node) => {
+      window.scrollBy({ top: node.getBoundingClientRect().top - 8, behavior: "instant" });
+    });
+    await expect(pane(page, "b")).toBeInViewport();
+    await settleFrames(page);
+    const beforeIdle = await expectDraws(page, onlyB.drawCount, ["b"], 2_000);
+    await hideBoth(page, cold.width);
+    const idle = await nativeState(page);
+    expect(idle).toMatchObject({ current: 1, drawCount: beforeIdle.drawCount, clears: beforeIdle.clears });
+    expectDeletions(idle.indexBuffers, idle.indexBuffers.map(({ id }) => id), 1,
+      "every native index buffer on the now-hidden stage was deleted exactly once");
+    expectDeletions(idle.programs, idle.programs.map(({ id }) => id), 1,
+      "the last eviction releases every native program exactly once");
+
+    await select(page, "a", "0", true);
+    await painted(page, "a", "0.5");
+    await select(page, "a", "0.5", true);
+    await painted(page, "b", "1");
+    await settleFrames(page);
+    for (const id of ids) await expect(pane(page, id)).not.toBeInViewport();
     expect(await nativeState(page)).toEqual(idle);
 
     await showOnlyA(page);
-    await painted(page, "a", "0.5");
-    const resumedA = await expectDraws(page, idle.drawCount, ["a"]);
-    expect(resumedA.current).toBe(1);
-    expect(resumedA.indexedDisposals, "the newly visible A now replaces its old pose geometry")
-      .toBeGreaterThan(idle.indexedDisposals);
+    const resumedA = await expectDraws(page, idle.drawCount, ["a"], 2_000);
     await showBoth(page);
-    await painted(page, "b", "1");
-    const restored = await expectDraws(page, resumedA.drawCount, ids);
+    const restored = await expectDraws(page, resumedA.drawCount, ids, 2_000);
     expect(restored).toMatchObject({ attempts: 1, contexts: [{ attached: true, lost: false }], current: 1 });
-    expect(restored.indexed.get("b")).toEqual(partial.indexed.get("b"));
+    expect(restored.indexed.get("a")).toEqual(resumedA.indexed.get("a"));
     expect(await canvas(page).evaluate((node, previous) => node === previous, original)).toBe(true);
+    const retiredBuffers = new Set(idle.indexBuffers.map(({ id }) => id));
+    const retiredPrograms = new Set(idle.programs.map(({ id }) => id));
+    for (const [i, id] of ids.entries()) {
+      expect(await card(page, id).evaluate((node, previous) => node === previous, originalCards[i])).toBe(true);
+      const buffers = restored.indexed.get(id)!;
+      expect(buffers.filter((buffer) => retiredBuffers.has(buffer)), `${id}: fresh native index handles`).toEqual([]);
+      expect(restored.panePrograms.get(id)!.filter((program) => retiredPrograms.has(program)),
+        `${id}: fresh native programs`).toEqual([]);
+      // This compares the retained CPU arrays, not the replaceable Three
+      // geometry/material wrappers that upload them.
+      expect(indexSources(restored, buffers), `${id}: uploads come from the same retained CPU pose`).toEqual(prepared[i]);
+    }
     await expectPaintedRose(pane(page, "a"), { half: { ...aHalf, samePose: true }, open: aOpen });
     await expectPaintedRose(pane(page, "b"), { open: { ...bOpen, samePose: true } });
     expect(rendererMessages).toEqual([]);

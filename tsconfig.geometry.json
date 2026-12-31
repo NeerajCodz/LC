@@ -7,6 +7,7 @@
   "include": [
     "packages/geometry/src/organic-tube/*.mts",
     "packages/geometry/src/parametric-shell/*.mts",
-    "packages/geometry/src/sealed-petal/*.mts"
+    "packages/geometry/src/sealed-petal/*.mts",
+    "packages/geometry/src/uv-tangents/*.mts"
   ]
 }

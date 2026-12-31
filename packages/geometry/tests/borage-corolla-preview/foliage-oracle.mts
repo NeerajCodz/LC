@@ -99,7 +99,12 @@ const buildPetiole = Function("props", "createOrganicTube",
   `"use strict"; const ${props.name.getText()} = props; return (${callback.getText()})();`) as
   (props: PetioleProps, build: typeof TubeSource.createOrganicTube) => Three.BufferGeometry;
 
-export const { BORAGE_LEAF: frozenBlade, BORAGE_PETIOLE: frozenPetioleRole, createBorageLeaf: frozenBladeGeometry } = leaf;
+export const {
+  BORAGE_LEAF: frozenBlade,
+  BORAGE_PETIOLE: frozenPetioleRole,
+  createBorageLeaf: frozenBladeGeometry,
+  borageLeafHairs: frozenBladeHairs,
+} = leaf;
 export const { Color, Vector3 } = three;
 
 export function frozenPetiole(quality: Quality) {

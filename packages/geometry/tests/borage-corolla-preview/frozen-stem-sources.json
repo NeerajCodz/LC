@@ -1,0 +1,8 @@
+{
+  "components/flowers/borage/Borage.tsx": "cebba2bf1aeaa35f666c19ad7082ea994269d8cf28c53063e733614c7b068e4a",
+  "components/flowers/BotanicalStem.tsx": "8a22b65c843ebb0a157e00eb8fd88a649a5e6d17fa4c7bf56fca88ce9d4bc32a",
+  "components/flowers/FlowerPlant.tsx": "4ad32b088aaf18b7302281d7bf41bfd6e545b3527e8822e42ab74b168459b83f",
+  "components/flowers/borage/borageLeaf.ts": "5eee5b7c61503a1f43da0e92b34e6e3147191b6a8aecaf1ca57bbc61a1e15321",
+  "lib/flowers/structure.ts": "35ff0b52f20c5175d803e43954c0b6a9954531ff3a292d97fbddbaf5a648d50e",
+  "lib/three/floralOrgans.ts": "c8bcad6807c61163fd23a272884774cac1d28b74c257da49ff3a2f5104414ccd"
+}

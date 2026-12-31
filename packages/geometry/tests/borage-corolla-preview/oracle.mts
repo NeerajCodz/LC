@@ -1,48 +1,30 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { createHash, randomUUID } from "node:crypto";
-import { readFile, realpath } from "node:fs/promises";
-import { createRequire } from "node:module";
-import { extname, isAbsolute, parse, relative, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import type * as BorageSource from "../../../../components/flowers/borage/borageGeometry.js";
+import type * as SpecimenSource from "../../../../lib/three/specimenModel.js";
+import type * as BatchSource from "../../../../lib/three/surfaceBatch.js";
+import type * as PoseSource from "../../../../lib/three/surfaceBatchPose.js";
+import type * as Three from "three";
+import {
+  frozenCheckout, frozenThreeRoot, manifest, readFrozenSources, withFrozenModules,
+} from "./frozen-checkout.mjs";
 
-const manifest: { revision: string; three: string; sha256: Record<string, string> } =
-  JSON.parse(await readFile(new URL("frozen-sources.json", import.meta.url), "utf8"));
 const external = process.env.BORAGE_FROZEN_CHECKOUT;
 const root = external === undefined
   ? new URL("../../../../", import.meta.url)
   : await frozenCheckout(external);
-const frozenBytes = external === undefined ? undefined : new Map<string, Buffer>();
-for (const [path, expected] of Object.entries(manifest.sha256)) {
-  const url = new URL(path, root);
-  const bytes = await readFile(frozenBytes ? await checkoutFile(root, url) : url);
-  const digest = createHash("sha256").update(bytes).digest("hex");
-  if (digest !== expected) {
-    const text = bytes.toString("utf8").replaceAll("\r\n", "\n");
-    const exactCrlf = bytes.equals(Buffer.from(text.replaceAll("\n", "\r\n")));
-    assert.equal(
-      exactCrlf ? createHash("sha256").update(text).digest("hex") : digest,
-      expected,
-      `Frozen oracle drift: ${path}`,
-    );
-  }
-  frozenBytes?.set(url.href, bytes);
-}
-const threePackage = frozenBytes
-  ? await checkoutFile(root, new URL("node_modules/three/package.json", root))
-  : new URL("../package.json", pathToFileURL(createRequire(import.meta.url).resolve("three")));
-const threeManifest = JSON.parse(await readFile(threePackage, "utf8"));
-assert.equal(
-  threeManifest.version,
-  manifest.three,
-  "Oracle requires frozen Three.js version",
-);
-if (frozenBytes) assert.equal(threeManifest.name, "three", "Frozen oracle Three.js package");
+const frozenBytes = await readFrozenSources(root, manifest.sha256, external !== undefined);
+const threeRoot = await frozenThreeRoot(root, external !== undefined);
 
 // Dynamic imports follow the hash/version guards: this is the real frozen evaluator,
 // not a second transcription of the new buffer sampler.
-const { borage, specimen, batch, pose, three } = frozenBytes
-  ? await loadExternalOracle(frozenBytes, new URL(".", threePackage))
+const { borage, specimen, batch, pose, three } = external !== undefined
+  ? await withFrozenModules(root, frozenBytes, threeRoot, async (source, three) => ({
+    borage: await source<typeof BorageSource>("components/flowers/borage/borageGeometry.ts"),
+    specimen: await source<typeof SpecimenSource>("lib/three/specimenModel.ts"),
+    batch: await source<typeof BatchSource>("lib/three/surfaceBatch.ts"),
+    pose: await source<typeof PoseSource>("lib/three/surfaceBatchPose.ts"),
+    three: await three<typeof Three>("three"),
+  }))
   : {
     borage: await import("../../../../components/flowers/borage/borageGeometry.js"),
     batch: await import("../../../../lib/three/surfaceBatch.js"),
@@ -65,115 +47,6 @@ export const frozenOracleSources = {
   specimenClusterPoint,
   three: { Euler, Matrix3, Matrix4, Vector3 },
 };
-
-async function frozenCheckout(path: string) {
-  assert.ok(
-    isAbsolute(path) && (process.platform !== "win32" || parse(path).root.length > 1),
-    "BORAGE_FROZEN_CHECKOUT must be an absolute checkout path",
-  );
-  const checkout = await realpath(path);
-  const env: NodeJS.ProcessEnv = { ...process.env };
-  for (const key of Object.keys(env)) {
-    if (/^GIT_/i.test(key)) delete env[key];
-  }
-  const [gitRoot, head] = execFileSync("git", ["rev-parse", "--show-toplevel", "HEAD"], {
-    cwd: checkout, encoding: "utf8", env,
-  }).trimEnd().split(/\r?\n/);
-  assert.equal(await realpath(gitRoot), checkout, "BORAGE_FROZEN_CHECKOUT must be the Git root");
-  assert.equal(head, manifest.revision, "BORAGE_FROZEN_CHECKOUT must be at the frozen revision");
-  return pathToFileURL(checkout.endsWith(sep) ? checkout : checkout + sep);
-}
-
-async function checkoutFile(base: URL, url: URL) {
-  const path = await realpath(url);
-  const within = relative(fileURLToPath(base), path);
-  assert.ok(
-    within && within !== ".." && !within.startsWith(`..${sep}`) && !isAbsolute(within),
-    `Frozen oracle file leaves its checkout or package: ${url.href}`,
-  );
-  return pathToFileURL(path);
-}
-
-async function loadExternalOracle(bytes: Map<string, Buffer>, threeRoot: URL): Promise<{
-  borage: typeof import("../../../../components/flowers/borage/borageGeometry.js");
-  specimen: typeof import("../../../../lib/three/specimenModel.js");
-  batch: typeof import("../../../../lib/three/surfaceBatch.js");
-  pose: typeof import("../../../../lib/three/surfaceBatchPose.js");
-  three: typeof import("three");
-}> {
-  const { registerHooks, stripTypeScriptTypes } = await import("node:module");
-  assert.ok(
-    typeof registerHooks === "function" && typeof stripTypeScriptTypes === "function",
-    "BORAGE_FROZEN_CHECKOUT requires Node with synchronous module hooks and TypeScript stripping",
-  );
-  // Node 24 can transform the frozen parameter properties; the installed Node 26
-  // types only declare strip mode.
-  const transformTypeScript = stripTypeScriptTypes as typeof stripTypeScriptTypes & (
-    (code: string, options: { mode: "transform" }) => string
-  );
-
-  // Give this graph its own module-cache identities and resolve its pinned files
-  // here, before tsx can apply the caller's @/ aliases or package resolution.
-  const identity = randomUUID();
-  const moduleURL = (path: string, base?: URL | string) => {
-    const url = new URL(path, base);
-    url.hash = identity;
-    return url.href;
-  };
-  const sources = new Map<string, Buffer>();
-  for (const [url, source] of bytes) sources.set(moduleURL(url), source);
-  const threeImports = new Map([
-    ["three", "build/three.module.js"],
-    ["three/addons/utils/BufferGeometryUtils.js", "examples/jsm/utils/BufferGeometryUtils.js"],
-  ]);
-  for (const path of [...threeImports.values(), "build/three.core.js"]) {
-    const url = new URL(path, threeRoot);
-    sources.set(moduleURL(url.href), await readFile(await checkoutFile(threeRoot, url)));
-  }
-
-  const hooks = registerHooks({
-    resolve(specifier, context, nextResolve) {
-      if (sources.has(specifier)) return { url: specifier, shortCircuit: true };
-      const parent = context.parentURL;
-      if (!parent || !sources.has(parent)) return nextResolve(specifier, context);
-      const dependency = threeImports.get(specifier);
-      const url = dependency ? moduleURL(dependency, threeRoot)
-        : specifier.startsWith("@/") ? sourceURL(specifier.slice(2), root)
-        : specifier.startsWith("./") || specifier.startsWith("../")
-          ? sourceURL(specifier, parent)
-          : undefined;
-      assert.ok(url && sources.has(url), `Unpinned frozen oracle import: ${specifier} from ${parent}`);
-      return { url, shortCircuit: true };
-    },
-    load(url, context, nextLoad) {
-      const source = sources.get(url);
-      if (!source) return nextLoad(url, context);
-      return {
-        format: "module",
-        shortCircuit: true,
-        source: new URL(url).pathname.endsWith(".ts")
-          ? transformTypeScript(source.toString("utf8"), { mode: "transform" })
-          : source,
-      };
-    },
-  });
-
-  function sourceURL(path: string, base: URL | string) {
-    return moduleURL(extname(path) ? path : `${path}.ts`, base);
-  }
-
-  try {
-    return {
-      borage: await import(moduleURL("components/flowers/borage/borageGeometry.ts", root)),
-      specimen: await import(moduleURL("lib/three/specimenModel.ts", root)),
-      batch: await import(moduleURL("lib/three/surfaceBatch.ts", root)),
-      pose: await import(moduleURL("lib/three/surfaceBatchPose.ts", root)),
-      three: await import(moduleURL("build/three.module.js", threeRoot)),
-    };
-  } finally {
-    hooks.deregister();
-  }
-}
 
 export const sourceOrdinals = [0, 1, 4, 7, 10, 13] as const;
 export type Quality = "overview" | "low" | "medium" | "high" | "ultra";

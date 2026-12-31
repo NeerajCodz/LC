@@ -14,6 +14,21 @@ not silently bless future changes or regenerate expected output
 from the implementation under test. A changed main branch needs the frozen
 files restored in a separate test checkout, not relaxed hashes.
 
+For current-main-derived drafts, set `BORAGE_FROZEN_CHECKOUT` explicitly to
+the **absolute Git root** of a separate checkout at the pinned revision. That
+checkout must already have its own dependencies installed, including the pinned
+Three.js version; it is not installed by the observer. The external guard checks
+the Git root and HEAD, source hashes and installed Three.js version before
+loading the oracle. Its isolated module graph resolves the pinned checkout's
+sources and Three.js rather than letting the caller's tsx `@/` aliases or
+package resolution substitute current-draft files. It requires a real Node
+runtime with synchronous `registerHooks` and TypeScript transformation support
+(Node 24 on the recorded toolchain).
+
+Without `BORAGE_FROZEN_CHECKOUT`, the observer uses the local checkout and
+refuses to run when its pinned source files or Three.js version have drifted.
+Setting the variable does not relax the guards or constitute a signoff.
+
 The oracle executes the real `BORAGE_MODEL` surface callbacks through
 `specimenGeometry` and `createParametricShell`. For intermediate bloom it uses
 real `createSurfaceBatch` and `surfaceBatchVertex` / `surfaceBatchNormal`, with
@@ -91,6 +106,24 @@ They do not establish contact-free motion or visual acceptance.
 
 Use the existing pinned install. Do not add a dependency to the preview.
 
+For a current-main-derived draft, the following POSIX examples scope the
+external checkout to the observer commands. Replace the example with the
+absolute root of an independently installed frozen checkout. The emitted
+example uses the output of the focused runtime compile below; it still observes
+the draft implementation, while the oracle comes from the frozen checkout.
+
+```bash
+BORAGE_FROZEN_CHECKOUT=/absolute/path/to/frozen-checkout \
+  node --import tsx --test packages/geometry/tests/borage-corolla-preview/cyme.test.mts packages/geometry/tests/borage-corolla-preview/frozen-source-origin.test.mts
+
+BORAGE_FROZEN_CHECKOUT=/absolute/path/to/frozen-checkout \
+  BORAGE_PREVIEW_MODULE=file:///tmp/lc-borage-corolla-emitted/borage/legacy-corolla-preview/index.mjs \
+  node --import tsx --test packages/geometry/tests/borage-corolla-preview/cyme.test.mts packages/geometry/tests/borage-corolla-preview/frozen-source-origin.test.mts
+```
+
+The following historical commands and results use the original local-checkout
+setup; they do not set the external checkout.
+
 ```bash
 # Exact tsx CLI attempt (may hit the described host IPC restriction)
 corepack pnpm exec tsx --test packages/geometry/tests/borage-corolla-preview/preview.test.mts
@@ -106,11 +139,11 @@ node node_modules/@typescript/native/bin/tsc \
   -p packages/geometry/tests/borage-corolla-preview/tsconfig.json
 
 # Same independent oracle tests, now exercising the compiled implementation
-BORAGE_PREVIEW_MODULE=file:///tmp/lc-borage-corolla-emitted/index.mjs \
+BORAGE_PREVIEW_MODULE=file:///tmp/lc-borage-corolla-emitted/borage/legacy-corolla-preview/index.mjs \
   node --import tsx --test packages/geometry/tests/borage-corolla-preview/*.test.mts
 
 # No tsx/renderer imports in the emitted runtime (Node 24 registerHooks)
-BORAGE_PREVIEW_MODULE=file:///tmp/lc-borage-corolla-emitted/index.mjs \
+BORAGE_PREVIEW_MODULE=file:///tmp/lc-borage-corolla-emitted/borage/legacy-corolla-preview/index.mjs \
   node packages/geometry/tests/borage-corolla-preview/emitted-smoke.mjs
 
 node --import tsx --test tests/borage-specimen.test.ts tests/specimen-geometry.test.ts

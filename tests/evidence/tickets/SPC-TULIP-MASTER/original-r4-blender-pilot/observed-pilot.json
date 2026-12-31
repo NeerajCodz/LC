@@ -1,0 +1,168 @@
+{
+  "schema": "lc.tulip-r4-blender-observed-pilot/1",
+  "scope": "local-investigative-static-r4-only",
+  "stage": "stamens-original-R4",
+  "source": {
+    "commit": "68977ab19f78e21c0127bdcc89adea9ec66da6f6",
+    "tree": "packages/geometry/src/tulip",
+    "neutralSha256": "f03b971ab83f8386062f45e76f980ebfed1d39e8780cf7fe0686a53f81151c98"
+  },
+  "blender": {
+    "role": "local-candidate",
+    "version": [4, 5, 18],
+    "buildHash": "4b433dc91dcc",
+    "blendSha256": "9a23f80291b89bd3b4163aae2ef64838f544c78709ba6417d5212bd6968d7d5a",
+    "readbackSha256": "6b78bc94dbe61514c49ceba7f899331a48e5daa7c884925c5d54f3fb5db1879c"
+  },
+  "authority": {
+    "authoredUnit": "authored-R",
+    "coordinateTransform": "(x, y, z) -> (x, -z, y)",
+    "scale": "Uncalibrated authored coordinates; no unit rescale or reflection.",
+    "geometry": "The pinned original above-ground R4 mesh is authoritative for this transfer only. Blender is an investigative consumer, not a new geometry authority or the approved Blender baseline.",
+    "limits": "One static construction checkpoint, not a life stage, cultivar, physical scale, or below-ground model. The pilot does not validate tissue, material optics, measured appearance, or botanical realism."
+  },
+  "graph": {
+    "root": "above-ground-shoot-datum",
+    "stem": 1,
+    "plantingCut": 1,
+    "receptacle": 1,
+    "claspingLeaves": 2,
+    "outerTepals": 3,
+    "innerTepals": 3,
+    "pistils": 1,
+    "stamens": 6,
+    "temporaryClosurePorts": 0,
+    "ownerFamilies": 18
+  },
+  "mesh": {
+    "vertices": 16731,
+    "faces": 33458,
+    "edges": 50187,
+    "components": 1,
+    "nativeSignedVolume": 0.47417208414041684,
+    "readbackSignedVolume": 0.47417208414041695,
+    "faceOwnerCounts": {
+      "tulip-original/stem": 3592,
+      "tulip-original/planting-cut": 224,
+      "tulip-original/receptacle": 1476,
+      "tulip-original/tepal/outer/0": 2048,
+      "tulip-original/tepal/outer/1": 1984,
+      "tulip-original/tepal/outer/2": 1820,
+      "tulip-original/tepal/inner/0": 2144,
+      "tulip-original/tepal/inner/1": 2204,
+      "tulip-original/tepal/inner/2": 2100,
+      "tulip-original/stamen/0": 882,
+      "tulip-original/stamen/1": 1066,
+      "tulip-original/stamen/2": 898,
+      "tulip-original/stamen/3": 1090,
+      "tulip-original/stamen/4": 858,
+      "tulip-original/stamen/5": 1034,
+      "tulip-original/pistil": 3332,
+      "tulip-original/leaf/lower": 3452,
+      "tulip-original/leaf/upper": 3254
+    },
+    "seams": 15,
+    "seamEdgeCounts": {
+      "tulip-original/leaf/lower": 32,
+      "tulip-original/leaf/upper": 30,
+      "tulip-original/tepal/outer/0": 8,
+      "tulip-original/tepal/outer/1": 8,
+      "tulip-original/tepal/outer/2": 8,
+      "tulip-original/tepal/inner/0": 8,
+      "tulip-original/tepal/inner/1": 8,
+      "tulip-original/tepal/inner/2": 8,
+      "tulip-original/pistil": 32,
+      "tulip-original/stamen/0": 6,
+      "tulip-original/stamen/1": 6,
+      "tulip-original/stamen/2": 6,
+      "tulip-original/stamen/3": 6,
+      "tulip-original/stamen/4": 6,
+      "tulip-original/stamen/5": 6
+    },
+    "seamMates": "Both leaf seams join the stem. The six tepal seams, pistil seam, and six stamen seams join the receptacle."
+  },
+  "independentReadback": {
+    "method": "A separate headless Blender process reopened the saved file and read back mesh coordinates, loop indices, and identity attributes. It decoded integer point and face attributes through the saved canonical lookup and verified oriented seam witnesses against the reopened mesh.",
+    "exactFloat32Positions": true,
+    "exactOrderedTriangles": true,
+    "exactPointIds": true,
+    "exactPointOwners": true,
+    "exactFaceIds": true,
+    "exactFaceOwners": true,
+    "exactSeamWitnesses": true,
+    "topology": "One editable, welded, closed and consistently outward-oriented triangular mesh. Readback verified stored edges, manifold vertex links, nondegenerate triangles, positive signed volume, and feature seam coverage. Organ identities are metadata, not separate Blender objects."
+  },
+  "renderSettings": {
+    "mode": "CYCLES_CPU",
+    "resolution": [768, 768],
+    "resolutionPercentage": 100,
+    "samplesPerPixel": 24,
+    "denoising": false,
+    "viewTransform": "Standard",
+    "renderCount": 2,
+    "purpose": "Monochrome geometry and camera study only."
+  },
+  "renders": [
+    {
+      "camera": "whole-plant",
+      "sha256": {
+        "png": "e6e81e8c10c2d5335e5acdf2dbef00616abddd58df373ee539dba66a1221c238",
+        "exr": "90c8f7e12ca9f73c86649e7898d453c4e5fac43cc3800ee2444a4ca0bea7624b"
+      },
+      "observation": "The whole-plant view shows the full upright stem and the two welded, clasping leaves."
+    },
+    {
+      "camera": "head-macro",
+      "sha256": {
+        "png": "e523766426de646c93c498d44b0740bc65bd5721a379e71cd756986469ff9a7f",
+        "exr": "de30b62266be5ca5ac259eaa2e4940c1c33ccf91bb3fb81b9ce7d3b086d693dd"
+      },
+      "observation": "The head has six authored tepals. The pistil and staminal silhouettes are visible, but not all six stamens can be counted separately at this angle; the six-stamen count comes from the authored identities and readback, not the image."
+    }
+  ],
+  "verification": {
+    "typescript": "Scoped TSC pass observed.",
+    "lint": "Scoped lint pass observed.",
+    "blenderReplay": "Actual pinned local-candidate Blender save, independent reopen/readback, and both CPU renders completed.",
+    "negativeControls": [
+      {
+        "runner": "Node",
+        "input": "Existing output destination.",
+        "result": "refused",
+        "reason": "EEXIST"
+      },
+      {
+        "runner": "Node",
+        "input": "Unsupported Blender role.",
+        "result": "refused",
+        "reason": "--blender-role must be local-candidate"
+      },
+      {
+        "runner": "Node",
+        "input": "Distinct, syntactically valid caller-provided source digest.",
+        "result": "refused",
+        "reason": "native source digest mismatch",
+        "blendProduced": false
+      },
+      {
+        "runner": "Blender",
+        "input": "Original R4 Float32 positions reflected across X by negating X without changing triangle order; payload digest recomputed.",
+        "result": "refused",
+        "reason": "not outward oriented (reflected or reversed shell)",
+        "blendProduced": false
+      },
+      {
+        "runner": "Blender",
+        "input": "Actual original authored R3 donor from buildTulipOriginalPistil() with 13,829 vertices and 27,654 triangles; JSON hash recomputed.",
+        "result": "refused",
+        "reason": "expected native original R4, not a donor checkpoint",
+        "blendProduced": false
+      }
+    ]
+  },
+  "publication": {
+    "artifactDisclosure": "Hash-only: no private paths, neutral export, blend file, raw readback, or render pixels are published by this receipt.",
+    "rightsOrHoldIssuesClosed": [],
+    "remainingPrerequisites": ["M4", "M5"]
+  }
+}

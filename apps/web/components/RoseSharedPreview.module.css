@@ -1,0 +1,91 @@
+.stage {
+  inline-size: min(92%, 76rem);
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 4vw, 3rem);
+}
+
+.stage > header > p {
+  max-inline-size: 65ch;
+  margin: 0;
+}
+
+.eyebrow {
+  color: var(--lc-accent);
+  font-weight: 600;
+}
+
+.stage h1 {
+  margin: 0.2em 0 0.3em;
+  font: 400 clamp(2.25rem, 6vw, 4rem) / 1.1 Georgia, serif;
+}
+
+.board {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-block-start: 1.5rem;
+}
+
+.card h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.125rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-end: 0.65rem;
+}
+
+.button {
+  min-block-size: 44px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--lc-muted);
+  border-radius: 0.25rem;
+  background: var(--lc-panel);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.button[aria-pressed="true"] {
+  border-color: var(--lc-ink);
+  background: var(--lc-ink);
+  color: var(--lc-bg);
+}
+
+.pane {
+  aspect-ratio: 4 / 3;
+  background: #eee9e4;
+}
+
+.status {
+  margin: 0.4rem 0 0;
+  color: var(--lc-muted);
+  font-size: 0.875rem;
+}
+
+/* The horizontal gap and captions are transparent; the overlay moves with the cards. */
+.canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fallback {
+  margin-block-start: 1.25rem;
+}
+
+.fallback p {
+  margin: 0 0 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

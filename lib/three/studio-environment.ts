@@ -9,12 +9,30 @@ import {
   type WebGLRenderer,
   type WebGLRenderTarget,
 } from "three";
+import { queueOptionalBake } from "../gpu/bake-queue";
+import { withOptionalBakeDevice } from "../gpu/bake-device";
 import { studioRadiance } from "../gpu/studio-field";
 import { isConstrainedDevice } from "../performance";
-import { queueBake } from "../gpu/bake-queue";
 
-type Studio = { texture: DataTexture; backend: "vgpu" | "webgl" };
-let studio: Promise<Studio> | undefined;
+type StudioPixels = { data: Uint16Array; width: number; height: number };
+export type FilteredStudio = {
+  target: WebGLRenderTarget;
+  backend: "vgpu" | "webgl";
+};
+type UpgradeSubscriber = (studio: FilteredStudio) => void;
+
+interface EnvironmentCache {
+  users: number;
+  ready: Promise<FilteredStudio | undefined>;
+  subscribe(subscriber: UpgradeSubscriber): void;
+  unsubscribe(subscriber: UpgradeSubscriber): void;
+  dispose(): void;
+}
+
+let cpuStudio: StudioPixels | undefined;
+let upgradeField: "pending" | "unavailable" | StudioPixels | undefined;
+const pendingUpgrades = new Set<(field: StudioPixels) => void>();
+
 function textureFrom(data: Uint16Array, width: number, height: number) {
   const texture = new DataTexture(
     data,
@@ -29,88 +47,184 @@ function textureFrom(data: Uint16Array, width: number, height: number) {
   texture.needsUpdate = true;
   return texture;
 }
-async function prepareStudio(): Promise<Studio> {
-  const constrained = isConstrainedDevice();
-  if (typeof navigator !== "undefined" && navigator.gpu) {
-    try {
-      const [{ init }, { default: source }, { renderStudio }] =
-        await Promise.all([
-          import("vgpu"),
-          import("../gpu/shaders/studio-lighting.wgsl"),
-          import("../gpu/render-studio"),
-        ]);
-      const gpu = await init({ powerPreference: "low-power" });
-      try {
-        const width = constrained ? 256 : 1024;
-        const data = await renderStudio(gpu, source, width, width / 2);
-        return {
-          texture: textureFrom(data, width, width / 2),
-          backend: "vgpu",
-        };
-      } finally {
-        gpu.dispose();
-      }
-    } catch (error) {
-      if (process.env.NODE_ENV === "development")
-        console.info("Studio lighting uses its WebGL fallback:", error);
-    }
-  }
+
+function prepareCpuStudio(): StudioPixels {
   // Preserve the same light positions, colors, and HDR range without WebGPU.
-  const width = constrained ? 256 : 512,
+  const width = isConstrainedDevice() ? 256 : 512,
     height = width / 2,
     data = new Uint16Array(width * height * 4);
+  const alpha = DataUtils.toHalfFloat(1);
   for (let y = 0; y < height; y++)
     for (let x = 0; x < width; x++) {
       const rgb = studioRadiance((x + 0.5) / width, (y + 0.5) / height),
         offset = (y * width + x) * 4;
       for (let channel = 0; channel < 3; channel++)
         data[offset + channel] = DataUtils.toHalfFloat(rgb[channel]);
-      data[offset + 3] = DataUtils.toHalfFloat(1);
+      data[offset + 3] = alpha;
     }
-  return { texture: textureFrom(data, width, height), backend: "webgl" };
+  return { data, width, height };
 }
-interface EnvironmentCache {
-  users: number;
-  ready: Promise<{ target: WebGLRenderTarget; backend: Studio["backend"] }>;
+
+function bakeGpuStudio(signal: AbortSignal) {
+  return withOptionalBakeDevice(signal, async (gpu) => {
+    const [{ default: source }, { renderStudio }] = await Promise.all([
+      import("../gpu/shaders/studio-lighting.wgsl"),
+      import("../gpu/render-studio"),
+    ]);
+    const width = isConstrainedDevice() ? 256 : 1024;
+    const height = width / 2;
+    const data = await renderStudio(gpu, source, width, height, signal);
+    return { data, width, height };
+  });
 }
+
+function reportUpgradeFailure(error: unknown) {
+  if (process.env.NODE_ENV === "development")
+    console.info("Studio lighting uses its WebGL fallback:", error);
+}
+
+function requestUpgrade(publish: (field: StudioPixels) => void) {
+  if (upgradeField === undefined) {
+    upgradeField = "pending";
+    void queueOptionalBake("studio", {
+      supported: () => typeof navigator !== "undefined" && !!navigator.gpu,
+      run: bakeGpuStudio,
+    }).then((result) => {
+      if (result.state === "complete") {
+        upgradeField = result.value;
+        for (const notify of pendingUpgrades) notify(result.value);
+      } else {
+        upgradeField = "unavailable";
+        if (result.state === "failed") reportUpgradeFailure(result.error);
+      }
+      pendingUpgrades.clear();
+    });
+  }
+  if (upgradeField === "pending") pendingUpgrades.add(publish);
+  else if (upgradeField !== "unavailable") {
+    const field = upgradeField;
+    queueMicrotask(() => publish(field));
+  }
+}
+
+function filterStudio(
+  gl: WebGLRenderer,
+  { data, width, height }: StudioPixels,
+  backend: FilteredStudio["backend"],
+): FilteredStudio {
+  const pmrem = new PMREMGenerator(gl);
+  // Share the pixels, not a DataTexture that retains each renderer's GL
+  // upload and dispose listener. PMREM only needs the input during filtering.
+  const texture = textureFrom(data, width, height);
+  try {
+    return { target: pmrem.fromEquirectangular(texture), backend };
+  } finally {
+    texture.dispose();
+    pmrem.dispose();
+  }
+}
+
+function createEnvironment(gl: WebGLRenderer): EnvironmentCache {
+  const subscribers = new Set<UpgradeSubscriber>();
+  let lost = false;
+  let cpu: FilteredStudio | undefined;
+  let gpu: FilteredStudio | null | undefined;
+  const isLive = () =>
+    !lost && entry.users > 0 && !gl.getContext().isContextLost();
+
+  function publishUpgrade(field: StudioPixels) {
+    if (!subscribers.size || !isLive()) return;
+    if (gpu === undefined) {
+      try {
+        const filtered = filterStudio(gl, field, "vgpu");
+        if (!isLive()) {
+          filtered.target.dispose();
+          return;
+        }
+        gpu = filtered;
+      } catch (error) {
+        gpu = null;
+        reportUpgradeFailure(error);
+      }
+    }
+    for (const subscriber of subscribers) {
+      subscribers.delete(subscriber);
+      if (gpu && isLive()) subscriber(gpu);
+    }
+  }
+
+  function onContextLost() {
+    lost = true;
+    subscribers.clear();
+    pendingUpgrades.delete(publishUpgrade);
+  }
+  gl.domElement.addEventListener("webglcontextlost", onContextLost);
+
+  const entry: EnvironmentCache = {
+    users: 0,
+    ready: Promise.resolve().then(() => {
+      if (!isLive()) return;
+      const studio = filterStudio(
+        gl,
+        (cpuStudio ??= prepareCpuStudio()),
+        "webgl",
+      );
+      if (!isLive()) {
+        studio.target.dispose();
+        return;
+      }
+      return (cpu = studio);
+    }),
+    subscribe(subscriber: UpgradeSubscriber) {
+      if (!isLive() || upgradeField === "unavailable") return;
+      subscribers.add(subscriber);
+      requestUpgrade(publishUpgrade);
+    },
+    unsubscribe(subscriber: UpgradeSubscriber) {
+      subscribers.delete(subscriber);
+      if (!subscribers.size) pendingUpgrades.delete(publishUpgrade);
+    },
+    dispose() {
+      gl.domElement.removeEventListener("webglcontextlost", onContextLost);
+      // A lease may keep using its CPU target without subscribing to upgrades.
+      cpu?.target.dispose();
+      gpu?.target.dispose();
+    },
+  };
+  return entry;
+}
+
 const environments = new WeakMap<WebGLRenderer, EnvironmentCache>();
 
-/** One GGX-filtered environment per renderer, shared by all retained scenes. */
+/** CPU-ready environment and an optional later upgrade, shared per renderer. */
 export function acquireStudioEnvironment(gl: WebGLRenderer) {
   let cached = environments.get(gl);
   if (!cached) {
-    cached = {
-      users: 0,
-      ready: (studio ??= queueBake(prepareStudio)).then(
-        ({ texture, backend }) => {
-          const pmrem = new PMREMGenerator(gl);
-          try {
-            return { target: pmrem.fromEquirectangular(texture), backend };
-          } finally {
-            pmrem.dispose();
-          }
-        },
-      ),
-    };
+    cached = createEnvironment(gl);
     environments.set(gl, cached);
   }
   const entry = cached;
   entry.users++;
   let released = false;
+  let subscriber: UpgradeSubscriber | undefined;
   return {
     ready: entry.ready,
+    /** Register once, after applying the CPU environment. */
+    onUpgrade(notify: UpgradeSubscriber) {
+      if (released || subscriber) return;
+      subscriber = notify;
+      entry.subscribe(notify);
+    },
     release() {
       if (released) return;
       released = true;
-      entry.users--;
+      if (subscriber) entry.unsubscribe(subscriber);
+      if (--entry.users !== 0) return;
       queueMicrotask(() => {
         // Strict Mode's cleanup/remount reuses this pending environment.
-        if (entry.users !== 0) return;
-        if (environments.get(gl) === entry) environments.delete(gl);
-        void entry.ready.then(
-          ({ target }) => target.dispose(),
-          () => {},
-        );
+        if (entry.users !== 0 || environments.get(gl) !== entry) return;
+        environments.delete(gl);
+        entry.dispose();
       });
     },
   };

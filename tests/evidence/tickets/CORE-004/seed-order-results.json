@@ -1,0 +1,127 @@
+{
+  "baseCommit": "b989cc7757e0e108570841719d5faa00b9ac2a8d",
+  "fixtureHashes": {
+    "fan-v1.json": "9f023e43d4b878ce5f28c71a150a318167f30dec249b466deda83d02e06d44c3",
+    "fan-v1.bin": "b678c7b517c485eaa10cc5f298b6319de98acc20188a11df2fdf5dbc7425b8d9",
+    "fan-v2.json": "6939afb238e0e7fd26626e0bad899b469e2b9ec8b736932b2b51f150890145a1",
+    "fan-v2.bin": "95bc7291b7e63438ab1f2908603256f75f64346a2854e9a39d2448037e8b3b22"
+  },
+  "algorithm": "legacy-raw",
+  "namespacePolicy": "raw input, no namespace prefix",
+  "order": [
+    "fan",
+    "stem"
+  ],
+  "reversedInputOrder": [
+    "fan",
+    "stem"
+  ],
+  "reversedEvaluationExactlyMatches": true,
+  "seeded": [
+    {
+      "input": "",
+      "seed": 2166136261,
+      "records": [
+        {
+          "id": "fan",
+          "key": "[\"left\",\"fan\"]",
+          "uint32": 2625274932
+        },
+        {
+          "id": "stem",
+          "key": "[\"left\",\"stem\"]",
+          "uint32": 2119670693
+        }
+      ],
+      "evaluatedBladeVertex": [
+        -0.32205069456540514,
+        0.3125,
+        0
+      ]
+    },
+    {
+      "input": "petal",
+      "seed": 2987140979,
+      "records": [
+        {
+          "id": "fan",
+          "key": "[\"left\",\"fan\"]",
+          "uint32": 2889540991
+        },
+        {
+          "id": "stem",
+          "key": "[\"left\",\"stem\"]",
+          "uint32": 3568887313
+        }
+      ],
+      "evaluatedBladeVertex": [
+        -0.3230120888874808,
+        0.3125,
+        0
+      ]
+    },
+    {
+      "input": "🌱",
+      "seed": 3224320254,
+      "records": [
+        {
+          "id": "fan",
+          "key": "[\"left\",\"fan\"]",
+          "uint32": 869759000
+        },
+        {
+          "id": "stem",
+          "key": "[\"left\",\"stem\"]",
+          "uint32": 3347916169
+        }
+      ],
+      "evaluatedBladeVertex": [
+        -0.3156641648092773,
+        0.3125,
+        0
+      ]
+    }
+  ],
+  "sourceReference": {
+    "report": {
+      "algorithm": "legacy-raw",
+      "sourceSha256": "d5ace314791867e7f82b1cf489d1fad7708a0f7cf8bae09594cdc7d831e92b14",
+      "vectors": [
+        {
+          "input": "",
+          "seed": 2166136261,
+          "uint32": [
+            2625274932,
+            2119670693,
+            3324411561
+          ]
+        },
+        {
+          "input": "petal",
+          "seed": 2987140979,
+          "uint32": [
+            2889540991,
+            3568887313,
+            3624796293
+          ]
+        },
+        {
+          "input": "🌱",
+          "seed": 3224320254,
+          "uint32": [
+            869759000,
+            3347916169,
+            983109867
+          ]
+        }
+      ]
+    },
+    "sourceLockSha256": "6c88df845e7e686b0c6229b9904eb71fdd3a1021f71e2824db616d0369c3f4c4"
+  },
+  "detachedRepeat": {
+    "processCount": 2,
+    "exact": true,
+    "stdoutSha256": "07d250485d44a4b026284793d036419e6587a6eee67df730958e9dba35e0f155"
+  },
+  "scope": "Legacy-raw reference sampled in a separate process. Verified draws drive an explicit host fixture, not a general Math API, automatic recipe execution, or cross-backend parity claim."
+}

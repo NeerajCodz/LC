@@ -1,0 +1,24 @@
+{
+  "scope": "Register fixture comparison to the pinned project inputs, not an independent biological or legal assessment.",
+  "sourceCommit": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "sourceBlobs": {
+    "lib/flowers/catalog.ts": "a8a2a8de3b6a3641eb74bdc9782f176b0c450608",
+    "data/taxonomy/source.json": "405120e1d1394bed80a02c44cf5227e13cea3d84",
+    "data/taxonomy/inventory.json": "63f22290513e5460330f4f7474e0d5056abb8a79",
+    "docs/botanical-references.md": "d81cbd149c96f801758806bdd8e0b0090b1b5625",
+    "docs/research/tuberose.md": "49e2379fce6dbc15419ea1d577e25c5df001d09d"
+  },
+  "catalog": "Rose (Rosa × hybrida) and Lily (Lilium orientalis) are display labels only. The repository reference notes require clarification. No source mapping, rank or cultivar inferred.",
+  "inventory": "WFO 2026-06 is the pinned inventory version. Aggregate rank totals are not individual determinations. The inventory explicitly does not verify exact biological simulation.",
+  "tuberose": "Catalog Agave amica; the repository dossier identifies WFO candidate wfo-0001425429. Its October 13, 2026 review reports POWO urn:lsid:ipni.org:names:318009-2 accepting Polianthes tuberosa with Agave amica among synonyms. Review date is not release date. Both rank declarations stay unknown. No universal synonym reversal or conflict winner.",
+  "synthetic": "All LC IDs, local aliases, positive rank witnesses, role, trait and correction examples are synthetic. The taxonomy target does not become an implemented specimen or an asset.",
+  "permissions": "No new biological authority lookup, license assertion, approved consent, asset grant or renderer data. Structural citations are not authenticated by the reader.",
+  "sha256": {
+    "packages/taxonomy/tests/fixtures/identity-register.json": "da253c7db3b40c494269e909f4126a28f03110899aa927611d7b38c8c9dec88d",
+    "packages/taxonomy/tests/fixtures/organ-corrections.json": "7d4a140e4e67e94803fbf9c230a7a9099a022ff981b51568ec2a578c41b5713c",
+    "packages/taxonomy/tests/fixtures/source-qualified-records.json": "d4d605ef42c65407e4904d24755d190472f9d1c6c7a9118eb064e126796a104f",
+    "packages/taxonomy/tests/fixtures/specimen-roles.json": "84695dc4ce972ec6eb0f2caf527eb6cf667a63683a3e79f1aea88dbd8bfc1bf3",
+    "packages/taxonomy/tests/fixtures/trait-evidence.json": "d690eab185f5333fd967b3031856ec672dbe1a480381e2e3dfdb80f7a52b83e8",
+    "packages/taxonomy/tests/identity-register.test.mjs": "44646214b795fe91c986af09db006298753905ee7aa6bb0c77be4b5e3da80cd9"
+  }
+}

@@ -19,6 +19,7 @@ export function createOrganicTube({
   flatten = 1,
   sectionRoll = 0,
   grain = 0,
+  compactCaps = false,
 }: {
   points: Vec3[];
   radius: number;
@@ -31,6 +32,8 @@ export function createOrganicTube({
   /** Radians around the transported tangent; zero retains the original section. */
   sectionRoll?: number;
   grain?: number;
+  /** Triangulate the existing convex end rings without adding center vertices. */
+  compactCaps?: boolean;
 }) {
   const curve = new CatmullRomCurve3(points.map((p) => new Vector3(...p)));
   const frames = curve.computeFrenetFrames(segments, false);
@@ -77,18 +80,23 @@ export function createOrganicTube({
     }
   }
   for (const end of [0, 1]) {
-    const t = end;
-    curve.getPointAt(t, point);
-    const center = positions.length / 3;
-    positions.push(point.x, point.y, point.z);
-    tint.copy(end ? tip : base);
-    colors.push(tint.r, tint.g, tint.b);
     const offset = end ? segments * sides : 0;
-    for (let i = 0; i < sides; i++) {
-      const a = offset + i,
-        b = offset + ((i + 1) % sides);
-      if (end) indices.push(center, a, b);
-      else indices.push(center, b, a);
+    if (compactCaps) {
+      for (let i = 1; i + 1 < sides; i++)
+        if (end) indices.push(offset, offset + i, offset + i + 1);
+        else indices.push(offset, offset + i + 1, offset + i);
+    } else {
+      curve.getPointAt(end, point);
+      const center = positions.length / 3;
+      positions.push(point.x, point.y, point.z);
+      tint.copy(end ? tip : base);
+      colors.push(tint.r, tint.g, tint.b);
+      for (let i = 0; i < sides; i++) {
+        const a = offset + i,
+          b = offset + ((i + 1) % sides);
+        if (end) indices.push(center, a, b);
+        else indices.push(center, b, a);
+      }
     }
   }
   const geometry = new BufferGeometry();

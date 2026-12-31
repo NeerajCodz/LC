@@ -30,7 +30,7 @@ import type { FlowerView } from "@/lib/flowers/views";
 import { useExperienceSettings } from "@/hooks/useExperienceSettings";
 import { RenderBudget } from "./RenderBudget";
 import { SafeCanvas } from "./SafeCanvas";
-import { useWebGL2Support } from "./WebGLSupport";
+import { useWebGL2Support, WebGLUnavailable } from "./WebGLSupport";
 
 export interface PreviewEntry {
   node: HTMLDivElement;
@@ -61,9 +61,21 @@ export function PreviewStage({
   className: string;
 }) {
   const [entries, setEntries] = useState<Record<string, PreviewEntry>>({});
+  const [previewUnavailable, setPreviewUnavailable] = useState(false);
+  const [canvasAttempt, setCanvasAttempt] = useState(0);
+  const gridRef = useRef<HTMLDivElement>(null);
   const webGL2 = useWebGL2Support();
-  const unavailable = webGL2 === false;
+  const showRetry = webGL2 === true && previewUnavailable;
+  const unavailable = webGL2 === false || showRetry;
   const { constrained } = useExperienceSettings();
+  const markPreviewUnavailable = useCallback(() => {
+    setPreviewUnavailable(true);
+  }, []);
+  const retryPreview = () => {
+    gridRef.current?.focus({ preventScroll: true });
+    setPreviewUnavailable(false);
+    setCanvasAttempt((attempt) => attempt + 1);
+  };
   const update = useCallback((id: string, entry: PreviewEntry) => {
     setEntries((current) => {
       // Lazy initialization is one-way: hide pauses a scene; it never deletes it.
@@ -87,13 +99,17 @@ export function PreviewStage({
   const active = loaded.some(([, entry]) => entry.visible);
   return (
     <Registry.Provider value={registry}>
+      {showRetry && <WebGLUnavailable inline onRetry={retryPreview} />}
       <div
+        ref={gridRef}
+        tabIndex={-1}
         className={`${className} preview-stage`}
         data-retained-scenes={loaded.length}
       >
         {webGL2 === true && loaded.length > 0 && (
           <div className="preview-stage-surface" aria-hidden="true">
             <SafeCanvas
+              key={canvasAttempt}
               events={botanicalEvents}
               resize={{ scroll: false }}
               frameloop="never"
@@ -105,6 +121,7 @@ export function PreviewStage({
                 powerPreference: constrained ? "low-power" : "high-performance",
               }}
               unavailableFallback={null}
+              onUnavailable={markPreviewUnavailable}
             >
               <RenderBudget
                 active={active}

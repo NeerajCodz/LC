@@ -1,0 +1,41 @@
+{
+  "status": "draft scoped CPU checks passed",
+  "baseDraftHead": "49e104383b97933bd4b1ff7560ea98f4739457b8",
+  "pinnedDecisionDraft": "735e106c0383d36c0fe98ae2ae90a6f6f2b0a922",
+  "synthetic": true,
+  "red": "18 assertion failures against permissive stub; final suite additionally reaches the second existing-conflict mutation",
+  "checks": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests/evidence/tickets/TAX-001/conflict-history -p test_*.py -v",
+      "exitCode": 0,
+      "methods": 4,
+      "negativeMutations": 19
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests/evidence/tickets/TAX-001 -p test_*.py -v",
+      "exitCode": 0,
+      "methods": 7
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 npm run test:taxonomy",
+      "exitCode": 0,
+      "methods": 6,
+      "warning": "npm unknown http-proxy config"
+    }
+  ],
+  "unverified": [
+    "full schema",
+    "production migration",
+    "AC4",
+    "E4",
+    "full app",
+    "GPU",
+    "Playwright"
+  ],
+  "sha256": {
+    "synthetic-history.json": "9936e826d41896eaf601d4ce35fbf9d469a4bbe8694756728cd9a3a632390252",
+    "test_history.py": "c61346eccba5b8647abdb09c2b4a4076518895d0c76ef23c2112786eb17579b9",
+    "README.md": "c263d35f98ec0cccf9b9cf3dfe1a2d97d7aca2cc8c3eebef12db246425e30bbe",
+    "history.py": "a3097120d6720c1cd45b0a2e3251d0ee8d46b171c5044217e71d8956b6bf241e"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "lc-gpu-g0-shader-validation/1",
+  "gateId": "GPU-G0",
+  "ticket": "GPU-002",
+  "issue": 85,
+  "pullRequest": 644,
+  "captureDateUtc": "2026-12-27",
+  "captureKind": "adapter-attributed-replay",
+  "source": {
+    "baseline": "BAS-001",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "tree": "45c9666a11dc78126da860bbe083c381940292fa",
+    "manifestAndLock": "source-hashes.json in mergedEvidence",
+    "hashMethod": "SHA-256 of Git blob contents (not checkout bytes); raw capture hashes are labeled separately."
+  },
+  "toolchain": {
+    "platform": "win32",
+    "architecture": "x64",
+    "node": "24.16.0",
+    "bas001ObservedNode": "24.22.3",
+    "pnpm": "10.28.2",
+    "pnpmLauncher": "Corepack with explicit pnpm@10.28.2",
+    "vgpu": "0.4.1",
+    "adapterPackage": "@vgpu/adapter-node@0.4.1",
+    "dawnBinding": "stock webgpu@0.4.0"
+  },
+  "adapter": {
+    "vendor": "nvidia",
+    "architecture": "ampere",
+    "device": "nvidia-geforce-rtx-3050-6gb-laptop-gpu",
+    "description": "D3D12 driver version 32.0.16.2124",
+    "isFallbackAdapter": false,
+    "inventory": "adapter-inventory.json",
+    "binding": "Each replay shader process selected this adapter and obtained a device; the observer recorded matching adapter fields at both stages. This matches the separate GPU-001 query and OS-reported NVIDIA model and driver. No independent device property query or explicit adapter type is claimed."
+  },
+  "command": {
+    "invocation": "pnpm check:shaders",
+    "workingDirectory": "frozen BAS-001 checkout root",
+    "manifestScript": "vgpu check lib/gpu/shaders/petal-tissue.wgsl --require-validation && vgpu check lib/gpu/shaders/studio-lighting.wgsl --require-validation",
+    "observerEnvironment": { "NODE_OPTIONS": "--import=<observer file URL>", "LC_GPU_OBSERVE_ROOT": "<frozen BAS-001 checkout>", "LC_GPU_OBSERVE_OUT": "<private capture directory>" },
+    "exitCode": 0,
+    "rawCaptureSha256": {
+      "check-shaders.stdout": "809a0d2a5bca7ff48887a911d0f5c97b52ef18408e467e3831219422d181186d",
+      "check-shaders.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check-shaders.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "stderr": "empty",
+    "output": "Replay result and retained byte digests are in adapter-attributed-replay.json. Its banner and records match check-shaders.stdout.txt after the documented redactions; that file is a public copy from the original uninstrumented run, not the raw replay. Raw replay streams and sidecars remain outside Git."
+  },
+  "observer": {
+    "file": "observe-adapter.mjs in mergedEvidence",
+    "installedAdapterSourceSha256": "fa5bcad7ce2cf41bdb6638a0c0e34294c045f10d0a9a04d678da77f60f05bea2",
+    "method": "Scoped Node inspector preload observed adapter selection and device creation at verified source landmarks, without issuing another GPU request or changing negotiation."
+  },
+  "programs": [
+    {
+      "entry": "lib/gpu/shaders/petal-tissue.wgsl",
+      "gitBlob": "ddf2d2fdf9e8399531edfb61a5f82817c4b9efcb",
+      "sha256": "95abbbccfa86c59564eb37dd4aa15c5a7583ba9fa5d31bd2f4e11d702160b30c",
+      "command": "vgpu check lib/gpu/shaders/petal-tissue.wgsl --require-validation",
+      "exitCode": 0,
+      "exitCodeBasis": "The second command ran in the successful && chain; no separate child exit file was captured.",
+      "status": "device-validation-passed",
+      "validation": { "mode": "require", "attempted": true, "ok": true },
+      "diagnostics": [],
+      "observer": { "pid": 51412, "events": ["armed", "adapter-selected", "device-created"], "sidecarSha256": "fc9a2294f0df1cf312c73916ad8678bfd33dca8aa9bd2084a7a00c6eec23f1ae", "evidenceJsonPointer": "/programs/0" }
+    },
+    {
+      "entry": "lib/gpu/shaders/studio-lighting.wgsl",
+      "gitBlob": "713b626653e38b3145d1f88f62cf00fdf9d21171",
+      "sha256": "e5d8d1cb4eedac4dfda5d3b970c846f646713011846df34a2cb3ecf9f9f2d3ff",
+      "command": "vgpu check lib/gpu/shaders/studio-lighting.wgsl --require-validation",
+      "exitCode": 0,
+      "exitCodeBasis": "Final command of the && chain, which exited 0; no separate child exit file was captured.",
+      "status": "device-validation-passed",
+      "validation": { "mode": "require", "attempted": true, "ok": true },
+      "diagnostics": [],
+      "observer": { "pid": 15132, "events": ["armed", "adapter-selected", "device-created"], "sidecarSha256": "8ce3b8d852b6f8db3c61abf0a052810b26ba6f0292008a73a46df98f1f43ddb4", "evidenceJsonPointer": "/programs/1" }
+    }
+  ],
+  "priorRuns": {
+    "originalUninstrumented": { "exitCode": 0, "adapterAttribution": "not-established", "receipt": "shader-results.json" },
+    "firstAttributionAttempt": { "exitCode": 0, "adapterAttribution": "not-established", "observerError": "debugger-worker-exited" }
+  },
+  "limitations": "Required device validation, not a parse-only result. The two program results apply only to this adapter and pinned source and do not establish field parity, visual quality, performance, browser behavior, or renderer adoption. Neither earlier run is attributed retroactively.",
+  "mergedEvidence": {
+    "revision": "7fe3dd2ad8fa67b4ca7afc6a2a3e7dca17933745",
+    "directory": "tests/evidence/tickets/GPU-002",
+    "files": {
+      "README.md": { "gitBlob": "9b0d8789d21672066bc01b3c72b79570082e4437", "sha256": "a698f0d7d6508c67fcd2c12020bbea31b464d11dd8a9dd3d2ae16b5055a9114c" },
+      "adapter-attributed-replay.json": { "gitBlob": "6e46f8717c88000e14f03c6cb1a18d5ed79a9319", "sha256": "81d9a1fd595f36f3bdc3d78b0d394c5dc5da1d136d64215c56e58256199cf3f7" },
+      "check-shaders.stdout.txt": { "gitBlob": "0c4bffaa8396945ece3c0247e7168633961958d8", "sha256": "273acb1cce23fe0a6a8d6f4ea07f21737e3b2f525bdef244c3e9da6e4c47aab6" },
+      "observe-adapter.mjs": { "gitBlob": "49697a1854d26f5ea034cea7bd6922c51f11d85b", "sha256": "2377bc10089bc367ce6f96d727f0d12fb667a9e2a9a69e0f23dfb7c30cc58afc" },
+      "shader-results.json": { "gitBlob": "00360e14c4267528673f263cb8bc6a94d2ea20a3", "sha256": "516e78513d763b0c1a1e641f3af58f9cf966209cd4d1c251bd3a6af130f5fe16" },
+      "source-hashes.json": { "gitBlob": "5484f5b5f55bd5dded175947be9b8029b81614be", "sha256": "23d3ff16df7fb010639bad784638acb50ca670ab08494bfa374193bf397d044f" }
+    }
+  }
+}

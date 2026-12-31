@@ -1,0 +1,33 @@
+{
+  "name": "@lc/react",
+  "version": "0.0.0-preview.1",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist/rose/index.js",
+    "dist/rose/index.d.ts"
+  ],
+  "exports": {
+    "./rose": {
+      "types": "./dist/rose/index.d.ts",
+      "import": "./dist/rose/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.rose.json"
+  },
+  "dependencies": {
+    "@lc/three": "workspace:0.0.0-preview.1"
+  },
+  "peerDependencies": {
+    "@react-three/fiber": "9.7.0",
+    "react": "19.2.8",
+    "three": "0.185.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/three": "0.185.4",
+    "@typescript/native": "npm:typescript@7.0.2"
+  }
+}

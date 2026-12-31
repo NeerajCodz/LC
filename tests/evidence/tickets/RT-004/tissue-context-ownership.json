@@ -1,0 +1,341 @@
+{
+  "schema": "lc.tissue-context-ownership/1",
+  "ticket": "RT-004",
+  "issue": 181,
+  "scope": "Lotus tissue-atlas ownership and explicit recovery for the specimen and angle gallery in the same document. This is a scoped runtime observation, not full RT-004 acceptance, Playwright gate signoff, or GPU acceleration evidence.",
+  "environment": {
+    "platform": "Windows x64 10.0.26300",
+    "node": "24.16.0",
+    "next": "16.3.4",
+    "three": "0.185.0",
+    "playwright": "1.65.0-alpha-2026-10-08",
+    "server": "Next.js production at http://localhost:1607",
+    "route": "/flower/lotus/",
+    "workers": 1,
+    "playwrightRetries": 0,
+    "profiles": {
+      "desktop": {
+        "profile": "Desktop Chrome",
+        "browser": "Chromium 156.0.8078.4",
+        "viewportCssPixels": [1280, 720],
+        "deviceScaleFactor": 1,
+        "launchArgs": [
+          "--enable-gpu",
+          "--use-angle=d3d11",
+          "--disable-software-rasterizer"
+        ],
+        "limit": "These cases show real WebGL calls; the trace does not identify the physical GPU or driver."
+      },
+      "mobile": {
+        "profile": "iPhone 13 emulation on Windows WebKit",
+        "viewportCssPixels": [390, 664],
+        "deviceScaleFactor": 3,
+        "physicalDevice": "not-run"
+      }
+    }
+  },
+  "reports": {
+    "rt004-ownership-browser.json": {
+      "sha256": "6375fb4fafed80321e508959338fb27ea8b53301c50d27c08c3d6d4fbfac3e45",
+      "passed": 10,
+      "failed": 4,
+      "skipped": 0
+    },
+    "rt004-preview-retry-final.json": {
+      "sha256": "fda956c0ec03df386c00bc914a283b1c245314557122b9893679117d066cb2d8",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rt004-mobile-base-differential.json": {
+      "sha256": "be037703c1f40be8e2af58a3834afeb64648f40c8d3a231154be5b6f1a990ed9",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rt004-mobile-candidate-differential.json": {
+      "sha256": "02dcdf085fae45fbd548982fc6044164e2b80d50a5a77bd6cac894db6b2eff35",
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0
+    }
+  },
+  "tissueOwnership": {
+    "spec": "tests/browser/tissue-context-ownership.spec.ts",
+    "passed": 2,
+    "method": "Correlate actual Three draw-time uTissueAtlas DataTexture wrappers with bound native WebGLTexture handles and level-zero uploads. Both renderers advance in the same viewport before triggering WEBGL_lose_context on the specimen only. The test forces a null WebGPU adapter; it does not test WebGPU availability or an upgrade.",
+    "measurement": "All identities are local to a run. The upload source ID identifies an ArrayBufferView by reference, not a byte count or content hash. Every phase sampled one atlas with zero unmatched draws. Each cumulative upload count refers to the same native handle across repeated snapshots, not a new upload at each snapshot. Delete counts are observed WebGL calls, not proof of native memory release.",
+    "result": "Each renderer used its own wrapper and native handle, with a single native atlas upload from the same CPU view. Specimen loss disconnected that canvas, disposed its wrapper once and stopped its observed tissue draws. The gallery kept drawing and showed rendered pixels without a wrapper replacement, re-upload or disposal. Explicit Retry produced a new specimen context, wrapper and upload from the same CPU view; the gallery remained unchanged and the two adapter requests were not repeated. No page errors in either case.",
+    "visualEvidence": "The coordinator inspected both private angle-gallery-after-loss screenshots; only their hashes are recorded here.",
+    "desktop": {
+      "id": "db6fa03bf6eb394e1086-c798e3b032b76e454ccd",
+      "status": "passed",
+      "atlasPixels": [1024, 1024],
+      "sharedUploadSourceId": 11,
+      "adapterRequestsBeforeLossAndAfterRetry": [2, 2],
+      "angleGalleryAfterLossPngSha256": "75e55fcbf549fcb59a7e77fce851267472aaed1eb29623000c4ce32ca9970e93",
+      "phases": {
+        "specimenBefore": {
+          "canvasId": 1,
+          "connected": true,
+          "lossEvents": 0,
+          "observedAtlasFrames": 48,
+          "wrapperId": 14,
+          "nativeTextureId": 10,
+          "nativeAtlasUploads": 1,
+          "wrapperDisposals": 0,
+          "nativeDeleteCalls": 0
+        },
+        "previewBefore": {
+          "canvasId": 17,
+          "connected": true,
+          "lossEvents": 0,
+          "observedAtlasFrames": 22,
+          "wrapperId": 23,
+          "nativeTextureId": 21,
+          "nativeAtlasUploads": 1,
+          "wrapperDisposals": 0,
+          "nativeDeleteCalls": 0
+        },
+        "lost": {
+          "canvasId": 1,
+          "connected": false,
+          "lossEvents": 1,
+          "observedAtlasFrames": 54,
+          "wrapperId": 14,
+          "nativeTextureId": 10,
+          "nativeAtlasUploads": 1,
+          "wrapperDisposals": 1,
+          "nativeDeleteCalls": 1
+        },
+        "surviving": {
+          "canvasId": 17,
+          "connected": true,
+          "lossEvents": 0,
+          "observedAtlasFrames": 51,
+          "wrapperId": 23,
+          "nativeTextureId": 21,
+          "nativeAtlasUploads": 1,
+          "wrapperDisposals": 0,
+          "nativeDeleteCalls": 0
+        },
+        "retried": {
+          "canvasId": 34,
+          "connected": true,
+          "lossEvents": 0,
+          "observedAtlasFrames": 27,
+          "wrapperId": 44,
+          "nativeTextureId": 42,
+          "nativeAtlasUploads": 1,
+          "wrapperDisposals": 0,
+          "nativeDeleteCalls": 0
+        },
+        "stillSurviving": {
+          "canvasId": 17,
+          "connected": true,
+          "lossEvents": 0,
+          "observedAtlasFrames": 88,
+          "wrapperId": 23,
+          "nativeTextureId": 21,
+          "nativeAtlasUploads": 1,
+          "wrapperDisposals": 0,
+          "nativeDeleteCalls": 0
+        }
+      }
+    },
+    "mobile": {
+      "id": "db6fa03bf6eb394e1086-2a3aea0acdf89280c2bd",
+      "status": "passed",
+      "atlasPixels": [512, 512],
+      "sharedUploadSourceId": 7,
+      "adapterRequestsBeforeLossAndAfterRetry": [2, 2],
+      "angleGalleryAfterLossPngSha256": "0654818d3ade602d51e32f85c64ad40712a98156a42a543b5704a3522ae0ed7c",
+      "phases": {
+        "specimenBefore": {
+          "canvasId": 1,
+          "connected": true,
+          "lossEvents": 0,
+          "observedAtlasFrames": 27,
+          "wrapperId": 10,
+          "nativeTextureId": 6,
+          "nativeAtlasUploads": 1,
+          "wrapperDisposals": 0,
+          "nativeDeleteCalls": 0
+        },
+        "previewBefore": {
+          "canvasId": 15,
+          "connected": true,
+          "lossEvents": 0,
+          "observedAtlasFrames": 14,
+          "wrapperId": 21,
+          "nativeTextureId": 19,
+          "nativeAtlasUploads": 1,
+          "wrapperDisposals": 0,
+          "nativeDeleteCalls": 0
+        },
+        "lost": {
+          "canvasId": 1,
+          "connected": false,
+          "lossEvents": 1,
+          "observedAtlasFrames": 32,
+          "wrapperId": 10,
+          "nativeTextureId": 6,
+          "nativeAtlasUploads": 1,
+          "wrapperDisposals": 1,
+          "nativeDeleteCalls": 1
+        },
+        "surviving": {
+          "canvasId": 15,
+          "connected": true,
+          "lossEvents": 0,
+          "observedAtlasFrames": 21,
+          "wrapperId": 21,
+          "nativeTextureId": 19,
+          "nativeAtlasUploads": 1,
+          "wrapperDisposals": 0,
+          "nativeDeleteCalls": 0
+        },
+        "retried": {
+          "canvasId": 26,
+          "connected": true,
+          "lossEvents": 0,
+          "observedAtlasFrames": 17,
+          "wrapperId": 32,
+          "nativeTextureId": 30,
+          "nativeAtlasUploads": 1,
+          "wrapperDisposals": 0,
+          "nativeDeleteCalls": 0
+        },
+        "stillSurviving": {
+          "canvasId": 15,
+          "connected": true,
+          "lossEvents": 0,
+          "observedAtlasFrames": 46,
+          "wrapperId": 21,
+          "nativeTextureId": 19,
+          "nativeAtlasUploads": 1,
+          "wrapperDisposals": 0,
+          "nativeDeleteCalls": 0
+        }
+      }
+    }
+  },
+  "galleryRecovery": {
+    "spec": "tests/browser/preview-context-fallback.spec.ts",
+    "initialFailure": "The unscoped .flower-canvas canvas locator matched both the specimen and the Unfold canvas in strict mode. The rerun scoped the locator to the named specimen region.",
+    "result": "WEBGL_lose_context removed only the angle gallery canvas. Four unavailable-preview placeholders appeared and four scenes remained retained. The macro heading and collection link stayed available. The specimen advanced frames, showed no Retry prompt and kept its original canvas connected. Gallery Retry removed the placeholders, preserved the bloom slider value 0.37 and retained scene count, and resumed canvas rendering. No page errors in either rerun.",
+    "retainedGalleryScenes": 4,
+    "bloomAfterRetry": "0.37",
+    "cases": {
+      "desktop": {
+        "id": "e023f53339fadd403dc0-bbdc527afbc45b5e050c",
+        "initialStatus": "failed",
+        "finalStatus": "passed",
+        "retryInput": "Enter; focus returned to the gallery stage"
+      },
+      "mobile": {
+        "id": "e023f53339fadd403dc0-3e6aef21b47c923e1431",
+        "initialStatus": "failed",
+        "finalStatus": "passed",
+        "retryInput": "touch tap"
+      }
+    }
+  },
+  "existingRenderingFallback": {
+    "spec": "tests/browser/rendering-fallback.spec.ts",
+    "passed": 8,
+    "failed": 2,
+    "result": "In the grouped candidate run, desktop passed all five existing cases. Mobile passed renderer setup rejection, specimen context-loss Retry with retained bloom, and draw failure containment. The mobile null/throw cases reached the final page-error assertion after passing their fallback UI checks. Both recorded a fetch access-control error for /localhost:1607/flower/marigold/?_rsc=…",
+    "attribution": "Unresolved mobile WebKit regression signal. The unchanged pre-ownership GPU-004 production app passed both cases when run as an isolated pair. The same pair on the candidate passed null but failed throw with the same fetch access-control error. The null result varied between runs; the evidence does not establish a cause or a pre-existing failure.",
+    "traceObservation": {
+      "timing": "The page error was logged after page.goto('/garden/') started replacing the document. All fallback UI assertions passed before the final page-error assertion.",
+      "pageErrorMsAfterGotoStart": {
+        "groupedNull": 103,
+        "groupedThrow": 28,
+        "isolatedThrow": 23
+      },
+      "network": "The captured same-origin Marigold Flight request returned HTTP 200. The alternate _rsc URL named in the error was not seen in the captured network trace.",
+      "relatedReports": [
+        "https://github.com/microsoft/playwright/issues/44015",
+        "https://bugs.webkit.org/show_bug.cgi?id=329152"
+      ],
+      "limit": "The linked reports describe the same error near document replacement. The timing and network evidence do not establish the cause of these candidate failures."
+    },
+    "mobileCasesWithFailures": {
+      "nullProbe": {
+        "id": "bd94322d0aa2927f6209-ca5bda5a567d601e7cf3",
+        "groupedCandidateStatus": "failed",
+        "isolatedCandidateStatus": "passed",
+        "isolatedBaseStatus": "passed"
+      },
+      "throwProbe": {
+        "id": "bd94322d0aa2927f6209-c1734c7aa914fd0066b1",
+        "groupedCandidateStatus": "failed",
+        "isolatedCandidateStatus": "failed",
+        "isolatedBaseStatus": "passed"
+      }
+    }
+  },
+  "checks": {
+    "node": {
+      "command": "node --import tsx --test tests/{tissue-fallback,tissue-startup,tissue-textures,specimen-tissue,events,document-renderer,five-flower-realism-tissue,echinacea-tissue}.test.ts",
+      "passed": 28,
+      "failed": 0
+    },
+    "typeScript": {
+      "command": "node node_modules/@typescript/native/bin/tsc --noEmit",
+      "status": "passed"
+    },
+    "eslint": {
+      "command": "node node_modules/eslint/bin/eslint.js <changed runtime and test files>",
+      "status": "passed",
+      "scope": "14 modified or new TypeScript runtime/test paths; preview spec checked again after the locator fix."
+    },
+    "productionBuild": {
+      "command": "node node_modules/next/dist/bin/next build",
+      "status": "passed",
+      "staticPages": 94
+    },
+    "browser": {
+      "command": "node node_modules/@playwright/test/cli.js test --config rt004-hardware.config.ts --workers=1 --reporter=list,json <scoped specs>",
+      "finalNewCases": {
+        "tissueOwnershipPassed": 2,
+        "galleryRecoveryPassed": 2
+      },
+      "status": "All seven named desktop cases and both new mobile cases passed across the grouped run and preview rerun. Three existing mobile cases passed in the group; mobile null failed there and passed in isolation, while mobile throw failed in both candidate runs."
+    }
+  },
+  "sourceSha256Basis": "Raw checkout file bytes, not Git blob digests. The local harness and reports are private; the preview spec hash is after the selector correction.",
+  "sourceSha256": {
+    "package.json": "bed47b6ccb17c29d750f53325408b2e56ee121d92ebf4eb94f1a9363adaf6eef",
+    "pnpm-lock.yaml": "5adbff13afb34877f3c9445010c22af6e5e265848ede496fb5c883835239515e",
+    "playwright.config.ts": "3e85cfc942afe3479f8624642e7bfe5f7dd1b70abcf1de60713ccbb53da991b2",
+    "components/flowers/morning-glory/morningGloryMaterial.ts": "c4a22e15fc868d6a69d6ad3d50b7c5f1823ade71b367a95a6cee25b55cf97a77",
+    "components/flowers/passionflower/passionflowerMaterial.ts": "413e8c2c2803e19b087b93140709543433c190db7339b1edfeed221816c291f1",
+    "components/scene/PreviewStage.tsx": "7990443141373013edeb512a4c5c90aed475851cf3f2923d73dcaa40e252a390",
+    "components/scene/SafeCanvas.tsx": "f1db086451fcc681c8684e49d8529df634aead68e8806919f6ad1b395100043f",
+    "components/scene/WebGLSupport.tsx": "c2e596d28ce4a66cd69c16b40ed2eabc7da1c1f36cb9fe2473a4c2edbe4e95d5",
+    "lib/flowers/views.ts": "93f23c18dca6663f9a4e47598790002adf6e8a23ae057cd2eaa2e0a518f9240a",
+    "lib/gpu/tissue-atlas.ts": "688d333e38f60e24b3de4e4c491780e68993216ce3adaf2d8a18055ea54b8505",
+    "lib/three/materials.ts": "bd1381f5230e5506330dfd5da0af8c720d7eb6f141fed5a2bfd4c40f0440910c",
+    "lib/three/tissue-textures.ts": "fec5cf2a39bf18df22afd4958c9afebbc5fe191088cc7178377899e3eca81312",
+    "tests/browser/pixel-content.ts": "e17440741b6c19980c2935cb1e842f942d2a2130621ca10032663adcdba57851",
+    "tests/browser/preview-context-fallback.spec.ts": "b6dc1cc2feb22344ba3497a302ef5106ba9e3e0fd4b5a5446d4387f2890a0d54",
+    "tests/browser/rendering-fallback.spec.ts": "d9d172419397fb0891494da54122642213fa23b90c8ca88fc7a9314b26d46b0a",
+    "tests/browser/tissue-context-ownership.spec.ts": "0f6ab27ef8a0f1f496fc9db4c44edab159d6db17fb0b370db52fb6afa9cafb6a",
+    "tests/browser/tissue-context-probe.ts": "bf4493b68cab423658b757856e94e4e4e311066c18c336e0fc6f71e91730c9ca",
+    "tests/document-renderer.test.ts": "dfd43770a00cd7b5f5792348de7c9706da11d6ccc218c340846491fcaac7e330",
+    "tests/echinacea-tissue.test.ts": "3f70273f4e8fead62c1afdfb30784abb5ff50ea8a00254bdd5cfd56b16f0f6d5",
+    "tests/events.test.ts": "077f6d2867be2bb884527cae5303d5aca3e0a595564ac03ed72a1adab75d6f7f",
+    "tests/five-flower-realism-tissue.test.ts": "625679234a5387fb5ecde0d3d948567a7171803528b683a6997c32891dc82935",
+    "tests/specimen-tissue.test.ts": "d5885f7087538937f4b07c57c4772b325daa2b2e27fada65b1a335ba3723b69e",
+    "tests/tissue-fallback.test.ts": "a31521d4d4bef44a01b065f32c2fac24b4a768b34fa2c537f027f7eecf99ace6",
+    "tests/tissue-startup.test.ts": "bc379b5f4c7369da6449fb6aaab68751347289a8dd4ec39b1330c157d8744065",
+    "tests/tissue-textures.test.ts": "651ee42aa34ee54854520d74b078a50769c5d09019bf7ed26fde3720f455f63d"
+  },
+  "localHarnessSha256": {
+    "rt004-hardware.config.ts": "30ba7a6cb7be286975afb0fbed0b7f8e3ba39a8491958dd5bc5eddb8e901e894",
+    "gpu004-hardware.config.ts": "8aadf49bebd9093426c519d8aebcd000f2db9fe495dc186a928e938752d22b89"
+  },
+  "notCovered": "Physical mobile-device testing, spontaneous GPU resets, successful WebGPU upgrades, memory reclamation and performance, quality transitions, cancellation and full renderer resource inventory."
+}

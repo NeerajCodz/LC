@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { boundedDpr, renderDprRequest } from "../lib/performance";
-import { queueBake } from "../lib/gpu/bake-queue";
 
 test("an inspection DPR cap preserves public defaults and the actual mobile pixel ceiling", () => {
   assert.equal(
@@ -42,21 +41,4 @@ test("portrait galleries and large displays stay within pixel and dimension budg
       assert.ok(Math.max(width, height) * dpr <= 4096 + 1);
     }
   }
-});
-
-test("optional GPU bakes serialize and a failed bake does not block the next", async () => {
-  const order: string[] = [];
-  const first = queueBake(async () => {
-    order.push("start");
-    await Promise.resolve();
-    order.push("end");
-    throw new Error("device unavailable");
-  });
-  const second = queueBake(async () => {
-    order.push("next");
-    return 42;
-  });
-  await assert.rejects(first, /device unavailable/);
-  assert.equal(await second, 42);
-  assert.deepEqual(order, ["start", "end", "next"]);
 });

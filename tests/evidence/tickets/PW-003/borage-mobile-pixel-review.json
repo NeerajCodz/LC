@@ -1,0 +1,55 @@
+{
+  "sourceRevision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "frozenSummary": {
+    "name": "mobile-frozen-development-summary.json",
+    "sha256": "8622c15cf444421ce808d6a8b50a0bea0bf47c9b50a0716ef554eac53d290c6c",
+    "relationship": "This review supplements the unchanged frozen development summary; its original pixel-inspection status describes the summary at freeze time."
+  },
+  "scope": "Offline visual review of the two initial Borage mobile cases and their original seven-view boards and PNG attachments. Case pass status is separate from visual review and is not an acceptance decision.",
+  "captureEnvironment": "Windows WebKit with an emulated iPhone 13 profile, not a native-device capture.",
+  "hashMethod": "SHA-256 of raw report and board bytes; tile SHA-256 of PNG bytes decoded from the report attachment body.",
+  "cases": [
+    {
+      "kind": "specimen",
+      "caseId": "e40e02f36cd7bd296d8c-5c8c71e030b46c137555",
+      "status": "passed",
+      "reportSha256": "e0f8c28b60f78909d90cfeb7d9a2267490efe9d66b7a17edfb21b791fcdcaf6e",
+      "boardSha256": "53eb556d6653ed1c9f6009aa0511860fd4386acfa3e7579b918ec7f349f1cc6d",
+      "views": [
+        { "label": "Front · full", "attachment": "specimen-1-Front · full", "sha256": "5aef6b772f59223e4332d51941477c9f116364cc7932b85d3d0d420eee4daea7", "observation": "The shoot fits; the central five-pointed star has dark lobe joins and a pale throat around a dark center. A leaf and neighboring flowers obscure parts of the cluster." },
+        { "label": "Side · full", "attachment": "specimen-2-Side · full", "sha256": "397be9817aa81d87f87d36e5284c875721390b353f6da159bf7aa1c35c440213", "observation": "The shoot fits; hanging stalks and green rays behind the corollas are visible. Overlap obscures petal bases and does not distinguish depth ordering from intersection." },
+        { "label": "45° · full", "attachment": "specimen-3-45° · full", "sha256": "54bf4376b17d1b1ef5093d091d9215d726087e1e74811fd01e7aeb47f2201dc9", "observation": "Two angled star faces and smaller hanging buds are visible; foliage and foreshortening hide some joins and preclude an organ count." },
+        { "label": "Macro · full", "attachment": "specimen-4-Macro · full", "sha256": "7a143d37593980a6d01dcd0e3d60ef0cac16119899561ccfd3d6cae79c12eea3", "observation": "The central star, dark lobe boundaries, pale radial throat markings and dark center are clearest here; the lower stem and leaf are cropped. A pale petal strip cannot be separated from shading or surface color." },
+        { "label": "Front · bud", "attachment": "specimen-5-Front · bud", "sha256": "1d479b6732dcf4cc09c23cb5cadf614f3efecf83189d8e6cd15730c9be424f38", "observation": "Six pendant bud silhouettes of differing sizes are distinguishable; blue areas and green longitudinal bands do not establish mesh separation or complete calyx enclosure." },
+        { "label": "Front · half", "attachment": "specimen-6-Front · half", "sha256": "0d35e6e0a8d0056b153ff742c6165044a1715746c1021b12cd8e392bc919f5dc", "observation": "Front flowers appear shorter-lobed and cup-like with pale throats and dark centers; right flowers overlap and smaller buds remain compact." },
+        { "label": "Side · bud", "attachment": "specimen-7-Side · bud", "sha256": "528e84d4943d4fa4f40804725e807e1f076f48f31ba2d0ab8d4a512369f2dbe1", "observation": "Several elongated buds and hanging stalk profiles are visible; a foreground leaf masks the lower cluster and makes counts and joins uncertain." }
+      ],
+      "captureArtifacts": "A one-pixel vertical line appears at the far-left capture edge in Side · full, Macro · full and Front · half, away from the specimen."
+    },
+    {
+      "kind": "overview",
+      "caseId": "e40e02f36cd7bd296d8c-e2d5e5fed97ee0614fca",
+      "status": "passed",
+      "reportSha256": "f3d60a1ef14e34449e74132ea7c6a17c47179ea2578a1f6f12a8ae6de3b4e0c3",
+      "boardSha256": "389daaa734390f86e062eb062c35e562833a5bcd52f79e964696c4ff5207327c",
+      "views": [
+        { "label": "Front · full", "attachment": "overview-1-Front · full", "sha256": "067b0fec984e844eaac48a27bd55ab1c01a81007bb4615dd4ad2a1d0586677ec", "observation": "The whole shoot fits; broad leaves, some venation, angular star-shaped flower contours, pale throats and small dark centers are visible." },
+        { "label": "Side · full", "attachment": "overview-2-Side · full", "sha256": "fa4ede691dfd7e680efcf004db35279bc404bbbafa01732fd498516e7c1596de", "observation": "The shoot fits and nodding profiles and branching are visible; overlap hides most throats and prevents reliable lobe or organ counts." },
+        { "label": "45° · full", "attachment": "overview-3-45° · full", "sha256": "f1f208a9b701ab06635a81fbcd427decf146c81bbf16475aa7b1ede5d0b75db9", "observation": "Some flower faces and contrasting centers are visible; foreground foliage and overlapping petals obscure parts of the cluster." },
+        { "label": "Macro · full", "attachment": "overview-4-Macro · full", "sha256": "ea9d91dbf0f2021c6cc3772572290ac41cd667e389a91b74b26cd3367f04640f", "observation": "The enlarged crown shows coarse polygonal lobe contours and contrasting throat and center groups; the lower stem is cropped and this is not an organ macro." },
+        { "label": "Front · bud", "attachment": "overview-5-Front · bud", "sha256": "4d66c31958c1bcb915a8ae522d8c6d0e4da0ae6211ffff2da33ddbcb33b74223", "observation": "Closed buds and hanging stalks are distinct; the arching inflorescence is readable and its branching appears angular at this scale." },
+        { "label": "Front · half", "attachment": "overview-6-Front · half", "sha256": "c86bf2a6d86070af6a25cdf4981961df64425c84f180c2c244d3df27320828b7", "observation": "Partly spread petals and exposed centers distinguish this still from bud and full; smaller hanging buds remain visible." },
+        { "label": "Side · bud", "attachment": "overview-7-Side · bud", "sha256": "cadebd135c79acbf5247850f77d48a1e8d03e69c8a8cf81838cef9e13e30e673", "observation": "Closed profiles and drooping stalks are visible; foreground leaves occlude some buds and attachment points." }
+      ]
+    }
+  ],
+  "limitations": [
+    "The like-named views support qualitative comparison only; no registered anchors or controlled matched camera, lighting, tone mapping and scale establish calibrated matching or benchmarking.",
+    "Back, overhead, dedicated underside and reproductive-organ views, matched leaf-surface and stem-attachment close-ups, and controlled all-tier evidence are absent from this review.",
+    "These discrete labeled stills do not establish a continuous opening sequence, intermediate stages beyond the pictured poses, wind or interaction motion, biological timing, or measured opening percentages.",
+    "Rendered colors and lighting are not calibrated color or pigment evidence and do not establish taxonomic identity.",
+    "Emulation is not native-device evidence.",
+    "Even the available macro does not robustly resolve the fused tube, individual faucal scales, anthers and appendages, style and stigma, calyx counts or fine bristles; this is not evidence of their absence.",
+    "This partial pixel review is not a fidelity scorecard, complete section 7.2 review, or approval."
+  ]
+}

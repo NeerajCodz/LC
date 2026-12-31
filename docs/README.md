@@ -7,6 +7,8 @@ Living Colors is an ever-growing collection whose mission is to bring every flow
 - [Development and verification](development.md): commands, inspection fixtures, browser scenarios and test procedures. Local development and production use port 1607.
 - [Botanical references](botanical-references.md): the collection's source overview, anatomical decisions and authored simplifications.
 - [Global flower inventory](FLOWERS.md): generated target inventory and coverage information. Search specific names rather than reading the whole file. An inventory entry does not establish implementation or scientific validation.
+- [Reading specimen metadata](specimen-metadata.md): how to distinguish taxonomy targets, authored studies and published artifacts, and what status and capability evidence mean.
+- [Capture protocol](capture/protocol.md): rights-checked field dictionary and blank evidence record (CAP-001); no specimens captured or released.
 
 ## Flower documentation
 
@@ -30,6 +32,7 @@ Research explains the evidence behind a flower; specimen documentation explains 
 
 Raw measurement and browser verification artifacts live in `validation/data/`; each record links to its associated data. Preserve historical hashes and dates rather than presenting older measurements as current results.
 
+- [Five distinct floral forms](validation/distinct-floral-forms-validation.md)
 - [Five specimens](validation/five-specimens-validation.md)
 - [Next five specimens](validation/next-five-validation.md)
 - [Ten specimens](validation/ten-specimens-validation.md)

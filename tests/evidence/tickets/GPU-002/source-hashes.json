@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "ticket": "GPU-002",
+  "baseline": "BAS-001",
+  "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "tree": "45c9666a11dc78126da860bbe083c381940292fa",
+  "hashMethod": "SHA-256 of exact frozen Git blob content bytes (git cat-file blob), without Git headers, checkout filters, or line-ending conversion.",
+  "files": {
+    "lib/gpu/shaders/petal-tissue.wgsl": {
+      "gitBlob": "ddf2d2fdf9e8399531edfb61a5f82817c4b9efcb",
+      "sha256": "95abbbccfa86c59564eb37dd4aa15c5a7583ba9fa5d31bd2f4e11d702160b30c"
+    },
+    "lib/gpu/shaders/studio-lighting.wgsl": {
+      "gitBlob": "713b626653e38b3145d1f88f62cf00fdf9d21171",
+      "sha256": "e5d8d1cb4eedac4dfda5d3b970c846f646713011846df34a2cb3ecf9f9f2d3ff"
+    },
+    "package.json": {
+      "gitBlob": "d1db251d7dca9f7e736918a2867255f6553d2d0a",
+      "sha256": "c0fef69393db63a9e8beb0ceb306ea91ad7d010e666f455c5fb67a6406ca0be0"
+    },
+    "pnpm-lock.yaml": {
+      "gitBlob": "fc2490fd519d38fee7f31f2c5701d72ac0a6d61b",
+      "sha256": "27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b"
+    }
+  },
+  "toolchain": {
+    "capturePlatform": "win32",
+    "captureArchitecture": "x64",
+    "nodeVersion": "24.16.0",
+    "bas001ObservedNodeVersion": "24.22.3",
+    "pnpmVersion": "10.28.2",
+    "manifestPackageManager": "pnpm@10.28.2",
+    "manifestVgpu": "0.4.1",
+    "lockfileVgpuResolution": "0.4.1(three@0.185.0)",
+    "installedVgpu": "0.4.1"
+  }
+}

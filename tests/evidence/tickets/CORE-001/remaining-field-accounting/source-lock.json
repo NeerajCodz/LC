@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "sources": {
+    "lib/three/specimenModel.ts": {
+      "sha256": "f2053c219992f2fa2bca95be9f543e61fb263b45a77ebb0ec86cdec681878061",
+      "gitBlob": "8d7c1b2576d5b8246753cdf196d00f9ddcde4323",
+      "execute": true
+    },
+    "lib/three/parametricShell.ts": {
+      "sha256": "199c805e5e09747715791598ae3a49e223eee118549112101d063f4f2e0f7b2b",
+      "gitBlob": "3f6a6291f5e79fc3b045d11e759ea867ff408a86",
+      "execute": true
+    },
+    "lib/three/organicTube.ts": {
+      "sha256": "cf79787a538a3fa220316417dc60c7ee6cb8afa1ad6ea0b4bcf0d535a080ffa8",
+      "gitBlob": "cdad3aa8504c6b13a5a12cfc787fb769e57c326b",
+      "execute": true
+    },
+    "lib/three/petalDynamics.ts": {
+      "sha256": "ade4704cf7ec7d6a0b97f0f8a852e00d30af34288ee12ad5745efafba6c616ef",
+      "gitBlob": "83731e3984320ab4648e4f950898fc870e7a6c54",
+      "execute": true
+    },
+    "lib/flowers/wind.ts": {
+      "sha256": "9bdb7211c382ca629a1c035777ee4058c1b4f68403b5b182254c93e7a285fcb1",
+      "gitBlob": "1ca55e6b7316c0028dae6136aae11b1f7d46a335",
+      "execute": true
+    },
+    "lib/three/petalContacts.ts": {
+      "sha256": "a62901eb381e256eed156bd177489b28c9b79dc742f912400ec4c1bd0c61eb56",
+      "gitBlob": "d8be8cd9b615d614f754ce4105c9b9cd760d4272",
+      "execute": true
+    },
+    "lib/three/surfaceBatch.ts": {
+      "sha256": "59f611b712aa81fe1d79f45e165943130cda93eb841747bad8a562f0d46224ef",
+      "gitBlob": "340051829b2fd774f19b672fedb369daceccbb0e",
+      "execute": true
+    },
+    "lib/three/organBatch.ts": {
+      "sha256": "46b52664141456423f18886da95daaff77088948a8c3920e870983259421c1da",
+      "gitBlob": "971eb117a6f4f195c16607ee6a5e6d9254a67d01",
+      "execute": true
+    },
+    "lib/three/geometry.ts": {
+      "sha256": "7a2f746e46b76fc9e53fcb8d8d89b965255452370018cfa611dd48b0ecb191e6",
+      "gitBlob": "3c5f5e025d025f3849ba6fd7b576021d531ec509",
+      "execute": true
+    },
+    "lib/three/noise.ts": {
+      "sha256": "d5ace314791867e7f82b1cf489d1fad7708a0f7cf8bae09594cdc7d831e92b14",
+      "gitBlob": "d32d74871b10f615d3bc66e566e78fb58989af19",
+      "execute": true
+    },
+    "lib/three/floretInstances.ts": {
+      "sha256": "de69f06a5a56048fab84a33e870f614dab4f0574a41f40fb960a45806f0852b6",
+      "gitBlob": "8ddbfe8cd81dfa12099e6ed727cd8055ef77b05d",
+      "execute": true
+    },
+    "lib/three/easing.ts": {
+      "sha256": "7c3b6a185c560c526727d8edd8c92f5793fd4c91bf4bca736b55bd9a783028a8",
+      "gitBlob": "ddeee3607f1014deba3b546ee14da8b446ba3409",
+      "execute": true
+    },
+    "lib/flowers/types.ts": {
+      "sha256": "88130e94d311e6dc77c1491966ec635df6c975014b1c81bbd78d2a6754689c81",
+      "gitBlob": "8e29a5e61c8464cd5ce1cb569683a075f59cc3d0",
+      "execute": false
+    },
+    "components/flowers/FlowerPlant.tsx": {
+      "sha256": "4ad32b088aaf18b7302281d7bf41bfd6e545b3527e8822e42ab74b168459b83f",
+      "gitBlob": "12d1144c18a9f711b4d2f58e63d5eba7ba347fac",
+      "execute": false
+    },
+    "components/flowers/PetalWhorl.tsx": {
+      "sha256": "f13a3891d320d1ddd0d737ce07460dfad248a152394c20d14c229c6bf1492626",
+      "gitBlob": "002c4e83e3acfecfa09e6b88fab909d52669f2c1",
+      "execute": false
+    },
+    "components/flowers/FlowerCore.tsx": {
+      "sha256": "c23b793779281c21be4b26a43171f8a51e3eddfbc5614d25481d6e1eee98a7a0",
+      "gitBlob": "87360a3f9a57c5bd49d8af5cefb322d8753c9196",
+      "execute": false
+    },
+    "components/flowers/SpecimenAssembly.tsx": {
+      "sha256": "a3d92f3e1bd0a6b19062732a456e33e438da951e1a3c5234263fa9c7e9fd6f7d",
+      "gitBlob": "ea81b9d52d03d26ca73c253e2cff5c095229b43a",
+      "execute": false
+    },
+    "lib/flowers/framing.ts": {
+      "sha256": "da3ee9a67fca2dc27f6d60cacfe0b48e711a346211abe7e87b35f3da2f9e61fe",
+      "gitBlob": "25784be84199e80ad5c7c13b08aad237e3af703b",
+      "execute": false
+    },
+    "lib/flowers/palettes.ts": {
+      "sha256": "1db8038d0b33a28731b9063b7ffd2a295460bc358d2430f96a15e400f43d141a",
+      "gitBlob": "47579862ebe2cb97e8ef0dbc129857542a75c51f",
+      "execute": false
+    },
+    "lib/three/materials.ts": {
+      "sha256": "c4dd0311c73064304fd7a9fe3d908bab70d8b0a08ed5aea15e7afb64034321c9",
+      "gitBlob": "d623bc41f83ed4a591610951e61781825e768dbe",
+      "execute": false
+    },
+    "lib/three/specimenMaterials.ts": {
+      "sha256": "e7f9fc45abb537c8bcc50cd4c47cc6455e972138d27cadd6488557391f5479e4",
+      "gitBlob": "fb4d5f7f08d8eaf63b6a3af635c3dec80fad64e6",
+      "execute": false
+    }
+  },
+  "toolchain": {
+    "node": "v24.24.0",
+    "typescript": "6.0.3",
+    "three": "185",
+    "dependencies": {
+      "threeCjs": "46b8578a4596f539fcf349a8a7b98b68be8197833d2f18da6f8ecff788f6537e",
+      "threeModule": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7",
+      "threeCore": "78b2c4218834ca8670547ed2315bfc21a00ff4dc3403bbffc8c31493d31d14de",
+      "mergeUtility": "5c552223a9309883743b80538d6e9cdb45e3227f30d3ec56fb2c39b46e78d595",
+      "typescriptFacade": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "typescriptImplementation": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+    }
+  },
+  "unchangedSurfaceEvidence": {
+    "surface-field-map.ts": "1e02d952deec2ad75d4f67a6a8dee0b4ba7264016aee994c898e8b3ae29d0eee",
+    "surface-fields.test.mjs": "786f4e5ed24509801d15f9bde929f12518a5778ac6320f98ae9b0ca7e9e3ea6e",
+    "surface-cpu.test.mjs": "332e7644bb1c871c56e0e5c91310a4bac4f07e97fec900501bf0b302e0e402a7",
+    "surface-field-evidence.md": "31eeea31ca6396178355e5fda0b1365b189f5cc3bfe219048214f3c9570fd8fa",
+    "surface-frozen-oracle.mjs": "d6c1f5c04cbd60d568267f66f1f8602ca91e4eeecaf99624ba08f46a73219955",
+    "surface-source-lock.json": "2c43334ee406debbeef8b09c48535044c7adc66546417d3b5682adba2531efd6"
+  }
+}

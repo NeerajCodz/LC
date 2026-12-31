@@ -1,0 +1,71 @@
+{
+  "sourceRevision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+  "run": {
+    "project": "mobile",
+    "serverMode": "production",
+    "port": 1607,
+    "selection": "unfiltered",
+    "resultSet": "initial"
+  },
+  "ledgerSchemaVersion": 1,
+  "status": "complete",
+  "projects": {
+    "mobile": {
+      "listed": 131,
+      "pass": 116,
+      "fail": 15,
+      "skip": 0,
+      "flaky": 0,
+      "not-run": 0,
+      "status": "complete"
+    }
+  },
+  "mobileFailures": {
+    "disposition": "fail",
+    "initial": {
+      "exit": 1,
+      "expectedStatus": "passed",
+      "reportErrors": 0,
+      "stats": {
+        "expected": 0,
+        "unexpected": 1,
+        "skipped": 0,
+        "flaky": 0
+      }
+    },
+    "groupsByOnlyAttempt": [
+      {
+        "attempt": { "retry": 0, "status": "failed" },
+        "count": 13,
+        "titles": [
+          "lupine: cymes and spikes collection, canonical redirect and selected garden stay usable",
+          "hollyhock: cymes and spikes collection, canonical redirect and selected garden stay usable",
+          "tuberose: cymes and spikes collection, canonical redirect and selected garden stay usable",
+          "ixora: cymes and spikes collection, canonical redirect and selected garden stay usable",
+          "pentas: cymes and spikes collection, canonical redirect and selected garden stay usable",
+          "torenia: cymes and spikes collection, canonical redirect and selected garden stay usable",
+          "lobelia: cymes and spikes collection, canonical redirect and selected garden stay usable",
+          "hoya: cymes and spikes collection, canonical redirect and selected garden stay usable",
+          "impatiens: cymes and spikes collection, canonical redirect and selected garden stay usable",
+          "offscreen retained previews release GPU buffers while keeping their scenes",
+          "collection keeps flowers aligned with captions while scrolling",
+          "shadowless garden shader sources stay shared through canvas reconfiguration",
+          "garden macro stays in the garden and supports orbit, zoom and return"
+        ]
+      },
+      {
+        "attempt": { "retry": 0, "status": "timedOut" },
+        "count": 2,
+        "titles": [
+          "collection search and pagination expose every species",
+          "gallery preview teardown and route changes keep Canvas providers alive"
+        ]
+      }
+    ]
+  },
+  "scopeNotes": [
+    "No listed mobile case is missing. Complete means reconciled, not all passed or #120 accepted.",
+    "The initial desktop result (2 pass, 75 fail, 54 not run) is separate and is not included in the mobile totals.",
+    "The earlier launch had CI set, so Playwright refused to reuse the existing server and executed no cases. It does not replace these results. Evidence: https://github.com/NeerajCodz/LC/issues/120#issuecomment-8137664485"
+  ]
+}

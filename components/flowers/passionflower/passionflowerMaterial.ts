@@ -1,5 +1,5 @@
 import { MeshPhysicalMaterial } from "three";
-import { tissueUniforms } from "@/lib/gpu/tissue-atlas";
+import { getTissueUniforms } from "@/lib/three/tissue-textures";
 
 /** Fine reproductive tissue: matte microrelief without emissive glow or blur. */
 export function createPassionOrganMaterial() {
@@ -9,8 +9,8 @@ export function createPassionOrganMaterial() {
     sheen: 0.08,
     sheenRoughness: 0.85,
   });
-  material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, tissueUniforms);
+  material.onBeforeCompile = (shader, renderer) => {
+    Object.assign(shader.uniforms, getTissueUniforms(renderer));
     shader.vertexShader = shader.vertexShader.replace(
       "#include <common>",
       "#include <common>\nvarying vec3 vOrganPosition;",

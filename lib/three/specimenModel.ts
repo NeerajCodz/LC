@@ -39,6 +39,8 @@ export interface SpecimenSurface {
   compliance?: number;
   shapeCompliance?: number;
   pinMidrib?: boolean;
+  /** Authored support sleeve in normalized v, e.g. a rigid calyx around a tube base. */
+  pinnedBase?: number;
   /** Authored angular landmarks or a smooth circumference in the distant grid. */
   overviewColumns?: number;
   /** Axial landmarks that must survive the distant overview grid. */
@@ -163,7 +165,8 @@ function specimenGrid(surface: SpecimenSurface, quality: Quality) {
       : resolution[0];
   const rows =
     quality === "overview"
-      ? (surface.overviewRows ?? resolution[1])
+      ? (surface.overviewRows ??
+        (surface.tissue === "leaf" ? resolution[1] : 4))
       : resolution[1];
   return {
     columns: Math.max(columns, surface.minimumColumns ?? 0),
@@ -289,7 +292,9 @@ export function specimenCages(model: SpecimenModel, constrained: boolean) {
       ...s,
       columns,
       rows,
-      pinRows: s.flexible ? 1 : rows + 1,
+      pinRows: s.flexible
+        ? 1 + Math.floor(rows * Math.max(0, Math.min(1, s.pinnedBase ?? 0)))
+        : rows + 1,
       compliance: s.compliance ?? 0.00008,
     });
   });
@@ -312,22 +317,28 @@ export function applySpecimenPins(
       ] = 0;
   }
 }
-export function specimenOrganGeometry(organ: SpecimenOrgan, quality: Quality) {
+export function specimenOrganGeometry(
+  organ: SpecimenOrgan,
+  quality: Quality,
+  compactCaps = false,
+) {
+  const overview = quality === "overview";
+  const sides = overview
+    ? (organ.overviewSides ?? 4)
+    : quality === "low"
+      ? 7
+      : 12;
   const options = {
     ...organ,
-    segments:
-      quality === "overview"
-        ? Math.max(2, organ.points.length - 1)
-        : quality === "low"
-          ? 10
-          : 24,
-    sides:
-      quality === "overview"
-        ? (organ.overviewSides ?? 4)
-        : quality === "low"
-          ? 7
-          : 12,
+    segments: overview
+      ? Math.max(2, organ.points.length - 1)
+      : quality === "low"
+        ? 10
+        : 24,
+    sides,
     grain: 0.025,
+    // At overview distance the cap needs a sealed end, not a shaded center.
+    compactCaps: compactCaps && overview && (sides === 3 || sides === 4),
   };
   const geometry = createOrganicTube(options);
   if (organ.foldedPoints) {
@@ -362,12 +373,18 @@ export function specimenOrganParts(
   cluster: number,
   quality: Quality,
   included: boolean,
+  compactCaps = false,
 ): { organ: SpecimenOrgan; geometry: BufferGeometry }[] {
   const parts = model.organs.flatMap((organ, i) =>
     organ.cluster === cluster &&
     specimenOrganFollowsBloom(organ) === included &&
     (!organ.fine || quality === "high" || quality === "ultra" || i % 3 === 0)
-      ? [{ organ, geometry: specimenOrganGeometry(organ, quality) }]
+      ? [
+          {
+            organ,
+            geometry: specimenOrganGeometry(organ, quality, compactCaps),
+          },
+        ]
       : [],
   );
   if (parts.some(({ geometry }) => geometry.morphAttributes.position?.length))

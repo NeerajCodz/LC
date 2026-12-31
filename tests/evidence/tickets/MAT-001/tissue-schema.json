@@ -1,0 +1,418 @@
+{
+  "schemaVersion": "lc.tissue/1",
+  "purpose": "renderer-neutral data contract, not optical calibration",
+  "coordinateFrame": "anatomical-organ-uv",
+  "roles": [
+    "petal",
+    "petaloid-sepal",
+    "calyx",
+    "stigma",
+    "pollen",
+    "leaf"
+  ],
+  "sides": [
+    "upper",
+    "lower",
+    "none"
+  ],
+  "groups": [
+    "pigment",
+    "absorption",
+    "scattering",
+    "thickness",
+    "surface",
+    "roughness",
+    "cuticle",
+    "microNormals",
+    "veins",
+    "sides",
+    "hydrationAge",
+    "pollen",
+    "trichomes"
+  ],
+  "evidenceStatuses": [
+    "measured",
+    "calibrated",
+    "source-backed",
+    "inferred",
+    "authored",
+    "approximate"
+  ],
+  "fieldStates": [
+    "known",
+    "unknown",
+    "unsupported",
+    "not-applicable"
+  ],
+  "fields": {
+    "pigment.baseRGB": {
+      "group": "pigment",
+      "kind": "rgb",
+      "unit": "1",
+      "encoding": "linear-sRGB-D65",
+      "coordinateDomain": "organ-uv",
+      "range": [
+        0,
+        1
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "stigma",
+        "pollen",
+        "leaf"
+      ],
+      "definition": "Authored diffuse-response RGB proxy in linear sRGB primaries; not a reflectance spectrum or illumination."
+    },
+    "pigment.variationAmplitude": {
+      "group": "pigment",
+      "kind": "scalar",
+      "unit": "1",
+      "encoding": "scalar",
+      "coordinateDomain": "organ-uv",
+      "range": [
+        0,
+        0.2
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "stigma",
+        "pollen",
+        "leaf"
+      ],
+      "definition": "Maximum fractional local-RGB modulation; zero is a known constant color."
+    },
+    "pigment.variationFrequency": {
+      "group": "pigment",
+      "kind": "scalar",
+      "unit": "cycles/organ-uv",
+      "encoding": "scalar",
+      "coordinateDomain": "organ-uv",
+      "range": [
+        0,
+        64
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "stigma",
+        "pollen",
+        "leaf"
+      ],
+      "definition": "Spatial cycles per normalized anatomical organ UV coordinate, not per world metre or screen pixel."
+    },
+    "absorption.coefficientRGB": {
+      "group": "absorption",
+      "kind": "rgb",
+      "unit": "1/m",
+      "encoding": "linear-sRGB-D65",
+      "coordinateDomain": "region-constant",
+      "range": [
+        0,
+        1000000
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "stigma",
+        "pollen",
+        "leaf"
+      ],
+      "definition": "Effective channelwise absorption inverse path length for a stated homogeneous tissue path; not shader gain or a spectrum."
+    },
+    "scattering.coefficientRGB": {
+      "group": "scattering",
+      "kind": "rgb",
+      "unit": "1/m",
+      "encoding": "linear-sRGB-D65",
+      "coordinateDomain": "region-constant",
+      "range": [
+        0,
+        1000000
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "stigma",
+        "pollen",
+        "leaf"
+      ],
+      "definition": "Effective channelwise internal scattering inverse path length; separate from absorption and surface reflectance."
+    },
+    "scattering.anisotropy": {
+      "group": "scattering",
+      "kind": "scalar",
+      "unit": "1",
+      "encoding": "scalar",
+      "coordinateDomain": "region-constant",
+      "range": [
+        -0.99,
+        0.99
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "stigma",
+        "pollen",
+        "leaf"
+      ],
+      "definition": "Mean scattering-direction cosine proxy; zero isotropic, not surface roughness."
+    },
+    "thickness.meters": {
+      "group": "thickness",
+      "kind": "scalar",
+      "unit": "m",
+      "encoding": "scalar",
+      "coordinateDomain": "organ-uv",
+      "range": [
+        0,
+        0.1
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "stigma",
+        "pollen",
+        "leaf"
+      ],
+      "definition": "Local tissue path length in metres, supplied by geometry or a justified map; not an arbitrary transmission gain."
+    },
+    "surface.ior": {
+      "group": "surface",
+      "kind": "scalar",
+      "unit": "1",
+      "encoding": "scalar",
+      "coordinateDomain": "region-constant",
+      "range": [
+        1,
+        3
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "stigma",
+        "pollen",
+        "leaf"
+      ],
+      "definition": "Index of refraction of the tissue surface relative to vacuum; source-dependent, not a color."
+    },
+    "roughness.perceptual": {
+      "group": "roughness",
+      "kind": "scalar",
+      "unit": "1",
+      "encoding": "scalar",
+      "coordinateDomain": "organ-uv",
+      "range": [
+        0,
+        1
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "stigma",
+        "pollen",
+        "leaf"
+      ],
+      "definition": "Unit-interval perceptual surface roughness for the primary reflecting lobe."
+    },
+    "cuticle.coverage": {
+      "group": "cuticle",
+      "kind": "scalar",
+      "unit": "1",
+      "encoding": "scalar",
+      "coordinateDomain": "organ-uv",
+      "range": [
+        0,
+        1
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "stigma",
+        "pollen",
+        "leaf"
+      ],
+      "definition": "Fraction of local surface assigned to a wax/cuticle coating response, not opacity."
+    },
+    "cuticle.roughness": {
+      "group": "cuticle",
+      "kind": "scalar",
+      "unit": "1",
+      "encoding": "scalar",
+      "coordinateDomain": "organ-uv",
+      "range": [
+        0,
+        1
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "stigma",
+        "pollen",
+        "leaf"
+      ],
+      "definition": "Perceptual roughness of the separate wax/cuticle lobe, not the substrate."
+    },
+    "microNormals.strength": {
+      "group": "microNormals",
+      "kind": "scalar",
+      "unit": "1",
+      "encoding": "scalar",
+      "coordinateDomain": "tangent-space",
+      "range": [
+        0,
+        1
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "stigma",
+        "pollen",
+        "leaf"
+      ],
+      "definition": "Dimensionless scale for a tangent-space micro-normal perturbation; requires a map."
+    },
+    "veins.reliefMeters": {
+      "group": "veins",
+      "kind": "scalar",
+      "unit": "m",
+      "encoding": "scalar",
+      "coordinateDomain": "organ-uv",
+      "range": [
+        0,
+        0.01
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "leaf"
+      ],
+      "definition": "Signed-free vein or ridge relief magnitude above the tissue surface in metres; requires geometry or map."
+    },
+    "sides.upperRGB": {
+      "group": "sides",
+      "kind": "rgb",
+      "unit": "1",
+      "encoding": "linear-sRGB-D65",
+      "coordinateDomain": "organ-uv",
+      "range": [
+        0,
+        1
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "leaf"
+      ],
+      "definition": "Independent authored diffuse RGB proxy for the anatomical upper/adaxial side when known."
+    },
+    "sides.lowerRGB": {
+      "group": "sides",
+      "kind": "rgb",
+      "unit": "1",
+      "encoding": "linear-sRGB-D65",
+      "coordinateDomain": "organ-uv",
+      "range": [
+        0,
+        1
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "leaf"
+      ],
+      "definition": "Independent authored diffuse RGB proxy for the anatomical lower/abaxial side when known."
+    },
+    "hydrationAge.hydrationFraction": {
+      "group": "hydrationAge",
+      "kind": "scalar",
+      "unit": "1",
+      "encoding": "scalar",
+      "coordinateDomain": "region-constant",
+      "range": [
+        0,
+        1
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "stigma",
+        "pollen",
+        "leaf"
+      ],
+      "definition": "Source-defined normalized hydration proxy: 0=driest reference, 1=full-turgor reference; not water mass fraction."
+    },
+    "hydrationAge.ageFraction": {
+      "group": "hydrationAge",
+      "kind": "scalar",
+      "unit": "1",
+      "encoding": "scalar",
+      "coordinateDomain": "region-constant",
+      "range": [
+        0,
+        1
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "stigma",
+        "pollen",
+        "leaf"
+      ],
+      "definition": "Source-defined normalized lifecycle proxy: 0=earliest modeled state, 1=latest modeled state; not calendar age."
+    },
+    "pollen.coverage": {
+      "group": "pollen",
+      "kind": "scalar",
+      "unit": "1",
+      "encoding": "scalar",
+      "coordinateDomain": "organ-uv",
+      "range": [
+        0,
+        1
+      ],
+      "appliesTo": [
+        "stigma",
+        "petal",
+        "pollen"
+      ],
+      "definition": "Fraction of the specified anatomical region covered by pollen in an authored map or geometry."
+    },
+    "trichomes.density": {
+      "group": "trichomes",
+      "kind": "scalar",
+      "unit": "count/m2",
+      "encoding": "scalar",
+      "coordinateDomain": "organ-uv",
+      "range": [
+        0,
+        100000000
+      ],
+      "appliesTo": [
+        "petal",
+        "petaloid-sepal",
+        "calyx",
+        "leaf"
+      ],
+      "definition": "Count of trichome roots per square metre of anatomical surface; not a visual noise gain."
+    }
+  }
+}

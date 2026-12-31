@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "units": [
+    {
+      "id": "core",
+      "role": "core",
+      "root": "packages/core",
+      "entries": [
+        "src/index.ts",
+        "src/bundled-synthetic.ts",
+        "src/evaluated-migration.ts",
+        "src/authored-scene/index.ts"
+      ]
+    },
+    {
+      "id": "taxonomy",
+      "role": "taxonomy",
+      "root": "packages/taxonomy",
+      "entries": ["src/catalog.ts"]
+    },
+    {
+      "id": "species",
+      "role": "species",
+      "root": "packages/species",
+      "entries": ["src/rose/sdk-entry.mts", "src/rose/metadata.mts"]
+    },
+    {
+      "id": "workspace-consumer",
+      "role": "cli",
+      "root": "examples/workspace-consumer",
+      "entries": [
+        "src/index.ts",
+        "src/authored-proof.ts",
+        "src/taxonomy-proof.ts"
+      ]
+    }
+  ],
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ES2022",
+    "allowJs": true,
+    "lib": ["es2022"],
+    "types": []
+  }
+}

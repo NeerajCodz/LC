@@ -1,0 +1,125 @@
+{
+  "schema": "lc-gpu-g0-adapter-inventory/1",
+  "gateId": "GPU-G0",
+  "ticket": "GPU-001",
+  "issue": 84,
+  "pullRequest": 643,
+  "status": "adapter-present",
+  "captureDateUtc": "2026-12-27",
+  "source": {
+    "baseline": "BAS-001",
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "tree": "45c9666a11dc78126da860bbe083c381940292fa",
+    "files": {
+      "package.json": { "gitBlob": "d1db251d7dca9f7e736918a2867255f6553d2d0a", "sha256": "c0fef69393db63a9e8beb0ceb306ea91ad7d010e666f455c5fb67a6406ca0be0", "recordedCheckoutSha256": "9f30fb5b40433db03b380cb1134182b83daf8633089828272642a51a1b6480d9" },
+      "pnpm-lock.yaml": { "gitBlob": "fc2490fd519d38fee7f31f2c5701d72ac0a6d61b", "sha256": "27f5dd836f001d486749d7fde9a3c8ca1f63f73eb7748ed52f0bf942066eb83b", "recordedCheckoutSha256": "fbda95cd23ef06288880893a9334d5a4c2c844d43d4b3c8dafa91aaf24091783" },
+      "lib/flowers/catalog.ts": { "gitBlob": "a8a2a8de3b6a3641eb74bdc9782f176b0c450608", "sha256": "fa218dc7d9dc892948f4f0538102d2ac4009c1048b61f71abfb7a956c4ecacc2", "recordedCheckoutSha256": "1d6a4e224e0d929271b8c4019db95950fd3085a2019606cd9566ca1e73dc3787" }
+    }
+  },
+  "toolchain": {
+    "platform": "win32",
+    "architecture": "x64",
+    "os": "Windows 11 Home Single Language",
+    "kernelRelease": "10.0.26300",
+    "doctorReportedWindowsBuild": "10.0.26300.10251",
+    "node": "24.16.0",
+    "bas001ObservedNode": "24.22.3",
+    "pnpm": "10.28.2",
+    "vgpu": "0.4.1",
+    "adapterPackage": "@vgpu/adapter-node@0.4.1",
+    "dawnBinding": "stock webgpu@0.4.0",
+    "browser": null
+  },
+  "adapter": {
+    "vendor": "nvidia",
+    "architecture": "ampere",
+    "device": "nvidia-geforce-rtx-3050-6gb-laptop-gpu",
+    "description": "D3D12 driver version 32.0.16.2124",
+    "isFallbackAdapter": false,
+    "backend": "D3D12",
+    "backendTypeField": null,
+    "adapterTypeField": null,
+    "dedicatedDriverVersionField": null,
+    "osInventoryMatch": { "model": "NVIDIA GeForce RTX 3050 6GB Laptop GPU", "vendor": "NVIDIA", "driverVersion": "32.0.16.2124" },
+    "attribution": "The GPU-001 native query alone retained adapter kind as not-established. The model and driver match the Windows controller inventory and the in-process adapter selection and device creation recorded in GPU-002 and GPU-003. Neither the doctor result nor isFallbackAdapter=false alone establishes hardware attribution. No explicit Dawn adapter type, serial, or independent device-property query is claimed."
+  },
+  "queries": {
+    "collector": {
+      "command": "node tests/evidence/tickets/GPU-001/capture.mjs <installed BAS-001 checkout> <new private run directory>",
+      "startedUtc": "2026-12-27T06:22:15.701Z",
+      "finishedUtc": "2026-12-27T06:22:22.281Z",
+      "doctor": {
+        "argv": ["node", "--import", "data:text/javascript,delete%20globalThis.fetch", "node_modules/.pnpm/vgpu@0.4.1_three@0.185.0/node_modules/vgpu/bin/vgpu.js", "doctor", "--pretty"],
+        "exitCode": 0,
+        "status": "healthy",
+        "adapterName": "D3D12 driver version 32.0.16.2124",
+        "adapterType": "unknown",
+        "stdoutRawSha256": "fa8bb670ff539b466b73cc5624bcf3c6bbbcd4799abf18c8fc7a9c682982ea26",
+        "stderr": "empty",
+        "publishedStdout": "windows-observation/vgpu-doctor.stdout.redacted.txt",
+        "interpretation": "The installed CLI ran with automatic Dawn download disabled. Its own 16×16 offscreen render/readback was a smoke diagnostic, not Living Colors shader validation or numerical readback. Only two local paths were replaced in the checked-in public copy; the original remains outside Git."
+      },
+      "nativeQuery": {
+        "argv": ["node", "--experimental-import-meta-resolve", "<collector file>", "--native-child", "<installed BAS-001 checkout>", "<private result file>"],
+        "requestOptions": {},
+        "flags": "Dawn defaults; no Dawn binary or adapter override reported",
+        "exitCode": 0,
+        "status": "adapter-present",
+        "stage": "request-adapter",
+        "stdout": "empty",
+        "stderr": "empty",
+        "interpretation": "Separate stock Dawn requestAdapter query; no device was requested here. A null result, permission denial, load failure, and returned adapter are distinct outcomes."
+      }
+    },
+    "exactPnpmDoctor": {
+      "command": "pnpm exec vgpu doctor --pretty",
+      "environment": { "VGPU_CACHE_DIR": "lc-gpu-001-empty-cache" },
+      "workingDirectory": "frozen BAS-001 checkout root",
+      "exitCode": 0,
+      "status": "healthy",
+      "stdout": "windows-observation/vgpu-doctor.stdout.txt",
+      "stderr": "empty",
+      "interpretation": "Separate invocation with deliberately empty cache; unedited stdout is bound in merged evidence, not copied here. The same D3D12 smoke passed with adapter type unknown. Software-renderer cache was skipped, not used as evidence."
+    }
+  },
+  "adapterCapabilities": {
+    "features": ["bgra8unorm-storage", "clip-distances", "core-features-and-limits", "depth-clip-control", "depth32float-stencil8", "dual-source-blending", "float32-blendable", "float32-filterable", "indirect-first-instance", "primitive-index", "rg11b10ufloat-renderable", "texture-component-swizzle", "texture-compression-bc", "texture-compression-bc-sliced-3d", "texture-formats-tier1", "texture-formats-tier2", "timestamp-query"],
+    "selectedAdapterLimits": {
+      "maxTextureDimension2D": 16384,
+      "maxTextureArrayLayers": 2048,
+      "maxColorAttachments": 8,
+      "maxColorAttachmentBytesPerSample": 128,
+      "maxBindGroups": 4,
+      "maxBindingsPerBindGroup": 1000,
+      "maxSampledTexturesPerShaderStage": 48,
+      "maxSamplersPerShaderStage": 16,
+      "maxBufferSize": 2147483648,
+      "maxUniformBufferBindingSize": 65536,
+      "maxStorageBufferBindingSize": 2147483648,
+      "minStorageBufferOffsetAlignment": 256,
+      "minUniformBufferOffsetAlignment": 256
+    },
+    "completeLimitsJsonPointer": "/nativeQuery/adapter/limits",
+    "completeLimitsFile": "windows-observation/adapter-report.json",
+    "timestampQuery": true,
+    "textureFormatInventory": { "status": "unavailable", "reason": "GPUAdapter did not expose supported formats/usages as an inventory; the adapter-only query did not exercise any format. The two readback files attest only their individual tested render/readback formats." }
+  },
+  "outsideScope": {
+    "targetClasses": "The separate device matrix marks all physical device classes and Safari/WebKit, Chromium and Firefox not-run by the native collector. Neither this one adapter identity nor its features cover any target class or browser.",
+    "fallback": "The pinned source retains the CPU tissue atlas/GLSL safety net and CPU HDR/WebGL PMREM. A separate GPU-001 Chromium observation saw both backends select webgl with navigator.gpu disabled; both cases exited 1 on later frame or pixel assertions. Fallback selection does not establish usable pixels or browser acceptance and is not counted as native GPU evidence."
+  },
+  "mergedEvidence": {
+    "revision": "68bf860674964c3950d8e60d59c1e92268a28906",
+    "directory": "tests/evidence/tickets/GPU-001",
+    "hashMethod": "SHA-256 of Git blob contents, except explicitly labeled original stream or checkout byte hashes.",
+    "files": {
+      "README.md": { "gitBlob": "4483f02b0f610a3bcf18e22b40c2f89486553fa0", "sha256": "bddf6d396ddc879ad00ed368940af6433d0667819b6dcd5b271f123ac4b34c29" },
+      "capture.mjs": { "gitBlob": "91618f2cbc417e5e3e1a10a8817b9c38b2a81c43", "sha256": "018867b1e49d40867f4346dd5846e9e028b9c85bd02e950b95fbb1e97db8031a" },
+      "windows-observation/adapter-report.json": { "gitBlob": "243b5b64a15aa92a55b8faca75cc935f7f0277d9", "sha256": "d365921290e29291aec64b6663edfb77e7a9584396a43b40325ab4c0892952e7" },
+      "windows-observation/device-matrix.json": { "gitBlob": "04bdbd3e88535f0aa338e001eeb1eb6748131dd3", "sha256": "5dfc17b266996d3f21c6afe1ccdaad1d5e31b56bd7a5abfca5e6654427a856b2" },
+      "windows-observation/fallback-observation.json": { "gitBlob": "b0c4dc2fd70ae3822bfbf11c7c473d9ac672cd5b", "sha256": "5b06db409074578a214e5a477f44767db96c818a382c4692afd232331fd3f654" },
+      "windows-observation/vgpu-doctor.stdout.redacted.txt": { "gitBlob": "1e10b51e83420522a2fab56c7ee4e0dd137b51fd", "sha256": "b3385d4008149846bf4f088c97fc71fa22ce663d92855fc08a2b78de1d0852f1" },
+      "windows-observation/vgpu-doctor.stdout.txt": { "gitBlob": "eba2f4de9b1f1fd9a45354f433e512655f789ebd", "sha256": "7955688f4633f3c95eb27a8381edeefe05173d982364f899373c498115a2ba4c" }
+    }
+  }
+}

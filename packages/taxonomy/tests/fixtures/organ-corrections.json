@@ -1,0 +1,114 @@
+{
+  "note": "Synthetic structural record and a single demonstration patch only. No observed values, recoverable production assets, reuse grants, or claims of healthy plant biology.",
+  "predecessorSha256": {
+    "roles": "84695dc4ce972ec6eb0f2caf527eb6cf667a63683a3e79f1aea88dbd8bfc1bf3",
+    "traits": "d690eab185f5333fd967b3031856ec672dbe1a480381e2e3dfdb80f7a52b83e8"
+  },
+  "archive": {
+    "schema": "lc-taxonomy-correction-evidence/1",
+    "scope": "synthetic-only",
+    "sources": [
+      {
+        "id": "source:graph",
+        "revision": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+        "kind": "organ-definition",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "organId": "o-22",
+          "lineage": "whorl/2",
+          "clusterId": "corolla"
+        },
+        "sha256": "3d9ae76884628ec98273d31d1888bc57d24a5b6f3cc8db1e71b4a7c42ac4933d",
+        "bytes": 3066,
+        "locator": "fixture://correction/graph",
+        "provenance": "Existing synthetic core graph, no species or taxonomic assertion.",
+        "conditions": "Rooted synthetic metre fixture; no observational calibration.",
+        "permission": "not-asserted",
+        "consent": "not-applicable-synthetic"
+      },
+      {
+        "id": "source:sheet",
+        "revision": "sheet-1",
+        "kind": "base-surface",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "organId": "o-22",
+          "lineage": "whorl/2",
+          "clusterId": "corolla"
+        },
+        "sha256": "68f92cd1e43c937309ca66a089103d2f2221e6903da0f4a64fb9160ebcf60eb8",
+        "bytes": 532,
+        "locator": "fixture://correction/sheet",
+        "provenance": "Invented analytic base rectangle, not captured geometry.",
+        "conditions": "Authored in the local frame; no observed individual or specimen measurement.",
+        "permission": "not-asserted",
+        "consent": "not-applicable-synthetic"
+      },
+      {
+        "id": "source:instruction",
+        "revision": "bump-1",
+        "kind": "authored-correction",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "organId": "o-22",
+          "lineage": "whorl/2",
+          "clusterId": "corolla"
+        },
+        "sha256": "3b4fca59bd83c755c7e08958a707fd469258ab2e42b108ea91ef9530083befcf",
+        "bytes": 766,
+        "locator": "fixture://correction/instruction",
+        "provenance": "Independent authored study, not an instrument, capture or measured trait.",
+        "conditions": "Test-only instruction applied after evaluating the unchanged synthetic base.",
+        "permission": "not-asserted",
+        "consent": "not-applicable-synthetic"
+      }
+    ],
+    "corrections": [
+      {
+        "id": "correction:synthetic-1",
+        "revision": "correction-1",
+        "subject": {
+          "specimen": "specimen:synthetic",
+          "specimenRevision": 2,
+          "organId": "o-22",
+          "lineage": "whorl/2",
+          "clusterId": "corolla"
+        },
+        "definition": {
+          "id": "source:graph",
+          "revision": "d452889baf7739c5c2131d9d3b7e2dc67907912b",
+          "sha256": "3d9ae76884628ec98273d31d1888bc57d24a5b6f3cc8db1e71b4a7c42ac4933d"
+        },
+        "base": {
+          "id": "source:sheet",
+          "revision": "sheet-1",
+          "sha256": "68f92cd1e43c937309ca66a089103d2f2221e6903da0f4a64fb9160ebcf60eb8"
+        },
+        "instruction": {
+          "id": "source:instruction",
+          "revision": "bump-1",
+          "sha256": "3b4fca59bd83c755c7e08958a707fd469258ab2e42b108ea91ef9530083befcf"
+        },
+        "basis": "authored-sculpt",
+        "frame": "organ-local",
+        "unit": "m",
+        "correspondence": "normalized-uv-fixed-boundary",
+        "healthy": {
+          "profile": "coherent-product-16uv/1",
+          "amplitudeM": 0.002,
+          "gainBounds": [0, 1],
+          "defaults": {
+            "specimen": 0,
+            "cluster": 0,
+            "organ": 0
+          },
+          "damageDefault": false,
+          "perVertexJitter": false
+        }
+      }
+    ]
+  }
+}

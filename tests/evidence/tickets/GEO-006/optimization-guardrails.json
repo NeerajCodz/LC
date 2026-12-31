@@ -1,0 +1,144 @@
+{
+  "ticket": "GEO-006",
+  "requirements": ["R4", "AC4"],
+  "plan": {
+    "section": "15.2",
+    "sha256": "55bee3ed28a97d2d7d7f2563bc3f5b18977489f5a876b8578cb045949a54f335"
+  },
+  "scope": "Assertion coverage and downstream requirements, not a run receipt. The paired experiment compares a Rose petal and two Borage midsurfaces; it cannot pass a compiler, compression, importer or renderer gate.",
+  "dispositions": [
+    {
+      "id": "15.2#01",
+      "technique": "Adaptive tessellation",
+      "disposition": "partial-experiment-coverage",
+      "experiment": "Checks configured authored U/V floors, deterministic row planning, locked loci, and matching topology within each sampler at closed, partial, open and held-out partial stages. Scouting uses the three key poses only.",
+      "assertions": [
+        {
+          "file": "tests/geometry-adaptive/paired.test.ts",
+          "anchor": "stage-stable tensor grids keep semantic UV and equal output, with all extra scouting counted"
+        },
+        {
+          "file": "tests/geometry-adaptive/grid.ts",
+          "anchor": "checkGrid: sampling floor, landmark; verifyStage: stage identity or topology drift"
+        },
+        {
+          "file": "tests/geometry-adaptive/measure.ts",
+          "anchor": "compare: withheld stage seen during planning"
+        }
+      ],
+      "notRun": "Pressure poses: neither selected Borage surface supplies pressure and the Rose experiment has no pressure oracle. No coverage between arbitrary unsampled stages or on other profiles.",
+      "downstream": "Preserve the complete approved closed/open/pressure trajectories where supported and anatomy floors for each target profile. This candidate is not approved for adoption."
+    },
+    {
+      "id": "15.2#02",
+      "technique": "Mesh simplification",
+      "disposition": "downstream-not-run",
+      "experiment": "Adjacent coverage only: tensor-grid wrap, boundary/rim incidence, selected landmark loci and shared morph correspondence before any simplification.",
+      "assertions": [
+        {
+          "file": "tests/geometry-adaptive/grid.ts",
+          "anchor": "checkGrid: wrap, incidence or winding; verifyStage: stage identity or topology drift, periodic source crack"
+        },
+        {
+          "file": "tests/geometry-adaptive/paired.test.ts",
+          "anchor": "reject identity, UV, wrap, floor, landmark, border and morph drift before scoring"
+        },
+        {
+          "file": "tests/geometry-adaptive/paired.test.ts",
+          "anchor": "an authored periodic crack fails even when every stored vertex is unchanged"
+        }
+      ],
+      "downstream": "Constrain simplified derivatives at seams, rims, insertions, tissue thickness, lobes and teeth, and verify paired stage correspondence against the original. No simplifier, sealed tissue rim, tooth or inter-organ attachment test was run."
+    },
+    {
+      "id": "15.2#03",
+      "technique": "Vertex cache/fetch optimization",
+      "disposition": "downstream-not-run",
+      "experiment": "Adjacent coverage only: stable fixture ID, UV64/UV32 and canonical unremapped indices; these are not exported organ mappings or named-attribute remap tests.",
+      "assertions": [
+        {
+          "file": "tests/geometry-adaptive/grid.ts",
+          "anchor": "checkGrid: identity, nonconforming UV, first cast UV, wrap, incidence or winding; verifyStage: stage identity or topology drift"
+        }
+      ],
+      "downstream": "Check every named attribute and morph buffer against the vertex permutation, preserve organ mapping and verify exported index references after cache/fetch remapping."
+    },
+    {
+      "id": "15.2#04",
+      "technique": "Quantization",
+      "disposition": "downstream-not-run",
+      "experiment": "Adjacent coverage only: emitted XYZ matches the first Float32 cast and stays within each fixture's numeric cast limit; locked-node errors are recorded. This is not an optimization quantization or tissue-tolerance test.",
+      "assertions": [
+        {
+          "file": "tests/geometry-adaptive/grid.ts",
+          "anchor": "verifyStage: position or first cast, first cast tolerance, first cast collapsed a triangle"
+        },
+        {
+          "file": "tests/geometry-adaptive/paired.test.ts",
+          "anchor": "the authored first-cast grids, pre-thickness doubles and continuous-stage inputs are real"
+        }
+      ],
+      "downstream": "Bound quantization error by tissue thickness and landmark tolerance, especially at thin seams and macro views."
+    },
+    {
+      "id": "15.2#05",
+      "technique": "Meshopt compression",
+      "disposition": "downstream-not-run",
+      "downstream": "Verify supported importers/decoders, exact decoding of the encoded buffers, and preservation of morphs and animation; retain and test a standard fallback. No codec or importer is exercised here."
+    },
+    {
+      "id": "15.2#06",
+      "technique": "Draco compression",
+      "disposition": "downstream-not-run",
+      "downstream": "Benchmark encoded size and decoding for the specific asset/target; verify importer, decoder and animation compatibility and a standard fallback. Do not infer an advantage or support from this experiment."
+    },
+    {
+      "id": "15.2#07",
+      "technique": "Instancing",
+      "disposition": "downstream-not-run",
+      "downstream": "Preserve individual pose, pigment, stage and identity, and the authored organ count. Evaluating isolated surfaces does not test instance payloads or counts."
+    },
+    {
+      "id": "15.2#08",
+      "technique": "Static batching",
+      "disposition": "downstream-not-run",
+      "downstream": "Do not destructively merge independently animated, pickable or material-distinct organs. Verify motion, pick identity, material boundaries and shadow behavior of any batched derivative."
+    },
+    {
+      "id": "15.2#09",
+      "technique": "Dynamic batching",
+      "disposition": "downstream-not-run",
+      "downstream": "Share only compatible resources; preserve distinct motion and shadow deformation, without losing organ, pick or material distinctions. No batching or shadow passes were run."
+    },
+    {
+      "id": "15.2#10",
+      "technique": "Hierarchical LOD",
+      "disposition": "downstream-not-run",
+      "downstream": "Preserve anatomical identity and semantic UVs across levels, stable transitions and all required visible organs. The two experiment grids have equal output counts and are not a hierarchy or a transition test."
+    },
+    {
+      "id": "15.2#11",
+      "technique": "Frustum/occlusion culling",
+      "disposition": "downstream-not-run",
+      "downstream": "Use conservative morph and wind bounds and test for false negatives, including macro framing. The shared sampled AABB is only a projection scale, not a conservative bound or culling result."
+    },
+    {
+      "id": "15.2#12",
+      "technique": "Direct procedural re-evaluation and constrained derivatives",
+      "disposition": "partial-experiment-coverage",
+      "experiment": "Both samplers directly re-evaluate the same authored midsurface at their UV nodes; the held-out source sample does not come from blending the key geometries. Triangle non-collapse and the tube's midsurface rim boundaries are checked only on these grids.",
+      "assertions": [
+        {
+          "file": "tests/geometry-adaptive/grid.ts",
+          "anchor": "emit, checkGrid: edge incidence; verifyStage: position or first cast, first cast collapsed a triangle"
+        },
+        {
+          "file": "tests/geometry-adaptive/paired.test.ts",
+          "anchor": "the authored first-cast grids, pre-thickness doubles and continuous-stage inputs are real"
+        }
+      ],
+      "notRun": "No target-error derivative selection, shell thickness or biological lumen clearance validation, corrected-master retopology, material boundary checks, or assembly organ-count checks.",
+      "downstream": "Prefer direct re-evaluation to target error bounds. Where scan/sculpt corrections require retopology or simplification, constrain it across stages: preserve lumens, thin shells, small required visible organs, real tissue thickness, organ IDs and material boundaries. Any thickness exception must explicitly meet the target anatomy requirement."
+    }
+  ]
+}

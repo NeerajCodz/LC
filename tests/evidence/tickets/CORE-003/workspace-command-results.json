@@ -1,0 +1,143 @@
+{
+  "state": "staged-workspace-preview-not-ticket-signoff",
+  "baseMain": "f6b3d0c6ca7ffa20cd3c980a3647557451638d9b",
+  "originalDraft": "2d14bd06b3897787ab116dbd4149781dc57f2de3",
+  "checkedAt": "2026-12-11T12:14:06+00:00",
+  "node": "24.24.0",
+  "pnpm": "10.28.2",
+  "localTypeScript": "7.0.2",
+  "actualChecks": [
+    {
+      "command": "pnpm install --offline --lockfile-only --ignore-scripts (empty metadata cache, unseeded new importers)",
+      "exit": 1,
+      "status": "blocked",
+      "reason": "ERR_PNPM_NO_OFFLINE_META: typescript 7.0.2"
+    },
+    {
+      "command": "pnpm install --offline --lockfile-only --ignore-scripts (two importers seeded from existing exact pin and workspace link)",
+      "exit": 0,
+      "status": "pass",
+      "reason": "pnpm verifies same root lock byte-for-byte"
+    },
+    {
+      "command": "pnpm install --frozen-lockfile --offline (default content store)",
+      "exit": 1,
+      "status": "blocked",
+      "reason": "ERR_PNPM_NO_OFFLINE_TARBALL: Manrope 5.3.0"
+    },
+    {
+      "command": "pnpm install --frozen-lockfile --offline (verified pinned content store, package import copy)",
+      "exit": 0,
+      "status": "pass",
+      "reason": "Clean three-project install, normal V1 Fiber patch postinstall completed. pnpm warning about ignored optional dependency build scripts remains."
+    },
+    {
+      "command": "pnpm run v2:build",
+      "exit": 0,
+      "status": "pass"
+    },
+    {
+      "command": "pnpm run v2:typecheck",
+      "exit": 0,
+      "status": "pass"
+    },
+    {
+      "command": "pnpm run v2:test",
+      "exit": 0,
+      "status": "pass",
+      "corePassed": 45,
+      "consumerPassed": 3
+    },
+    {
+      "command": "pnpm run v2:consumer",
+      "exit": 0,
+      "status": "pass",
+      "consumerPassed": 3
+    },
+    {
+      "command": "pnpm run v2:boundaries",
+      "exit": 0,
+      "status": "pass",
+      "manifestControls": 10,
+      "resolveOnlyStatus": "resolved",
+      "policyStatus": "allow"
+    },
+    {
+      "command": "node --test scripts/v2-boundaries/tests/*.test.mts",
+      "exit": 0,
+      "status": "pass",
+      "existingControls": 86
+    },
+    {
+      "command": "pnpm run typecheck",
+      "exit": 0,
+      "status": "pass",
+      "scope": "existing root app typecheck"
+    },
+    {
+      "command": "pnpm run test:taxonomy",
+      "exit": 0,
+      "status": "pass",
+      "tests": 6
+    },
+    {
+      "command": "pnpm run docs:check",
+      "exit": 0,
+      "status": "pass",
+      "localLinks": 1172
+    },
+    {
+      "command": "eslint examples/workspace-consumer scripts/v2-workspace packages/core",
+      "exit": 0,
+      "status": "pass",
+      "scope": "after fixing a consumer-test variable name caught by existing Next lint"
+    },
+    {
+      "command": "pnpm test",
+      "exit": 1,
+      "status": "blocked",
+      "reason": "tsx listen EPERM before test execution"
+    },
+    {
+      "command": "node --import tsx --test tests/*.test.ts",
+      "exit": 0,
+      "status": "pass",
+      "tests": 906,
+      "failed": 0,
+      "relationship": "Alternate loader run, not a pass of the blocked exact pnpm test launcher."
+    }
+  ],
+  "preserved": {
+    "rootName": "living-colors",
+    "rootPrivate": true,
+    "dev": "next dev --port 1607",
+    "start": "next start --port 1607",
+    "postinstall": "node scripts/patch-fiber.mjs",
+    "allExistingScriptStringsEqual": true,
+    "rootDependencyManifestEqual": true,
+    "rootImporterAndPriorPackageSnapshotsEqual": true,
+    "mergedGraphSourceBlob": "3821c067ab37b222409f5489092654abd8bd4f0f",
+    "originalDraftFixtureAndReadmeEqual": true
+  },
+  "newCpuCi": ".github/workflows/lc-v2-workspace.yml is defined but has no hosted run on this private candidate.",
+  "notRun": [
+    "Next production build",
+    "Playwright",
+    "GPU",
+    "Blender",
+    "physical device/renderer parity",
+    "SDK/package/release publication"
+  ],
+  "inputSha256": {
+    "package.json": "e426647074943e0edbe31428aa5244800051c2d8ca31f69897d8e292008f0089",
+    "pnpm-lock.yaml": "2a1c3957a1b202a310744761559a4e81f2d4b7303e12fe965b7b091e8dee740a",
+    "pnpm-workspace.yaml": "1784b265aafdd9fff5f5f1740daa4155f63a2237b873dd4796c1a76eb691efdd",
+    "tsconfig.base.json": "1742f534b18b4f739648c8454498f281727c729135bdf16b30b00049ff22d0ef",
+    "tsconfig.json": "6e5eca419513f6f2b54eb7a822e02c1a2e1ee3a1bd34b64cdbb1372e97e30d92",
+    "packages/core/package.json": "f355e1b718ee8fdf4991e0949ba5266a315cb7137ccbd07fae135d0b9278b44f",
+    "packages/core/src/index.ts": "8bd99a4e3f5ee384ffedfd84df3ce026dbc5efea86cda0c884a23dac51f9619c",
+    "examples/workspace-consumer/package.json": "41b80956bce557e5b8c4ebe58b32f379a5606561534b74a47368af720911ff52",
+    "examples/workspace-consumer/src/index.ts": "9b2feadab53edd95e5f07e708d2e188219f953392255139b69f132311de80781"
+  },
+  "pnpmPinNote": "V2 commands explicitly invoke corepack pnpm@10.28.2 even when another global pnpm is on PATH; all five wrappers rerun with this binding."
+}

@@ -1,0 +1,182 @@
+{
+  "baseRevision": "6fc85e7c68ed5a3bfacbd8080b21083e46cb3e43",
+  "baselineIndependentRegenerations": [
+    {
+      "command": "node --import tsx scripts/export-flower-catalog.ts && python scripts/flower_inventory.py",
+      "exit": 0,
+      "finishedUtc": "2026-12-12T06:15:14Z",
+      "startedUtc": "2026-12-12T06:15:00Z"
+    },
+    {
+      "command": "node --import tsx scripts/export-flower-catalog.ts && python scripts/flower_inventory.py",
+      "exit": 0,
+      "finishedUtc": "2026-12-12T06:15:42Z",
+      "startedUtc": "2026-12-12T06:15:27Z"
+    }
+  ],
+  "baselineLiteralCheck": {
+    "command": "corepack pnpm@10.28.2 flowers:check",
+    "exit": 1,
+    "finishedUtc": "2026-12-12T06:13:53Z",
+    "result": "Environment-blocked before comparison: tsx CLI cannot listen on a local IPC socket. BAS-002 remains historical.",
+    "startedUtc": "2026-12-12T06:13:53Z"
+  },
+  "baselineRevision": "4eeda4af4c98f968efebd06495e84c4132829ef1",
+  "baselineSupplementalCheck": [
+    {
+      "command": "node --import tsx scripts/export-flower-catalog.ts",
+      "exit": 0,
+      "finishedUtc": "2026-12-12T06:13:54Z",
+      "startedUtc": "2026-12-12T06:13:53Z"
+    },
+    {
+      "command": "python scripts/flower_inventory.py --check",
+      "exit": 0,
+      "finishedUtc": "2026-12-12T06:14:09Z",
+      "startedUtc": "2026-12-12T06:13:54Z"
+    }
+  ],
+  "candidateGeneratorSha256": "b9e448a79c16ce7d057ae8ab13be2f92632f14e20355dde4de376a0470a8549c",
+  "candidateRuns": [
+    {
+      "commands": [
+        {
+          "command": "python -B scripts/flower_inventory.py",
+          "exit": 0,
+          "finishedUtc": "2026-12-12T06:37:26Z",
+          "startedUtc": "2026-12-12T06:36:58Z"
+        },
+        {
+          "command": "python -B scripts/flower_inventory.py --check",
+          "exit": 0,
+          "finishedUtc": "2026-12-12T06:37:52Z",
+          "startedUtc": "2026-12-12T06:37:26Z"
+        },
+        {
+          "command": "python -B scripts/flower_inventory.py --mapping-report",
+          "exit": 0,
+          "finishedUtc": "2026-12-12T06:38:19Z",
+          "startedUtc": "2026-12-12T06:37:52Z"
+        }
+      ],
+      "outputsSha256": {
+        "data/taxonomy/inventory.json": "a2570f4f73560e6eb400a759815091af13235a9cc141c349917fd3b987991e9c",
+        "dist/taxonomy/catalog.json": "cd114a063420608ebbd891a912b61982b6e23f464cde97f64fb22ea0ba539cbb",
+        "dist/taxonomy/wfo-mapping-candidates.json": "470e8ab2713a3f6964d7ef7085b8a589f7d553aa2f5f2062e31508bdd6e50457",
+        "docs/FLOWERS.md": "bc6de815e0f3e4c30e78dbccd400ece0b6259528b04a10c69997ee82b94ec9be"
+      },
+      "run": "whitespace-guard-isolated-a"
+    },
+    {
+      "commands": [
+        {
+          "command": "python -B scripts/flower_inventory.py",
+          "exit": 0,
+          "finishedUtc": "2026-12-12T06:37:26Z",
+          "startedUtc": "2026-12-12T06:36:58Z"
+        },
+        {
+          "command": "python -B scripts/flower_inventory.py --check",
+          "exit": 0,
+          "finishedUtc": "2026-12-12T06:37:53Z",
+          "startedUtc": "2026-12-12T06:37:26Z"
+        },
+        {
+          "command": "python -B scripts/flower_inventory.py --mapping-report",
+          "exit": 0,
+          "finishedUtc": "2026-12-12T06:38:21Z",
+          "startedUtc": "2026-12-12T06:37:53Z"
+        }
+      ],
+      "outputsSha256": {
+        "data/taxonomy/inventory.json": "a2570f4f73560e6eb400a759815091af13235a9cc141c349917fd3b987991e9c",
+        "dist/taxonomy/catalog.json": "cd114a063420608ebbd891a912b61982b6e23f464cde97f64fb22ea0ba539cbb",
+        "dist/taxonomy/wfo-mapping-candidates.json": "470e8ab2713a3f6964d7ef7085b8a589f7d553aa2f5f2062e31508bdd6e50457",
+        "docs/FLOWERS.md": "bc6de815e0f3e4c30e78dbccd400ece0b6259528b04a10c69997ee82b94ec9be"
+      },
+      "run": "whitespace-guard-isolated-b"
+    }
+  ],
+  "catalogDerivation": "Each candidate regeneration used the catalog from its independent frozen baseline loader export. The catalog exporter, catalog, toolchain and tracked baseline outputs are byte-identical between baseline and base revisions.",
+  "checkedSourceAndToolchainBlobs": {
+    "data/taxonomy/inventory.json": "63f22290513e5460330f4f7474e0d5056abb8a79",
+    "data/taxonomy/source.json": "405120e1d1394bed80a02c44cf5227e13cea3d84",
+    "docs/FLOWERS.md": "f85105b5bf315332d8689d78aae21305a5243109",
+    "lib/flowers/catalog.ts": "a8a2a8de3b6a3641eb74bdc9782f176b0c450608",
+    "lib/flowers/types.ts": "8e29a5e61c8464cd5ce1cb569683a075f59cc3d0",
+    "package.json": "85d04084716c4ed037d101098754a61e77cc5e0e",
+    "pnpm-lock.yaml": "543e689cf2c3f6b70a9de49af68d190758acf291",
+    "scripts/export-flower-catalog.ts": "901066dfa50ae7be5d524697fbca90a71241fcdc",
+    "scripts/flower_inventory.py": "ab01bd6dbe2bdc60d5f5917b357d10219604e561",
+    "tests/taxonomy/test_inventory.py": "6bdd417793f6dcab5dc787ce97beb5a46c4a1a1a"
+  },
+  "comparison": "Four outputs matched both isolated replays of the exact whitespace-presence guard and both prior hardened replays. The two canonical tracked files and catalog export match the pinned pre-change bytes.",
+  "computedLegacyCounts": {
+    "acceptedTaxaInArchive": 454688,
+    "catalogSha256": "9a0a01d97d9e9bf4d61a0c5339cb076a77a2aec542a5c3e2d89396d3789f1495",
+    "catalogStudies": 87,
+    "familyHeadings": 430,
+    "inventoryTaxa": 396788,
+    "matchedAuthoredStudies": 83,
+    "ranks": {
+      "form": 679,
+      "prole": 1,
+      "species": 347476,
+      "subform": 1,
+      "subspecies": 25475,
+      "subvariety": 9,
+      "variety": 23147
+    }
+  },
+  "failureControls": {
+    "coverage": [
+      "missing local archive without network",
+      "manifest and archive checksums and asserted authority/license",
+      "invalid required names and synonym membership in every mode",
+      "byte-stale CRLF-only copies",
+      "shared-target candidate and canonical annotation boundaries",
+      "ordinary second-output rename failure with first restored or removed",
+      "Whitespace-only required source fields rejected in all three modes; nonempty source values are not rewritten."
+    ],
+    "fixtureSuiteCount": 31,
+    "outerWrapper": "The shell wrapper still exports the ignored catalog before invoking the Python importer. No network is used by the importer or accepted as part of replay.",
+    "safetyBoundary": "Every input is validated before tracked output replacement. Earlier replacements are rolled back on ordinary rename errors if recovery succeeds; this is not process-crash atomicity."
+  },
+  "limits": "Direct Python generation/check ran in both candidate folders. A successful loader or Python check must not be described as a successful literal pnpm invocation. None of the counts proves modeled or taxonomically confirmed coverage.",
+  "requiredFieldAudit": {
+    "check": "UTF-8 TSV scan of the exact archive. Trim was used only to test presence, not to rewrite field values.",
+    "members": {
+      "name.tsv": {
+        "checkedFields": [
+          "ID",
+          "scientificName",
+          "rank"
+        ],
+        "rows": 1663770
+      },
+      "synonym.tsv": {
+        "checkedFields": [
+          "ID",
+          "taxonID",
+          "nameID"
+        ],
+        "rows": 1026322
+      },
+      "taxon.tsv": {
+        "checkedFields": [
+          "ID",
+          "nameID"
+        ],
+        "rows": 454688
+      }
+    },
+    "status": "zero empty-or-whitespace-only required values in checked fields"
+  },
+  "runtime": {
+    "node": "24.24.0",
+    "pnpm": "10.28.2",
+    "python": "3.12.16"
+  },
+  "schema": "lc-tax002-inventory-reproduction/1",
+  "toolInstall": "Frozen offline dependency installation. A first second-worktree attempt failed before generation; the two successful baseline regenerations used independent copied offline stores and package-import-method copy."
+}

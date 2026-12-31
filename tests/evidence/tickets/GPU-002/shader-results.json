@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "ticket": "GPU-002",
+  "captureDateUtc": "2026-12-27",
+  "captureKind": "original-uninstrumented-run",
+  "adapterAttributedReplay": "adapter-attributed-replay.json",
+  "source": {
+    "revision": "6c3604f3b660f96d1cb708fa9261b44c0e8a78d5",
+    "tree": "45c9666a11dc78126da860bbe083c381940292fa",
+    "hashReceipt": "source-hashes.json"
+  },
+  "invocation": {
+    "command": "pnpm check:shaders",
+    "workingDirectory": "frozen BAS-001 checkout root",
+    "manifestScript": "vgpu check lib/gpu/shaders/petal-tissue.wgsl --require-validation && vgpu check lib/gpu/shaders/studio-lighting.wgsl --require-validation",
+    "exitCode": 0,
+    "exitRecord": "gpu002.exit",
+    "stdout": {
+      "capture": "gpu002-check-shaders.stdout",
+      "capturedBytes": 4250,
+      "publicCopy": "check-shaders.stdout.txt",
+      "redactions": {
+        "bannerCheckoutPath": "<BAS-001 checkout>",
+        "entryAndDeps": "Repository-relative paths with forward slashes replace the JSON-escaped Windows paths.",
+        "wgsl": "[redacted: generated WGSL omitted]"
+      }
+    },
+    "stderr": {
+      "capture": "gpu002-check-shaders.stderr",
+      "capturedBytes": 0,
+      "publicCopy": null
+    }
+  },
+  "programs": [
+    {
+      "entry": "lib/gpu/shaders/petal-tissue.wgsl",
+      "validation": { "mode": "require", "attempted": true, "ok": true },
+      "diagnostics": [],
+      "status": "device-validation-passed",
+      "adapterReportedByCheck": null
+    },
+    {
+      "entry": "lib/gpu/shaders/studio-lighting.wgsl",
+      "validation": { "mode": "require", "attempted": true, "ok": true },
+      "diagnostics": [],
+      "status": "device-validation-passed",
+      "adapterReportedByCheck": null
+    }
+  ],
+  "adapterContext": {
+    "ticket": "GPU-001",
+    "revision": "88e0a04e46c6a74daa6e7907002e0618dcb6d897",
+    "report": "https://github.com/NeerajCodz/LC/blob/88e0a04e46c6a74daa6e7907002e0618dcb6d897/tests/evidence/tickets/GPU-001/windows-observation/adapter-report.json",
+    "observation": "separate native Dawn requestAdapter process",
+    "status": "adapter-present",
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "device": "nvidia-geforce-rtx-3050-6gb-laptop-gpu",
+      "description": "D3D12 driver version 32.0.16.2124",
+      "isFallbackAdapter": false,
+      "adapterKind": "not-established"
+    },
+    "shaderProcessAttribution": "not-established",
+    "limitation": "The shader checks report device validation, but neither names its adapter. The separate GPU-001 query does not establish which adapter either check selected."
+  }
+}

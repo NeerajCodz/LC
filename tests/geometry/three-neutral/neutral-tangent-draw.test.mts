@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { Matrix4, Vector3, type BufferGeometry } from "three";
+import {
+  Matrix3,
+  Matrix4,
+  Mesh,
+  MeshBasicMaterial,
+  Vector3,
+  type BufferGeometry,
+} from "three";
 import { sampleParametricShell } from "../../../packages/geometry/src/parametric-shell/index.mjs";
 import { toRoleGroupedNeutralBufferGeometry } from "../../../packages/three/src/geometry/neutral-material-groups.mjs";
 import { toRoleGroupedNeutralTangentBufferGeometry } from "../../../packages/three/src/geometry/neutral-tangent-draw.mjs";
@@ -14,6 +21,18 @@ const bloomDraw = toRoleGroupedNeutralTangentBufferGeometry;
 
 function xyz(g: BufferGeometry, name: string, i: number) {
   return new Vector3().fromBufferAttribute(g.getAttribute(name), i);
+}
+
+function sourceAt(
+  open: Float32Array,
+  closed: Float32Array,
+  vertex: number,
+  bloom: number,
+) {
+  const lane = 3 * vertex;
+  return new Vector3()
+    .fromArray(open, lane)
+    .lerp(new Vector3().fromArray(closed, lane), 1 - bloom);
 }
 
 function tuples(g: BufferGeometry, name: string, i: number) {
@@ -68,6 +87,7 @@ function verifyFrame(g: BufferGeometry, face: number) {
     assert.ok(parity === -1 || parity === 1);
     assert.ok(n.cross(t).dot(increasingV) * parity > 0, `+V at corner ${i}`);
   }
+  return e.cross(f);
 }
 
 test("reflected nonuniform draw widens exact corner frames at each selected bloom", () => {
@@ -108,11 +128,16 @@ test("reflected nonuniform draw widens exact corner frames at each selected bloo
   const before = inputs.map((view) => view.slice());
   const { geometry: grouped, sourceVertex: groupedSource } =
     toRoleGroupedNeutralBufferGeometry(mesh, slots, transform);
-  const closedPosition = grouped.morphAttributes.position![0]!;
-  const closedNormal = grouped.morphAttributes.normal![0]!;
+  const materials = Array.from(
+    { length: slots.materialCount },
+    () => new MeshBasicMaterial(),
+  );
+  const groupedMesh = new Mesh(grouped, materials);
+  const normalMatrix = new Matrix3().getNormalMatrix(transform);
   const groupedIndex = grouped.getIndex()!;
   try {
     for (const bloom of [0, 0.37, 1]) {
+      groupedMesh.morphTargetInfluences![0] = 1 - bloom;
       const { geometry, sourceVertex } = bloomDraw(
         mesh,
         slots,
@@ -120,6 +145,7 @@ test("reflected nonuniform draw widens exact corner frames at each selected bloo
         transform,
       );
       try {
+        const staticMesh = new Mesh(geometry, materials);
         assert.equal(geometry.getIndex(), null);
         assert.deepEqual(geometry.groups, grouped.groups);
         assert.deepEqual(geometry.morphAttributes, {});
@@ -151,6 +177,13 @@ test("reflected nonuniform draw widens exact corner frames at each selected bloo
         assert.equal(bytes, 64 * mesh.index.length);
 
         for (let face = 0; face < sourceVertex.length; face += 3) {
+          const [a, b, c] = [0, 1, 2].map((j) =>
+            sourceAt(mesh.position, mesh.closedPosition, mesh.index[face + j]!, bloom),
+          );
+          const sourceWinding = b!
+            .sub(a!)
+            .cross(c!.sub(a!))
+            .applyMatrix3(normalMatrix);
           for (let j = 0; j < 3; j++) {
             const corner = face + j;
             const sourceCorner = face + (j === 0 ? 0 : 3 - j);
@@ -166,20 +199,24 @@ test("reflected nonuniform draw widens exact corner frames at each selected bloo
               tuples(grouped, "color", vertex),
             );
 
-            const p = xyz(grouped, "position", vertex).lerp(
-              new Vector3().fromBufferAttribute(closedPosition, vertex),
-              1 - bloom,
-            );
-            const n = xyz(grouped, "normal", vertex)
-              .lerp(
-                new Vector3().fromBufferAttribute(closedNormal, vertex),
-                1 - bloom,
-              )
+            const p = groupedMesh.getVertexPosition(vertex, new Vector3());
+            const n = sourceAt(
+              mesh.normal,
+              mesh.closedNormal,
+              mesh.index[sourceCorner]!,
+              bloom,
+            )
+              .applyMatrix3(normalMatrix)
               .normalize();
-            assert.ok(xyz(geometry, "position", corner).distanceTo(p) < 2e-7);
-            assert.ok(xyz(geometry, "normal", corner).distanceTo(n) < 1e-7);
+            assert.ok(
+              staticMesh.getVertexPosition(corner, new Vector3()).distanceTo(p) < 2e-7,
+            );
+            assert.ok(xyz(geometry, "normal", corner).distanceTo(n) < 2e-7);
           }
-          verifyFrame(geometry, face);
+          assert.ok(
+            verifyFrame(geometry, face).dot(sourceWinding) > 0,
+            `source winding at triangle ${face / 3}, bloom ${bloom}`,
+          );
         }
       } finally {
         geometry.dispose();
@@ -187,9 +224,110 @@ test("reflected nonuniform draw widens exact corner frames at each selected bloo
     }
   } finally {
     grouped.dispose();
+    for (const material of materials) material.dispose();
   }
   assert.deepEqual(inputs, before);
 });
+
+function twiceXYArea(a: Vector3, b: Vector3, c: Vector3) {
+  return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+}
+
+const midpointRounding = {
+  bloom: 0.5,
+  closedX: [0, 4, -8, 4],
+  unroundedArea: 6,
+  safeSamples: [[1, 4], [0, 8]],
+} as const;
+
+for (const { name, reflected, bloom, closedX, unroundedArea, safeSamples } of [
+  { ...midpointRounding, name: "midpoint without a transform", reflected: false },
+  { ...midpointRounding, name: "midpoint after reflection", reflected: true },
+  {
+    name: "off-quarter pose between positive packed checkpoints",
+    reflected: false,
+    // At closed weight 5/32 the first two X offsets are -1.5 and 1.875.
+    // Both round to zero, without either lane being on a tie.
+    bloom: 27 / 32,
+    closedX: [12, 12, -8, 4],
+    unroundedArea: 37 / 8,
+    safeSamples: [[1, 4], [0.75, 8], [0.5, 12], [0.25, 4], [0, 8]],
+  },
+] as const) {
+  test(`rejects Float32 winding inversion at the ${name}`, () => {
+    const mesh = sampleParametricShell("rounding-control", {
+      columns: 1,
+      rows: 1,
+      thickness: 2,
+      sample: (u, v) => [u, v, 0],
+    });
+    assert.deepEqual([...mesh.index.subarray(0, 3)], [0, 1, 3]);
+
+    const origin = 2 ** 25 + 16; // Float32 spacing is 4 on both sides here.
+    const offset = reflected ? 0 : origin;
+    const transform = reflected
+      ? new Matrix4().makeScale(-1, 1, 1).setPosition(-origin, 0, 0)
+      : undefined;
+    const openX = [-4, 0, -8, 4];
+    const y = [0, 1, 3, 3];
+    const normal = new Vector3(1, 2, 3).normalize().toArray();
+    for (let vertex = 0; vertex < mesh.metadata.vertices; vertex++) {
+      const j = vertex % 4;
+      const z = vertex < 4 ? 1 : -1;
+      mesh.position.set([offset + openX[j]!, y[j]!, z], 3 * vertex);
+      mesh.closedPosition.set([offset + closedX[j]!, y[j]!, z], 3 * vertex);
+      mesh.normal.set(normal, 3 * vertex);
+      mesh.closedNormal.set(normal, 3 * vertex);
+    }
+    const uv = new Float32Array(2 * mesh.index.length);
+    for (let i = 0; i < uv.length; i += 6) uv.set([0, 0, 1, 0, 0, 1], i);
+    const cornerUV = { index: mesh.index, uv };
+
+    // Compute the counterfactual sample independently, in final corner order.
+    // All transformed endpoint lanes are exactly representable in this fixture.
+    const firstFace = reflected ? [0, 3, 1] : [0, 1, 3];
+    const points = firstFace.map((vertex) => {
+      const p = sourceAt(mesh.position, mesh.closedPosition, vertex, bloom);
+      return transform ? p.applyMatrix4(transform) : p;
+    });
+    assert.equal(twiceXYArea(points[0]!, points[1]!, points[2]!), unroundedArea);
+    for (const p of points) p.set(Math.fround(p.x), Math.fround(p.y), Math.fround(p.z));
+    assert.equal(twiceXYArea(points[0]!, points[1]!, points[2]!), -4);
+
+    for (const [safeBloom, area] of safeSamples) {
+      const { geometry, sourceVertex } = bloomDraw(
+        mesh,
+        slots,
+        { bloom: safeBloom, cornerUV },
+        transform,
+      );
+      try {
+        assert.deepEqual([...sourceVertex.subarray(0, 3)], firstFace);
+        assert.equal(
+          twiceXYArea(
+            xyz(geometry, "position", 0),
+            xyz(geometry, "position", 1),
+            xyz(geometry, "position", 2),
+          ),
+          area,
+        );
+      } finally {
+        geometry.dispose();
+      }
+    }
+
+    assert.throws(
+      () => bloomDraw(mesh, slots, { bloom, cornerUV }, transform),
+      (error: unknown) => {
+        assert.ok(error instanceof RangeError);
+        assert.ok(error.message.startsWith(`${mesh.metadata.meshId} `), error.message);
+        assert.ok(error.message.includes(`bloom ${bloom} `), error.message);
+        assert.match(error.message, /triangle\[0\].*winding/);
+        return true;
+      },
+    );
+  });
+}
 
 test("native UV draw keeps coincident UV seam sites and their distinct fold normals", () => {
   const mesh = sampleParametricShell("tangent-fold-seam", {

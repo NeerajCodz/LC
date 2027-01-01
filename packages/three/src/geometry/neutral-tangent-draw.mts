@@ -1,5 +1,6 @@
 import { BufferAttribute, type BufferGeometry, type Matrix4 } from "three";
 import { recomputeCornerTangents } from "../../../geometry/src/uv-tangents/index.mjs";
+import { selectNeutralPose } from "./neutral-buffer-geometry.mjs";
 import { toRoleGroupedNeutralBufferGeometry } from "./neutral-material-groups.mjs";
 
 type NeutralMesh = Parameters<typeof toRoleGroupedNeutralBufferGeometry>[0];
@@ -62,45 +63,6 @@ function floats(geometry: BufferGeometry, name: string) {
   return geometry.getAttribute(name).array as Float32Array;
 }
 
-function selectPose(geometry: BufferGeometry, bloom: number, id: string) {
-  const closedPosition = geometry.morphAttributes.position?.[0];
-  const closedNormal = geometry.morphAttributes.normal?.[0];
-  const towardClosed = 1 - bloom;
-  if (closedPosition && bloom === 0) {
-    geometry.setAttribute("position", closedPosition);
-    geometry.setAttribute("normal", closedNormal!);
-  } else if (closedPosition && bloom < 1) {
-    const position = floats(geometry, "position");
-    const target = closedPosition.array;
-    for (let i = 0; i < position.length; i++)
-      position[i] = bloom * position[i]! + towardClosed * target[i]!;
-  }
-
-  // The affine transfer preserves inverse-transpose magnitudes at each end.
-  // Blend those unnormalized endpoints first, then normalize the sample.
-  const normal = floats(geometry, "normal");
-  const target = bloom > 0 && bloom < 1 ? closedNormal?.array : undefined;
-  for (let i = 0; i < normal.length; i += 3) {
-    let x = normal[i]!,
-      y = normal[i + 1]!,
-      z = normal[i + 2]!;
-    if (target) {
-      x = bloom * x + towardClosed * target[i]!;
-      y = bloom * y + towardClosed * target[i + 1]!;
-      z = bloom * z + towardClosed * target[i + 2]!;
-    }
-    const length = Math.hypot(x, y, z);
-    if (length === 0)
-      throw new RangeError(
-        `${id} bloom ${bloom} normal[${i / 3}]: undefined sample direction`,
-      );
-    normal[i] = x / length;
-    normal[i + 1] = y / length;
-    normal[i + 2] = z / length;
-  }
-  geometry.morphAttributes = {};
-}
-
 function tangentsOf(geometry: BufferGeometry, index: Index) {
   return recomputeCornerTangents({
     position: floats(geometry, "position"),
@@ -134,8 +96,10 @@ function authoredTangents(
 
 /**
  * Opt-in non-indexed draw at one explicit bloom in [0, 1] (0 = closed/folded,
- * 1 = open). Absolute endpoints are sampled, not exposed as morph targets;
- * the result says nothing about animated tangents or MikkTSpace compatibility.
+ * 1 = open). Absolute endpoints are sampled, not exposed as morph targets.
+ * Winding is checked on the stored Float32 sample in post-reflection index
+ * order, not across the morph or in a shader. The result says nothing about
+ * animated tangents or MikkTSpace compatibility.
  * `cornerUV`, if supplied, replaces the vertex UVs with authored Float32 pairs
  * in the bound neutral index's original order. Bloom has no effect for a
  * sampler with no closed pose. Nothing unwraps, welds, smooths, or repairs a
@@ -166,8 +130,9 @@ export function toRoleGroupedNeutralTangentBufferGeometry(
     : undefined;
   if (cornerUV !== undefined) dataRecord(cornerUV, ["index", "uv"], "cornerUV");
 
+  // Bake only the selected draw here, not the grouped morph's checkpoints.
   const { geometry: grouped, sourceVertex: groupedSource } =
-    toRoleGroupedNeutralBufferGeometry(mesh, options, transform);
+    toRoleGroupedNeutralBufferGeometry(mesh, options);
   const chart =
     cornerUV === undefined ? undefined : validateChart(cornerUV, mesh);
   const id = mesh.metadata.meshId;
@@ -175,8 +140,9 @@ export function toRoleGroupedNeutralTangentBufferGeometry(
     throw new RangeError(
       `${id} uv: a static tangent draw requires an authored UV chart`,
     );
-  selectPose(grouped, bloom, id);
+  selectNeutralPose(mesh, grouped, groupedSource, bloom, transform);
 
+  // This checked index also determines corner order in toNonIndexed().
   const index = grouped.getIndex()!.array as Index;
   const tangent = chart ? undefined : tangentsOf(grouped, index);
   if (chart) grouped.deleteAttribute("uv");
@@ -184,8 +150,8 @@ export function toRoleGroupedNeutralTangentBufferGeometry(
   const sourceVertex = new Uint32Array(index.length);
   for (let i = 0; i < index.length; i++)
     sourceVertex[i] = groupedSource[index[i]!]!;
-  // The role bridge has proven canonical triangles and only swaps B/C for
-  // reflection. Read that swap from its actual corner mapping, not the matrix.
+  // The role bridge proves canonical triangles; pose selection only swaps
+  // B/C for reflection. Read that swap from the actual corner mapping.
   const reflected = sourceVertex[1] !== mesh.index[1];
   geometry.setAttribute(
     "tangent",

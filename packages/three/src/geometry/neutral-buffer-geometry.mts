@@ -151,11 +151,22 @@ function bake(
   map: Uint32Array | undefined,
 ) {
   if (!matrix) return copy(src, 3, map);
-  const count = map ? map.length : src.length / 3;
-  const dst = new Float32Array(3 * count);
+  const dst = new Float32Array(map ? 3 * map.length : src.length);
+  transformTuples(id, field, src, dst, matrix, map);
+  return dst;
+}
+
+function transformTuples(
+  id: string,
+  field: string,
+  src: Float32Array,
+  dst: Float32Array,
+  matrix: Matrix4 | Matrix3,
+  map?: Uint32Array,
+) {
   const v = new Vector3();
   const isNormal = matrix instanceof Matrix3;
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < dst.length / 3; i++) {
     const source = map ? map[i]! : i;
     v.fromArray(src, 3 * source);
     if (isNormal) v.applyMatrix3(matrix);
@@ -172,7 +183,14 @@ function bake(
     if (isNormal && x === 0 && y === 0 && z === 0)
       fail(id, field + "[" + source + "]", "zero transformed normal");
   }
-  return dst;
+}
+
+function reverseFaces(index: NeutralMesh["index"]) {
+  for (let i = 0; i < index.length; i += 3) {
+    const b = index[i + 1]!;
+    index[i + 1] = index[i + 2]!;
+    index[i + 2] = b;
+  }
 }
 
 function checkBakedFaces(
@@ -182,23 +200,33 @@ function checkBakedFaces(
   drawIndex: NeutralMesh["index"],
   src: Float32Array,
   dst: Float32Array,
-  normal: Matrix3,
-  target?: Readonly<{ src: Float32Array; dst: Float32Array; weight: number }>,
+  normal: Matrix3 | undefined,
+  target?: Readonly<{ src: Float32Array; dst?: Float32Array; bloom: number }>,
 ) {
-  const a = new Vector3();
-  const b = new Vector3();
-  const c = new Vector3();
-  const other = new Vector3();
+  const bloom = target?.bloom ?? 1;
+  const closed = 1 - bloom;
+  const ab = new Vector3();
+  const ac = new Vector3();
   const before = new Vector3();
   const after = new Vector3();
-  function point(
-    v: Vector3,
-    base: Float32Array,
+  function edge(
+    out: Vector3,
+    xyz: Float32Array,
     i: number,
-    end?: Float32Array,
+    j: number,
+    end: Float32Array | undefined,
   ) {
-    v.fromArray(base, i);
-    if (target && end) v.lerp(other.fromArray(end, i), target.weight);
+    const x = xyz[j]! - xyz[i]!;
+    const y = xyz[j + 1]! - xyz[i + 1]!;
+    const z = xyz[j + 2]! - xyz[i + 2]!;
+    if (!end) return out.set(x, y, z);
+    // Blend edges in Number precision so a shared translation cannot affect
+    // the source reference. Only the static draw has a stored interior pose.
+    return out.set(
+      bloom * x + closed * (end[j]! - end[i]!),
+      bloom * y + closed * (end[j + 1]! - end[i + 1]!),
+      bloom * z + closed * (end[j + 2]! - end[i + 2]!),
+    );
   }
   function area(
     out: Vector3,
@@ -206,15 +234,11 @@ function checkBakedFaces(
     i: number,
     j: number,
     k: number,
-    end?: Float32Array,
+    end: Float32Array | undefined,
   ) {
-    point(a, xyz, i, end);
-    point(b, xyz, j, end);
-    point(c, xyz, k, end);
-    return out.crossVectors(b.sub(a), c.sub(a));
+    return out.crossVectors(edge(ab, xyz, i, j, end), edge(ac, xyz, i, k, end));
   }
   for (let i = 0; i < sourceIndex.length; i += 3) {
-    // The draw index already accounts for vertex splits and any reflection.
     area(
       before,
       src,
@@ -222,7 +246,10 @@ function checkBakedFaces(
       3 * sourceIndex[i + 1]!,
       3 * sourceIndex[i + 2]!,
       target?.src,
-    ).applyMatrix3(normal);
+    );
+    // Apply A^-T to the original signed source area. It is the reference for
+    // the emitted order, whose B/C swap already cancels a negative determinant.
+    if (normal) before.applyMatrix3(normal);
     area(
       after,
       dst,
@@ -236,9 +263,126 @@ function checkBakedFaces(
       fail(
         id,
         field + " triangle[" + i / 3 + "]",
-        "transformed Float32 face lost area or winding",
+        "Float32 face lost area or winding",
       );
   }
+}
+
+/** @internal Select and validate a static pose in an owned, untransformed grouped draw. */
+export function selectNeutralPose(
+  mesh: NeutralMesh,
+  geometry: BufferGeometry,
+  sourceVertex: Uint32Array,
+  bloom: number,
+  transform: Matrix4 | undefined,
+) {
+  const id = mesh.metadata.meshId;
+  const field = `bloom ${bloom}`;
+  const frame = transform === undefined ? undefined : affine(id, transform);
+  const closedPosition = geometry.morphAttributes.position?.[0];
+  const closedNormal = geometry.morphAttributes.normal?.[0];
+  const sourceTarget = isShell(mesh)
+    ? { position: mesh.closedPosition, normal: mesh.closedNormal }
+    : isPetal(mesh)
+      ? { position: mesh.foldedPosition, normal: mesh.foldedNormal }
+      : undefined;
+  const source = (bloom === 0 ? sourceTarget : undefined) ?? mesh;
+  const blend = bloom > 0 && bloom < 1 ? sourceTarget : undefined;
+  const closed = 1 - bloom;
+
+  if (closedPosition && bloom === 0) {
+    geometry.setAttribute("position", closedPosition);
+    geometry.setAttribute("normal", closedNormal!);
+  }
+  const position = geometry.getAttribute("position").array as Float32Array;
+  const targetPosition = blend
+    ? (closedPosition!.array as Float32Array)
+    : undefined;
+  const index = geometry.getIndex()!.array as NeutralMesh["index"];
+  if (transform !== undefined) {
+    transformTuples(id, field + " position", position, position, transform);
+    if (targetPosition)
+      transformTuples(
+        id,
+        field + " target position",
+        targetPosition,
+        targetPosition,
+        transform,
+      );
+  }
+  if (frame?.reflected) reverseFaces(index);
+  if (targetPosition)
+    for (let i = 0; i < position.length; i++)
+      position[i] = bloom * position[i]! + closed * targetPosition[i]!;
+
+  checkBakedFaces(
+    id,
+    field,
+    mesh.index,
+    index,
+    source.position,
+    position,
+    frame?.normal,
+    blend && { src: blend.position, bloom },
+  );
+
+  const normal = geometry.getAttribute("normal").array as Float32Array;
+  const targetNormal = blend
+    ? (closedNormal!.array as Float32Array)
+    : undefined;
+  const basis = frame?.normal;
+  if (basis) {
+    transformTuples(id, field + " normal", normal, normal, basis);
+    if (targetNormal)
+      transformTuples(
+        id,
+        field + " target normal",
+        targetNormal,
+        targetNormal,
+        basis,
+      );
+  }
+  // Keep endpoint inverse-transpose magnitudes, then normalize the sample.
+  const reference = basis && new Vector3();
+  for (let i = 0; i < normal.length; i += 3) {
+    let x = normal[i]!;
+    let y = normal[i + 1]!;
+    let z = normal[i + 2]!;
+    if (targetNormal) {
+      x = bloom * x + closed * targetNormal[i]!;
+      y = bloom * y + closed * targetNormal[i + 1]!;
+      z = bloom * z + closed * targetNormal[i + 2]!;
+    }
+    const length = Math.hypot(x, y, z);
+    if (!Number.isFinite(length) || length === 0)
+      fail(id, field + " normal[" + i / 3 + "]", "undefined sample direction");
+    normal[i] = x / length;
+    normal[i + 1] = y / length;
+    normal[i + 2] = z / length;
+
+    if (basis && reference) {
+      const offset = 3 * sourceVertex[i / 3]!;
+      reference.fromArray(source.normal, offset);
+      if (blend)
+        reference.set(
+          bloom * reference.x + closed * blend.normal[offset]!,
+          bloom * reference.y + closed * blend.normal[offset + 1]!,
+          bloom * reference.z + closed * blend.normal[offset + 2]!,
+        );
+      reference.applyMatrix3(basis);
+      const agreement =
+        normal[i]! * reference.x +
+        normal[i + 1]! * reference.y +
+        normal[i + 2]! * reference.z;
+      if (!Number.isFinite(agreement) || agreement <= 0)
+        fail(
+          id,
+          field + " normal[" + i / 3 + "]",
+          "Float32 sample lost normal direction",
+        );
+    }
+  }
+  geometry.morphAttributes = {};
 }
 
 /**
@@ -248,8 +392,9 @@ function checkBakedFaces(
  * their sampled local coordinates; reflected transforms reverse each face.
  * Endpoint normals retain inverse-transpose magnitudes so consumers can
  * interpolate first and normalize the resulting direction, even under
- * nonuniform scale. The transform path checks packed face orientation at the
- * endpoints and the three sampled interior weights, not continuous contact.
+ * nonuniform scale. The transform path checks the packed endpoints and
+ * Number-precision blends of their edges at three interior weights. It does
+ * not check a Float32 store at those weights or continuous contact.
  * UVs are copied verbatim. Welded seams and collapsed rim UVs are not a
  * tangent chart; no tangent attribute is inferred for either pose.
  */
@@ -438,12 +583,7 @@ export function convertNeutralBufferGeometry<T extends DrawLayout>(
     draw?.index ??
     (u16 ? new Uint16Array(mesh.index) : new Uint32Array(mesh.index));
   if (frame) {
-    if (frame.reflected)
-      for (let i = 0; i < index.length; i += 3) {
-        const b = index[i + 1]!;
-        index[i + 1] = index[i + 2]!;
-        index[i + 2] = b;
-      }
+    if (frame.reflected) reverseFaces(index);
 
     const { normal: basis } = frame;
     checkBakedFaces(
@@ -474,7 +614,7 @@ export function convertNeutralBufferGeometry<T extends DrawLayout>(
           mesh.position,
           position,
           basis,
-          { src: morph.position, dst: target.position, weight },
+          { src: morph.position, dst: target.position, bloom: 1 - weight },
         );
     }
   }

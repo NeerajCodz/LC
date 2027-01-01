@@ -36,9 +36,12 @@ def _scene(work, mode, pins):
     if not bpy.app.background or version != BLENDER_VERSION or bpy.app.build_hash != BLENDER_BUILD.encode("ascii"):
         raise JobError("toolchain", "Unexpected Blender runtime in the headless worker")
 
-    decoded = decode_candidate(*pinned_inputs(work / "descriptor.json", work / "payload.bin", *pins[:2]))
     fixed_pins = _PHASE_PINS[mode]
-    bindings = read_staged_manifest(work, pins[fixed_pins], decoded) if len(pins) > fixed_pins else None
+    packed = len(pins) > fixed_pins
+    if packed and (bpy.app.online_access or not bpy.app.online_access_override):
+        raise JobError("offline-mode", "Packed material workers require Blender --offline-mode")
+    decoded = decode_candidate(*pinned_inputs(work / "descriptor.json", work / "payload.bin", *pins[:2]))
+    bindings = read_staged_manifest(work, pins[fixed_pins], decoded) if packed else None
     staged = work / "master.blend"
     if mode == "build":
         try:

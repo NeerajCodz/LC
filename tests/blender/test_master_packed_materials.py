@@ -73,6 +73,8 @@ def inspect_ocio_override():
     import bpy
 
     check = unittest.TestCase()
+    check.assertFalse(bpy.app.online_access)
+    check.assertTrue(bpy.app.online_access_override)
     image = bpy.data.images.new("LC OCIO Probe", width=1, height=1)
     image.colorspace_settings.name = "LC Probe Linear"
     check.assertEqual(image.colorspace_settings.name, "LC Probe Linear")
@@ -89,6 +91,8 @@ def inspect_native(encoded_maps, *artifacts):
     check.assertTrue(bpy.app.background)
     check.assertEqual(".".join(map(str, bpy.app.version)), BLENDER_VERSION)
     check.assertEqual(bpy.app.build_hash.decode("ascii"), BLENDER_BUILD)
+    check.assertFalse(bpy.app.online_access)
+    check.assertTrue(bpy.app.online_access_override)
     check.assertFalse(any(is_ocio_setting(name) for name in os.environ))
     expected = {role: bytes.fromhex(value) for role, value in json.loads(encoded_maps).items()}
 
@@ -240,8 +244,8 @@ class PackedMasterTest(unittest.TestCase):
         if ocio is not None:
             env[OCIO_OVERRIDE] = str(ocio)
         result = subprocess.run(
-            [str(self.blender), "--background", "--factory-startup", "--disable-autoexec", "--python-exit-code", "41",
-             "--python", str(TEST_SCRIPT), "--", *args],
+            [str(self.blender), "--background", "--factory-startup", "--disable-autoexec", "--offline-mode",
+             "--python-exit-code", "41", "--python", str(TEST_SCRIPT), "--", *args],
             cwd=work, env=env, capture_output=True, encoding="utf-8", errors="replace", timeout=60,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

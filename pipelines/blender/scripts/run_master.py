@@ -425,9 +425,13 @@ def _launch_worker(command, work, env, timeout, *, phase: _WorkerPhase, resource
     return None if timed_out else process.returncode, bytes(prefix), truncated
 
 
-def _worker(blender, script, python_exit_code, work, env, mode, pins, core, receipt, resources: _WorkerResources | None):
+def _worker(
+    blender, script, python_exit_code, work, env, mode, pins, core, receipt, resources: _WorkerResources | None,
+    *, offline: bool,
+):
     command = [
         str(blender), "--background", "--factory-startup", "--disable-autoexec",
+        *(("--offline-mode",) if offline else ()),
         "--python-exit-code", str(python_exit_code), "--python", str(script), "--", mode, *pins,
     ]
     exit_code, prefix, truncated = _launch_worker(
@@ -620,9 +624,10 @@ def _run(args, receipt):
 
     if (args.build_record is None) != (args.build_record_sha256 is None):
         raise JobError("arguments", "Expected --build-record and --build-record-sha256 together", "build-record")
-    if (args.texture_manifest is None) != (args.texture_manifest_sha256 is None):
+    packed = args.texture_manifest is not None
+    if packed != (args.texture_manifest_sha256 is not None):
         raise JobError("arguments", "Expected --texture-manifest and --texture-manifest-sha256 together", "texture-manifest")
-    if args.texture_manifest is not None and args.cache_root is not None:
+    if packed and args.cache_root is not None:
         raise JobError("arguments", "Packed texture builds cannot use --cache-root", "cache-root")
 
     receipt["stage"] = "inputs"
@@ -643,7 +648,7 @@ def _run(args, receipt):
     retained = {CORE_READER.as_posix(): reader_bytes}
     textures = texture_pins = None
     texture_args = ()
-    if args.texture_manifest is not None:
+    if packed:
         receipt["stage"] = "texture-manifest"
         textures = _read_texture_job(root, args.texture_manifest, args.texture_manifest_sha256, decoded)
         staged_pin = sha256(textures.staged_manifest).hexdigest()
@@ -711,7 +716,7 @@ def _run(args, receipt):
         version, build = _check_version(blender, work, env, identity.runtime.version, identity.runtime.build_hash, resources)
         _check_executable(blender, executable_stamp)
         receipt["blender"] = {"version": version, "buildHash": build}
-        if textures is not None:
+        if packed:
             # Keep the bundled config and selection; os.environ uppercases keys on Windows.
             for key in [key for key in env if key == "OCIO" or key.startswith("OCIO_")]:
                 del env[key]
@@ -742,7 +747,10 @@ def _run(args, receipt):
         exit_code = identity.profile.settings.python_exit_code
         built = None
         if restored is None:
-            built = _worker(blender, script, exit_code, work, env, "build", (*pins, *texture_args), core, receipt, resources)
+            built = _worker(
+                blender, script, exit_code, work, env, "build", (*pins, *texture_args), core, receipt, resources,
+                offline=packed,
+            )
             artifact = artifact_report(staged)
             # Native reopen must rely on the packed bytes, not a source image.
             for path in texture_paths:
@@ -757,7 +765,7 @@ def _run(args, receipt):
         try:
             reopened = _worker(
                 blender, script, exit_code, work, env, "verify", (*pins, artifact["sha256"], *texture_args),
-                core, receipt, resources,
+                core, receipt, resources, offline=packed,
             )
             _check_adapter(adapter_root, identity.adapter)
             _check_executable(blender, executable_stamp)

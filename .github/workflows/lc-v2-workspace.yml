@@ -22,6 +22,7 @@ on:
       - "tests/cli/**"
       - "tests/geometry/**"
       - "tests/registry/**"
+      - "tests/species/rose-plant-origins.test.mts"
       - "tests/species/rose-three-study-host.test.mts"
       - "examples/workspace-consumer/**"
       - "scripts/v2-boundaries/**"
@@ -86,6 +87,7 @@ jobs:
       - run: pnpm run v2:typecheck
       - run: pnpm run v2:test
       - run: pnpm run v2:rose:typecheck
+      - run: pnpm run v2:rose:origins:test
       - run: pnpm run v2:rose:test
       - run: pnpm run v2:sdk:build
       - run: pnpm --filter @lc/web typecheck

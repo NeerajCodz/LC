@@ -16,7 +16,11 @@ from run_master import (
     artifact_report,
     decode_candidate,
     pinned_inputs,
+    read_staged_manifest,
+    read_staged_texture,
 )
+
+_PHASE_PINS = {"build": 2, "verify": 3}
 
 
 def _finished(result, operation):
@@ -32,7 +36,12 @@ def _scene(work, mode, pins):
     if not bpy.app.background or version != BLENDER_VERSION or bpy.app.build_hash != BLENDER_BUILD.encode("ascii"):
         raise JobError("toolchain", "Unexpected Blender runtime in the headless worker")
 
+    fixed_pins = _PHASE_PINS[mode]
+    packed = len(pins) > fixed_pins
+    if packed and (bpy.app.online_access or not bpy.app.online_access_override):
+        raise JobError("offline-mode", "Packed material workers require Blender --offline-mode")
     decoded = decode_candidate(*pinned_inputs(work / "descriptor.json", work / "payload.bin", *pins[:2]))
+    bindings = read_staged_manifest(work, pins[fixed_pins], decoded) if packed else None
     staged = work / "master.blend"
     if mode == "build":
         try:
@@ -42,7 +51,11 @@ def _scene(work, mode, pins):
         else:
             raise JobError("output-exists", "Refusing to replace a staged output")
         _finished(bpy.ops.wm.read_factory_settings(use_empty=True), "empty factory startup")
-        scene = build_scene(decoded)
+        if bindings is None:
+            scene = build_scene(decoded)
+        else:
+            scene = build_scene(decoded, texture_bindings=bindings,
+                                read_texture=lambda binding: read_staged_texture(work, binding))
         _finished(bpy.ops.wm.save_as_mainfile(
             filepath=str(staged), check_existing=False, compress=False, relative_remap=False,
         ), "saving the staged master")
@@ -50,7 +63,7 @@ def _scene(work, mode, pins):
         if artifact_report(staged)["sha256"] != pins[2]:
             raise JobError("pin-mismatch", "Staged master differs from the worker's saved output", "output")
         _finished(bpy.ops.wm.open_mainfile(filepath=str(staged), load_ui=False, use_scripts=False), "reopening the master")
-        scene = verify_scene(decoded)
+        scene = verify_scene(decoded, texture_bindings=bindings)
     if not isinstance(scene, dict) or not scene:
         raise JobError("scene-report", "Scene helper returned no observed scene")
     return scene
@@ -65,9 +78,12 @@ def _report(path, report):
 
 def main():
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    if not args or args[0] not in {"build", "verify"} or len(args) != (3 if args[0] == "build" else 4):
-        raise JobError("arguments", "Expected the master-job phase and fixed input pins")
+    if not args or args[0] not in _PHASE_PINS:
+        raise JobError("arguments", "Expected the master-job build or verify phase")
     mode, *pins = args
+    fixed_pins = _PHASE_PINS[mode]
+    if len(pins) not in (fixed_pins, fixed_pins + 1):
+        raise JobError("arguments", "Expected fixed input pins and an optional texture manifest pin")
     work = Path.cwd()
     path = work / f"{mode}.json"
     try:

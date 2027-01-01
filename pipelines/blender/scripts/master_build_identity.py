@@ -11,6 +11,7 @@ from typing import Any, Literal
 
 
 IDENTITY_SCHEMA: Literal["lc.blender.master-build-identity.v1"] = "lc.blender.master-build-identity.v1"
+PACKED_IDENTITY_SCHEMA: Literal["lc.blender.packed-master-build-identity.v1"] = "lc.blender.packed-master-build-identity.v1"
 BUILD_RECORD_SCHEMA: Literal["lc.blender.master-build-record.v1"] = "lc.blender.master-build-record.v1"
 DESCRIPTOR_LIMIT = 1024 * 1024
 PAYLOAD_LIMIT = 16 * 1024 * 1024
@@ -31,6 +32,7 @@ _ADAPTER_FILES = (
     "pipelines/blender/scripts/master_scene.py",
     "pipelines/blender/scripts/run_master.py",
 )
+PACKED_TEXTURE_ADAPTER = "pipelines/blender/scripts/master_texture_inputs.py"
 
 
 class IdentityError(ValueError):
@@ -150,7 +152,9 @@ class MasterBuildIdentity:
     adapter: tuple[AdapterPin, ...]
     profile: MasterProfile
     build_record: BuildRecord | None
-    schema: Literal["lc.blender.master-build-identity.v1"] = field(default=IDENTITY_SCHEMA, init=False)
+    schema: Literal["lc.blender.master-build-identity.v1", "lc.blender.packed-master-build-identity.v1"] = field(
+        default=IDENTITY_SCHEMA, init=False,
+    )
 
     def canonical_bytes(self) -> bytes:
         """Canonical UTF-8 JSON within this versioned Python contract."""
@@ -159,6 +163,18 @@ class MasterBuildIdentity:
     @property
     def key(self) -> str:
         return sha256(self.canonical_bytes()).hexdigest()
+
+
+@dataclass(frozen=True, slots=True)
+class PackedTexturePins:
+    manifest: FilePin
+    bindings: FilePin
+
+
+@dataclass(frozen=True, slots=True)
+class PackedMasterBuildIdentity(MasterBuildIdentity):
+    texture_pins: PackedTexturePins
+    schema: Literal["lc.blender.packed-master-build-identity.v1"] = field(default=PACKED_IDENTITY_SCHEMA, init=False)
 
 
 def _require_id(value: object, at: str) -> str:
@@ -321,6 +337,7 @@ def _build_record(data: bytes, expected_sha256: str, authored: AuthoredScenePin)
 def build_identity(
     *, descriptor: bytes, payload: bytes, blender_executable: Path, runtime: BlenderRuntime, profile: MasterProfile,
     build_record: bytes | None = None, build_record_sha256: str | None = None,
+    texture_pins: PackedTexturePins | None = None,
 ) -> MasterBuildIdentity:
     """Fingerprint exact local candidate inputs; no execution, approval, or cache I/O.
 
@@ -329,9 +346,13 @@ def build_identity(
     does not validate native geometry or verify the runtime observation. Adapter and
     executable pins describe the bytes read here; the caller owns their execution lifetime.
     Build-record IDs and digests are provenance assertions, never paths or permissions.
+    Packed texture pins describe the operator manifest and verified private bindings;
+    the caller must validate the dependencies before supplying those pins.
     """
     if type(runtime) is not BlenderRuntime or type(profile) is not MasterProfile:
         raise IdentityError("expected BlenderRuntime and MasterProfile")
+    if texture_pins is not None and type(texture_pins) is not PackedTexturePins:
+        raise IdentityError("expected PackedTexturePins")
     descriptor_pin = _pin_bytes(descriptor, DESCRIPTOR_LIMIT, "descriptor")
     payload_pin = _pin_bytes(payload, PAYLOAD_LIMIT, "payload")
     envelope = _json_object(descriptor, "descriptor")
@@ -352,5 +373,8 @@ def build_identity(
     if not blender_executable.is_absolute():
         raise IdentityError("blender executable: expected a trusted absolute path")
     executable = _pin_file(blender_executable, EXECUTABLE_LIMIT, "blender executable")
-    adapter = tuple(AdapterPin(name, _pin_file(_REPO_ROOT / name, ADAPTER_LIMIT, name)) for name in _ADAPTER_FILES)
+    names = _ADAPTER_FILES if texture_pins is None else (*_ADAPTER_FILES, PACKED_TEXTURE_ADAPTER)
+    adapter = tuple(AdapterPin(name, _pin_file(_REPO_ROOT / name, ADAPTER_LIMIT, name)) for name in names)
+    if texture_pins is not None:
+        return PackedMasterBuildIdentity(authored, executable, runtime, adapter, profile, record, texture_pins)
     return MasterBuildIdentity(authored, executable, runtime, adapter, profile, record)

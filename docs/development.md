@@ -137,6 +137,44 @@ npm start
 
 `next start` requires a completed build. Production excludes `/dev/inspection/`. The app needs no secrets, database, external font request, or downloaded flower asset. WebGL 2 enables interactive specimens when available, including software-rendered contexts; unavailable contexts retain the non-interactive catalog and route content. WebGPU is optional at runtime.
 
+### Private Blender packed materials
+
+Use the [local master runner](../pipelines/blender/scripts/run_master.py) with
+Blender 4.5.18 LTS (build `4b433dc91dcc`). To pack textures, supply both
+`--texture-manifest` and `--texture-manifest-sha256`. Use an operator-approved
+absolute `--input-root`; pass exact relative paths inside it for the Core v2
+descriptor, binary payload, `.json` manifest and `.png` inputs. Pin the exact
+descriptor and payload bytes with `--descriptor-sha256` and `--payload-sha256`,
+and the exact manifest bytes with `--texture-manifest-sha256`. All digests are
+lowercase SHA-256. Choose a new local `.blend` outside the input root for `--output`.
+
+The manifest is a UTF-8 JSON object with `schema` set to
+`lc.blender.texture-manifest.v1` and a `textures` array. Include exactly one row
+per distinct authored texture reference, using only `ref`, `role`, `file`
+(relative PNG path), `bytes` (exact byte count) and `sha256` (exact PNG digest).
+Use unique PNG digests and the authored roles: `baseColor` (sRGB) or `roughness`
+(Non-Color). Use trusted 8-bit RGB or RGBA PNGs, non-interlaced, 1–256 pixels per
+side, with only `IHDR`, `IDAT` and `IEND` chunks. The limits are 32 KiB for the
+manifest, 1–32 textures, 512 KiB per PNG, and 4 MiB and 1,048,576 pixels across
+all PNGs.
+
+The runner packs the exact PNG bytes and verifies the saved shader links and
+images in a fresh Blender process without the original texture paths. Packed
+builds and reopens use Blender's bundled color-management configuration instead
+of ambient OpenColorIO overrides. Omit both flags to keep the default
+metadata-only, unbound materials. Only packed mode rejects `--cache-root`. Use
+authorized local inputs only; this workflow does not grant publication rights
+or establish QA acceptance.
+
+From the repository root, run the opt-in native test with a local Blender
+executable. It uses the frozen synthetic fan fixtures from Git and makes tiny
+original PNGs in a temporary directory.
+
+```powershell
+$env:BLENDER_PATH = 'C:\path\to\blender.exe'
+python -B -m unittest discover -s tests/blender -p test_master_packed_materials.py
+```
+
 ## Private V2 collection and Rose preview
 
 The opt-in `apps/web` app serves a metadata-only authored collection at `/` and `/gallery/`. Its native GET search (`q`) matches authored slugs, display names, scientific labels, and family labels. Pagination uses the `page` URL parameter and keeps the search query. Search and pagination work without JavaScript. The scientific and family labels are authored catalog metadata, not reviewed taxonomic identities.

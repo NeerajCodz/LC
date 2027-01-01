@@ -23,6 +23,10 @@ _FRAME = "RH_Z_UP_NEG_Y_FRONT"
 _IDENTITY = {"translation": (0, 0, 0), "rotationXYZW": (0, 0, 0, 1)}
 _UV = "UVMap"
 _COLOR = "lc_color"
+_TEXTURE_INPUTS = {
+    "baseColor": ("Base Color", "sRGB"),
+    "roughness": ("Roughness", "Non-Color"),
+}
 _SHADER_DEFAULTS = {
     "Metallic": 0.0,
     "IOR": 1.5,
@@ -130,14 +134,27 @@ def _sample(instance):
     return {key: instance[key] for key in ("stage", "bloom", "growth", "timeSeconds")}
 
 
-def _texture_refs(material):
-    return [dict(texture, status="unbound") for texture in material["textures"]]
+def _texture_refs(material, images):
+    status = "unbound" if images is None else "packed"
+    return [dict(texture, status=status) for texture in material["textures"]]
 
 
-def _make_material(number, record):
+def _make_image(binding, data):
+    # Use Blender's binary pack API on the pinned bytes. Switching off the
+    # generated source discards its 1x1 buffer; no image filepath is ever set.
+    image = bpy.data.images.new(_name("Map", binding.ref), 1, 1, alpha=True)
+    image.source = "FILE"
+    image.pack(data=data, data_len=len(data))
+    image.colorspace_settings.name = _TEXTURE_INPUTS[binding.role][1]
+    image.alpha_mode = "STRAIGHT"
+    _tag(image, texture_ref=binding.ref, texture_role=binding.role)
+    return image
+
+
+def _make_material(number, record, images):
     mat = bpy.data.materials.new(_name(f"Material {number}", record["id"]))
-    _tag(mat, material=record["id"], color_encoding=record["colorEncoding"],
-         texture_refs=_json(_texture_refs(record)))
+    refs = _texture_refs(record, images)
+    _tag(mat, material=record["id"], color_encoding=record["colorEncoding"], texture_refs=_json(refs))
     mat.use_fake_user = True  # A declared but unused palette entry must survive saving.
     mat.diffuse_color = record["baseColor"]
     mat.roughness = record["roughness"]
@@ -153,6 +170,22 @@ def _make_material(number, record):
     for socket, value in _SHADER_DEFAULTS.items():
         shader.inputs[socket].default_value = value
     tree.links.new(shader.outputs["BSDF"], output.inputs["Surface"])
+    if images is not None and refs:
+        uv = tree.nodes.new("ShaderNodeUVMap")
+        uv.uv_map = _UV
+        uv.location = (-580, 0)
+        for row, ref in enumerate(refs):
+            role = ref["role"]
+            texture = tree.nodes.new("ShaderNodeTexImage")
+            texture.label = role
+            texture.location = (-340, -300 * row)
+            texture.projection = "FLAT"
+            texture.interpolation = "Linear"
+            texture.extension = "REPEAT"
+            texture.image = images[ref["ref"]]
+            _tag(texture, texture_ref=ref["ref"], texture_role=role)
+            tree.links.new(uv.outputs["UV"], texture.inputs["Vector"])
+            tree.links.new(texture.outputs["Color"], shader.inputs[_TEXTURE_INPUTS[role][0]])
     return mat
 
 
@@ -198,8 +231,8 @@ def _make_mesh(name, mesh, motion, material):
     return data
 
 
-def build_scene(decoded: DecodedScene) -> dict:
-    """Construct the active master in an empty startup scene; never open or save files."""
+def build_scene(decoded: DecodedScene, *, texture_bindings=None, read_texture=None) -> dict:
+    """Construct the active master in an empty startup scene from Core and optional pinned PNG bytes."""
     source = _profile(decoded)
     scene = bpy.context.scene
     _require(not scene.objects and not scene.collection.children, "scene", "expected empty startup scene")
@@ -208,7 +241,9 @@ def build_scene(decoded: DecodedScene) -> dict:
     assets = _collection(scene.collection, _ASSETS, scope="assets", definition=source["definitionId"],
                          source_frame=source["graph"]["coordinateFrame"], frame=_FRAME)
     _collection(scene.collection, _DIAGNOSTICS, scope="diagnostics")
-    materials = {record["id"]: _make_material(number, record)
+    images = None if texture_bindings is None else {
+        ref: _make_image(binding, read_texture(binding)) for ref, binding in texture_bindings.items()}
+    materials = {record["id"]: _make_material(number, record, images)
                  for number, record in enumerate(source["materials"], 1)}
     nodes = source["graph"]["nodes"]
     mesh_records = source["snapshot"]["meshes"]
@@ -246,7 +281,7 @@ def build_scene(decoded: DecodedScene) -> dict:
                 key.relative_key = basis
                 key.interpolation = "KEY_LINEAR"
                 key.data.foreach_set("co", array("f", chain.from_iterable(_endpoint(mesh))))
-    return verify_scene(decoded)
+    return verify_scene(decoded, texture_bindings=texture_bindings)
 
 
 def _meta(block, path, **expected):
@@ -281,24 +316,72 @@ def _local(obj, parent, frame, path):
     return {"translation": location, "rotationWXYZ": quaternion}
 
 
-def _observed_material(mat, source):
+def _observe_image(image, binding):
+    path = f"image {binding.ref!r}"
+    _meta(image, path, texture_ref=binding.ref, texture_role=binding.role)
+    _require(image.source == "FILE" and image.type == "IMAGE" and not image.filepath
+             and not image.is_multiview and len(image.tiles) == 1 and image.tiles[0].number == 1001
+             and len(image.packed_files) == 1 and not image.packed_files[0].filepath,
+             path, "expected one packed still image with no external path")
+    packed = image.packed_files[0].packed_file
+    _require(packed is not None and packed.size == binding.byte_length, path, "packed byte length mismatch")
+    digest = sha256(packed.data).hexdigest()
+    _require(digest == binding.sha256, path, "packed PNG bytes mismatch")
+    # Size invokes Blender's image decoder, after the packed layout and bytes
+    # have been checked so readback cannot rely on an external image.
+    width, height = image.size
+    color_space = image.colorspace_settings.name
+    _require((width, height) == (binding.width, binding.height) and image.file_format == "PNG",
+             path, "packed PNG does not decode at the pinned dimensions")
+    _require(color_space == _TEXTURE_INPUTS[binding.role][1] and image.alpha_mode == "STRAIGHT",
+             path, "image color space or alpha interpretation mismatch")
+    return {"bytes": packed.size, "sha256": digest, "width": width, "height": height, "colorSpace": color_space}
+
+
+def _expect_link(source, target, path):
+    links = target.links
+    _require(len(links) == 1 and links[0].is_valid and not links[0].is_muted
+             and links[0].from_socket == source and links[0].to_socket == target,
+             path, "unexpected shader connection")
+
+
+def _observed_material(mat, source, images, image_reports):
     path = f"material {source['id']!r}"
-    refs = _texture_refs(source)
+    refs = _texture_refs(source, images)
+    bound = refs if images is not None else ()
     _meta(mat, path, color_encoding=source["colorEncoding"], texture_refs=_json(refs))
     tree = mat.node_tree
     _require(mat.use_nodes and mat.animation_data is None and tree is not None
-             and tree.animation_data is None and len(tree.links) == 1,
-             path, "expected an unanimated Principled material with one surface link")
-    nodes = _index(tree.nodes, lambda node: node.bl_idname, path)
-    _require(nodes.keys() == {"ShaderNodeBsdfPrincipled", "ShaderNodeOutputMaterial"}, path,
-             "unexpected shader nodes")
-    shader = nodes["ShaderNodeBsdfPrincipled"]
-    output = nodes["ShaderNodeOutputMaterial"]
-    link = tree.links[0]
-    _require(output.is_active_output and output.target == "ALL" and not shader.mute and not output.mute
-             and link.is_valid and not link.is_muted and link.from_node == shader and link.to_node == output
-             and link.from_socket == shader.outputs["BSDF"] and link.to_socket == output.inputs["Surface"],
-             path, "unexpected surface connection")
+             and tree.animation_data is None and len(tree.links) == 1 + 2 * len(bound),
+             path, "unexpected Principled material or link count")
+    nodes = _index(tree.nodes, lambda node: (
+        node.bl_idname, node.get("lc_texture_role") if node.bl_idname == "ShaderNodeTexImage" else None), path)
+    expected = {("ShaderNodeBsdfPrincipled", None), ("ShaderNodeOutputMaterial", None)}
+    if bound:
+        expected.add(("ShaderNodeUVMap", None))
+        expected.update(("ShaderNodeTexImage", ref["role"]) for ref in bound)
+    _require(nodes.keys() == expected and not any(node.mute for node in nodes.values()),
+             path, "unexpected or muted shader nodes")
+    shader = nodes["ShaderNodeBsdfPrincipled", None]
+    output = nodes["ShaderNodeOutputMaterial", None]
+    _require(output.is_active_output and output.target == "ALL", path, "unexpected material output")
+    _expect_link(shader.outputs["BSDF"], output.inputs["Surface"], path)
+    textures = json.loads(mat["lc_texture_refs"])
+    if bound:
+        uv = nodes["ShaderNodeUVMap", None]
+        _require(uv.uv_map == _UV and not uv.from_instancer, path, "unexpected UV map source")
+        for ref in textures:
+            role = ref["role"]
+            target = shader.inputs[_TEXTURE_INPUTS[role][0]]
+            texture = nodes["ShaderNodeTexImage", role]
+            texture_path = f"{path}/{role}"
+            _meta(texture, texture_path, texture_ref=ref["ref"])
+            _require(texture.image == images[ref["ref"]] and texture.projection == "FLAT"
+                     and texture.interpolation == "Linear" and texture.extension == "REPEAT",
+                     texture_path, "unexpected image binding or sampling")
+            _expect_link(uv.outputs["UV"], texture.inputs["Vector"], texture_path)
+            _expect_link(texture.outputs["Color"], target, texture_path)
+            ref.update(image_reports[ref["ref"]], uvMap=uv.uv_map, socket=target.name)
     base_color = list(shader.inputs["Base Color"].default_value)
     roughness = shader.inputs["Roughness"].default_value
     alpha = shader.inputs["Alpha"].default_value
@@ -313,8 +396,8 @@ def _observed_material(mat, source):
             "colorEncoding": mat["lc_color_encoding"], "roughness": roughness, "alpha": alpha,
             "adapterShaderDefaults": {socket: list(value) if isinstance(value, tuple) else value
                                       for socket, value in defaults.items()},
-            "textures": json.loads(mat["lc_texture_refs"]),
-            "textureBinding": "logical-unbound" if refs else "not-applicable"}
+            "textures": textures,
+            "textureBinding": "packed-native" if bound else "logical-unbound" if refs else "not-applicable"}
 
 
 def _read_field(items, field, expected, path, typecode="f"):
@@ -500,8 +583,8 @@ def _verify_instance(collection, instance, nodes, decoded, materials, observed, 
             "meshes": bindings, "worldBounds": _union([binding["worldBounds"] for binding in bindings])}
 
 
-def verify_scene(decoded: DecodedScene) -> dict:
-    """Observe the active scene against Core source, without trusting a build receipt."""
+def verify_scene(decoded: DecodedScene, *, texture_bindings=None) -> dict:
+    """Observe the active scene against Core and optional pinned texture metadata, without source image files."""
     source = _profile(decoded)
     scene = bpy.context.scene
     _require(len(bpy.data.scenes) == 1 and not bpy.data.libraries and scene.camera is None
@@ -524,9 +607,15 @@ def verify_scene(decoded: DecodedScene) -> dict:
              "scene", "unowned collection or object")
     materials = _index(bpy.data.materials, lambda mat: mat.get("lc_material"), "materials")
     _require(materials.keys() == {record["id"] for record in source["materials"]}, "materials", "identities mismatch")
+    images, image_reports = None, None
+    if texture_bindings is not None:
+        images = _index(bpy.data.images, lambda image: image.get("lc_texture_ref"), "images")
+        _require(images.keys() == texture_bindings.keys(), "images", "unexpected, unbound, or missing image")
+        image_reports = {ref: _observe_image(images[ref], binding) for ref, binding in texture_bindings.items()}
     bpy.context.view_layer.update()
     depsgraph = bpy.context.evaluated_depsgraph_get()
-    material_reports = [_observed_material(materials[record["id"]], record) for record in source["materials"]]
+    material_reports = [_observed_material(materials[record["id"]], record, images, image_reports)
+                        for record in source["materials"]]
     nodes = source["graph"]["nodes"]
     observed = {}
     instances = [_verify_instance(instance_collections[item["id"]], item, nodes, decoded, materials, observed, depsgraph)
@@ -556,11 +645,16 @@ def verify_scene(decoded: DecodedScene) -> dict:
         "dispositions": {
             "motion": {"status": "not-applicable", "reason": "authored poses and editable rest keys; no motion evaluated"},
             "textureResolution": (
-                {"status": "unavailable", "reason": "only unbound logical references are supplied"}
+                {"status": "packed", "reason": "verified packed PNG bytes and editable UV-to-Principled connections"}
+                if images else {"status": "unavailable", "reason": "only unbound logical references are supplied"}
                 if any(item["textures"] for item in material_reports)
                 else {"status": "not-applicable", "reason": "source has no logical texture references"}
             ),
-            "opticalEquivalence": {"status": "unavailable", "reason": "raw Principled inputs and vertex attributes only; no renderer proof"},
+            "opticalEquivalence": {
+                "status": "unavailable",
+                "reason": ("packed material inputs only; no renderer proof" if images
+                           else "raw Principled inputs and vertex attributes only; no renderer proof"),
+            },
             "crossJobCache": {"status": "unavailable", "reason": "sharing is scoped to exact static data within this master"},
         },
     }

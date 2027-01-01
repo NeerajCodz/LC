@@ -1,8 +1,8 @@
-"""Run the local Blender master candidate from two pinned authored-scene files."""
+"""Run the local Blender master candidate from pinned authored-scene inputs."""
 
 import argparse
 from contextlib import contextmanager
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from functools import cache
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
@@ -23,6 +23,7 @@ from typing import TYPE_CHECKING, Literal
 if TYPE_CHECKING:
     from master_build_identity import AdapterPin
     from master_cache import CachedMaster
+    from master_texture_inputs import TextureBinding
 
 SCRIPTS = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPTS.parents[2]
@@ -36,6 +37,8 @@ REPORT_LIMIT = 2 * 1024 * 1024
 ARTIFACT_LIMIT = 64 * 1024 * 1024
 LOCAL_SCRIPT_LIMIT = 1024 * 1024
 WORKER_DIAGNOSTICS_LIMIT = 8192
+_TEXTURE_HELPER = "master_texture_inputs"
+_STAGED_TEXTURE_MANIFEST = "texture-bindings.json"
 DIGEST = re.compile(r"[0-9a-f]{64}")
 DEVICE = re.compile(r"(?:con|prn|aux|nul|conin\$|conout\$|(?:com|lpt)[1-9¹²³])", re.IGNORECASE)
 
@@ -485,11 +488,13 @@ def _adapter_bytes(root: Path, entry: "AdapterPin") -> bytes:
     return data
 
 
-def _stage_adapter(root: Path, adapter: tuple["AdapterPin", ...], reader_bytes: bytes) -> Path:
+def _stage_adapter(root: Path, adapter: tuple["AdapterPin", ...], retained: dict[str, bytes]) -> Path:
     # Mirror the source layout used by build_master.py and run_master.py.
     # Only pinned source files enter the stage, never checkout bytecode caches.
     for entry in adapter:
-        data = reader_bytes if entry.name == CORE_READER.as_posix() else _adapter_bytes(REPO_ROOT, entry)
+        data = retained.get(entry.name)
+        if data is None:
+            data = _adapter_bytes(REPO_ROOT, entry)
         target = root / entry.name
         target.parent.mkdir(parents=True, exist_ok=True)
         _write_private(target, data)
@@ -525,21 +530,86 @@ def _load_build_identity():
     return module
 
 
-@cache
-def _load_local_source(name: str, field: str):
-    # -B prevents writes, not reads, of bytecode. Execute only the regular
-    # helper source next to this checkout's runner.
-    path = SCRIPTS / f"{name}.py"
+def _exec_local_source(name: str, path: Path, source: bytes):
+    # -B prevents writes, not reads, of bytecode. Execute only the source bytes.
     spec = spec_from_file_location(f"_lc_{name}", path)
     module = module_from_spec(spec)
     sys.modules[spec.name] = module
     try:
-        source = _bytes(path, field, LOCAL_SCRIPT_LIMIT)
         exec(compile(source, str(path), "exec", dont_inherit=True), vars(module))
     except BaseException:
         del sys.modules[spec.name]
         raise
     return module
+
+
+@cache
+def _load_local_source(name: str, field: str):
+    path = SCRIPTS / f"{name}.py"
+    return _exec_local_source(name, path, _bytes(path, field, LOCAL_SCRIPT_LIMIT))
+
+
+@dataclass(frozen=True, slots=True)
+class _TextureJob:
+    manifest_size: int
+    staged_manifest: bytes
+    rows: list[dict]
+    files: list[tuple[str, bytes]]
+    helper_source: bytes
+
+
+def _check_texture_length(data, expected, field):
+    if len(data) != expected:
+        raise JobError("pin-mismatch", "Texture byte length does not match the approved length", field)
+
+
+def _read_texture_job(root, name, pin, decoded):
+    helper_path = SCRIPTS / f"{_TEXTURE_HELPER}.py"
+    source = _bytes(helper_path, "adapter", LOCAL_SCRIPT_LIMIT)
+    helper = _exec_local_source(_TEXTURE_HELPER, helper_path, source)
+    manifest = _input(root, name, ".json", "texture-manifest")
+    data = _read_pinned(manifest, "texture-manifest", helper.MANIFEST_LIMIT, pin)
+    rows = []
+    files = []
+    try:
+        for index, (source_index, row) in enumerate(helper.source_rows(data, decoded.descriptor["materials"])):
+            field = f"texture-manifest.textures[{source_index}].file"
+            path = _input(root, row["file"], ".png", field)
+            png = _read_pinned(path, field, helper.PNG_LIMIT, row["sha256"])
+            _check_texture_length(png, row["bytes"], field)
+            width, height = helper.png_dimensions(png, field)
+            rows.append({"ref": row["ref"], "role": row["role"], "bytes": row["bytes"], "sha256": row["sha256"],
+                         "width": width, "height": height})
+            files.append((helper.staged_texture_name(index), png))
+        helper.check_total_pixels(rows)
+    except helper.TextureInputError as error:
+        raise JobError(error.code, str(error), error.path) from None
+    return _TextureJob(len(data), helper.encode_staged_rows(rows), rows, files, source)
+
+
+def _stage_textures(work, job):
+    _write_private(work / _STAGED_TEXTURE_MANIFEST, job.staged_manifest)
+    paths = []
+    for filename, png in job.files:
+        path = work / filename
+        _write_private(path, png)
+        paths.append(path)
+    return paths
+
+
+def read_staged_manifest(work: Path, pin: str, decoded) -> dict[str, "TextureBinding"]:
+    helper = _load_local_source(_TEXTURE_HELPER, "adapter")
+    data = _read_pinned(work / _STAGED_TEXTURE_MANIFEST, "texture-manifest", helper.MANIFEST_LIMIT, pin)
+    try:
+        return helper.staged_bindings(data, decoded.descriptor["materials"])
+    except helper.TextureInputError as error:
+        raise JobError(error.code, str(error), error.path) from None
+
+
+def read_staged_texture(work: Path, binding: "TextureBinding") -> bytes:
+    data = _read_pinned(work / binding.filename, "staged-texture", binding.byte_length, binding.sha256)
+    _check_texture_length(data, binding.byte_length, "staged-texture")
+    return data
 
 
 def _run(args, receipt):
@@ -550,6 +620,10 @@ def _run(args, receipt):
 
     if (args.build_record is None) != (args.build_record_sha256 is None):
         raise JobError("arguments", "Expected --build-record and --build-record-sha256 together", "build-record")
+    if (args.texture_manifest is None) != (args.texture_manifest_sha256 is None):
+        raise JobError("arguments", "Expected --texture-manifest and --texture-manifest-sha256 together", "texture-manifest")
+    if args.texture_manifest is not None and args.cache_root is not None:
+        raise JobError("arguments", "Packed texture builds cannot use --cache-root", "cache-root")
 
     receipt["stage"] = "inputs"
     root = _directory(args.input_root, "input-root")
@@ -563,8 +637,28 @@ def _run(args, receipt):
     }
     receipt["stage"] = "decode"
     reader_bytes = _bytes(REPO_ROOT / CORE_READER, "adapter", identity_module.ADAPTER_LIMIT)
-    core = _decode_with_reader(reader_bytes, descriptor_bytes, payload_bytes).summary
+    decoded = _decode_with_reader(reader_bytes, descriptor_bytes, payload_bytes)
+    core = decoded.summary
     receipt["core"] = core
+    retained = {CORE_READER.as_posix(): reader_bytes}
+    textures = texture_pins = None
+    texture_args = ()
+    if args.texture_manifest is not None:
+        receipt["stage"] = "texture-manifest"
+        textures = _read_texture_job(root, args.texture_manifest, args.texture_manifest_sha256, decoded)
+        staged_pin = sha256(textures.staged_manifest).hexdigest()
+        texture_args = (staged_pin,)
+        texture_pins = identity_module.PackedTexturePins(
+            identity_module.FilePin(textures.manifest_size, args.texture_manifest_sha256),
+            identity_module.FilePin(len(textures.staged_manifest), staged_pin),
+        )
+        retained[identity_module.PACKED_TEXTURE_ADAPTER] = textures.helper_source
+        receipt["inputs"]["textureManifest"] = {
+            "file": args.texture_manifest.replace("\\", "/"), "bytes": textures.manifest_size,
+            "sha256": args.texture_manifest_sha256,
+        }
+        receipt["inputs"]["textures"] = textures.rows
+    del decoded
     record_bytes = None
     if args.build_record is not None:
         receipt["stage"] = "build-record"
@@ -586,13 +680,15 @@ def _run(args, receipt):
             descriptor=descriptor_bytes, payload=payload_bytes, blender_executable=blender,
             runtime=identity_module.BlenderRuntime(BLENDER_VERSION, BLENDER_BUILD, sys.platform, machine()),
             profile=profile, build_record=record_bytes, build_record_sha256=args.build_record_sha256,
+            texture_pins=texture_pins,
         )
     except identity_module.IdentityError as error:
         raise JobError("build-identity", str(error)) from None
-    # Keep early Core validation, but never launch a worker on a reader other
-    # than the one that decoded this receipt's summary.
-    reader_pin = next(entry for entry in identity.adapter if entry.name == CORE_READER.as_posix())
-    _check_adapter_bytes(reader_bytes, reader_pin)
+    # The worker must use the same source bytes that validated the job inputs.
+    for entry in identity.adapter:
+        data = retained.get(entry.name)
+        if data is not None:
+            _check_adapter_bytes(data, entry)
 
     if cache_root is not None:
         receipt["stage"] = "cache-restore"
@@ -615,12 +711,18 @@ def _run(args, receipt):
         version, build = _check_version(blender, work, env, identity.runtime.version, identity.runtime.build_hash, resources)
         _check_executable(blender, executable_stamp)
         receipt["blender"] = {"version": version, "buildHash": build}
+        if textures is not None:
+            # Keep the bundled config and selection; os.environ uppercases keys on Windows.
+            for key in [key for key in env if key == "OCIO" or key.startswith("OCIO_")]:
+                del env[key]
 
         receipt["stage"] = "build"
         adapter_root = work / "adapter"
-        script = _stage_adapter(adapter_root, identity.adapter, reader_bytes)
+        script = _stage_adapter(adapter_root, identity.adapter, retained)
         _write_private(work / "descriptor.json", descriptor_bytes)
         _write_private(work / "payload.bin", payload_bytes)
+        texture_paths = _stage_textures(work, textures) if textures is not None else ()
+        del textures
         staged = work / "master.blend"
         key = identity.key
 
@@ -640,8 +742,11 @@ def _run(args, receipt):
         exit_code = identity.profile.settings.python_exit_code
         built = None
         if restored is None:
-            built = _worker(blender, script, exit_code, work, env, "build", pins, core, receipt, resources)
+            built = _worker(blender, script, exit_code, work, env, "build", (*pins, *texture_args), core, receipt, resources)
             artifact = artifact_report(staged)
+            # Native reopen must rely on the packed bytes, not a source image.
+            for path in texture_paths:
+                path.unlink()
             _check_adapter(adapter_root, identity.adapter)
             _check_executable(blender, executable_stamp)
             receipt["stage"] = "reopen"
@@ -651,7 +756,8 @@ def _run(args, receipt):
 
         try:
             reopened = _worker(
-                blender, script, exit_code, work, env, "verify", (*pins, artifact["sha256"]), core, receipt, resources,
+                blender, script, exit_code, work, env, "verify", (*pins, artifact["sha256"], *texture_args),
+                core, receipt, resources,
             )
             _check_adapter(adapter_root, identity.adapter)
             _check_executable(blender, executable_stamp)
@@ -702,6 +808,8 @@ def main(argv=None):
         parser.add_argument(f"--{flag}", required=True, help=help_text)
     parser.add_argument("--build-record", help="relative .json build record within the approved directory")
     parser.add_argument("--build-record-sha256", help="SHA-256 of the exact build-record bytes")
+    parser.add_argument("--texture-manifest", help="relative .json packed texture manifest within the approved directory")
+    parser.add_argument("--texture-manifest-sha256", help="SHA-256 of the exact packed texture manifest bytes")
     parser.add_argument("--cache-root", help="operator-approved absolute directory for the private exact master cache")
     parser.add_argument("--observe-resources", action="store_true",
                         help="record elapsed time and available peak memory for Blender workers")

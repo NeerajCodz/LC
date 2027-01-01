@@ -1,4 +1,4 @@
-import { upperRightCymeId } from "./branches.mjs";
+import { crownLeftCymeId, upperRightCymeId } from "./branches.mjs";
 import type { BorageReferencePedicelSite } from "./pedicels.mjs";
 
 const budInletRadius = 0.0036; // The unscaled 0.052H young head.
@@ -226,5 +226,26 @@ export const referencePedicels: readonly BorageReferencePedicelSite[] = [
     outward: [0.68, -0.08, -0.68],
     controls: [[0.197, 0.821, -0.106], [0.208, 0.800, -0.088]],
     axis: [0.26, -0.96, 0.13], radius: budInletRadius,
+  },
+
+  // The left-forward crown arch leaves its crest exposed above three
+  // staggered stars.
+  {
+    id: `${crownLeftCymeId}-inner-star`, cymeId: crownLeftCymeId, stage: "mature", station: 0.17,
+    outward: [-0.23, -0.60, 0.77],
+    controls: [[-0.052, 0.777, 0.035], [-0.066, 0.751, 0.061]],
+    axis: [0.03, -0.32, 0.95], radius: matureInletRadius(0.080),
+  },
+  {
+    id: `${crownLeftCymeId}-middle-star`, cymeId: crownLeftCymeId, stage: "mature", station: 0.51,
+    outward: [-0.10, -0.38, 0.92],
+    controls: [[-0.127, 0.799, 0.083], [-0.127, 0.776, 0.105]],
+    axis: [0.29, -0.13, 0.95], radius: matureInletRadius(0.087),
+  },
+  {
+    id: `${crownLeftCymeId}-outer-star`, cymeId: crownLeftCymeId, stage: "mature", station: 0.73,
+    outward: [-0.59, 0.35, 0.72],
+    controls: [[-0.196, 0.777, 0.086], [-0.212, 0.736, 0.102]],
+    axis: [-0.28, -0.36, 0.89], radius: matureInletRadius(0.083),
   },
 ];

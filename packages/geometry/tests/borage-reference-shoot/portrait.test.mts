@@ -5,12 +5,12 @@ import { buildBorageOriginalCymeBracts } from "../../src/borage/first-cyme-bract
 import { extractBorageReferenceMatureHead } from "../../src/borage/reference-head/mature.mjs";
 import { buildBorageReferenceYoungHead } from "../../src/borage/reference-head/young.mjs";
 import { buildBorageReferencePortrait } from "../../src/borage/reference-shoot/portrait.mjs";
-import { cross, mul, sub, type Vec } from "../../src/borage/rooted-fork/path.mjs";
+import { add, cross, mul, sub, type Vec } from "../../src/borage/rooted-fork/path.mjs";
 
 const portrait = buildBorageReferencePortrait({ precision: "float64" });
 const { referencePosition, position, index, faceIds, faceOwners, faceRoles, vertexIds, vertexOwners, heads, carrier } = portrait;
 const sides = 24;
-const companion = "upper-right";
+const companion = "upper-right", crown = "crown-left";
 type PointStream = Float64Array | Float32Array;
 type Head = typeof heads[number];
 const longerBudOrigins = new Map<string, Vec>([
@@ -126,8 +126,9 @@ test("each posed head preserves its exact source triangles and all but two close
     ["middle-right", { mature: 3, bud: 4 }],
     ["lower-left", { mature: 2, bud: 4 }],
     [companion, { mature: 2, bud: 4 }],
+    [crown, { mature: 3, bud: 0 }],
   ]);
-  assert.deepEqual(heads.slice(-6).map(({ id }) => id), [
+  assert.deepEqual(heads.filter(({ cymeId }) => cymeId === companion).map(({ id }) => id), [
     "upper-right-inner-star", "upper-right-rear-drop", "upper-right-front-drop",
     "upper-right-under-arc", "upper-right-outer-star", "upper-right-return-tip",
   ]);
@@ -138,6 +139,24 @@ test("each posed head preserves its exact source triangles and all but two close
   assert.deepEqual(portrait.matureDonor.rim, mature.rim);
   assert.deepEqual(portrait.matureDonor.rim.map((v) => portrait.matureDonor.vertexIds[v]),
     archive.calyx.rim.map((v) => archive.vertexIds[v]), "original pin IDs remain available as provenance");
+});
+
+test("three staggered left crown stars occupy the sparse band at both portrait angles", () => {
+  const stars = heads.filter(({ cymeId, stage }) => cymeId === crown && stage === "mature");
+  const rays = petals.map(({ rows }) => rows[0][centerColumn][0]);
+  for (const p of [referencePosition, position]) {
+    for (const yaw of [0, Math.PI / 4]) {
+      let previousX = 0;
+      for (const head of stars) {
+        const center = mul(rays.reduce((sum, v) => add(sum, at(p, mounted(head, v))), [0, 0, 0] as Vec), 1 / rays.length);
+        const x = Math.cos(yaw) * center[0] - Math.sin(yaw) * center[2];
+        assert.ok(center[1] >= 0.69 && center[1] <= 0.84, `${head.id} stays in the deficient crown band`);
+        assert.ok(x < previousX - 0.045, `${head.id} separates horizontally at ${yaw} radians`);
+        previousX = x;
+      }
+      if (!yaw) assert.ok(previousX > -0.23 && previousX < -0.13, "front crown remains a short spray");
+    }
+  }
 });
 
 test("phase-aligned carrier and head faces own opposite edges on every true shared rim", () => {
@@ -418,18 +437,19 @@ test("all mounted heads clear other heads and shafts offseam in both precision s
   ]) near(a!.distance, b!.distance, 1.5e-7, "quantization did not introduce a different clearance scale");
 });
 
-test("the added arch and lengthened buds clear final surfaces not covered by the builder's gates", () => {
-  const root = carrier.attachments.find(({ id }) => id === companion)!;
-  const branchOwners = new Set([root.childOwner, root.collarOwner!]);
+test("both crown arches and lengthened buds clear final surfaces not covered by the builder's gates", () => {
+  const isCrownArch = (id: string) => id === companion || id === crown;
+  const branchOwners = new Set(carrier.attachments.filter(({ id }) => isCrownArch(id))
+    .flatMap(({ childOwner, collarOwner }) => [childOwner, collarOwner!]));
   const woodOwners = new Set([
     carrier.trunk.owner, ...carrier.cymes.map(({ owner }) => owner),
     ...carrier.attachments.flatMap(({ collarOwner }) => collarOwner ? [collarOwner] : []),
   ]);
   const shafts = new Map(carrier.pedicels.map((shaft) => [shaft.id, shaft]));
-  const newShafts = carrier.pedicels.filter(({ cymeId }) => cymeId === companion);
+  const newShafts = carrier.pedicels.filter(({ cymeId }) => isCrownArch(cymeId));
   const collars = new Set(carrier.pedicels.map(({ root }) => root.collarOwner));
   const newCollars = new Set(newShafts.map(({ root }) => root.collarOwner));
-  const inspectedShafts = carrier.pedicels.filter(({ cymeId, id }) => cymeId === companion || longerBudOrigins.has(id));
+  const inspectedShafts = carrier.pedicels.filter(({ cymeId, id }) => isCrownArch(cymeId) || longerBudOrigins.has(id));
   const relevant = new Set([...woodOwners, ...collars, ...inspectedShafts.map(({ owner }) => owner)]);
   const byOwner = new Map<string, number[]>();
   for (let f = 0; f < carrier.faceCount; f++) {
@@ -485,7 +505,7 @@ test("the added arch and lengthened buds clear final surfaces not covered by the
   }
   const collarCharts = [...collars].map((owner) => ({ owner, chart: chart(byOwner.get(owner)!) }));
   for (const head of heads) {
-    const added = head.cymeId === companion || longerBudOrigins.has(head.id);
+    const added = isCrownArch(head.cymeId) || longerBudOrigins.has(head.id);
     const tissue = chart(Array.from({ length: head.faceCount }, (_, i) => head.faceStart + i));
     for (const a of wood) if (added || branchOwners.has(a.owner)) exactBetween(a.chart, tissue);
     for (const a of collarCharts) if (added || newCollars.has(a.owner)) exactBetween(a.chart, tissue);

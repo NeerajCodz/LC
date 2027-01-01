@@ -105,8 +105,9 @@ test("all sprays carry authored curved, thin shafts with correctly handed, disti
   const { pedicels, referencePosition, position } = mesh;
   assert.deepEqual(pedicels.map(({ id }) => id), referencePedicels.map(({ id }) => id));
   assert.deepEqual(new Set(pedicels.map(({ cymeId }) => cymeId)), new Set(shoot.cymes.map(({ id }) => id)));
-  for (const cyme of shoot.cymes) for (const stage of ["mature", "bud"]) {
-    assert.ok(pedicels.some(({ cymeId, site }) => cymeId === cyme.id && stage === site.stage), `${cyme.id} has a ${stage} mount`);
+  for (const { id } of shoot.cymes) {
+    const stages = new Set(pedicels.filter(({ cymeId }) => cymeId === id).map(({ site }) => site.stage));
+    assert.deepEqual(stages, new Set(id === "crown-left" ? ["mature"] : ["mature", "bud"]), `${id} stages`);
   }
   for (const { id, sections, root, mount, site } of pedicels) {
     assert.deepEqual(sections[0], root.throat);

@@ -43,11 +43,11 @@ test("the capped carrier has one outward genus-zero indexed surface", () => {
   for (const p of [referencePosition, position]) assertOutward(index, p);
 });
 
-test("one terminal continuation and four distinct lateral welds survive opening the six proof ports", () => {
+test("the terminal continuation and five distinct lateral welds survive opening the seven proof ports", () => {
   const { index, referencePosition, faceOwners, faceIds, trunk, cymes, attachments, ports } = shoot;
   const vertices = referencePosition.length / 3;
   const topology = indexedCarrier(index, vertices);
-  const tiers = ["terminal", "upper-left", "middle-right", "lower-left", "upper-right"];
+  const tiers = ["terminal", "upper-left", "middle-right", "lower-left", "upper-right", "crown-left"];
   assert.deepEqual(cymes.map(({ id }) => id), tiers);
   assert.deepEqual(attachments.map(({ id }) => id), tiers);
   assert.deepEqual(ports.map(({ id }) => id), ["crop", ...tiers], "the caps are bare axis cuts, not flower attachments");
@@ -97,7 +97,7 @@ test("one terminal continuation and four distinct lateral welds survive opening 
   }
 
   const wallOwners = new Set([trunk.owner, ...cymes.map(({ owner }) => owner)]);
-  assert.equal(wallOwners.size, 6);
+  assert.equal(wallOwners.size, 7);
   for (const [i, cyme] of cymes.entries()) {
     const { parentOwner, childOwner, mouth, throat, collarOwner } = attachments[i];
     assert.equal(parentOwner, trunk.owner);
@@ -116,7 +116,7 @@ test("one terminal continuation and four distinct lateral welds survive opening 
       seam(throat, collarOwner, childOwner);
     }
   }
-  // Only the trunk, five axes and four collars own wall geometry here.
+  // Only the trunk, six axes and five collars own wall geometry here.
   // Neither the caps nor the axis landmarks are flower or stage evidence.
   assert.deepEqual(new Set(faceOwners), wallOwners);
 
@@ -163,7 +163,7 @@ test("one terminal continuation and four distinct lateral welds survive opening 
   topology.assertConnected(capFaces);
 });
 
-test("slender carrier sections retain the four tiers and root the upper-right arch in authored crop H", () => {
+test("slender carrier sections retain the spray tiers and root both crown arches in authored crop H", () => {
   const { trunk, cymes, attachments, ports } = shoot;
   for (const p of [shoot.referencePosition, shoot.position]) {
     // H is the authored crop height (one coordinate unit), not the extent
@@ -179,9 +179,9 @@ test("slender carrier sections retain the four tiers and root the upper-right ar
     }
 
     const y = (q: Vec) => q[1] - crop[1];
-    const referenceTier = [0.93, 0.63, 0.45, 0.24, 0.844];
-    const authoredSeat = [0.61, 0.40, 0.19, 0.716];
-    const referenceSide = [-1, 1, -1, 1];
+    const referenceTier = [0.93, 0.63, 0.45, 0.24, 0.844, 0.818];
+    const authoredSeat = [0.61, 0.40, 0.19, 0.716, 0.780];
+    const referenceSide = [-1, 1, -1, 1, -1];
     const seats = attachments.map(({ mouth }) => center(p, mouth));
     for (const [i, cyme] of cymes.entries()) {
       const root = cyme.sections[0], tip = cyme.sections.at(-1)!;
@@ -202,6 +202,12 @@ test("slender carrier sections retain the four tiers and root the upper-right ar
           within(y(landmark), 0.826, 0.860, "companion arch");
           assert.ok(landmark[2] < crop[2] - 0.05, "companion recedes behind the front projection");
           assert.ok(end[0] > landmark[0] && y(end) < y(landmark) - 0.02, "companion axis returns below its crest");
+        } else if (cyme.id === "crown-left") {
+          const end = center(p, tip);
+          within(y(seats[i]), 0.771, 0.789, "left crown trunk insertion");
+          within(y(landmark), 0.795, 0.830, "left crown crest");
+          assert.ok(landmark[2] > crop[2] + 0.02, "left crown extends forward of the trunk");
+          assert.ok(y(end) < y(landmark) - 0.06, "left crown bends back down into the gap");
         }
       }
     }

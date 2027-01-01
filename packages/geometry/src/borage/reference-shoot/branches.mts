@@ -1,7 +1,8 @@
 import { path, type Vec } from "../rooted-fork/path.mjs";
 
 export const upperRightCymeId = "upper-right";
-export type LateralId = "upper-left" | "middle-right" | "lower-left" | typeof upperRightCymeId;
+export const crownLeftCymeId = "crown-left";
+export type LateralId = "upper-left" | "middle-right" | "lower-left" | typeof upperRightCymeId | typeof crownLeftCymeId;
 export type CymeId = "terminal" | LateralId;
 
 export type CymeShape = {
@@ -136,5 +137,27 @@ export const lateralCymes: readonly LateralShape[] = [
     startRadius: 0.0054,
     endRadius: 0.00235,
     taperBias: 0.18,
+  },
+  {
+    id: crownLeftCymeId,
+    seatY: 0.780,
+    sector: 13,
+    halfHeight: 0.009,
+    halfAngle: 0.73,
+    rise: 0.42,
+    collarReach: 0.014,
+    points: [
+      [-0.039, 0.803, 0.000],
+      [-0.082, 0.818, 0.014],
+      [-0.129, 0.815, 0.026],
+      [-0.168, 0.800, 0.039],
+      [-0.182, 0.775, 0.055],
+      [-0.170, 0.744, 0.069],
+      [-0.153, 0.730, 0.069],
+    ],
+    landmark: 1,
+    startRadius: 0.0059,
+    endRadius: 0.00215,
+    taperBias: 0.16,
   },
 ];

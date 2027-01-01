@@ -245,7 +245,8 @@ test("foliage stays inside the pinned crop and does not replace its spread-setti
     counts.set(cymeId, pair);
   }
   assert.deepEqual([...counts], [
-    ["terminal", [3, 4]], ["upper-left", [3, 4]], ["middle-right", [3, 4]], ["lower-left", [2, 4]], ["upper-right", [2, 4]],
+    ["terminal", [3, 4]], ["upper-left", [3, 4]], ["middle-right", [3, 4]],
+    ["lower-left", [2, 4]], ["upper-right", [2, 4]], ["crown-left", [3, 0]],
   ]);
   for (const p of [referencePosition, position]) {
     const crop = center(p, carrier.trunk.sections[0]);

@@ -80,6 +80,40 @@ test("a dense fine fringe is indexed to each exposed head, trunk and branch carr
   }
 });
 
+test("adding the crown does not reseed any retained non-trunk organ", () => {
+  const crown = carrier.attachments.find(({ id }) => id === "crown-left")!;
+  // The trunk itself changes area at the new aperture and is resampled.
+  const localOwners = new Set([carrier.trunk.owner, crown.childOwner, crown.collarOwner]);
+  for (const { cymeId, owner, root } of carrier.pedicels) if (cymeId === crown.id) {
+    localOwners.add(owner);
+    localOwners.add(root.collarOwner);
+  }
+  for (const { cymeId, faceStart, faceCount } of heads) if (cymeId === crown.id) {
+    for (let f = faceStart; f < faceStart + faceCount; f++) localOwners.add(faceOwners[f]);
+  }
+  const retained = faceOwners.flatMap((owner, f) => localOwners.has(owner) ? [] : [f]);
+  const retainedIndex = new Uint32Array(3 * retained.length);
+  for (const [i, f] of retained.entries()) {
+    for (let k = 0; k < 3; k++) retainedIndex[3 * i + k] = index[3 * f + k];
+  }
+  const isolated = buildBorageReferencePortraitBristles({
+    referencePosition: portrait.referencePosition, position, index: retainedIndex,
+    faceIds: retained.map((f) => faceIds[f]), faceOwners: retained.map((f) => faceOwners[f]),
+  });
+  let i = 0;
+  for (const [j, f] of hairs.faceIndices.entries()) {
+    if (localOwners.has(faceOwners[f])) continue;
+    assert.equal(f, retained[isolated.faceIndices[i]], "retained strand keeps its actual source face");
+    assert.equal(hairs.regions[j], isolated.regions[i]);
+    assert.equal(hairs.radii[j], isolated.radii[i]);
+    for (const stream of ["roots", "bends", "tips", "barycentric"] as const) {
+      for (let k = 0; k < 3; k++) assert.equal(hairs[stream][3 * j + k], isolated[stream][3 * i + k], `${faceIds[f]} ${stream}`);
+    }
+    i++;
+  }
+  assert.equal(i, isolated.faceIndices.length, "each pre-existing organ retains its seeded fringe");
+});
+
 test("lengthened buds reseat the calibrated fringe on the original exterior charts without thickening it", () => {
   // Keep the original physical calibration, but sample against the final
   // area. More area can gain roots; it does not change the strand style.

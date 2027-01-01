@@ -199,6 +199,37 @@ function normalDot(view, i, x, y, z) {
     z * view.getFloat32(i + 8, true);
 }
 
+/** Validate native CCW triangles against the stored positions and vertex normals. */
+export function validateRoseWinding(view, id, positions, normals, indices, indexCount, indexBytes) {
+  const readIndex = indexBytes === 2
+    ? (offset) => view.getUint16(offset, true)
+    : (offset) => view.getUint32(offset, true);
+  const end = indices + indexCount * indexBytes;
+  const positionBytes = normals - positions;
+  for (let i = indices; i < end; i += 3 * indexBytes) {
+    const a = readIndex(i) * 12;
+    const b = readIndex(i + indexBytes) * 12;
+    const c = readIndex(i + 2 * indexBytes) * 12;
+    if (a >= positionBytes || b >= positionBytes || c >= positionBytes) {
+      invalid(`${id} has an index outside its vertex plane`);
+    }
+    const ax = view.getFloat32(positions + a, true);
+    const ay = view.getFloat32(positions + a + 4, true);
+    const az = view.getFloat32(positions + a + 8, true);
+    const ux = view.getFloat32(positions + b, true) - ax;
+    const uy = view.getFloat32(positions + b + 4, true) - ay;
+    const uz = view.getFloat32(positions + b + 8, true) - az;
+    const vx = view.getFloat32(positions + c, true) - ax;
+    const vy = view.getFloat32(positions + c + 4, true) - ay;
+    const vz = view.getFloat32(positions + c + 8, true) - az;
+    const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx;
+    if (!(normalDot(view, normals + a, x, y, z) > 0 && normalDot(view, normals + b, x, y, z) > 0 &&
+      normalDot(view, normals + c, x, y, z) > 0)) {
+      invalid(`${id} has a degenerate or miswound triangle`);
+    }
+  }
+}
+
 // Observe the encoded bytes, independently of the source array views used to
 // write them. A valid Rose can have reversed and zero-area UV triangles.
 function validatePayload(bytes, meshes) {
@@ -239,40 +270,14 @@ function validatePayload(bytes, meshes) {
     requireRose(sameXYZ(min, bounds.min) && sameXYZ(max, bounds.max), `serialized bounds differ for ${id}`);
     validateUnitChannel(view, uv, indices, id, "UVs");
     if (hasColors) validateUnitChannel(view, colors, end, id, "RGBs");
-
-    for (let i = indices; i < colors; i += 12) {
-      const a = view.getUint32(i, true) * 12;
-      const b = view.getUint32(i + 4, true) * 12;
-      const c = view.getUint32(i + 8, true) * 12;
-      if (a >= normals - start || b >= normals - start || c >= normals - start) {
-        invalid(`${id} has an index outside its vertex plane`);
-      }
-      const ax = view.getFloat32(start + a, true);
-      const ay = view.getFloat32(start + a + 4, true);
-      const az = view.getFloat32(start + a + 8, true);
-      const ux = view.getFloat32(start + b, true) - ax;
-      const uy = view.getFloat32(start + b + 4, true) - ay;
-      const uz = view.getFloat32(start + b + 8, true) - az;
-      const vx = view.getFloat32(start + c, true) - ax;
-      const vy = view.getFloat32(start + c + 4, true) - ay;
-      const vz = view.getFloat32(start + c + 8, true) - az;
-      const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx;
-      if (!(normalDot(view, normals + a, x, y, z) > 0 && normalDot(view, normals + b, x, y, z) > 0 &&
-        normalDot(view, normals + c, x, y, z) > 0)) {
-        invalid(`${id} has a degenerate or miswound triangle`);
-      }
-    }
+    validateRoseWinding(view, id, start, normals, indices, indexCount, 4);
     start = end;
   }
   requireRose(start === bytes.length, "trailing bytes outside the mesh planes");
 }
 
-/**
- * Encode an original rooted Rose pose in the private candidate envelope.
- * @param {'bud'|'opening'|'open'} stage
- * @returns {Promise<{bytes: Uint8Array, payloadSha256: string, sha256: string}>}
- */
-export async function buildRoseCandidate(stage) {
+/** Load and admit the installed, original rooted Rose before projecting any format. */
+export async function loadAuthoredRose(stage) {
   if (typeof stage !== "string" || !Object.hasOwn(BLOOM, stage)) {
     throw new RangeError("Use a Rose stage of bud, opening, or open");
   }
@@ -282,6 +287,16 @@ export async function buildRoseCandidate(stage) {
   const bloom = BLOOM[stage];
   const sample = evaluateRose({ seed: SEED, bloom });
   const descriptor = projectDescriptor(sample, stage, bloom, source);
+  return { sample, descriptor };
+}
+
+/**
+ * Encode an original rooted Rose pose in the private candidate envelope.
+ * @param {'bud'|'opening'|'open'} stage
+ * @returns {Promise<{bytes: Uint8Array, payloadSha256: string, sha256: string}>}
+ */
+export async function buildRoseCandidate(stage) {
+  const { sample, descriptor } = await loadAuthoredRose(stage);
 
   // Reserve the fixed-size digest suffix so the payload is copied only once,
   // directly into its final aligned position.

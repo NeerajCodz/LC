@@ -781,8 +781,11 @@ for (const [name, member, mutate, pattern] of [
   ...[
     "download.mjs",
     "download-output.mjs",
+    "export.mjs",
     "generate.mjs",
     "rose-candidate.mjs",
+    "rose-glb.mjs",
+    "rose-offline.mjs",
   ].map((file) => [
     `a CLI archive that replaces ${file} with other private source`,
     "@lc/cli",

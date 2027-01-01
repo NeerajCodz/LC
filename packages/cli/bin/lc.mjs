@@ -12,6 +12,9 @@ if (command === "doctor") {
 } else if (command === "generate") {
   const { runGenerate } = await import("../src/commands/generate.mjs");
   await runGenerate(process.argv.slice(3));
+} else if (command === "export") {
+  const { runExport } = await import("../src/commands/export.mjs");
+  await runExport(process.argv.slice(3));
 } else if (
   command === undefined ||
   (process.argv.length === 3 && (command === "--help" || command === "-h"))
@@ -22,7 +25,8 @@ if (command === "doctor") {
       "  doctor    Report read-only host observations without executing tools.\n" +
       "  catalog   Query pinned local metadata offline.\n" +
       "  download  Copy one exact verified artifact from the selected local release.\n" +
-      "  generate  Evaluate an authored Rose pose into a private local candidate.\n\n" +
+      "  generate  Evaluate an authored Rose pose into a private local candidate.\n" +
+      "  export    Export the authored open Rose as a private, static GLB.\n\n" +
       "Run lc <command> --help for command usage.\n",
   );
 } else {

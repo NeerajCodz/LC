@@ -225,6 +225,28 @@ SHA-256. The output is a private candidate, not a reviewed release, a public
 format, or a GLB or Blender export. This command does not render an image or
 require Blender.
 
+### Export a private static Rose GLB
+
+With the private `lc` CLI installed on Node.js 24, choose a new `.glb` file
+in an existing local directory outside your project and installed packages.
+Keep that directory and its ancestors under your control while the command runs.
+
+```bash
+lc export rose --format glb --seed 1234 --stage open --quality authored-static \
+  --out /absolute/path/to/output/rose-open.glb --json
+```
+
+Only this Rose seed, stage, and quality are supported. The command runs offline
+with or without `--offline`, does not need a renderer or Blender, and never
+overwrites a file. The JSON receipt reports the file's SHA-256 and byte length,
+the installed Rose source fingerprint, and the export's capabilities.
+
+The GLB preserves the original open pose and organ hierarchy. It approximates
+the authored pigments with opaque vertex colors, not the preview's tissue
+shading. It has no UVs, textures, tangents, translucency, or animation. This is
+a private local export, not a reviewed release or a claim of Blender or
+cross-viewer parity.
+
 ## Commands
 
 | Command                 | Purpose                                                                                     |

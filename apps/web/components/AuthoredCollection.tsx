@@ -1,4 +1,5 @@
 import "server-only";
+import type { ReactNode } from "react";
 import {
   collectionHref,
   type AuthoredCollectionResult,
@@ -28,9 +29,11 @@ const searchButtonStyle = { ...searchControlStyle, padding: "0.4rem 0.8rem" };
 export function AuthoredCollection({
   path,
   collection: { query, page, pageCount, total, records },
+  rosePreview,
 }: {
   path: "/" | "/gallery/";
   collection: AuthoredCollectionResult;
+  rosePreview?: ReactNode;
 }) {
   return (
     <main
@@ -117,9 +120,12 @@ export function AuthoredCollection({
                   </div>
                 </dl>
                 {record.studyHref ? (
-                  <a href={record.studyHref} style={accentText}>
-                    Open {record.displayName} study
-                  </a>
+                  <>
+                    <a href={record.studyHref} style={accentText}>
+                      Open {record.displayName} study
+                    </a>
+                    {record.slug === "rose" ? rosePreview : null}
+                  </>
                 ) : (
                   <p style={{ margin: 0, color: "var(--lc-muted)" }}>
                     Study unavailable in this preview

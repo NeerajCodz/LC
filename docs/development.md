@@ -177,7 +177,17 @@ python -B -m unittest discover -s tests/blender -p test_master_packed_materials.
 
 ## Private V2 collection and Rose preview
 
-The opt-in `apps/web` app serves a metadata-only authored collection at `/` and `/gallery/`. Its native GET search (`q`) matches authored slugs, display names, scientific labels, and family labels. Pagination uses the `page` URL parameter and keeps the search query. Search and pagination work without JavaScript. The scientific and family labels are authored catalog metadata, not reviewed taxonomic identities.
+The opt-in `apps/web` home (`/`) stays metadata-only. `/gallery/` shows the same
+authored collection and adds one static 3D preview on pages that include Rose.
+The preview loads only when its pane comes into view. Once mounted, its canvas
+stays mounted offscreen without drawing. Other entries remain metadata-only;
+this is not a full-catalog 3D viewer or a garden.
+
+Both routes use native GET search (`q`) across authored slugs, display names,
+scientific labels, and family labels. Pagination uses the `page` URL parameter
+and keeps the search query. Search and pagination work without JavaScript. The
+scientific and family labels are authored catalog metadata, not reviewed
+taxonomic identities.
 
 Rose is the only interactive study. The exact home alias `/?flower=rose` redirects to [the Rose study](http://localhost:1607/flower/rose/), which shows seed `1234` at three fixed bloom stages (bud, half-open, and open). The study opens in the full view; **Rose close-up** switches to a fixed view of the flower crown at any stage. Retrying 3D rendering keeps the selected stage and view. Other collection entries have no specimen routes. The preview offers no profiles or downloads and does not provide legacy viewer or garden parity.
 

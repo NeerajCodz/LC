@@ -208,6 +208,23 @@ LC_WEB_TEST_BASE_URL=http://localhost:1607 pnpm exec playwright test --config ap
 
 This preview is not a deployment or evidence of parity with the existing app. [#159](https://github.com/NeerajCodz/LC/issues/159) remains the cutover gate.
 
+### Generate a private Rose candidate
+
+With the private `lc` CLI installed on Node.js 24, choose a new `.lcrose` file
+in an existing local directory outside your project and installed packages.
+Keep that directory and its ancestors under your control while the command runs.
+
+```bash
+lc generate rose --seed 1234 --stage opening --quality authored-static \
+  --out /absolute/path/to/output/rose-opening.lcrose --json
+```
+
+Choose `bud`, `opening`, or `open` for one static pose. Generation is always
+offline and never overwrites a file. The JSON receipt includes the file's
+SHA-256. The output is a private candidate, not a reviewed release, a public
+format, or a GLB or Blender export. This command does not render an image or
+require Blender.
+
 ## Commands
 
 | Command                 | Purpose                                                                                     |

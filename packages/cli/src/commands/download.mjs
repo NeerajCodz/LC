@@ -1,8 +1,5 @@
 import { isAbsolute } from "node:path";
-import {
-  DownloadOutputError,
-  publishOfflineDownload,
-} from "./download-output.mjs";
+import { OutputError, publishLocalOutput } from "./download-output.mjs";
 
 const MAX_OBJECT_BYTES = 128 * 1024 * 1024;
 const MAX_MANIFEST_BYTES = 16 * 1024 * 1024;
@@ -191,16 +188,14 @@ export async function runDownload(args) {
     const { pointerRoot, objectsRoot, manifestsRoot } = options;
     let output;
     try {
-      output = await publishOfflineDownload({
+      output = await publishLocalOutput({
         output: options.output,
         protectedRoots: [pointerRoot, objectsRoot, manifestsRoot],
         bytes: result.bytes,
         signal,
       });
     } catch (error) {
-      reportError(
-        error instanceof DownloadOutputError ? error.code : "OUTPUT_IO",
-      );
+      reportError(error instanceof OutputError ? error.code : "OUTPUT_IO");
       return;
     }
 

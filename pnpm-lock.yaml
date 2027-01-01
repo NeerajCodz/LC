@@ -158,6 +158,9 @@ importers:
       '@lc/registry':
         specifier: workspace:0.0.0-preview.1
         version: link:../registry
+      '@lc/species':
+        specifier: workspace:0.0.0-preview.1
+        version: link:../species
 
   packages/core:
     devDependencies:

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { sampleBorageBristles, type BristleCarrier } from "../../src/borage/reference-bristles/index.mjs";
 import { buildBorageReferencePortraitBristles } from "../../src/borage/reference-shoot/portrait-bristles.mjs";
 import { buildBorageReferencePortrait } from "../../src/borage/reference-shoot/portrait.mjs";
 import { cross, sub, type Vec } from "../../src/borage/rooted-fork/path.mjs";
@@ -7,10 +8,11 @@ import { cross, sub, type Vec } from "../../src/borage/rooted-fork/path.mjs";
 const at = (points: Float32Array | Float64Array, i: number): Vec => [points[3 * i], points[3 * i + 1], points[3 * i + 2]];
 const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
+const portrait = buildBorageReferencePortrait({ precision: "float32" });
+const { carrier, heads, position, index, faceOwners, faceRoles, faceIds } = portrait;
+const hairs = buildBorageReferencePortraitBristles(portrait);
+
 test("a dense fine fringe is indexed to each exposed head, trunk and branch carrier", () => {
-  const portrait = buildBorageReferencePortrait({ precision: "float32" });
-  const { carrier, heads, position, index, faceOwners, faceRoles, faceIds } = portrait;
-  const hairs = buildBorageReferencePortraitBristles(portrait);
   const counters = [{ id: "trunk", region: "stem", minDensity: 45000, area: 0, roots: 0, sourceFaces: new Set<number>() }];
   const byOwner = new Map([["borage-reference-shoot/trunk", 1]]);
   const add = (id: string, region: string, minDensity: number) =>
@@ -76,4 +78,73 @@ test("a dense fine fringe is indexed to each exposed head, trunk and branch carr
     assert.ok(area > 0 && roots >= minDensity * area && sourceFaces.size >= 4,
       `${id} has insufficient rooted coverage: ${roots} roots per ${area} H² on ${sourceFaces.size} faces`);
   }
+});
+
+test("lengthened buds reseat the calibrated fringe on the original exterior charts without thickening it", () => {
+  // Keep the original physical calibration, but sample against the final
+  // area. More area can gain roots; it does not change the strand style.
+  type Profile = BristleCarrier & { guard: number };
+  const shoulder: Profile = {
+    charts: ["outer"], style: { region: "bud", density: 315000, minLength: 0.13, maxLength: 0.27, radiusScale: 0.56 },
+    guard: 1.78,
+  };
+  const sepal: Profile = {
+    charts: ["outer"], style: { region: "bud", density: 370000, minLength: 0.31, maxLength: 0.63, radiusScale: 0.56 },
+    guard: 1.70,
+  };
+  const shaft: Profile = {
+    charts: ["wall"], style: { region: "pedicel", density: 102000, minLength: 0.31, maxLength: 0.64, radiusScale: 0.73 },
+    guard: 1.75,
+  };
+  const profiles = new Map<string, Profile>();
+  for (const id of ["middle-right-under-arc", "lower-left-rear-drop", "upper-left-splayed-tip"]) {
+    const head = heads.find((head) => head.id === id)!;
+    const pedicel = carrier.pedicels.find((pedicel) => pedicel.id === id)!;
+    profiles.set(pedicel.owner, shaft);
+    profiles.set(pedicel.root.collarOwner, shaft);
+    const calyx = `${head.owner}/borage-reference-head/young/calyx`;
+    profiles.set(calyx, shoulder);
+    for (let k = 0; k < 5; k++) profiles.set(`${calyx}/sepal/${k}`, sepal);
+  }
+
+  // Isolate the two edited organs and the unchanged upper and shaft controls
+  // by owner, while retaining their original vertex indices and chart IDs.
+  const faces: number[] = [];
+  for (let f = 0; f < faceOwners.length; f++) if (profiles.has(faceOwners[f])) faces.push(f);
+  const isolatedIndex = new Uint32Array(3 * faces.length);
+  for (const [i, f] of faces.entries()) {
+    for (let k = 0; k < 3; k++) isolatedIndex[3 * i + k] = index[3 * f + k];
+  }
+  const expected = sampleBorageBristles({
+    referencePosition: portrait.referencePosition, position, index: isolatedIndex,
+    faceOwners: faces.map((f) => faceOwners[f]), faceIds: faces.map((f) => faceIds[f]),
+  }, (owner) => profiles.get(owner));
+
+  let sample = 0;
+  for (const [i, face] of hairs.faceIndices.entries()) {
+    const profile = profiles.get(faceOwners[face]);
+    if (!profile) continue;
+    const label = faceIds[face];
+    assert.equal(face, faces[expected.faceIndices[sample]], `${label} retains its seeded exterior ownership`);
+    assert.equal(hairs.radii[i], expected.radii[sample], `${label} retains its calibrated physical radius`);
+    assert.equal(hairs.regions[i], expected.regions[sample]);
+    const weights = at(expected.barycentric, sample);
+    assert.deepEqual(at(hairs.barycentric, i), weights, `${label} retains its interior sample weights`);
+    const root = at(expected.roots, sample);
+    assert.deepEqual(at(hairs.roots, i), root, `${label} is seated at its baked triangle point`);
+
+    // Sparse guards stretch both original path legs equally without changing
+    // the tangent direction; do not stretch the paths along the bud axis.
+    const bits = Math.imul(weights[0] * 0x100000, 0x9e3779b1) ^ Math.imul(weights[1] * 0x100000, 0x85ebca77);
+    const draw = (bits >>> 0) / 0x100000000;
+    const stretch = draw < 0.075 ? profile.guard - 0.15 * draw / 0.075 : 1;
+    for (let k = 0; k < 3; k++) {
+      const bend = root[k] + (expected.bends[3 * sample + k] - root[k]) * stretch;
+      const tip = root[k] + (expected.tips[3 * sample + k] - root[k]) * stretch;
+      assert.equal(hairs.bends[3 * i + k], Math.fround(bend), `${label} retains its calibrated bend`);
+      assert.equal(hairs.tips[3 * i + k], Math.fround(tip), `${label} retains its calibrated tip`);
+    }
+    sample++;
+  }
+  assert.equal(sample, expected.faceIndices.length, "every density-calibrated root must remain present");
 });

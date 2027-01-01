@@ -5,6 +5,15 @@ const budInletRadius = 0.0036; // The unscaled 0.052H young head.
 // The mature donor's inlet radius divided by its representative star span.
 const matureInletRadius = (span: number) => span * (0.0085 / 0.07474);
 
+// In authored shoot-height units, these two visible hanging buds read short
+// at about 0.052H. Favor the low end of the photo estimate (about 0.059H):
+// projection and occlusion make this a portrait adjustment, not a botanical
+// dimension. It affects donor length only, not the inlet radius or stalk.
+export const referenceBudLongitudinalScales: ReadonlyMap<string, number> = new Map([
+  ["middle-right-under-arc", 1.14],
+  ["lower-left-rear-drop", 1.14],
+]);
+
 // H-normalized portrait, +Y up and +Z toward the viewer. Seats run along the
 // existing section centers; outward selects the face of the parent to open.
 // Each last control is the actual head inlet; axis points into the head.

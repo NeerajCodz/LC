@@ -13,6 +13,10 @@ const sides = 24;
 const companion = "upper-right";
 type PointStream = Float64Array | Float32Array;
 type Head = typeof heads[number];
+const longerBudOrigins = new Map<string, Vec>([
+  ["middle-right-under-arc", [0.222, 0.433, 0.050]],
+  ["lower-left-rear-drop", [-0.146, 0.218, 0.015]],
+]);
 const at = (p: PointStream, v: number): Vec => [p[3 * v], p[3 * v + 1], p[3 * v + 2]];
 const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const mounted = ({ mount, vertexStart }: Head, v: number) => v < sides ? mount.rim[v] : vertexStart + v - sides;
@@ -28,6 +32,7 @@ function near(actual: number, expected: number, epsilon: number, label: string) 
 
 const archive = buildBorageOriginalCymeBracts();
 const mature = extractBorageReferenceMatureHead(archive);
+const bud = buildBorageReferenceYoungHead();
 const matureVertexById = new Map(mature.vertexIds.map((id, v) => [id, v]));
 const firstDistalRow = 10;
 const lastDistalRow = 18;
@@ -54,14 +59,19 @@ for (const [petal, { rows }] of petals.entries()) {
   }
 }
 
-test("each posed head preserves its exact source triangles and unedited tissue at one scale", () => {
-  const bud = buildBorageReferenceYoungHead();
+test("each posed head preserves its exact source triangles and all but two closed axes", () => {
   const archiveFaceById = new Map(archive.faceIds.map((id, f) => [id, f]));
   const headCount = new Map<string, { mature: number; bud: number }>();
   for (const head of heads) {
     const { id, owner, stage, cymeId, mount, vertexCount, faceStart, faceCount } = head;
     const donor = stage === "mature" ? mature : bud;
     const scale = mount.radius / (stage === "mature" ? 0.0085 : 0.0036);
+    const originalOrigin = longerBudOrigins.get(id);
+    if (originalOrigin) {
+      assert.equal(stage, "bud");
+      assert.deepEqual(mount.center, originalOrigin, `${id} keeps its original neck origin`);
+      assert.equal(mount.radius, 0.0036, `${id} keeps its original inlet radius`);
+    }
     const count = headCount.get(cymeId) ?? { mature: 0, bud: 0 };
     count[stage]++;
     headCount.set(cymeId, count);
@@ -77,7 +87,7 @@ test("each posed head preserves its exact source triangles and unedited tissue a
       if (stage === "mature" && allowedPetal[j]) continue;
       const a = local(referencePosition, v, mount), b = local(position, v, mount);
       for (let k = 0; k < 3; k++) {
-        const expected = scale * donor.referencePosition[3 * j + k];
+        const expected = scale * donor.referencePosition[3 * j + k] * (k === 1 && originalOrigin ? 1.14 : 1);
         if (!(Math.abs(a[k] - expected) < 2e-13 && Math.abs(b[k] - expected) < 8e-8))
           assert.fail(`Warped or misphased donor point ${id}/${source}`);
       }
@@ -143,12 +153,12 @@ test("phase-aligned carrier and head faces own opposite edges on every true shar
       assert.equal(vertexOwners[a], shaft.owner);
       assert.ok(!seams.has(edge(a, b)));
       seams.set(edge(a, b), { head, a, b });
-      const theta = (2 * Math.PI * k) / sides;
+      const theta = k * ((2 * Math.PI) / sides);
+      const c = radius * Math.cos(theta), s = radius * Math.sin(theta);
       for (let j = 0; j < 3; j++) {
-        const exact = center[j] + radius * (u[j] * Math.cos(theta) + v[j] * Math.sin(theta));
-        const actual = referencePosition[3 * a + j];
-        near(actual, exact, 2e-15, `${head.id} phase ${k}`);
-        assert.equal(position[3 * a + j], Math.fround(actual));
+        const exact = center[j] + (u[j] * c + v[j] * s);
+        assert.equal(referencePosition[3 * a + j], exact, `${head.id} keeps its carrier pin at phase ${k}`);
+        assert.equal(position[3 * a + j], Math.fround(exact));
       }
     }
   }
@@ -224,8 +234,14 @@ test("mounted distal blades taper transversely without pinching their paired ski
 
 test("altered faces clear the actual mounted head tissues off their shared seams in both precisions", () => {
   for (const head of heads) {
-    if (head.stage !== "mature") continue;
     const { faceStart, faceCount, mount } = head;
+    if (head.stage === "bud") {
+      if (longerBudOrigins.has(head.id)) {
+        verifyBractContacts(referencePosition, position, index.subarray(3 * faceStart, 3 * (faceStart + faceCount)),
+          faceIds.slice(faceStart, faceStart + faceCount), Array.from({ length: faceCount }, (_, f) => f));
+      }
+      continue;
+    }
     const scale = mount.radius / 0.0085;
     const moved = new Uint8Array(head.vertexCount);
     for (const [v, petal] of allowedPetal.entries()) {
@@ -285,10 +301,79 @@ test("mounted silhouettes retain their spread and buds are narrow, genuinely ret
       minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
       maxY = Math.max(maxY, y);
     }
-    assert.ok(maxY > 0.051 && maxY < 0.053);
+    if (longerBudOrigins.has(head.id)) {
+      assert.ok(maxY > 0.058 && maxY < 0.060, `${head.id} axial reach ${maxY} H`);
+    } else {
+      assert.ok(maxY > 0.051 && maxY < 0.053, `${head.id} axial reach ${maxY} H`);
+    }
     for (const width of [maxX - minX, maxZ - minZ]) {
       assert.ok(width > 0.0185 && width < 0.0215);
       assert.ok(maxY / width > 2.4, `${head.id} is a sheath, not a ball`);
+    }
+  }
+});
+
+test("only the two exposed closed buds gain 12–15% axial span, within photo projection intervals", () => {
+  const byId = new Map(heads.map((head) => [head.id, head]));
+  const projectedBody = (head: Head) => {
+    const vertices = new Set<number>();
+    for (let f = head.faceStart; f < head.faceStart + head.faceCount; f++) {
+      if (head.stage === "mature" && faceRoles[f] !== "corolla") continue;
+      for (let k = 0; k < 3; k++) vertices.add(index[3 * f + k]);
+    }
+    return [...vertices];
+  };
+  const buds = heads.filter(({ stage }) => stage === "bud").map((head) => ({ head, vertices: projectedBody(head) }));
+  const upper = buds.find(({ head }) => head.id === "upper-left-splayed-tip")!;
+  const middle = buds.find(({ head }) => head.id === "middle-right-under-arc")!;
+  const lower = buds.find(({ head }) => head.id === "lower-left-rear-drop")!;
+  const comparison = [
+    { ...middle, star: projectedBody(byId.get("middle-right-outer")!), height: [0.058, 0.076], relative: [0.446, 0.768] },
+    { ...lower, star: projectedBody(byId.get("lower-left-front-shoulder")!), height: [0.059, 0.076], relative: [0.557, 0.896] },
+  ];
+  const upperOriginal = [0.05264638, 0.05240185, 0.05149763]; // Original indexed front, +45°, and side.
+  let donorLow = Infinity, donorHigh = -Infinity;
+  for (let j = 1; j < bud.referencePosition.length; j += 3) {
+    donorLow = Math.min(donorLow, bud.referencePosition[j]);
+    donorHigh = Math.max(donorHigh, bud.referencePosition[j]);
+  }
+  const projectedSpan = (p: PointStream, vertices: number[], yaw: number) => {
+    const c = Math.cos(yaw), s = Math.sin(yaw);
+    const x = vertices.map((v) => c * p[3 * v] - s * p[3 * v + 2]);
+    let diameter2 = 0;
+    for (let i = 0; i < vertices.length; i++) {
+      const y = p[3 * vertices[i] + 1];
+      for (let j = 0; j < i; j++) {
+        const dx = x[i] - x[j], dy = y - p[3 * vertices[j] + 1];
+        diameter2 = Math.max(diameter2, dx * dx + dy * dy);
+      }
+    }
+    return Math.sqrt(diameter2);
+  };
+  for (const p of [referencePosition, position]) {
+    const elongated: string[] = [];
+    for (const { head, vertices } of buds) {
+      let lo = Infinity, hi = -Infinity;
+      for (const v of vertices) {
+        const y = local(p, v, head.mount)[1];
+        lo = Math.min(lo, y);
+        hi = Math.max(hi, y);
+      }
+      const ratio = (hi - lo) / ((donorHigh - donorLow) * head.mount.radius / 0.0036);
+      if (Math.abs(ratio - 1) < 2e-6) continue;
+      assert.ok(ratio >= 1.12 && ratio <= 1.15, `${head.id} mounted axial span ratio ${ratio}`);
+      elongated.push(head.id);
+    }
+    assert.deepEqual(elongated, [...longerBudOrigins.keys()]);
+    for (const [i, yaw] of [0, Math.PI / 4, Math.PI / 2].entries()) {
+      near(projectedSpan(p, upper.vertices, yaw), upperOriginal[i], 2e-7, `unchanged upper-left projection at yaw ${yaw}`);
+      for (const { head, vertices, star, height, relative } of comparison) {
+        // Compare the solid mesh, excluding fringe, in authored crop units. The photo supplies intervals, not a calibrated view.
+        const span = projectedSpan(p, vertices, yaw);
+        const ratio = span / projectedSpan(p, star, yaw);
+        assert.ok(span >= height[0] && span <= height[1], `${head.id} projected diameter at yaw ${yaw}: ${span} H`);
+        assert.ok(ratio >= relative[0] && ratio <= relative[1], `${head.id} projected bud-to-star ratio at yaw ${yaw}: ${ratio}`);
+      }
     }
   }
 });
@@ -333,7 +418,7 @@ test("all mounted heads clear other heads and shafts offseam in both precision s
   ]) near(a!.distance, b!.distance, 1.5e-7, "quantization did not introduce a different clearance scale");
 });
 
-test("the added arch and mounted tissues clear the final surfaces not covered by the builder's gates", () => {
+test("the added arch and lengthened buds clear final surfaces not covered by the builder's gates", () => {
   const root = carrier.attachments.find(({ id }) => id === companion)!;
   const branchOwners = new Set([root.childOwner, root.collarOwner!]);
   const woodOwners = new Set([
@@ -344,7 +429,8 @@ test("the added arch and mounted tissues clear the final surfaces not covered by
   const newShafts = carrier.pedicels.filter(({ cymeId }) => cymeId === companion);
   const collars = new Set(carrier.pedicels.map(({ root }) => root.collarOwner));
   const newCollars = new Set(newShafts.map(({ root }) => root.collarOwner));
-  const relevant = new Set([...woodOwners, ...collars, ...newShafts.map(({ owner }) => owner)]);
+  const inspectedShafts = carrier.pedicels.filter(({ cymeId, id }) => cymeId === companion || longerBudOrigins.has(id));
+  const relevant = new Set([...woodOwners, ...collars, ...inspectedShafts.map(({ owner }) => owner)]);
   const byOwner = new Map<string, number[]>();
   for (let f = 0; f < carrier.faceCount; f++) {
     const owner = faceOwners[f];
@@ -399,7 +485,7 @@ test("the added arch and mounted tissues clear the final surfaces not covered by
   }
   const collarCharts = [...collars].map((owner) => ({ owner, chart: chart(byOwner.get(owner)!) }));
   for (const head of heads) {
-    const added = head.cymeId === companion;
+    const added = head.cymeId === companion || longerBudOrigins.has(head.id);
     const tissue = chart(Array.from({ length: head.faceCount }, (_, i) => head.faceStart + i));
     for (const a of wood) if (added || branchOwners.has(a.owner)) exactBetween(a.chart, tissue);
     for (const a of collarCharts) if (added || newCollars.has(a.owner)) exactBetween(a.chart, tissue);

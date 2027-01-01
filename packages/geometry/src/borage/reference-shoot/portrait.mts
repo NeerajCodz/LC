@@ -5,7 +5,7 @@ import { buildBorageReferenceYoungHead } from "../reference-head/young.mjs";
 import { add, cross, mul, sub, type Vec } from "../rooted-fork/path.mjs";
 import { graftBorageReferenceFoliage, verifyBorageReferenceFoliageContacts } from "./foliage.mjs";
 import { buildBorageReferenceShoot } from "./index.mjs";
-import { referencePedicels } from "./inflorescences.mjs";
+import { referenceBudLongitudinalScales, referencePedicels } from "./inflorescences.mjs";
 import { buildBorageReferencePedicels } from "./pedicels.mjs";
 
 const sides = 24;
@@ -412,13 +412,17 @@ export function buildBorageReferencePortrait({ precision = "float32" }: { precis
     const { id, owner, stage, contour, scale, vertexStart, faceStart, mount } = head;
     const { center, axis, u, v, rim } = mount;
     const donor = stage === "mature" ? mature : bud;
+    const axialScale = scale * (stage === "bud" ? referenceBudLongitudinalScales.get(id) ?? 1 : 1);
     const offsets = contour === "pointed" ? pointedContour(id) : undefined;
     const source = donor.referencePosition;
     const map = (j: number) => j < sides ? rim[j] : vertexStart + j - sides;
     for (let j = 0; j < donor.vertexIds.length; j++) {
       const p = 3 * j, i = map(j);
       const offset = offsets?.get(j);
-      const x = scale * (offset ? source[p] + offset[0] : source[p]), y = scale * source[p + 1];
+      const x = scale * (offset ? source[p] + offset[0] : source[p]);
+      // Donor +Y is the signed inlet-to-tip axis. Scaling about y = 0
+      // preserves the transverse section and keeps the indexed inlet fixed.
+      const y = axialScale * source[p + 1];
       const z = scale * (offset ? source[p + 2] + offset[1] : source[p + 2]);
       for (let k = 0; k < 3; k++) {
         const projected = center[k] + x * u[k] + y * axis[k] - z * v[k];

@@ -17,9 +17,12 @@
     "src/commands/doctor.mjs",
     "src/commands/download.mjs",
     "src/commands/download-output.mjs",
+    "src/commands/generate.mjs",
+    "src/commands/rose-candidate.mjs",
     "src/commands/run.mjs"
   ],
   "dependencies": {
-    "@lc/registry": "workspace:0.0.0-preview.1"
+    "@lc/registry": "workspace:0.0.0-preview.1",
+    "@lc/species": "workspace:0.0.0-preview.1"
   }
 }

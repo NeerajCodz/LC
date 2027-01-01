@@ -103,6 +103,7 @@ test("the checker admits all ten exact members by identity and reports only runt
       ["@lc/three", "@lc/species"],
       ["@lc/react", "@lc/three"],
       ["@lc/cli", "@lc/registry"],
+      ["@lc/cli", "@lc/species"],
       ["@lc/web", "@lc/react"],
       ["@lc/web", "@lc/species"],
       ["@lc/web", "@lc/taxonomy"],
@@ -777,7 +778,12 @@ for (const [name, member, mutate, pattern] of [
     },
     /exact packed source allowlist/,
   ],
-  ...["download.mjs", "download-output.mjs"].map((file) => [
+  ...[
+    "download.mjs",
+    "download-output.mjs",
+    "generate.mjs",
+    "rose-candidate.mjs",
+  ].map((file) => [
     `a CLI archive that replaces ${file} with other private source`,
     "@lc/cli",
     (manifest) => {
@@ -786,24 +792,26 @@ for (const [name, member, mutate, pattern] of [
     },
     /exact packed source allowlist/,
   ]),
-  [
-    "a CLI without its Registry workspace edge",
-    "@lc/cli",
-    (manifest) => {
-      delete manifest.dependencies["@lc/registry"];
-    },
-    /only the exact workspace Registry dependency/,
-  ],
-  ...["0.0.0-preview.1", "workspace:*", "workspace:^0.0.0-preview.1"].map(
-    (version) => [
-      `a CLI Registry dependency of ${version}`,
+  ...["@lc/registry", "@lc/species"].flatMap((dependency) => [
+    [
+      `a CLI without its ${dependency} workspace edge`,
       "@lc/cli",
       (manifest) => {
-        manifest.dependencies["@lc/registry"] = version;
+        delete manifest.dependencies[dependency];
       },
-      /only the exact workspace Registry dependency/,
+      /only the exact workspace Registry and Species dependencies/,
     ],
-  ),
+    ...["0.0.0-preview.1", "workspace:*", "workspace:^0.0.0-preview.1"].map(
+      (version) => [
+        `a CLI ${dependency} dependency of ${version}`,
+        "@lc/cli",
+        (manifest) => {
+          manifest.dependencies[dependency] = version;
+        },
+        /only the exact workspace Registry and Species dependencies/,
+      ],
+    ),
+  ]),
   ...[
     ["react", "19.2.8"],
     ["@lc/core", "workspace:0.0.0-preview.1"],
@@ -814,7 +822,7 @@ for (const [name, member, mutate, pattern] of [
     (manifest) => {
       manifest.dependencies[dependency] = version;
     },
-    /only the exact workspace Registry dependency/,
+    /only the exact workspace Registry and Species dependencies/,
   ]),
   ...["optionalDependencies", "peerDependencies", "devDependencies"].map(
     (scope) => [

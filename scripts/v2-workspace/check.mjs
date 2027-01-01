@@ -200,6 +200,8 @@ const cliFiles = [
   "src/commands/doctor.mjs",
   "src/commands/download.mjs",
   "src/commands/download-output.mjs",
+  "src/commands/generate.mjs",
+  "src/commands/rose-candidate.mjs",
   "src/commands/run.mjs",
 ];
 
@@ -411,8 +413,11 @@ function validateCliManifest(cli) {
     "CLI must retain its exact packed source allowlist",
   );
   required(
-    one(cli.dependencies, "@lc/registry", `workspace:${previewVersion}`),
-    "CLI must declare only the exact workspace Registry dependency",
+    cli.dependencies &&
+      Object.keys(cli.dependencies).length === 2 &&
+      cli.dependencies["@lc/registry"] === roseWorkspace &&
+      cli.dependencies["@lc/species"] === roseWorkspace,
+    "CLI must declare only the exact workspace Registry and Species dependencies",
   );
   required(
     Object.keys(cli).every((key) => cliFields.includes(key)),
@@ -455,7 +460,10 @@ function validateCohortManifests(manifests) {
     }
   }
   validateCliManifest(manifests.get("@lc/cli"));
-  result.edges.push(["@lc/cli", "@lc/registry"]);
+  result.edges.push(
+    ["@lc/cli", "@lc/registry"],
+    ["@lc/cli", "@lc/species"],
+  );
   validateWebManifest(manifests.get("@lc/web"));
   result.edges.push(
     ["@lc/web", "@lc/react"],

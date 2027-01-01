@@ -19,11 +19,11 @@ import {
 
 /** @typedef {"UNSAFE_OUTPUT" | "OUTPUT_EXISTS" | "OUTPUT_IO" | "ABORTED"} OutputCode */
 
-export class DownloadOutputError extends Error {
+export class OutputError extends Error {
   /** @param {OutputCode} code @param {ErrorOptions} [options] */
   constructor(code, options) {
     super(code, options);
-    this.name = "DownloadOutputError";
+    this.name = "OutputError";
     this.code = code;
   }
 }
@@ -39,11 +39,11 @@ function localPath(value) {
     !isAbsolute(value) ||
     /[\p{Cc}\p{Cs}]/u.test(value)
   ) {
-    throw new DownloadOutputError("UNSAFE_OUTPUT");
+    throw new OutputError("UNSAFE_OUTPUT");
   }
   const { root } = parse(value);
   if (windows && !/^[a-z]:[\\/]$/iu.test(root)) {
-    throw new DownloadOutputError("UNSAFE_OUTPUT");
+    throw new OutputError("UNSAFE_OUTPUT");
   }
   // Check the raw components before normalizing can erase aliases.
   const tail = value.slice(root.length);
@@ -62,7 +62,7 @@ function localPath(value) {
               device.test(part))),
       )
   ) {
-    throw new DownloadOutputError("UNSAFE_OUTPUT");
+    throw new OutputError("UNSAFE_OUTPUT");
   }
   return normalize(value);
 }
@@ -81,13 +81,13 @@ function inspect(path) {
 
 function directory(path) {
   const entry = inspect(path);
-  if (!entry?.isDirectory()) throw new DownloadOutputError("UNSAFE_OUTPUT");
+  if (!entry?.isDirectory()) throw new OutputError("UNSAFE_OUTPUT");
   return entry;
 }
 
 function requireCanonical(path) {
   if (!samePath(realpathSync.native(path), path)) {
-    throw new DownloadOutputError("UNSAFE_OUTPUT");
+    throw new OutputError("UNSAFE_OUTPUT");
   }
 }
 
@@ -118,13 +118,59 @@ function inside(root, output) {
 
 function checkAbort(signal) {
   if (signal?.aborted) {
-    throw new DownloadOutputError("ABORTED", { cause: signal.reason });
+    throw new OutputError("ABORTED", { cause: signal.reason });
   }
 }
 
 function ensureAbsent(output) {
   // lstat counts even a dangling symlink as an occupied name, without following it.
-  if (inspect(output)) throw new DownloadOutputError("OUTPUT_EXISTS");
+  if (inspect(output)) throw new OutputError("OUTPUT_EXISTS");
+}
+
+/** @param {string} output @param {readonly string[]} protectedRoots @param {AbortSignal} [signal] */
+function inspectOutput(output, protectedRoots, signal) {
+  checkAbort(signal);
+  const destination = localPath(output);
+  const parent = dirname(destination);
+  if (parent === destination) throw new OutputError("UNSAFE_OUTPUT");
+
+  const parents = parentEntries(parent);
+  requireCanonical(parent);
+  for (const input of protectedRoots) {
+    const root = localPath(input);
+    if (inside(root, destination)) throw new OutputError("UNSAFE_OUTPUT");
+    const entry = directory(root);
+    requireCanonical(root);
+    if (parents.some((candidate) => sameEntry(candidate.entry, entry))) {
+      throw new OutputError("UNSAFE_OUTPUT");
+    }
+  }
+  ensureAbsent(destination);
+  return { destination, parent, parents };
+}
+
+function asOutputError(error, signal) {
+  if (error instanceof OutputError) return error;
+  if (signal?.aborted) {
+    return new OutputError("ABORTED", { cause: signal.reason });
+  }
+  if (["ENOENT", "ENOTDIR", "ELOOP"].includes(error.code)) {
+    return new OutputError("UNSAFE_OUTPUT", { cause: error });
+  }
+  return new OutputError("OUTPUT_IO", { cause: error });
+}
+
+/**
+ * Refuse an invalid destination before producing bytes. Publication repeats
+ * admission; this read-only check does not reserve the destination.
+ * @param {{output: string, protectedRoots: readonly string[], signal?: AbortSignal}} options
+ */
+export function preflightLocalOutput({ output, protectedRoots, signal }) {
+  try {
+    inspectOutput(output, protectedRoots, signal);
+  } catch (error) {
+    throw asOutputError(error, signal);
+  }
 }
 
 function removeStage(parents, stage, stageEntry, staged, stagedEntry) {
@@ -148,36 +194,23 @@ function removeStage(parents, stage, stageEntry, staged, stagedEntry) {
  * @param {{output: string, protectedRoots: readonly string[], bytes: Uint8Array, signal?: AbortSignal}} options
  * @returns {Promise<string>}
  */
-export async function publishOfflineDownload({
+export async function publishLocalOutput({
   output,
   protectedRoots,
   bytes,
   signal,
 }) {
   try {
-    checkAbort(signal);
-    const destination = localPath(output);
-    const parent = dirname(destination);
-    if (parent === destination) throw new DownloadOutputError("UNSAFE_OUTPUT");
-
-    const parents = parentEntries(parent);
-    requireCanonical(parent);
-    for (const input of protectedRoots) {
-      const root = localPath(input);
-      if (inside(root, destination))
-        throw new DownloadOutputError("UNSAFE_OUTPUT");
-      const entry = directory(root);
-      requireCanonical(root);
-      if (parents.some((candidate) => sameEntry(candidate.entry, entry))) {
-        throw new DownloadOutputError("UNSAFE_OUTPUT");
-      }
-    }
-    ensureAbsent(destination);
+    const { destination, parent, parents } = inspectOutput(
+      output,
+      protectedRoots,
+      signal,
+    );
 
     // Stage on the destination filesystem; Windows inherits the caller's ACL.
-    const stage = mkdtempSync(join(parent, ".lc-download-"));
+    const stage = mkdtempSync(join(parent, ".lc-output-"));
     const stageEntry = directory(stage);
-    const staged = join(stage, "download");
+    const staged = join(stage, "payload");
     let stagedEntry;
     try {
       const file = await open(staged, "wx", 0o600);
@@ -190,7 +223,7 @@ export async function publishOfflineDownload({
       }
 
       if (!unchangedParents(parents))
-        throw new DownloadOutputError("UNSAFE_OUTPUT");
+        throw new OutputError("UNSAFE_OUTPUT");
       requireCanonical(parent);
       const currentStage = inspect(stage);
       const currentFile =
@@ -198,7 +231,7 @@ export async function publishOfflineDownload({
           ? inspect(staged)
           : undefined;
       if (!currentFile?.isFile() || !sameEntry(currentFile, stagedEntry)) {
-        throw new DownloadOutputError("UNSAFE_OUTPUT");
+        throw new OutputError("UNSAFE_OUTPUT");
       }
       // No event-loop gap between cancellation and the no-replace commit.
       checkAbort(signal);
@@ -206,7 +239,7 @@ export async function publishOfflineDownload({
         linkSync(staged, destination);
       } catch (error) {
         if (error.code === "EEXIST") {
-          throw new DownloadOutputError("OUTPUT_EXISTS", { cause: error });
+          throw new OutputError("OUTPUT_EXISTS", { cause: error });
         }
         throw error;
       }
@@ -220,11 +253,6 @@ export async function publishOfflineDownload({
       }
     }
   } catch (error) {
-    if (error instanceof DownloadOutputError) throw error;
-    if (signal?.aborted) checkAbort(signal);
-    if (["ENOENT", "ENOTDIR", "ELOOP"].includes(error.code)) {
-      throw new DownloadOutputError("UNSAFE_OUTPUT", { cause: error });
-    }
-    throw new DownloadOutputError("OUTPUT_IO", { cause: error });
+    throw asOutputError(error, signal);
   }
 }

@@ -13,13 +13,13 @@ import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import test from "node:test";
 import {
-  DownloadOutputError,
-  publishOfflineDownload,
+  OutputError,
+  publishLocalOutput,
 } from "../../packages/cli/src/commands/download-output.mjs";
 
 const bytes = Uint8Array.of(0, 255, 0, 127);
 const refuses = (code) => (error) =>
-  error instanceof DownloadOutputError && error.code === code;
+  error instanceof OutputError && error.code === code;
 
 async function fixture(t) {
   const base = await mkdtemp(
@@ -33,7 +33,7 @@ async function fixture(t) {
   const sentinel = join(protectedRoot, "input.glb");
   await writeFile(sentinel, "release input");
   const publish = (options) =>
-    publishOfflineDownload({
+    publishLocalOutput({
       output,
       protectedRoots: [protectedRoot],
       bytes,

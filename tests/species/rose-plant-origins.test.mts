@@ -6,17 +6,16 @@ import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, relative, sep } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import type { RoseBloom, RoseMesh, RoseOptions, RoseSample } from "@lc/species/rose";
+import type { evaluateRosePlantOrigins, RoseBloom, RoseMesh, RoseSample } from "@lc/species/rose";
 import type { OrganGraph, parseOrganGraph } from "../../packages/core/src/index.js";
 
 type XYZ = [number, number, number];
 type Bounds = { min: XYZ; max: XYZ };
-type OriginView = { anchorId: string; worldTranslation: XYZ; bounds: Bounds };
-type PlantOrigins = { sample: RoseSample; rooted: OriginView; headOrigin: OriginView };
+type PlantOrigins = ReturnType<typeof evaluateRosePlantOrigins>;
+type OriginView = PlantOrigins["rooted"];
 
 const coreEntry = "@lc/core/preview";
 const roseEntry = "@lc/species/rose";
-const bridge = "node_modules/@lc/species/dist/rose/plant-origins.mjs";
 const staged = [
   ["packages/core/package.json", "node_modules/@lc/core/package.json"],
   ["packages/core/dist/index.js", "node_modules/@lc/core/dist/index.js"],
@@ -25,7 +24,6 @@ const staged = [
     `packages/species/dist/rose/${name}.mjs`,
     `node_modules/@lc/species/dist/rose/${name}.mjs`,
   ]),
-  ["packages/species/src/rose/plant-origins.mjs", bridge],
 ];
 const childFlag = "--detached-rose-origins";
 
@@ -187,9 +185,17 @@ async function checkDetachedPoses() {
     assert.equal(name in globalThis, false, name);
   }
   assert.equal(typeof globalThis.navigator?.gpu, "undefined");
-  assert.throws(() => import.meta.resolve("@lc/species/rose/plant-origins"), { code: "ERR_PACKAGE_PATH_NOT_EXPORTED" });
+  for (const subpath of [
+    `${roseEntry}/plant-origins`,
+    `${roseEntry}/origins`,
+    "@lc/species/dist/rose/plant-origins.mjs",
+    "@lc/species/dist/rose/sdk-entry.mjs",
+  ]) {
+    assert.throws(() => import.meta.resolve(subpath), { code: "ERR_PACKAGE_PATH_NOT_EXPORTED" });
+  }
 
   const allowed = new Set(staged.map(([, path]) => path).filter((path) => /\.m?js$/.test(path)).map((path) => new URL(path, import.meta.url).href));
+  const loaded = new Set<string>();
   const hooks = registerHooks({
     resolve(specifier, context, nextResolve) {
       assert.ok(context.parentURL === import.meta.url || allowed.has(context.parentURL ?? ""), `Unexpected importer: ${context.parentURL}`);
@@ -202,20 +208,21 @@ async function checkDetachedPoses() {
       assert.ok(allowed.has(url), `Unexpected loaded module: ${url}`);
       const result = nextLoad(url, context);
       assert.equal(result.format, "module", url);
+      loaded.add(url);
       return result;
     },
   });
   try {
-    await assert.rejects(import("three"), /Unexpected detached import: three/);
+    for (const entry of ["three", "@lc/three/rose"]) {
+      await assert.rejects(import(entry), { message: `Unexpected detached import: ${entry}` });
+    }
     const core: { parseOrganGraph: typeof parseOrganGraph } = await import(coreEntry);
     const species: typeof import("@lc/species/rose") = await import(roseEntry);
-    const stagedBridge = `./${bridge}`;
-    const { evaluateRosePlantOrigins }: { evaluateRosePlantOrigins(options?: RoseOptions): PlantOrigins } = await import(stagedBridge);
     let previousTip: XYZ | undefined;
     let halfOpen: RoseSample | undefined;
     for (const bloom of [0, 0.5, 1] satisfies RoseBloom[]) {
       const options = { seed: 1234 as const, bloom };
-      const result = evaluateRosePlantOrigins(options);
+      const result = species.evaluateRosePlantOrigins(options);
       const tip = checkPose(result, species.evaluateRose(options), core.parseOrganGraph);
       if (previousTip) assert.ok(Math.hypot(...subtract(tip, previousTip)) > 0.001, `Guard rim must open at bloom ${bloom}`);
       previousTip = tip;
@@ -223,7 +230,7 @@ async function checkDetachedPoses() {
     }
 
     assert.ok(halfOpen);
-    const repeat = evaluateRosePlantOrigins({ seed: 1234, bloom: 0.5 }).sample;
+    const repeat = species.evaluateRosePlantOrigins({ seed: 1234, bloom: 0.5 }).sample;
     assert.notStrictEqual(repeat.graph, halfOpen.graph);
     for (const [i, mesh] of halfOpen.meshes.entries()) {
       for (const key of bufferKeys) {
@@ -235,12 +242,13 @@ async function checkDetachedPoses() {
         }
       }
     }
+    assert.deepEqual(loaded, allowed);
   } finally {
     hooks.deregister();
   }
 }
 
-test("original Rose poses retain whole-plant geometry in both origins in detached Node", (t) => {
+test("the private species leaf preserves original Rose poses in both origins in detached Node", (t) => {
   if (process.argv[2] === childFlag) return checkDetachedPoses();
 
   const checkout = realpathSync(fileURLToPath(new URL("../../", import.meta.url)));

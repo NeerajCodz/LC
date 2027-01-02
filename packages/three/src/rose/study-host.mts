@@ -1,6 +1,7 @@
 // Private preview of the original authored keys. No interpolation or renderer parity.
 import {
   evaluateRose,
+  evaluateRosePlantOrigins,
   middleCompoundLeafRachisId,
   type RoseBloom,
   type RoseMesh,
@@ -17,6 +18,7 @@ import {
 
 type Organ = Mesh<BufferGeometry, MeshStandardMaterial>;
 type RootPoint = readonly [number, number, number];
+type RoseStudyOrigin = "rooted" | "head";
 
 export type RoseOrganView = Readonly<{
   bloom: RoseBloom;
@@ -31,12 +33,13 @@ type Pose = {
   stem: Organ;
   geometries: BufferGeometry[];
   organData: RoseMesh[] | RoseOrganView;
+  headTranslation: RootPoint | undefined;
 };
 
 export interface RoseStudyHost {
   readonly root: Group;
   readonly bloom: RoseBloom;
-  /** Lazy snapshot in authored study-root metres; null after disposal. */
+  /** Lazy snapshot in study-origin design metres; null after disposal. */
   readonly organView: RoseOrganView | null;
   attach(parent: Object3D): void;
   setBloom(bloom: number): void;
@@ -49,6 +52,9 @@ class RoseStudySeedError extends RangeError {
 class RoseStudyBloomError extends RangeError {
   override name = "RoseStudyBloomError";
 }
+class RoseStudyOriginError extends RangeError {
+  override name = "RoseStudyOriginError";
+}
 class RoseStudyDisposedError extends Error {
   override name = "RoseStudyDisposedError";
 }
@@ -58,7 +64,17 @@ function requireBloom(bloom: number): asserts bloom is RoseBloom {
     throw new RoseStudyBloomError("Use Rose study bloom 0, 0.5 or 1");
 }
 
-function buildOrganView(bloom: RoseBloom, meshes: RoseMesh[]): RoseOrganView {
+function translatePoint(point: RoseMesh["anchor"], [x, y, z]: RootPoint) {
+  point[0] += x;
+  point[1] += y;
+  point[2] += z;
+}
+
+function buildOrganView(
+  bloom: RoseBloom,
+  meshes: RoseMesh[],
+  headTranslation: RootPoint | undefined,
+): RoseOrganView {
   const rachis = meshes.find(({ id }) => id === middleCompoundLeafRachisId)!;
   const min: RoseMesh["anchor"] = [...rachis.bounds.min];
   const max: RoseMesh["anchor"] = [...rachis.bounds.max];
@@ -78,6 +94,13 @@ function buildOrganView(bloom: RoseBloom, meshes: RoseMesh[]): RoseOrganView {
     organs.push(Object.freeze({ id, role }));
   }
 
+  const point: RoseMesh["anchor"] = [...rachis.anchor];
+  if (headTranslation) {
+    translatePoint(min, headTranslation);
+    translatePoint(max, headTranslation);
+    translatePoint(point, headTranslation);
+  }
+
   return Object.freeze({
     bloom,
     key: "middle-compound-leaf",
@@ -87,7 +110,7 @@ function buildOrganView(bloom: RoseBloom, meshes: RoseMesh[]): RoseOrganView {
     }),
     insertion: Object.freeze({
       parentId: rachis.parent!,
-      point: Object.freeze([...rachis.anchor] as const),
+      point: Object.freeze(point),
     }),
     organs: Object.freeze(organs),
   });
@@ -95,9 +118,13 @@ function buildOrganView(bloom: RoseBloom, meshes: RoseMesh[]): RoseOrganView {
 
 function buildPose(
   bloom: RoseBloom,
+  origin: RoseStudyOrigin,
   materials: Map<RoseRole, MeshStandardMaterial>,
 ): Pose {
-  const study = evaluateRose({ bloom });
+  const origins =
+    origin === "head" ? evaluateRosePlantOrigins({ bloom }) : undefined;
+  const study = origins?.sample ?? evaluateRose({ bloom });
+  const headTranslation = origins?.headOrigin.worldTranslation;
   const organs = new Map<string, Organ>();
   const geometries: BufferGeometry[] = [];
   for (const mesh of study.meshes) {
@@ -139,7 +166,20 @@ function buildPose(
     if (parent === null) stem = organ;
     else organs.get(parent)!.add(organ);
   }
-  return { bloom: study.bloom, stem, geometries, organData: study.meshes };
+  if (headTranslation) {
+    // Move the canopy without changing the caller's study-root transform.
+    const [x, y, z] = headTranslation;
+    stem.position.x += x;
+    stem.position.y += y;
+    stem.position.z += z;
+  }
+  return {
+    bloom: study.bloom,
+    stem,
+    geometries,
+    organData: study.meshes,
+    headTranslation,
+  };
 }
 
 function disposeGeometry(pose: Pose) {
@@ -149,13 +189,20 @@ function disposeGeometry(pose: Pose) {
 export function createRoseStudyHost({
   seed = 1234,
   bloom = 1,
-}: { seed?: number; bloom?: number } = {}): RoseStudyHost {
+  origin = "rooted",
+}: {
+  seed?: number;
+  bloom?: number;
+  origin?: RoseStudyOrigin;
+} = {}): RoseStudyHost {
   if (seed !== 1234) throw new RoseStudySeedError("Use Rose study seed 1234");
   requireBloom(bloom);
+  if (origin !== "rooted" && origin !== "head")
+    throw new RoseStudyOriginError('Use Rose study origin "rooted" or "head"');
   const root = new Group();
   root.name = "Rose study";
   const materials = new Map<RoseRole, MeshStandardMaterial>();
-  let pose: Pose | undefined = buildPose(bloom, materials);
+  let pose: Pose | undefined = buildPose(bloom, origin, materials);
   root.add(pose.stem);
 
   function activePose() {
@@ -171,11 +218,14 @@ export function createRoseStudyHost({
     get organView() {
       if (!pose) return null;
       const source = pose.organData;
-      return Array.isArray(source)
-        ? (pose.organData = buildOrganView(pose.bloom, source))
-        : source;
+      if (!Array.isArray(source)) return source;
+      return (pose.organData = buildOrganView(
+        pose.bloom,
+        source,
+        pose.headTranslation,
+      ));
     },
-    // Keep the cut base in the new parent's local frame.
+    // Keep the selected origin in the new parent's local frame.
     attach(parent: Object3D) {
       activePose();
       if (root.parent === parent) return;
@@ -193,7 +243,7 @@ export function createRoseStudyHost({
       const previous = activePose();
       requireBloom(bloom);
       if (bloom === previous.bloom) return;
-      const next = buildPose(bloom, materials);
+      const next = buildPose(bloom, origin, materials);
       root.remove(previous.stem).add(next.stem);
       pose = next;
       disposeGeometry(previous);

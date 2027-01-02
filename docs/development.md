@@ -208,6 +208,12 @@ LC_WEB_TEST_BASE_URL=http://localhost:1607 pnpm exec playwright test --config ap
 
 This preview is not a deployment or evidence of parity with the existing app. [#159](https://github.com/NeerajCodz/LC/issues/159) remains the cutover gate.
 
+The private Three workspace host, `createRoseStudyHost()` from `@lc/three/rose`,
+defaults to `rooted`, with the cut stem base at the origin. Pass
+`{ origin: "head" }` to put the head collar at the origin instead. Both modes
+use authored design metres and preserve the baked tilt. The V2 preview and
+the CLI's `.lcrose` and GLB outputs remain rooted.
+
 ### Generate a private Rose candidate
 
 With the private `lc` CLI installed on Node.js 24, choose a new `.lcrose` file

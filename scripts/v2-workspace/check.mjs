@@ -202,9 +202,12 @@ const cliFiles = [
   "src/commands/download-output.mjs",
   "src/commands/export.mjs",
   "src/commands/generate.mjs",
+  "src/commands/render.mjs",
   "src/commands/rose-candidate.mjs",
   "src/commands/rose-glb.mjs",
   "src/commands/rose-offline.mjs",
+  "src/commands/rose-render-worker.py",
+  "src/commands/rose-render.mjs",
   "src/commands/run.mjs",
 ];
 

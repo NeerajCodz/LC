@@ -11,10 +11,13 @@ import {
   Vector3,
   type BufferGeometry,
   type MeshStandardMaterial,
-  type Object3D,
 } from "three";
 
 type Organ = Mesh<BufferGeometry, MeshStandardMaterial>;
+
+const stemId = "vcavqwu";
+const collarId = "hwlptqr";
+const collarHeight = 0.238;
 
 function organMeshes(root: Group) {
   const organs = new Map<string, Organ>();
@@ -27,13 +30,25 @@ function organMeshes(root: Group) {
   return organs;
 }
 
-function checkKey(root: Group, bloom: 0 | 0.5 | 1, offset: Vector3) {
+function checkKey(
+  root: Group,
+  bloom: 0 | 0.5 | 1,
+  shift: Vector3,
+  rootToWorld: Matrix4,
+) {
   const sample = evaluateRose({ bloom });
   const organs = organMeshes(root);
   const bounds = new Box3();
   const point = new Vector3();
   const expected = new Vector3();
-  root.updateWorldMatrix(true, true);
+  const worldToRoot = rootToWorld.clone().invert();
+  for (const [id, y] of [[stemId, 0], [collarId, collarHeight]] as const) {
+    point.setFromMatrixPosition(organs.get(id)!.matrixWorld).applyMatrix4(worldToRoot);
+    assert.ok(
+      point.distanceTo(expected.set(0, y, 0).add(shift)) < 1e-12,
+      `${id} anchor at bloom ${bloom} with shift ${shift.y}: ${point.toArray()}`,
+    );
+  }
   for (const source of sample.meshes) {
     const organ = organs.get(source.id);
     assert.ok(organ, source.id);
@@ -42,8 +57,8 @@ function checkKey(root: Group, bloom: 0 | 0.5 | 1, offset: Vector3) {
       source.parent === null ? root : organs.get(source.parent),
     );
     assert.equal(organ.userData.role, source.role);
-    expected.fromArray(source.anchor).add(offset);
-    assert.ok(organ.getWorldPosition(point).distanceTo(expected) < 1e-12);
+    expected.fromArray(source.anchor).add(shift).applyMatrix4(rootToWorld);
+    assert.ok(point.setFromMatrixPosition(organ.matrixWorld).distanceTo(expected) < 1e-12, source.id);
 
     const geometry = organ.geometry;
     const position = geometry.getAttribute("position");
@@ -56,9 +71,9 @@ function checkKey(root: Group, bloom: 0 | 0.5 | 1, offset: Vector3) {
       point
         .fromBufferAttribute(position, vertex)
         .applyMatrix4(organ.matrixWorld);
-      expected.fromArray(source.positions, vertex * 3).add(offset);
+      expected.fromArray(source.positions, vertex * 3).add(shift).applyMatrix4(rootToWorld);
       assert.ok(
-        point.distanceTo(expected) < 2e-8,
+        point.distanceTo(expected) < 5e-8,
         `${source.id} vertex ${vertex} at ${bloom}`,
       );
     }
@@ -72,17 +87,20 @@ function checkKey(root: Group, bloom: 0 | 0.5 | 1, offset: Vector3) {
       source.colors ? [1, 1, 1] : sample.materials[source.material].base,
     );
     assert.deepEqual(geometry.morphAttributes, {});
-    bounds.expandByPoint(point.fromArray(source.bounds.min).add(offset));
-    bounds.expandByPoint(point.fromArray(source.bounds.max).add(offset));
+    for (let i = 0; i < source.positions.length; i += 3) {
+      bounds.expandByPoint(point.fromArray(source.positions, i).add(shift).applyMatrix4(rootToWorld));
+    }
   }
-  const actualBounds = new Box3().setFromObject(root);
-  assert.ok(actualBounds.min.distanceTo(bounds.min) < 2e-8);
-  assert.ok(actualBounds.max.distanceTo(bounds.max) < 2e-8);
+  // Under a rotated, nonuniformly scaled parent, transforming each organ AABB
+  // overstates its bounds. Compare the installed vertices in world space.
+  const actualBounds = new Box3().setFromObject(root, true);
+  assert.ok(actualBounds.min.distanceTo(bounds.min) < 5e-8);
+  assert.ok(actualBounds.max.distanceTo(bounds.max) < 5e-8);
 }
 
-test("the private Three host switches authored scenes and owns only its own resources", () => {
-  const host = createRoseStudyHost();
-  const peer = createRoseStudyHost({ bloom: 1 });
+test("the head-origin Three host switches poses and disposes only its owned resources", () => {
+  const host = createRoseStudyHost({ origin: "head" });
+  const peer = createRoseStudyHost();
   try {
     const scene = new Scene();
     const branch = new Group();
@@ -101,6 +119,9 @@ test("the private Three host switches authored scenes and owns only its own reso
 
     const initial = host.root.children[0] as Organ;
     const peerStem = peer.root.children[0] as Organ;
+    const ownedMaterial = initial.material;
+    assert.deepEqual(peerStem.position.toArray(), [0, 0, 0]);
+    assert.equal(peer.bloom, 1);
     assert.notEqual(initial.geometry, peerStem.geometry);
     assert.notEqual(
       initial.geometry.getAttribute("position").array,
@@ -116,7 +137,7 @@ test("the private Three host switches authored scenes and owns only its own reso
     );
     let materialDisposals = 0;
     let peerDisposals = 0;
-    initial.material.addEventListener("dispose", () => materialDisposals++);
+    ownedMaterial.addEventListener("dispose", () => materialDisposals++);
     peerStem.material.addEventListener("dispose", () => peerDisposals++);
     peerStem.geometry.addEventListener("dispose", () => peerDisposals++);
 
@@ -124,14 +145,11 @@ test("the private Three host switches authored scenes and owns only its own reso
     assert.equal(host.bloom, 1);
     assert.equal(host.root.children[0], initial);
     assert.ok(initialDisposals.every((count) => count() === 0));
-    for (const bloom of [1, 0, 0.5] as const) {
-      host.setBloom(bloom);
-      assert.equal(host.bloom, bloom);
-      checkKey(host.root, bloom, branch.position);
-      const stem: Object3D = host.root.children[0];
-      host.setBloom(bloom);
-      assert.equal(host.root.children[0], stem);
-    }
+    initial.geometry = peerStem.geometry;
+    initial.material = peerStem.material;
+    host.setBloom(0);
+    assert.equal(host.bloom, 0);
+    assert.equal(peerDisposals, 0);
     assert.equal(host.root.parent, branch);
     assert.equal(initial.parent, null);
     assert.ok(initialDisposals.every((count) => count() === 1));
@@ -140,8 +158,9 @@ test("the private Three host switches authored scenes and owns only its own reso
     const activeStem = host.root.children[0] as Organ;
     let activeDisposals = 0;
     activeStem.geometry.addEventListener("dispose", () => activeDisposals++);
-    assert.equal(activeStem.material, initial.material);
+    assert.equal(activeStem.material, ownedMaterial);
     activeStem.geometry = peerStem.geometry;
+    activeStem.material = peerStem.material;
     host.dispose();
     host.dispose();
     assert.equal(host.root.parent, null);
@@ -162,15 +181,27 @@ test("the private Three host switches authored scenes and owns only its own reso
   }
 });
 
-test("the middle compound leaf view matches the installed root-space subtree at every pose", () => {
-  const host = createRoseStudyHost({ bloom: 0 });
+function checkOrigin(origin: "rooted" | "head") {
+  const host = createRoseStudyHost({ bloom: 0, origin });
+  const { root } = host;
+  const head = origin === "head";
+  const shift = new Vector3(0, head ? -collarHeight : 0, 0);
   const parent = new Group();
-  parent.position.set(0.25, -0.5, 0.125);
-  parent.rotation.set(0.2, -0.5, 0.1);
-  parent.scale.set(0.7, 1.4, 2);
+  parent.position.set(head ? -0.4 : 0.25, -0.5, 0.125);
+  parent.rotation.set(0.2, head ? 0.7 : -0.5, 0.1);
+  parent.scale.set(0.7, head ? 0.6 : 1.4, 2);
+  parent.updateMatrixWorld();
+  const parentToWorld = parent.matrixWorld.clone();
+  root.position.set(head ? -0.3 : 0.2, 0.125, -0.25);
+  root.rotation.set(0.15, -0.24, head ? -0.4 : 0.3);
+  root.scale.set(1.2, 0.8, 0.65);
+  const rootToParent = new Matrix4().compose(root.position, root.quaternion, root.scale);
+  const rootToWorld = new Matrix4().multiplyMatrices(parentToWorld, rootToParent);
 
   try {
     host.attach(parent);
+    root.updateMatrix();
+    assert.deepEqual(root.matrix.elements, rootToParent.elements);
     const worldToRoot = new Matrix4();
     const organToRoot = new Matrix4();
     const bounds = new Box3();
@@ -180,6 +211,13 @@ test("the middle compound leaf view matches the installed root-space subtree at 
 
     for (const bloom of [0, 0.5, 1] as const) {
       host.setBloom(bloom);
+      assert.equal(host.bloom, bloom);
+      assert.equal(root.parent, parent);
+      root.updateWorldMatrix(true, true);
+      assert.deepEqual(parent.matrixWorld.elements, parentToWorld.elements);
+      assert.deepEqual(root.matrix.elements, rootToParent.elements);
+      checkKey(root, bloom, shift, rootToWorld);
+
       const view = host.organView;
       assert.ok(view);
       assert.notEqual(view, previous);
@@ -198,7 +236,7 @@ test("the middle compound leaf view matches the installed root-space subtree at 
         assert.ok(Object.isFrozen(part));
       }
 
-      const rachis = host.root.getObjectByName("jvfkscr");
+      const rachis = root.getObjectByName("jvfkscr");
       assert.ok(rachis instanceof Mesh);
       assert.equal(rachis.children.length, 5);
       const subtree = [rachis, ...rachis.children];
@@ -207,8 +245,7 @@ test("the middle compound leaf view matches the installed root-space subtree at 
         subtree.map(({ name, userData }) => ({ id: name, role: userData.role })),
       );
 
-      host.root.updateWorldMatrix(true, true);
-      worldToRoot.copy(host.root.matrixWorld).invert();
+      worldToRoot.copy(root.matrixWorld).invert();
       assert.equal(view.insertion.parentId, rachis.parent?.name);
       assert.ok(
         point.setFromMatrixPosition(organToRoot.multiplyMatrices(worldToRoot, rachis.matrixWorld))
@@ -227,7 +264,9 @@ test("the middle compound leaf view matches the installed root-space subtree at 
       assert.ok(reported.set(...view.bounds.min).distanceTo(bounds.min) < 2e-8);
       assert.ok(reported.set(...view.bounds.max).distanceTo(bounds.max) < 2e-8);
 
+      const stem = root.getObjectByName(stemId);
       host.setBloom(bloom);
+      assert.equal(root.getObjectByName(stemId), stem);
       assert.equal(host.organView, view);
       previous = view;
     }
@@ -238,9 +277,15 @@ test("the middle compound leaf view matches the installed root-space subtree at 
     host.dispose();
   }
   assert.equal(host.organView, null);
-});
+}
 
-test("the private Three host rejects alternate seeds and non-authored keys", () => {
+for (const origin of ["rooted", "head"] as const) {
+  test(`the ${origin} Three host installs all authored keys and reports bounds and insertion in root space`, () => {
+    checkOrigin(origin);
+  });
+}
+
+test("the private Three host rejects alternate seeds, non-authored keys and unknown origins", () => {
   for (const seed of [0, 1234.1, NaN]) {
     assert.throws(() => createRoseStudyHost({ seed }), {
       name: "RoseStudySeedError",
@@ -250,5 +295,8 @@ test("the private Three host rejects alternate seeds and non-authored keys", () 
     assert.throws(() => createRoseStudyHost({ bloom }), {
       name: "RoseStudyBloomError",
     });
+  }
+  for (const origin of ["headOrigin", "", null, 0]) {
+    assert.throws(() => createRoseStudyHost({ origin: origin as never }).dispose(), RangeError);
   }
 });

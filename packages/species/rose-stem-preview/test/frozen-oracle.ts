@@ -165,6 +165,8 @@ function captureSprigs(stem: Group) {
       rachisToStem: rachis.matrixWorld.clone(),
       rachis: rachis.geometry,
       leaflets: leaflets.map((leaf) => ({
+        mesh: leaf,
+        morphWeights: leaf.morphTargetInfluences?.slice(),
         localToSprig: leaf.matrix.clone(),
         toStem: leaf.matrixWorld.clone(),
       })),

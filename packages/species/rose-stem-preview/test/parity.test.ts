@@ -1,11 +1,17 @@
 import assert from "node:assert/strict";
+import { Buffer } from "node:buffer";
 import { after, test } from "node:test";
-import type { BufferGeometry, Matrix4 } from "three";
+import type { BufferGeometry, Matrix4, Mesh, Vector3 } from "three";
+import {
+  evaluatePetalPose,
+  type Petal,
+} from "../../../geometry/src/sealed-petal/index.mjs";
+import { createLegacyRoseStemPreview } from "../index.js";
+import { sampleLegacyRoseLeafletBlade } from "../leaflet.mjs";
 import { runFrozenStem, three } from "./frozen-oracle.js";
 
-const oracles = (["overview", "low", "medium", "high", "ultra"] as const).map(
-  (quality) => runFrozenStem(quality),
-);
+const qualities = ["overview", "low", "medium", "high", "ultra"] as const;
+const oracles = qualities.map((quality) => runFrozenStem(quality));
 after(() => oracles.forEach((oracle) => oracle.dispose()));
 
 function close(
@@ -26,6 +32,121 @@ function close(
 
 function attribute(geometry: BufferGeometry, name: string) {
   return geometry.getAttribute(name).array;
+}
+
+const bladeChannels = [
+  "position",
+  "normal",
+  "foldedPosition",
+  "foldedNormal",
+  "color",
+  "uv",
+  "index",
+] as const;
+
+function compareBlade(blade: Petal, geometry: BufferGeometry, label: string) {
+  assert.deepEqual(Object.keys(geometry.attributes).sort(), [
+    "color",
+    "normal",
+    "position",
+    "uv",
+  ]);
+  assert.deepEqual(Object.keys(geometry.morphAttributes).sort(), [
+    "normal",
+    "position",
+  ]);
+  assert.equal(geometry.morphTargetsRelative, false);
+  const { position: foldedPositions, normal: foldedNormals } =
+    geometry.morphAttributes;
+  assert.equal(foldedPositions?.length, 1);
+  assert.equal(foldedNormals?.length, 1);
+  const channels = {
+    position: geometry.getAttribute("position"),
+    normal: geometry.getAttribute("normal"),
+    foldedPosition: foldedPositions![0],
+    foldedNormal: foldedNormals![0],
+    color: geometry.getAttribute("color"),
+    uv: geometry.getAttribute("uv"),
+    index: geometry.getIndex(),
+  };
+
+  for (const key of bladeChannels) {
+    const expected = channels[key];
+    const field = `${label} ${key}`;
+    assert.ok(expected instanceof three.BufferAttribute, field);
+    assert.equal(
+      expected.itemSize,
+      key === "index" ? 1 : key === "uv" ? 2 : 3,
+      field,
+    );
+    assert.equal(expected.normalized, false, field);
+    if (key === "foldedPosition" || key === "foldedNormal")
+      assert.equal(expected.name, "", field);
+    const source = expected.array;
+    const actual = blade[key];
+    assert.equal(actual.constructor, source.constructor, field);
+    assert.equal(
+      Buffer.compare(
+        Buffer.from(actual.buffer, actual.byteOffset, actual.byteLength),
+        Buffer.from(source.buffer, source.byteOffset, source.byteLength),
+      ),
+      0,
+      `${field} bytes`,
+    );
+  }
+}
+
+function signedUvArea({ index, uv }: Petal, offset: number) {
+  const a = 2 * index[offset];
+  const b = 2 * index[offset + 1];
+  const c = 2 * index[offset + 2];
+  return (
+    (uv[b] - uv[a]) * (uv[c + 1] - uv[a + 1]) -
+    (uv[c] - uv[a]) * (uv[b + 1] - uv[a + 1])
+  );
+}
+
+function closeVector(
+  actual: Vector3,
+  expected: Vector3,
+  tolerance: number,
+  label: string,
+) {
+  if (!(actual.distanceToSquared(expected) <= tolerance ** 2))
+    assert.fail(`${label}: ${actual.toArray()} vs ${expected.toArray()}`);
+}
+
+function compareCpuPoses(blade: Petal, mesh: Mesh, sites: readonly number[]) {
+  const weights = mesh.morphTargetInfluences!;
+  const initialWeight = weights[0];
+  const openNormal = mesh.geometry.getAttribute("normal");
+  const foldedNormal = mesh.geometry.morphAttributes.normal![0];
+  const expected = new three.Vector3();
+  const actual = new three.Vector3();
+  const folded = new three.Vector3();
+  try {
+    for (const weight of [0, 0.25, 0.5, 0.75, 1]) {
+      const pose = evaluatePetalPose(blade, weight);
+      weights[0] = weight;
+      for (const site of sites) {
+        const label = `weight ${weight}, vertex ${site}`;
+        mesh.getVertexPosition(site, expected);
+        actual.fromArray(pose.position, 3 * site);
+        closeVector(actual, expected, 1e-12, `${label} position`);
+
+        // Three exposes no Mesh.getVertexNormal counterpart. Blend the native
+        // absolute normal attributes with Three's CPU vector math, not a shader.
+        expected
+          .fromBufferAttribute(openNormal, site)
+          .lerp(folded.fromBufferAttribute(foldedNormal, site), weight)
+          .normalize();
+        actual.fromArray(pose.normal, 3 * site);
+        closeVector(actual, expected, 1e-12, `${label} direction`);
+      }
+    }
+  } finally {
+    weights[0] = initialWeight;
+  }
 }
 
 function matrix(expected: Matrix4, actual: Float64Array, label: string) {
@@ -71,8 +192,7 @@ test("the real Stem frame changes all three mounted sprigs", () => {
   }
 });
 
-test("the indexed mature Rose stem preserves all vertices, normals, UVs and uncapped triangles", async () => {
-  const { createLegacyRoseStemPreview } = await import("../index.js");
+test("the indexed mature Rose stem preserves all vertices, normals, UVs and uncapped triangles", () => {
   const { stem, units } = createLegacyRoseStemPreview();
   assert.equal(units, "legacy-unmeasured");
   assert.equal(stem.positions.length / 3, 319);
@@ -102,8 +222,7 @@ test("the indexed mature Rose stem preserves all vertices, normals, UVs and unca
   assert.deepEqual(stem.indices, oracle.stem.getIndex()!.array);
 });
 
-test("the single shared Rose rachis preserves profiles, both caps and linear vertex colors", async () => {
-  const { createLegacyRoseStemPreview } = await import("../index.js");
+test("the single shared Rose rachis preserves profiles, both caps and linear vertex colors", () => {
   const { rachis } = createLegacyRoseStemPreview();
   assert.equal(rachis.positions.length / 3, 212);
   assert.equal(rachis.indices.length / 3, 420);
@@ -133,8 +252,7 @@ test("the single shared Rose rachis preserves profiles, both caps and linear ver
   }
 });
 
-test("all 3 evaluated sprigs and 15 leaflet mounts preserve real hierarchy and stem-space landmarks", async () => {
-  const { createLegacyRoseStemPreview } = await import("../index.js");
+test("all 3 evaluated sprigs and 15 ordered leaflet mounts preserve the real hierarchy", () => {
   const { sprigs } = createLegacyRoseStemPreview();
   assert.equal(sprigs.length, 3);
   for (const oracle of oracles) {
@@ -161,23 +279,104 @@ test("all 3 evaluated sprigs and 15 leaflet mounts preserve real hierarchy and s
           `leaf local ${i}/${j}`,
         );
         matrix(expected.leaflets[j].toStem, leaf.toStem, `leaf ${i}/${j}`);
-        landmarks(
-          expected.leaflets[j].toStem,
-          leaf.toStem,
-          [
-            [0, 0, 0],
-            [0, 0.43, 0],
-            [0.13, 0.22, 0.03],
-          ],
-          `leaf ${i}/${j}`,
-        );
       }
     }
   }
 });
 
-test("the preview returns caller-owned buffers without sharing across builds", async () => {
-  const { createLegacyRoseStemPreview } = await import("../index.js");
+for (const [tier, quality] of qualities.entries()) {
+  test(`${quality}: one frozen leaflet blade matches the actual meshes at all 15 ordered mounts`, () => {
+    const { beforeFrame, afterFrame } = oracles[tier];
+    const { sprigs } = createLegacyRoseStemPreview();
+    const blade = sampleLegacyRoseLeafletBlade(quality);
+    const { columns, rows, vertices, seed } = blade.metadata;
+    assert.equal(seed, 73);
+
+    // The mirrored back skin and collapsed wall UVs are historical, not a
+    // tangent-ready chart. The first wall follows both indexed skin blocks.
+    const skinIndices = 6 * columns * rows;
+    assert.ok(signedUvArea(blade, 0) > 0, "front UV orientation");
+    assert.ok(signedUvArea(blade, skinIndices) < 0, "back UV orientation");
+    for (let offset = 2 * skinIndices; offset < blade.index.length; offset += 3)
+      assert.ok(
+        signedUvArea(blade, offset) === 0,
+        `collapsed wall UV triangle ${offset / 3}`,
+      );
+
+    // Root, asymmetric lateral margins, off-center interior on both skins,
+    // and the opposite corner at the tip; actual stored vertices, not proxies.
+    const stride = columns + 1;
+    const half = vertices / 2;
+    const interior = Math.floor(rows / 3) * stride + Math.floor(columns / 3);
+    const sites = [
+      0,
+      Math.floor(rows * 0.4) * stride,
+      Math.floor(rows * 0.6) * stride + columns,
+      interior,
+      half + interior,
+      half - 1,
+    ];
+    const compared = new Set<BufferGeometry>();
+    const mount = new three.Matrix4();
+    const actual = new three.Vector3();
+    const expected = new three.Vector3();
+    assert.equal(sprigs.length, 3);
+    for (const [i, sprig] of sprigs.entries()) {
+      assert.equal(sprig.leaflets.length, 5);
+      for (const [j, leaf] of sprig.leaflets.entries()) {
+        const native = afterFrame[i].leaflets[j];
+        const { geometry, morphTargetDictionary } = native.mesh;
+        const label = `leaflet ${i}/${j}`;
+        assert.deepEqual(morphTargetDictionary, { 0: 0 }, `${label} morph name`);
+        assert.deepEqual(beforeFrame[i].leaflets[j].morphWeights, [0], `${label} initial weight`);
+        assert.deepEqual(native.morphWeights, [0], `${label} evaluated weight`);
+        // The five leaflets in a sprig reuse a geometry; compare every distinct
+        // source geometry once so all repeats must equal the same prototype.
+        if (!compared.has(geometry)) {
+          compareBlade(blade, geometry, label);
+          compared.add(geometry);
+        }
+
+        mount.fromArray(leaf.toStem);
+        const nativePosition = geometry.getAttribute("position");
+        const nativeFolded = geometry.morphAttributes.position![0];
+        for (const [key, channel] of [
+          ["position", nativePosition],
+          ["foldedPosition", nativeFolded],
+        ] as const) {
+          for (const site of sites) {
+            actual.fromArray(blade[key], 3 * site).applyMatrix4(mount);
+            expected
+              .fromBufferAttribute(channel, site)
+              .applyMatrix4(native.toStem);
+            closeVector(
+              actual,
+              expected,
+              3e-15,
+              `${label} ${key}[${site}] in stem space`,
+            );
+          }
+        }
+      }
+    }
+    // Only the CPU comparison drives a weight. The source leaf stayed open
+    // through the captured Stem frame; these are not samples of an animation.
+    compareCpuPoses(blade, afterFrame[0].leaflets[0].mesh, sites);
+  });
+}
+
+test("separate leaflet samples own all seven mutable channels", () => {
+  const first = sampleLegacyRoseLeafletBlade("overview");
+  const second = sampleLegacyRoseLeafletBlade("overview");
+  for (const key of bladeChannels) {
+    assert.notEqual(first[key].buffer, second[key].buffer, key);
+    const original = first[key][0];
+    first[key][0] = original === 0 ? 1 : 0;
+    assert.equal(second[key][0], original, key);
+  }
+});
+
+test("the preview returns caller-owned buffers without sharing across builds", () => {
   const first = createLegacyRoseStemPreview();
   const second = createLegacyRoseStemPreview();
   first.stem.positions[0] = 444;

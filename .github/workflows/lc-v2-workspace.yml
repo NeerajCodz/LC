@@ -79,6 +79,7 @@ jobs:
           tests/geometry/sealed-petal/parity.test.mts
           tests/geometry/sealed-petal/validation.test.mts
           tests/geometry/three-neutral/neutral-buffer-geometry.test.mts
+          tests/geometry/three-neutral/neutral-static-draw.test.mts
           tests/geometry/three-neutral/uv-tangents.test.mts
       - name: Test frozen Rose stem preview (CPU only)
         run: node --import tsx --test packages/species/rose-stem-preview/test/parity.test.ts

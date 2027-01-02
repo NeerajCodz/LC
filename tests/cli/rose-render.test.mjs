@@ -194,6 +194,21 @@ test("render rose reports a missing or unusable explicitly selected Blender with
   await f.unchanged();
 });
 
+test("render rose reports DCC_REQUIRED when the selected native executable cannot start", async (t) => {
+  const f = await fixture(t);
+  const filename = windows ? "truncated.exe" : "truncated";
+  const blender = join(f.outputs, filename);
+  // Only the native signature: this file reaches the OS loader but has no executable image.
+  const header = Buffer.from(windows ? "4d5a0000" : process.platform === "darwin" ? "feedfacf" : "7f454c46", "hex");
+  await writeFile(blender, header, { flag: "wx", mode: 0o700 });
+  const out = join(f.outputs, "not rendered.png");
+  const message = refused(await f.cli(render(out, blender)), 1, "DCC_REQUIRED", "invalid native image");
+  assert.match(message, /\bBlender 4\.5\.18\b/u);
+  assert.match(message, /\b4b433dc91dcc\b/u);
+  assert.deepEqual(await readFile(blender), header);
+  await f.unchanged([filename]);
+});
+
 test("render rose rejects unsupported parameters and never substitutes CPU for a named GPU device", async (t) => {
   const f = await fixture(t);
   const out = join(f.outputs, "not rendered.png");

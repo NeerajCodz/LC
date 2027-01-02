@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { constants, lstatSync } from "node:fs";
 import { access, lstat, mkdir, mkdtemp, open, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { extname, isAbsolute, join } from "node:path";
+import { extname, isAbsolute, join, parse } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** @typedef {"DCC_REQUIRED" | "DCC_INCOMPATIBLE" | "DEVICE_UNAVAILABLE" | "RENDER_FAILED"} RoseRenderCode */
@@ -88,9 +88,7 @@ async function stageEnvironment(stage) {
   const home = join(stage, "home");
   const temporary = join(stage, "tmp");
   const resources = join(home, "blender");
-  await mkdir(home);
-  await mkdir(temporary);
-  // Allowlist rather than inherit: no PATH, custom Python, OCIO or Blender system overrides.
+  // Allowlist rather than inherit: no executable search, custom Python, OCIO or Blender system overrides.
   const env = {
     LANG: "C",
     LC_ALL: "C",
@@ -107,16 +105,27 @@ async function stageEnvironment(stage) {
     BLENDER_USER_EXTENSIONS: join(resources, "extensions"),
     BLENDER_USER_SCRIPTS: join(resources, "scripts"),
   };
-  if (windows) {
-    return {
-      ...env,
-      SystemRoot: process.env.SystemRoot,
-      USERPROFILE: home,
-      APPDATA: join(home, "roaming"),
-      LOCALAPPDATA: join(home, "local"),
-    };
-  }
-  return env;
+  const directories = [
+    temporary, env.XDG_CONFIG_HOME, env.XDG_DATA_HOME, env.XDG_CACHE_HOME,
+    env.BLENDER_USER_CONFIG, env.BLENDER_USER_DATAFILES, env.BLENDER_USER_EXTENSIONS, env.BLENDER_USER_SCRIPTS,
+  ];
+  const appData = join(home, "roaming");
+  const localAppData = join(home, "local");
+  if (windows) directories.push(appData, localAppData);
+  // Blender may ignore a resource override when the directory does not exist.
+  for (const directory of directories) await mkdir(directory, { recursive: true });
+  if (!windows) return env;
+  const { root } = parse(home);
+  return {
+    ...env,
+    SystemRoot: process.env.SystemRoot,
+    PATH: "",
+    HOMEDRIVE: root.slice(0, -1),
+    HOMEPATH: home.slice(root.length - 1),
+    USERPROFILE: home,
+    APPDATA: appData,
+    LOCALAPPDATA: localAppData,
+  };
 }
 
 function invokeBlender(blender, args, { cwd, env, signal, probe = false }) {
@@ -153,7 +162,7 @@ function invokeBlender(blender, args, { cwd, env, signal, probe = false }) {
     });
     child.stderr.on("data", count);
     child.once("error", (error) => {
-      failure ??= probe && !child.pid ? new RoseRenderError("DCC_REQUIRED", { cause: error }) : error;
+      failure ??= error;
     });
     // Wait for the native process to close before removing its working directory.
     child.once("close", (code) => {
@@ -168,10 +177,18 @@ function invokeBlender(blender, args, { cwd, env, signal, probe = false }) {
 }
 
 async function probeBlender(blender, invocation) {
-  const { code, stdout } = await invokeBlender(blender, ["--version"], { ...invocation, probe: true });
+  let result;
+  try {
+    result = await invokeBlender(blender, ["--version"], { ...invocation, probe: true });
+  } catch (cause) {
+    invocation.signal?.throwIfAborted();
+    throw new RoseRenderError("DCC_REQUIRED", { cause });
+  }
+  const { code, stdout } = result;
+  if (code !== 0) throw new RoseRenderError("DCC_REQUIRED");
   const version = /^Blender (\d+\.\d+\.\d+)(?: LTS)?\r?(?:\n|$)/u.exec(stdout)?.[1];
   const hash = /^[\t ]*build hash:[\t ]*([0-9a-f]+)[\t ]*\r?$/mu.exec(stdout)?.[1];
-  if (code !== 0 || version !== expected.version || hash !== expected.buildHash) {
+  if (version !== expected.version || hash !== expected.buildHash) {
     throw new RoseRenderError("DCC_INCOMPATIBLE");
   }
 }

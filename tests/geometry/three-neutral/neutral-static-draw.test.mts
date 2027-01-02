@@ -381,6 +381,21 @@ test("an affine draw cannot consume matrix elements that changed after validatio
   expectDraw(mesh, options, draw);
 });
 
+test("source validation sees color corruption made while capturing an affine matrix", () => {
+  const { mesh, options } = skinFixture(sampleParametricShell("static-test-transform-color", plane));
+  const transform = new Matrix4();
+  const identity = transform.elements;
+  Object.defineProperty(transform, "elements", {
+    get() {
+      mesh.color[0] = NaN;
+      return identity;
+    },
+  });
+  assert.throws(() => {
+    toNeutralStaticTangentDraw(mesh, { ...options, transform }).geometry.dispose();
+  }, { name: "RangeError", message: /color\[0\].*non-finite/ });
+});
+
 function twiceXYArea(a: Vector3, b: Vector3, c: Vector3) {
   return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
 }

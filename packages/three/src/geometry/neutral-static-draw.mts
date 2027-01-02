@@ -17,7 +17,10 @@ import {
   fixedFloat64Length,
   recomputeCornerTangents,
 } from "../../../geometry/src/uv-tangents/index.mjs";
-import { sampleNeutralStaticDraw } from "./neutral-static-sample.mjs";
+import {
+  captureNeutralAffineFrame,
+  sampleCapturedNeutralStaticDraw,
+} from "./neutral-static-sample.mjs";
 
 type NeutralMesh = TubeMesh | ParametricShell | Petal;
 type DrawOptions = {
@@ -128,6 +131,25 @@ export function toNeutralStaticTangentDraw(
   input: NeutralMesh,
   options: DrawOptions,
 ): { geometry: BufferGeometry; sourceVertex: Uint32Array } {
+  const config = snapshotData(options, "options", failSource, drawFields, "transform");
+  const { bloom, materialCount } = config;
+  if (!Number.isFinite(bloom) || bloom < 0 || bloom > 1)
+    failSource("bloom", "expected a finite value in [0, 1]");
+  if (
+    !Number.isInteger(materialCount) ||
+    materialCount < 1 ||
+    materialCount > maxMaterialSlots
+  )
+    failSource("materialCount", `expected an integer in [1, ${maxMaterialSlots}]`);
+
+  // Reading caller-supplied matrix coefficients can run getters. Finish
+  // capturing the affine frame before inspecting any mutable source views.
+  const frame = captureNeutralAffineFrame(
+    Object.hasOwn(config, "transform") ? config.transform : undefined,
+    "neutral static draw",
+    bloom,
+  );
+
   const mesh = snapshotData(input, "source", failSource);
   const metadata = snapshotData(mesh.metadata, "metadata", failSource);
   const { meshId } = metadata;
@@ -137,20 +159,6 @@ export function toNeutralStaticTangentDraw(
     throw new RangeError(`${meshId} ${field}: ${reason}`);
   };
   Object.defineProperty(mesh, "metadata", { value: metadata });
-
-  const config = snapshotData(options, "options", fail, drawFields, "transform");
-  const { bloom, materialCount } = config;
-  const transform = Object.hasOwn(config, "transform")
-    ? config.transform
-    : undefined;
-  if (!Number.isFinite(bloom) || bloom < 0 || bloom > 1)
-    fail("bloom", "expected a finite value in [0, 1]");
-  if (
-    !Number.isInteger(materialCount) ||
-    materialCount < 1 ||
-    materialCount > maxMaterialSlots
-  )
-    fail("materialCount", `expected an integer in [1, ${maxMaterialSlots}]`);
 
   const chart = snapshotData(config.chart, "chart", fail, chartFields);
   const { index, position, normal, color } = mesh;
@@ -232,17 +240,19 @@ export function toNeutralStaticTangentDraw(
   )
     fail("index", "canonical role ranges do not cover the source corners");
 
-  const draw = sampleNeutralStaticDraw({
-    meshId,
-    bloom,
-    index,
-    position,
-    normal,
-    ...(closedPosition === undefined || closedNormal === undefined
-      ? {}
-      : { closedPosition, closedNormal }),
-    ...(transform === undefined ? {} : { transform }),
-  });
+  const draw = sampleCapturedNeutralStaticDraw(
+    {
+      meshId,
+      bloom,
+      index,
+      position,
+      normal,
+      ...(closedPosition === undefined || closedNormal === undefined
+        ? {}
+        : { closedPosition, closedNormal }),
+    },
+    frame,
+  );
   const uv = new Float32Array(2 * corners);
   const drawColor = new Float32Array(3 * corners);
   const identity =

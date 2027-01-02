@@ -8,23 +8,45 @@ type StaticDrawSample = Readonly<{
   normal: Float32Array;
   closedPosition?: Float32Array;
   closedNormal?: Float32Array;
-  transform?: Matrix4;
 }>;
 
-function affineFrame(transform: Matrix4, fail: (field: string, reason: string) => never) {
-  if (!(transform instanceof Matrix4)) fail("transform", "expected a finite Matrix4");
+type AffineFrame = Readonly<{
+  matrix: Matrix4;
+  basis: Matrix3;
+  reflected: boolean;
+}>;
+
+type SampledDraw = {
+  position: Float32Array;
+  normal: Float32Array;
+  sourceVertex: Uint32Array;
+  reflected: boolean;
+};
+
+/** Snapshot caller-controlled coefficients before validating geometry inputs. */
+export function captureNeutralAffineFrame(
+  transform: Matrix4 | undefined,
+  meshId: string,
+  bloom: number,
+): AffineFrame | undefined {
+  if (transform === undefined) return undefined;
+
+  function fail(reason: string): never {
+    throw new RangeError(`${meshId} bloom ${bloom} transform: ${reason}`);
+  }
+
+  if (!(transform instanceof Matrix4)) fail("expected a finite Matrix4");
   const input = transform.elements;
-  if (!Array.isArray(input) || input.length !== 16)
-    fail("transform", "expected a finite Matrix4");
+  if (!Array.isArray(input) || input.length !== 16) fail("expected a finite Matrix4");
   const matrix = new Matrix4();
   const e = matrix.elements;
   for (let i = 0; i < 16; i++) {
     const coefficient = input[i]!;
-    if (!Number.isFinite(coefficient)) fail("transform", "expected a finite Matrix4");
+    if (!Number.isFinite(coefficient)) fail("expected a finite Matrix4");
     e[i] = coefficient;
   }
   if (e[3] !== 0 || e[7] !== 0 || e[11] !== 0 || e[15] !== 1)
-    fail("transform", "expected an affine Matrix4");
+    fail("expected an affine Matrix4");
 
   // Use the same cofactor order as Matrix3.invert; translation is irrelevant.
   const det =
@@ -32,10 +54,9 @@ function affineFrame(transform: Matrix4, fail: (field: string, reason: string) =
     e[1] * (e[6] * e[8] - e[10] * e[4]) +
     e[2] * (e[9] * e[4] - e[5] * e[8]);
   if (!Number.isFinite(det) || det === 0)
-    fail("transform", "expected a nonsingular linear part");
+    fail("expected a nonsingular linear part");
   const basis = new Matrix3().getNormalMatrix(matrix);
-  if (!basis.elements.every(Number.isFinite))
-    fail("transform", "non-finite inverse transpose");
+  if (!basis.elements.every(Number.isFinite)) fail("non-finite inverse transpose");
   return { matrix, basis, reflected: det < 0 };
 }
 
@@ -48,26 +69,29 @@ function edge(out: Vector3, position: Float32Array, a: number, b: number) {
 }
 
 /** Sample a validated neutral source into owned, nonindexed draw channels. */
-export function sampleNeutralStaticDraw({
-  meshId,
-  bloom,
-  index,
-  position,
-  normal,
-  closedPosition,
-  closedNormal,
-  transform,
-}: StaticDrawSample): {
-  position: Float32Array;
-  normal: Float32Array;
-  sourceVertex: Uint32Array;
-  reflected: boolean;
-} {
+export function sampleNeutralStaticDraw(
+  input: StaticDrawSample & Readonly<{ transform?: Matrix4 }>,
+): SampledDraw {
+  const frame = captureNeutralAffineFrame(input.transform, input.meshId, input.bloom);
+  return sampleCapturedNeutralStaticDraw(input, frame);
+}
+
+export function sampleCapturedNeutralStaticDraw(
+  {
+    meshId,
+    bloom,
+    index,
+    position,
+    normal,
+    closedPosition,
+    closedNormal,
+  }: StaticDrawSample,
+  frame: AffineFrame | undefined,
+): SampledDraw {
   function fail(field: string, reason: string): never {
     throw new RangeError(`${meshId} bloom ${bloom} ${field}: ${reason}`);
   }
 
-  const frame = transform === undefined ? undefined : affineFrame(transform, fail);
   const matrix = frame?.matrix;
   const basis = frame?.basis;
   const reflected = frame?.reflected ?? false;

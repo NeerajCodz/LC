@@ -5,8 +5,6 @@ type TangentInput = Readonly<{
   index: Uint16Array | Uint32Array;
 }>;
 
-type Field = keyof TangentInput;
-
 const axisEpsilon = 2 ** -20;
 const normalSquaredTolerance = 2 ** -19;
 const maxTangentBytes = 32 * 1024 * 1024;
@@ -14,17 +12,18 @@ const bytesPerCorner = 4 * Float32Array.BYTES_PER_ELEMENT;
 
 const viewPrototypes = {
   Float32Array: Float32Array.prototype,
+  Float64Array: Float64Array.prototype,
   Uint16Array: Uint16Array.prototype,
   Uint32Array: Uint32Array.prototype,
 };
 const viewPrototype = Object.getPrototypeOf(Float32Array.prototype);
 const viewTag = Object.getOwnPropertyDescriptor(viewPrototype, Symbol.toStringTag)!.get! as (
-  this: TangentInput[Field],
+  this: unknown,
 ) => keyof typeof viewPrototypes | undefined;
 const viewBuffer = Object.getOwnPropertyDescriptor(viewPrototype, "buffer")!
-  .get! as (this: TangentInput[Field]) => ArrayBufferLike;
+  .get! as (this: unknown) => ArrayBufferLike;
 const viewLength = Object.getOwnPropertyDescriptor(viewPrototype, "length")!
-  .get! as (this: TangentInput[Field]) => number;
+  .get! as (this: unknown) => number;
 const bufferPrototype = ArrayBuffer.prototype;
 const bufferBytes = Object.getOwnPropertyDescriptor(bufferPrototype, "byteLength")!.get! as (
   this: ArrayBufferLike,
@@ -58,24 +57,33 @@ function faceError(offset: number, reason: string): never {
   fail(`triangle[${offset / 3}]`, reason);
 }
 
-function fixedViewLength(field: Field, view: TangentInput[Field]): number {
+function fixedViewLength(
+  field: string,
+  view: unknown,
+  kind: "Float32Array" | "Float64Array" | "index",
+): number {
   const tag = viewTag.call(view);
+  const indices = kind === "index";
   if (
     tag === undefined ||
-    (field === "index"
+    (indices
       ? tag !== "Uint16Array" && tag !== "Uint32Array"
-      : tag !== "Float32Array") ||
+      : tag !== kind) ||
     Object.getPrototypeOf(view) !== viewPrototypes[tag]
   )
     fail(
       field,
-      field === "index"
+      indices
         ? "expected ordinary Uint16 or Uint32 triangles"
-        : "expected ordinary Float32 samples",
+        : kind === "Float32Array"
+          ? "expected ordinary Float32 samples"
+          : "expected ordinary Float64 samples",
     );
 
+  // The intrinsic tag only succeeds on a real typed-array object.
   for (const key of viewMetadata) {
-    if (Object.hasOwn(view, key)) fail(field, "shadowed typed-array metadata");
+    if (Object.hasOwn(view as object, key))
+      fail(field, "shadowed typed-array metadata");
   }
 
   const buffer = viewBuffer.call(view);
@@ -95,6 +103,26 @@ function fixedViewLength(field: Field, view: TangentInput[Field]): number {
 
   // Detached views report length zero; every operand requires a positive count.
   return viewLength.call(view);
+}
+
+/** Check a packed Float32 window before a consumer copies or permutes it. */
+export function fixedFloat32Length(field: string, view: unknown): number {
+  return fixedViewLength(field, view, "Float32Array");
+}
+
+/** Check fixed Float64 storage used by neutral producer frame data. */
+export function fixedFloat64Length(field: string, view: unknown): number {
+  return fixedViewLength(field, view, "Float64Array");
+}
+
+/** Enforce the same index layout and allocation budget before expanding corners. */
+export function checkTangentCorners(index: unknown, field = "index"): number {
+  const corners = fixedViewLength(field, index, "index");
+  if (corners === 0 || corners % 3 !== 0)
+    fail(field, "expected packed Uint16 or Uint32 triangles");
+  if (corners > maxTangentBytes / bytesPerCorner)
+    fail(field, "tangent output exceeds the 32 MiB limit");
+  return corners;
 }
 
 function squared(x: number, y: number, z: number) {
@@ -132,21 +160,17 @@ export function recomputeCornerTangents({
   uv,
   index,
 }: TangentInput): Float32Array {
-  const positionLength = fixedViewLength("position", position);
+  const positionLength = fixedFloat32Length("position", position);
   if (positionLength < 9 || positionLength % 3 !== 0)
     fail("position", "expected packed Float32 xyz for at least three vertices");
   const vertices = positionLength / 3;
-  const normalLength = fixedViewLength("normal", normal);
+  const normalLength = fixedFloat32Length("normal", normal);
   if (normalLength !== positionLength)
     fail("normal", "expected packed Float32 xyz per vertex");
-  const uvLength = fixedViewLength("uv", uv);
+  const uvLength = fixedFloat32Length("uv", uv);
   if (uvLength !== 2 * vertices)
     fail("uv", "expected packed Float32 pairs per vertex");
-  const corners = fixedViewLength("index", index);
-  if (corners === 0 || corners % 3 !== 0)
-    fail("index", "expected packed Uint16 or Uint32 triangles");
-  if (corners > maxTangentBytes / bytesPerCorner)
-    fail("index", "tangent output exceeds the 32 MiB limit");
+  const corners = checkTangentCorners(index);
 
   for (let i = 0; i < positionLength; i++)
     if (!Number.isFinite(position[i])) fail(`position[${i}]`, "non-finite");

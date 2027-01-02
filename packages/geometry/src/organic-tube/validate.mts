@@ -1,8 +1,10 @@
 import {
   dimensions,
   metadataFor,
+  sampleTube,
   tubeIndices,
   type TubeMesh,
+  type TubeOptions,
   type TubeSurface,
 } from "./mesh.mjs";
 import { cross, delta, dot, type Point } from "./transport.mjs";
@@ -12,9 +14,13 @@ function triple(data: Float32Array | Float64Array, base: number): Point {
   return [data[base]!, data[base + 1]!, data[base + 2]!];
 }
 
-function assertFrames({ frames, metadata, position }: TubeSurface) {
+const strictFrameTolerance = 1e-10;
+
+function assertFrames(
+  { frames, metadata, position }: TubeSurface,
+  tangentNormalTolerance: number,
+) {
   const { segments, meshId } = metadata;
-  const tolerance = 1e-10;
   for (let i = 0; i <= segments; i++) {
     const p = i * 12,
       t = triple(frames, p + 3),
@@ -22,11 +28,11 @@ function assertFrames({ frames, metadata, position }: TubeSurface) {
       b = triple(frames, p + 9);
     const right = cross(t, n);
     if (
-      [t, n, b].some((v) => Math.abs(dot(v, v) - 1) > tolerance) ||
-      Math.abs(dot(t, n)) > tolerance ||
-      Math.abs(dot(t, b)) > tolerance ||
-      Math.abs(dot(n, b)) > tolerance ||
-      right.some((x, j) => Math.abs(x - b[j]!) > tolerance)
+      [t, n, b].some((v) => Math.abs(dot(v, v) - 1) > strictFrameTolerance) ||
+      Math.abs(dot(t, n)) > tangentNormalTolerance ||
+      Math.abs(dot(t, b)) > strictFrameTolerance ||
+      Math.abs(dot(n, b)) > strictFrameTolerance ||
+      right.some((x, j) => Math.abs(x - b[j]!) > strictFrameTolerance)
     )
       throw new RangeError(
         meshId + " frames[" + i + "]: require right-handed orthonormal section",
@@ -71,7 +77,11 @@ function assertFrames({ frames, metadata, position }: TubeSurface) {
   }
 }
 
-function checkLayout(mesh: TubeSurface, normal?: Float32Array) {
+function checkLayout(
+  mesh: TubeSurface,
+  tangentNormalTolerance: number,
+  normal?: Float32Array,
+) {
   const { metadata: m } = mesh;
   const { organId, segments, sides } = m;
   const { meshId, vertices, Index, ringVertices } = dimensions(
@@ -135,7 +145,7 @@ function checkLayout(mesh: TubeSurface, normal?: Float32Array) {
   check("color", mesh.color, Float32Array, 3 * vertices);
   check("index", mesh.index, Index, 6 * ringVertices);
   if (normal !== undefined) check("normal", normal, Float32Array, 3 * vertices);
-  assertFrames(mesh);
+  assertFrames(mesh, tangentNormalTolerance);
   for (let i = 0; i < 6; i++) {
     const p = ringVertices * 3 + i;
     if (
@@ -164,9 +174,7 @@ function assertIndex(mesh: TubeSurface) {
 
 // Check local orientation in the evaluated Float32 surface, not just the
 // analytical chart. This is not a global self-contact or anatomy certificate.
-export function evaluatedNormals(mesh: TubeSurface, prior?: Float32Array) {
-  checkLayout(mesh, prior);
-  if (prior !== undefined) assertIndex(mesh);
+function accumulateIndexedNormals(mesh: TubeSurface) {
   const {
     position: p,
     frames,
@@ -221,6 +229,39 @@ export function evaluatedNormals(mesh: TubeSurface, prior?: Float32Array) {
     for (let k = 0; k < 3; k++) sum[i + k] = sum[i + k]! * inverse;
   }
   return sum;
+}
+
+export function evaluatedNormals(mesh: TubeSurface, prior?: Float32Array) {
+  checkLayout(mesh, strictFrameTolerance, prior);
+  if (prior !== undefined) assertIndex(mesh);
+  return accumulateIndexedNormals(mesh);
+}
+
+/** Internal construction for authored frozen Borage bristles, not strict tube admission. */
+export function buildFrozenBorageHair(
+  options: TubeOptions & {
+    readonly points: readonly [Point, Point];
+    readonly flatten?: never;
+    readonly sectionRoll?: never;
+  },
+): TubeMesh {
+  if (
+    !Array.isArray(options.points) ||
+    options.points.length !== 2 ||
+    options.flatten !== undefined ||
+    options.sectionRoll !== undefined
+  )
+    throw new RangeError(
+      options.organId + "/tube: frozen Borage hair requires two controls and an unrolled circular section",
+    );
+
+  // The legacy transport can tip N toward T when acos magnifies roundoff
+  // on an almost parallel tangent turn. Across the frozen hairs, |T·N|
+  // reaches 9.12e-8; only that term gets one binary32 epsilon. Retain the
+  // sampled frames, and use the sampler's canonical welded walls and fans.
+  const sampled = sampleTube(options);
+  checkLayout(sampled, 2 ** -23);
+  return { ...sampled, normal: accumulateIndexedNormals(sampled) };
 }
 
 /** Validate a trusted, sampled tube after hand-off. Reject rather than repair. */

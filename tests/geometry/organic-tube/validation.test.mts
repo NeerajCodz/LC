@@ -6,6 +6,8 @@ import {
   type TubeOptions,
   type TubeMesh,
 } from "../../../packages/geometry/src/organic-tube/index.mjs";
+import { buildFrozenBorageHair } from "../../../packages/geometry/src/organic-tube/validate.mjs";
+
 const source: TubeOptions = {
   organId: "test.stem",
   points: [
@@ -40,6 +42,29 @@ test("JSON metadata preserves ownership, uncalibrated source coordinates and mis
     assert.notEqual(a[k].buffer, b[k].buffer);
   assert.doesNotThrow(() => assertOrganicTube(structuredClone(a)));
 });
+
+test("public tube admission stays strict for a legacy two-control bristle", () => {
+  const options = {
+    organId: "overview.hair0",
+    points: [
+      [0.04319118708372116, -0.7305842638015747, -0.027877258136868477],
+      [0.05722622591063475, -0.726268107486032, -0.04825263161700437],
+    ] as const,
+    radius: 0.0015,
+    endRadius: 0.00025,
+    segments: 22,
+    sides: 6,
+    grain: 0.06,
+  };
+  const error = {
+    name: "RangeError",
+    message: /^overview\.hair0\/tube frames\[\d+\]: require right-handed orthonormal section$/,
+  };
+  assert.throws(() => buildOrganicTube(options), error);
+  const legacy = buildFrozenBorageHair(options);
+  assert.throws(() => assertOrganicTube(legacy), error);
+});
+
 const invalid: [string, Partial<TubeOptions>, RegExp][] = [
   ["flat count", { segments: 0 }, /segments/],
   ["fractional count", { sides: 4.5 }, /sides/],

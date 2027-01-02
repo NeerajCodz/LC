@@ -15,6 +15,9 @@ if (command === "doctor") {
 } else if (command === "export") {
   const { runExport } = await import("../src/commands/export.mjs");
   await runExport(process.argv.slice(3));
+} else if (command === "render") {
+  const { runRender } = await import("../src/commands/render.mjs");
+  await runRender(process.argv.slice(3));
 } else if (
   command === undefined ||
   (process.argv.length === 3 && (command === "--help" || command === "-h"))
@@ -26,7 +29,8 @@ if (command === "doctor") {
       "  catalog   Query pinned local metadata offline.\n" +
       "  download  Copy one exact verified artifact from the selected local release.\n" +
       "  generate  Evaluate an authored Rose pose into a private local candidate.\n" +
-      "  export    Export the authored open Rose as a private, static GLB.\n\n" +
+      "  export    Export the authored open Rose as a private, static GLB.\n" +
+      "  render    Render a private Rose PNG with an explicit local Blender executable.\n\n" +
       "Run lc <command> --help for command usage.\n",
   );
 } else {

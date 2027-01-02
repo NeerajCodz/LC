@@ -11,7 +11,7 @@ const valueFlags = ["--seed", "--stage", "--quality", "--out"];
 const installedPath =
   process.platform === "win32" ? /[\\/]node_modules[\\/]/iu : /\/node_modules\//iu;
 
-function parseOfflineRoseArgs(args, { stages, extension, format }) {
+function parseOfflineRoseArgs(args, { stages, extension, format, optionFlags, readOptions }) {
   if (args[0] !== "rose") return null;
 
   const values = new Map();
@@ -22,11 +22,15 @@ function parseOfflineRoseArgs(args, { stages, extension, format }) {
       values.set(flag, "");
       continue;
     }
-    if (!valueFlags.includes(flag) && (flag !== "--format" || format === undefined)) {
+    if (
+      !valueFlags.includes(flag) &&
+      (flag !== "--format" || format === undefined) &&
+      !optionFlags?.includes(flag)
+    ) {
       return null;
     }
     const value = args[++index];
-    if (value === undefined) return null;
+    if (value === undefined || value.startsWith("--")) return null;
     values.set(flag, value);
   }
 
@@ -44,7 +48,8 @@ function parseOfflineRoseArgs(args, { stages, extension, format }) {
   ) {
     return null;
   }
-  return { stage, output };
+  const options = readOptions?.(values);
+  return options === null ? null : { stage, output, options };
 }
 
 function consumerRoot() {
@@ -73,7 +78,7 @@ function packageRoot(manifest) {
 }
 
 export async function runOfflineRose(args, command) {
-  const { usage, messages, failureCode, loadBuilder, receipt } = command;
+  const { usage, messages, failureCode, builderErrorCodes, loadBuilder, receipt } = command;
   function reportError(code) {
     process.stderr.write(
       JSON.stringify({ schemaVersion: 1, error: { code, message: messages[code] } }) +
@@ -125,10 +130,16 @@ export async function runOfflineRose(args, command) {
       }
       const build = await loadBuilder();
       signal.throwIfAborted();
-      product = await build(request.stage);
+      product = await build(request.stage, { options: request.options, signal });
       signal.throwIfAborted();
-    } catch {
-      reportError(signal.aborted ? "ABORTED" : failureCode);
+    } catch (error) {
+      if (signal.aborted) {
+        reportError("ABORTED");
+      } else if (error instanceof Error && builderErrorCodes?.includes(error.code)) {
+        reportError(error.code);
+      } else {
+        reportError(failureCode);
+      }
       return;
     }
 

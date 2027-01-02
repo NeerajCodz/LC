@@ -253,6 +253,57 @@ shading. It has no UVs, textures, tangents, translucency, or animation. This is
 a private local export, not a reviewed release or a claim of Blender or
 cross-viewer parity.
 
+### Render a private Rose reference PNG
+
+With the private `lc` CLI installed on Node.js 24, run `lc render --help` for
+the supported recipe. Supply the absolute path to your trusted local Blender
+4.5.18 LTS executable (build `4b433dc91dcc`). Choose a new `.png` file in an
+existing local directory outside your project and installed packages. Keep that
+directory and its ancestors under your control while the command runs.
+
+```bash
+lc render rose --seed 1234 --stage open --quality authored-static \
+  --camera front --light neutral --resolution 256x256 --device cpu \
+  --blender /absolute/path/to/blender \
+  --out /absolute/path/to/output/rose-open.png --json
+```
+
+This command renders only the authored open Rose at seed `1234`, with the fixed
+front camera and neutral light at 256 × 256. It uses Cycles on CPU with 16
+samples and a transparent background. It runs offline with or without
+`--offline`, never overwrites an existing file, and does not search `PATH`,
+install Blender, or switch devices. The JSON receipt distinguishes the
+requested camera, light, resolution, and device from the actual Blender
+version, build, engine, scene settings, and decoded foreground pixel count.
+It also records the installed Rose source fingerprint and the GLB and PNG
+SHA-256 digests.
+
+`DCC_REQUIRED` means the Blender path was omitted or unusable.
+`DCC_INCOMPATIBLE` means the executable did not report the required build and
+version. `DEVICE_UNAVAILABLE` means the requested device is not available for
+this recipe; GPU requests never fall back to CPU. `RENDER_FAILED` means
+rendering or checking the image failed before publishing it. If the pinned
+Blender is unavailable, `lc generate rose` and `lc export rose` still work
+without it, but neither produces an image.
+
+The PNG is a private reference rendered from the static GLB's opaque vertex
+colors, not from the preview's tissue shading. It is not a reviewed release,
+an appearance sign-off, or evidence of cinematic or GPU capability. Do not
+expect byte-identical PNGs across invocations or machines.
+
+The scoped CLI tests run without Blender by default. From the repository root,
+set the opt-in path to exercise the real executable:
+
+```powershell
+$env:LC_ROSE_TEST_BLENDER = 'C:\path\to\blender.exe'
+node --test tests/cli/rose-render.test.mjs
+```
+
+To also check an incompatible version probe, set
+`LC_ROSE_TEST_INCOMPATIBLE_BLENDER` to a trusted absolute executable path for
+another Blender build or to a local Node.js executable. That executable is
+only used to test refusal, never as a renderer.
+
 ## Commands
 
 | Command                 | Purpose                                                                                     |

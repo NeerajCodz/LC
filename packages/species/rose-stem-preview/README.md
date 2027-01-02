@@ -1,14 +1,17 @@
-# Rose stem and sprig-support preview
+# Rose stem and foliage preview
 
-Private partial work for GEO-001 (#75) and Rose/Borage validation (#78). This
-module is not part of LC V2's package registry, the app, a renderer adapter,
-or an accepted species export.
+Private partial work for GEO-001 (#75), Rose/Borage validation (#78), and
+GEO-005 (#79). This preview is not part of LC V2's package registry, the app,
+a renderer adapter, or an accepted species export.
 
 ```ts
 import { createLegacyRoseStemPreview } from "./index";
+import { sampleLegacyRoseLeafletBlade } from "./leaflet.mjs";
 
 const { units, stem, rachis, sprigs } = createLegacyRoseStemPreview();
-// Use one rachis mesh at each sprig.toStem; leaflets are mount matrices only.
+const blade = sampleLegacyRoseLeafletBlade("high");
+// Place the shared rachis with each sprig.toStem, and the shared blade
+// with each leaflet.toStem (shown here for the first of the 15 mounts).
 const firstLeafInStemSpace = sprigs[0].leaflets[0].toStem;
 ```
 
@@ -34,10 +37,56 @@ const firstLeafInStemSpace = sprigs[0].leaflets[0].toStem;
   head tilt, fitted head weld or conversion to metric units. All arrays are
   mutable and caller-owned; each call returns fresh data.
 
-This module does not provide leaf blade geometry, leaflet materials or
-deformation, thorns, calyx, head/petals, stem material, growth/dynamic pose
-sampling, botanical measurements, Borage, serialization/export, or rendering.
-It makes no whole-plant, browser, GPU, visual or production parity claim.
+## Frozen leaflet blade
+
+The blade sampler returns one occurrence-neutral prototype per call, in its
+own attachment frame: X across the blade, +Y toward the tip, Z for depth.
+Its authored profile has length `0.43`, width `0.26`, nominal thickness
+`0.005`, and 15 margin teeth. The dimensions and positions are in the same
+`legacy-unmeasured` source units as the stem and mounts, not metres or
+botanical measurements.
+
+The scope is the mature, quiescent V1 stem stage (`growth=1`, zero wind and
+plant motion), one V1 Rose leaflet profile, and fixed blade seed `73`. Only
+quality is selectable. The five original grids are:
+
+| Quality | Columns × rows (intervals per skin) | Vertices | Triangles |
+| --- | ---: | ---: | ---: |
+| `overview` | 6 × 45 | 644 | 1,284 |
+| `low` | 16 × 90 | 3,094 | 6,184 |
+| `medium` | 23 × 90 | 4,368 | 8,732 |
+| `high` | 33 × 90 | 6,188 | 12,372 |
+| `ultra` | 44 × 90 | 8,190 | 16,376 |
+
+The caller owns the fresh buffers and can reuse one blade at all 15 real
+`leaflet.toStem` mounts. The stem preview supplies the mount matrices; it
+does not sample blades or bake copies into stem space. V1 created one blade geometry
+per sprig and shared it across its five leaflets; the three V1 geometries
+had identical blade data at the same quality.
+
+The sampler stores float32 open positions/normals, absolute folded
+positions/normals, linear RGB and UVs, and uint16 indices. The original V1
+leaflet runtime uses the **open** morph weight (`[0]` on each blade in the
+frozen frame). The folded target is stored data, not an observed folded
+leaflet or an animation supplied by this preview.
+
+The source has two skins joined by a shared-rim wall. At all five qualities,
+the indexed shell is connected and closed, with two oppositely directed
+faces per edge and Euler characteristic 2. The probe measured nonzero
+triangle areas and positive signed volume at folded-target weights `0`,
+`0.25`, `0.5`, `0.75`, and `1`; this does not certify intersection-free
+geometry or every intermediate state. The preserved smooth vertex normals
+are not per-face outward: in the open blade, 56–173 corner/face pairs
+(depending on quality) had a nonpositive normal dot product. The skins reuse
+the same UV coordinates with opposite winding. Wall triangles use those
+same rim vertices and have zero UV area; the UV tangent builder rejects the
+first wall triangle at every quality. No tangent-ready chart or correction
+to the source normals is supplied.
+
+There is no full plant: leaflet materials and motion, thorns, calyx,
+head/petals, stem material, other growth stages and dynamic poses, Borage,
+serialization/export, and rendering are out of scope. This work makes no
+whole-plant, browser, GPU, visual or production parity claim.
 
 ## Exact-source CPU evidence
 
@@ -63,17 +112,25 @@ for rachis normals, and `3e-15` for matrices and landmarks. Rachis tolerances
 account for numerical arc mapping and float32 rounding; there is no
 cross-engine bit-stability promise.
 
+Before this port, the scratch CPU blade probe matched all seven stored
+channels at the five qualities against the pinned V1 JSX/Three blade geometry:
+open and folded positions and normals, RGB, UVs, and indices. It also checked
+asymmetric blade landmarks at both stored endpoints through all 15 real
+mounts, within the same `3e-15` placement tolerance. The probe measured local
+buffers and composed placements, not shaded appearance.
+
 From the repository root with the locked dependencies and frozen history
 present:
 
 ```sh
-TSX_DISABLE_CACHE=1 node --import tsx --test packages/species/rose-stem-preview/test/parity.test.ts
+TSX_DISABLE_CACHE=1 node --import tsx --test packages/species/rose-stem-preview/test/*.test.ts
 node_modules/.bin/tsc -p packages/species/rose-stem-preview/tsconfig.runtime.json
 node_modules/.bin/tsc -p packages/species/rose-stem-preview/tsconfig.test.json
 node_modules/.bin/eslint packages/species/rose-stem-preview
 ```
 
-Temporary single-change checks also rejected reversed sprig composition,
-initial JSX poses in place of evaluated poses, a missing rachis cap, reversed
-cap winding and a terminal leaflet snapped to the rachis endpoint. Emitted
-JavaScript was loaded directly in Node with all external imports denied.
+For the original mount-only preview, temporary single-change checks rejected
+reversed sprig composition, initial JSX poses in place of evaluated poses, a
+missing rachis cap, reversed cap winding and a terminal leaflet snapped to the
+rachis endpoint. That preview's emitted JavaScript was loaded directly in Node
+with all external imports denied; that check did not include the blade sampler.
